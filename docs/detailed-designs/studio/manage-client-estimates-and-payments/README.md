@@ -91,3 +91,7 @@ Inside `Local Workspace API`, `EstimatesController` routes estimate creation/rev
 `RecordAcceptanceDialog` unlocks shoot booking confirmation (`acceptance-recorded`), and `RecordPaymentDialog` deducts received CAD payments locally (`payment-recorded`) with zero card charges or external network calls.
 
 ![Sequence diagram for recording signed acceptance and manual payments](diagrams/sequence-record-acceptance-and-payment.png)
+
+## Local ledger (037)
+
+Parse decimal CAD into integer cents. Append revisions before acceptance and lock the accepted version. Append receipts only against the unpaid balance and reject duplicate references. No payment provider is involved. Use the revision counter to reject stale writes.

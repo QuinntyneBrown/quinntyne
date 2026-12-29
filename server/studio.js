@@ -5,7 +5,35 @@ export function fields(data,names){
   return Object.fromEntries(names.map(k=>[k,data[k].trim()]))
 }
 const email=value=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
-const commands={}
+function cents(value){
+  if(typeof value!=='string'||!/^\d{1,9}(\.\d{1,2})?$/.test(value)) return NaN
+  const [whole,fraction='']=value.split('.')
+  return Number(whole)*100+Number(fraction.padEnd(2,'0'))
+}
+const commands={
+  estimate(row,data){
+    const fee=cents(data.fee), editing=cents(data.editing)
+    const total=fee+editing
+    if(row.acceptance || !(total>0) || !fields(data,['terms'])) return false
+    row.versions.push({fee,editing,total,terms:data.terms.trim()})
+    row.stage='Estimate'
+    return true
+  },
+  accept(row,data){
+    if(row.acceptance || !row.versions.length || !fields(data,['reference'])) return false
+    row.acceptance=data.reference.trim()
+    return true
+  },
+  payment(row,data){
+    const amount=cents(data.amount)
+    if(!row.acceptance || !(amount>0) || !fields(data,['receipt'])) return false
+    const receipt=data.receipt.trim()
+    const paid=row.payments.reduce((sum,p)=>sum+p.amount,0)
+    if(paid+amount>row.versions.at(-1).total || row.payments.some(p=>p.receipt===receipt)) return false
+    row.payments.push({amount,receipt,recorded:new Date().toISOString()})
+    return true
+  }
+}
 
 export function studio(db,method,path,data,send,res){
   const invalid=()=>res.writeHead(400).end()

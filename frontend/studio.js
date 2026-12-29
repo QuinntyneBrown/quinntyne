@@ -54,5 +54,29 @@ export function studio(content,page){
     function form(label,fields,command,message){
       return button(label,()=>editor(label,fields,data=>apply(command,data,message)))
     }
+    if(page==='estimates'){
+      const cad=n=>(n/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'})
+      const quote=row.versions.at(-1)
+      if(!row.acceptance) card.append(form(quote?'Revise estimate':'New estimate',[
+        ['fee','Photography fee · CAD',quote?(quote.fee/100).toFixed(2):''],
+        ['editing','Editing & licence · CAD',quote?(quote.editing/100).toFixed(2):''],
+        ['terms','Terms',quote?.terms,'textarea']
+      ],'estimate','Estimate saved'))
+      if(!quote) return
+      const versions=element('details')
+      versions.append(element('summary','Versions'))
+      row.versions.forEach((v,i)=>versions.append(element('p','Version '+(i+1)+' · '+cad(v.total)+' · '+v.terms)))
+      card.append(element('p','Photography '+cad(quote.fee)+' · Editing & licence '+cad(quote.editing)),
+        element('h2','Total '+cad(quote.total)),element('p',quote.terms),versions)
+      if(!row.acceptance){
+        card.append(form('Record acceptance',[['reference','Signed copy or confirmation reference']],'accept','Acceptance recorded'))
+        return
+      }
+      const balance=quote.total-row.payments.reduce((sum,p)=>sum+p.amount,0)
+      card.append(element('p','Accepted · '+row.acceptance),element('h2','Payment ledger'),
+        element('p','Outstanding · '+cad(balance)),element('p','Recording a payment never charges a card.'))
+      for(const p of row.payments) card.append(element('p',p.recorded.slice(0,10)+' · '+p.receipt+' · '+cad(p.amount)))
+      if(balance) card.append(form('Record payment',[['amount','Amount received in CAD'],['receipt','Receipt reference']],'payment','Payment recorded'))
+    }
   })
 }

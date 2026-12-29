@@ -34,8 +34,8 @@
 | J32 | Book a shoot | Update the call sheet, check preparations and confirm the booking. | 0% | 4 |
 | J33 | Maintain client contacts | Find a client and update their contact information. | 0% | 2 |
 | J34 | Prepare client correspondence | Draft client emails and queue them locally for review. | 0% | 3 |
-| J35 | Prepare an estimate | Create a quote, compare revisions and record client acceptance. | 0% | 4 |
-| J36 | Record a payment | Log a manual payment against a client estimate. | 0% | 3 |
+| J35 | Prepare an estimate | Create a quote, compare revisions and record client acceptance. | 100% | 0 |
+| J36 | Record a payment | Log a manual payment against a client estimate. | 100% | 0 |
 | J37 | Create a website | Browse local sites and create one from a template. | 0% | 3 |
 | J38 | Edit website pages | Revise page copy and select photographs for publication. | 0% | 5 |
 | J39 | Preview a website | Check draft pages at different screen sizes. | 0% | 2 |
