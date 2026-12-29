@@ -91,3 +91,7 @@ Inside `Local Workspace API`, `ShootsController` enforces owner write permission
 Once a quote is accepted (`ready`), `ConfirmBookingDialog` transitions `Shoot` to `Booked` (`booking-confirmed`); later, `Complete shoot` transitions `Booked` to `Proofing` (`shoot-moved-to-proofing`), blocking invalid or unauthorized transitions.
 
 ![Sequence diagram for confirming booking and moving a shoot to proofing](diagrams/sequence-confirm-booking-and-proofing.png)
+
+## Assignment commands (035)
+
+Check acceptance and stage server-side before confirming a booking. Preserve call sheet fields and prep items in the assignment. A process-level read-only option blocks writes before dispatch and disables shoot controls. Only booked work can move to proofing.

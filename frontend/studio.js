@@ -49,10 +49,40 @@ export function studio(content,page){
     async function apply(command,data,message){
       await request('studio/'+row.id+'/'+command,'POST',{...data,revision:row.revision})
       await refresh()
-      notify(message,'success')
+      if(message) notify(message,'success')
     }
     function form(label,fields,command,message){
       return button(label,()=>editor(label,fields,data=>apply(command,data,message)))
+    }
+    if(page==='shoot'){
+      const {readOnly}=await request('access')
+      const locked=readOnly||row.stage==='Proofing'
+      if(readOnly) card.append(element('p','Read only · Only the owner can edit this shoot.'))
+      const sheet=[['assignment','Assignment',row.assignment],['date','Date',row.date,'date'],
+        ['time','Time in Toronto',row.time,'time'],['location','Location',row.location],['brief','Brief',row.brief,'textarea']]
+      card.append(element('p',[row.date,row.time,row.location,row.brief].filter(Boolean).join(' · ')))
+      if(!locked) card.append(form('Edit call sheet',sheet,'sheet','Call sheet saved'))
+      card.append(element('h2','Preparation · '+row.tasks.filter(t=>t.done).length+'/'+row.tasks.length))
+      row.tasks.forEach((task,index)=>{
+        const label=element('label',task.title,'task')
+        const box=element('input')
+        box.type='checkbox'
+        box.checked=task.done
+        box.disabled=locked
+        box.onchange=async()=>{
+          box.disabled=true
+          try { await apply('check',{index,done:box.checked}) }
+          catch { box.checked=task.done;box.disabled=false;notify('Could not save. Reload and try again.','danger') }
+        }
+        label.prepend(box)
+        card.append(label)
+      })
+      if(locked) return
+      card.append(form('Add task',[['task','Task']],'prep','Task added'))
+      if(row.stage==='Estimate' && row.acceptance)
+        card.append(form('Confirm booking',sheet,'book','Booking confirmed'))
+      if(row.stage==='Booked') card.append(button('Complete shoot',()=>apply('complete',{},'Shoot moved to proofing')
+        .catch(()=>notify('Could not save. Reload and try again.','danger'))))
     }
     if(page==='estimates'){
       const cad=n=>(n/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'})

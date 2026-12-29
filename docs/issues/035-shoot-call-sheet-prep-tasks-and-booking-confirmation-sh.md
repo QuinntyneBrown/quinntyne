@@ -1,6 +1,6 @@
 # 035 — Shoot call sheet, prep tasks and booking confirmation (`/shoot`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J32 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J32 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Update the call sheet, check preparations and confirm the booking. Apply the lin
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 034. [Parent epic](111-studio-clients-shoots-and-estimates.md) · [Completion rules](../definition-of-done.md)
+
+tests/shoot.test.js verifies preparation, acceptance, booking, proofing and read-only enforcement.

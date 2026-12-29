@@ -11,6 +11,34 @@ function cents(value){
   return Number(whole)*100+Number(fraction.padEnd(2,'0'))
 }
 const commands={
+  sheet(row,data){
+    const values=fields(data,['assignment','date','time','location','brief'])
+    if(!values || row.stage==='Proofing' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(values.time)) return false
+    const date=new Date(values.date+'T12:00:00Z')
+    if(!Number.isFinite(date.valueOf()) || date.toISOString().slice(0,10)!==values.date) return false
+    Object.assign(row,values)
+    return true
+  },
+  book(row,data){
+    if(!row.acceptance || row.stage!=='Estimate' || !commands.sheet(row,data)) return false
+    row.stage='Booked'
+    return true
+  },
+  prep(row,data){
+    if(row.stage==='Proofing'||!fields(data,['task'])) return false
+    row.tasks.push({title:data.task,done:false})
+    return true
+  },
+  check(row,data){
+    if(row.stage==='Proofing'||!Number.isInteger(data.index)||!row.tasks[data.index]||typeof data.done!=='boolean') return false
+    row.tasks[data.index].done=data.done
+    return true
+  },
+  complete(row){
+    if(row.stage!=='Booked') return false
+    row.stage='Proofing'
+    return true
+  },
   estimate(row,data){
     const fee=cents(data.fee), editing=cents(data.editing)
     const total=fee+editing

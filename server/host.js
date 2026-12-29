@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import { open } from './data.js'
 import { route } from './routes.js'
 
-export async function start(port = 4280, file = ':memory:') {
+export async function start(port = 4280, file = ':memory:', {readOnly=false}={}) {
   const db = open(file)
   const servers = []
   const close = () => Promise.all(servers.map(server =>
@@ -18,12 +18,13 @@ export async function start(port = 4280, file = ':memory:') {
         res.setHeader('Cache-Control','no-store')
         res.setHeader('X-Content-Type-Options','nosniff')
         res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'")
-        if (!allowed.includes(authority) ||
+        if ((!read && readOnly) || !allowed.includes(authority) ||
             ((!read || origin !== undefined) && origin !== 'http://' + authority) ||
             req.headers['sec-fetch-site'] === 'cross-site') {
           return res.writeHead(403).end()
         }
         try {
+          if(req.url==='/api/access') return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({readOnly}))
           await route(req,res,db)
         } catch {
           if (!res.headersSent) res.writeHead(500)
