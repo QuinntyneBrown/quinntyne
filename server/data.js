@@ -3,6 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 export function open(file) {
   const db = new DatabaseSync(file)
   db.exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')
+  db.exec('CREATE TABLE IF NOT EXISTS routines (id INTEGER PRIMARY KEY, member INTEGER NOT NULL REFERENCES members(id), title TEXT NOT NULL, completed TEXT)')
   db.exec(`CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY, title TEXT NOT NULL, day TEXT NOT NULL, time TEXT NOT NULL, kind TEXT NOT NULL
   )`)
@@ -31,6 +32,22 @@ export async function api(req,res,db,path){
     return send(db.prepare('SELECT * FROM events ORDER BY day,time,id').all())
   if(path==='/api/members' && req.method==='GET')
     return send(db.prepare('SELECT * FROM members ORDER BY id').all())
+  const match = path.match(/^\/api\/members\/(\d+)\/routines(?:\/(\d+))?$/)
+  if(match){
+    const [,member,id]=match
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(new Date())
+    if(!db.prepare('SELECT id FROM members WHERE id=?').get(member)) return res.writeHead(404).end()
+    if(req.method==='GET' && !id)
+      return send(db.prepare('SELECT id,title,completed IS ? AS done FROM routines WHERE member=?').all(today,member))
+    const input=await read(req)
+    if(req.method==='POST' && !id && typeof input?.title==='string' && input.title.trim() && input.title.length<=300)
+      return send(db.prepare('INSERT INTO routines (title,member) VALUES (?,?) RETURNING id').get(input.title.trim(),member))
+    if(req.method==='PATCH' && id && typeof input?.done==='boolean'){
+      const row=db.prepare('UPDATE routines SET completed=? WHERE member=? AND id=? RETURNING id').get(input.done?today:null,member,id)
+      if(row) return send(row)
+    }
+    return res.writeHead(400).end()
+  }
   const data = await read(req)
   if(path==='/api/members' && req.method==='POST'){
     if(typeof data?.name!=='string' || !data.name.trim() || data.name.length>300) return res.writeHead(400).end()

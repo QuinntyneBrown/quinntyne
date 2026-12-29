@@ -84,3 +84,7 @@ Switching between `Alex`, `Jordan`, and `Sam` reloads the member heading, routin
 Opening `new-routine` validates nonblank `Routine` input (blocking blank values in `Invalid` with `Enter a value for routine.`), locks duplicate submissions in `Busy`, persists locally with `routine-added`, and preserves input in `Failed` on disconnect.
 
 ![Sequence diagram for adding a member daily routine](diagrams/sequence-add-member-routine.png)
+
+## Daily routine state (010)
+
+Scope routines by member ID and store the most recent completion date. The API compares it to the current Toronto date on each retrieval. Use the same calendar membership for upcoming shared events.
