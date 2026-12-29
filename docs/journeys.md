@@ -6,7 +6,7 @@
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. | 0% | 2 |
 | J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
 | J06 | Schedule an event | Choose a day, validate event times and save the event. | 100% | 0 |
-| J07 | Add a family member | Create a household profile and review the member’s details. | 0% | 2 |
+| J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |
 | J08 | Manage family routines | Review and update a family member’s daily routines. | 0% | 3 |
 | J09 | Maintain personal records | Browse categories and add or edit private records. | 0% | 5 |
 | J10 | Review consulting engagements | Check business activity and open related studio assignments or estimates. | 0% | 4 |

@@ -28,3 +28,7 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .results { display:grid; max-height:50dvh; overflow:auto }
 .results a { justify-content:space-between; overflow-wrap:anywhere }
 .results span { color:var(--color-fg-default) }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3) }
+.actions a { max-width:100%; overflow-wrap:anywhere; padding:var(--space-2); background:var(--color-bg-subtle); border-radius:var(--radius-md) }
+.actions [aria-current] { color:var(--color-fg-default); font-weight:bold }
+.stack { grid-template-columns:minmax(0,1fr) }

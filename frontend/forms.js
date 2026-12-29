@@ -1,0 +1,76 @@
+export function element(tag,text='',classes=''){
+  const node=document.createElement(tag)
+  node.textContent=text
+  node.className=classes
+  return node
+}
+export function link(name,href){
+  const a=element('a',name)
+  a.href=href
+  return a
+}
+export function button(name,action){
+  const b=element('button',name,'btn')
+  b.type='button'
+  b.onclick=action
+  return b
+}
+export function editor(title,fields,save){
+  const dialog=element('dialog')
+  dialog.setAttribute('aria-label',title)
+  const form=element('form','','stack')
+  form.append(element('h2',title))
+  for(const [key,label,value='',type='text'] of fields){
+    const field=element('label',label,'field')
+    const input=element(type==='textarea'?'textarea':'input','','input')
+    if(input.tagName==='INPUT') input.type=type
+    input.name=key
+    input.maxLength=type==='textarea'?4000:300
+    input.value=value
+    field.append(input)
+    form.append(field)
+  }
+  const error=element('div')
+  error.setAttribute('role','alert')
+  const submit=element('button','Save','btn btn--primary')
+  submit.type='submit'
+  const actions=element('div','','actions')
+  const cancel=button('Cancel',()=>dialog.close())
+  actions.append(cancel,submit)
+  form.append(error,actions)
+  dialog.append(form)
+  document.body.append(dialog)
+  dialog.onclose=()=>dialog.remove()
+  dialog.oncancel=e=>{if(submit.disabled)e.preventDefault()}
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    if(submit.disabled) return
+    const values=Object.fromEntries(new FormData(form))
+    for(const [key,label] of fields){
+      values[key]=values[key].trim()
+      if(!values[key]){
+        error.textContent='Enter a value for '+label.toLowerCase()+'.'
+        form.elements.namedItem(key).focus()
+        return
+      }
+    }
+    submit.disabled=cancel.disabled=true
+    error.textContent=''
+    try { await save(values); dialog.close() }
+    catch {
+      error.textContent='Could not save. Check your input and try again.'
+      submit.textContent='Try again'
+    } finally { submit.disabled=cancel.disabled=false }
+  }
+  dialog.showModal()
+  form.elements[0].focus()
+}
+export async function panel(parent,load){
+  const card=element('section','Loading…','card stack')
+  parent.append(card)
+  async function refresh(){
+    try { await load(card,refresh) }
+    catch { card.replaceChildren('Unavailable. Saved work remains on this device.',button('Retry',refresh)) }
+  }
+  await refresh()
+}

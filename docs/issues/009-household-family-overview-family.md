@@ -1,6 +1,6 @@
 # 009 — Household family overview (`/family`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Create a household profile and review the member’s details. Apply the linked c
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](103-family-health-and-personal-records.md) · [Completion rules](../definition-of-done.md)
+
+tests/family.test.js covers validation, profile navigation, long names and reload. Shared events are assigned in Calendar.

@@ -56,3 +56,5 @@ if(current==='today') taskList(document.querySelector("#content"))
 import { calendar } from './calendar.js'
 if(['today','calendar'].includes(current)) calendar(document.querySelector('#content'),current==='calendar')
 import './search.js'
+import { family } from './family.js'
+if(['family','member'].includes(current)) family(document.querySelector('#content'),current==='member')

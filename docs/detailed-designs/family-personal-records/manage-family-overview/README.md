@@ -82,3 +82,7 @@ Loading `/family` retrieves household members, shared events, and summaries—re
 Opening `new-family-member` validates nonblank `Name` (blocking blank input with `Enter a value for name.`), locks duplicate submissions in `Busy`, persists the new `FamilyMember` locally, and preserves input on disconnect in `Failed`.
 
 ![Sequence diagram for adding a household family member](diagrams/sequence-add-family-member.png)
+
+## Local profiles (009)
+
+Store household members with integer IDs. The profile URL uses the ID, including when names coincide. Show a real empty state on first use. Acceptance fixtures create Alex, Jordan and Sam through the owner interface. The calendar can associate a personal event with one member.

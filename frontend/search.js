@@ -63,8 +63,9 @@ trigger.onclick=async ()=>{
   render()
   dialog.showModal()
   try {
-    const [tasks,events]=await Promise.all([request('tasks'),request('events')])
+    const [tasks,events,members]=await Promise.all([request('tasks'),request('events'),request('members')])
     links=[...pageLinks,
+      ...members.map(m=>({name:m.name,href:'/member?id='+m.id,type:'Family'})),
       ...tasks.map(t=>({name:t.title,href:'/today#task-'+t.id,type:'Task'})),
       ...events.map(e=>({name:e.title,href:'/calendar?day='+e.day+'#event-'+e.id,type:e.day}))]
   }catch{failed=true}

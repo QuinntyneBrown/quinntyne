@@ -82,6 +82,15 @@ export function calendar(content,weekly){
     <div role="alert"></div>
     <div><button type="button" class="btn">Cancel</button>
     <button type="submit" class="btn btn--primary">Save event</button></div></form>`
+  const members=document.createElement('select')
+  members.name='member'
+  members.className='select'
+  members.setAttribute('aria-label','Family member')
+  members.add(new Option('No family member',''))
+  dialog.querySelector('[role=alert]').before(members)
+  request('members').then(rows=>{
+    for(const row of rows) members.add(new Option(row.name,row.id))
+  }).catch(()=>{members.disabled=true})
   card.append(dialog)
   card.querySelector('button').onclick=()=>dialog.showModal()
   dialog.querySelector('button').onclick=()=>dialog.close()

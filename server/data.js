@@ -2,9 +2,12 @@ import { DatabaseSync } from 'node:sqlite'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')
   db.exec(`CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY, title TEXT NOT NULL, day TEXT NOT NULL, time TEXT NOT NULL, kind TEXT NOT NULL
   )`)
+  if(!db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='member'))
+    db.exec('ALTER TABLE events ADD COLUMN member INTEGER REFERENCES members(id)')
   db.exec('CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)')
   return db
 }
@@ -26,7 +29,13 @@ export async function api(req,res,db,path){
     return send(db.prepare('SELECT * FROM tasks ORDER BY id DESC').all())
   if(path==='/api/events' && req.method==='GET')
     return send(db.prepare('SELECT * FROM events ORDER BY day,time,id').all())
+  if(path==='/api/members' && req.method==='GET')
+    return send(db.prepare('SELECT * FROM members ORDER BY id').all())
   const data = await read(req)
+  if(path==='/api/members' && req.method==='POST'){
+    if(typeof data?.name!=='string' || !data.name.trim() || data.name.length>300) return res.writeHead(400).end()
+    return send(db.prepare('INSERT INTO members(name) VALUES (?) RETURNING *').get(data.name.trim()))
+  }
   if(path==='/api/events' && req.method==='POST'){
     const {title,day,time,kind} = data || {}
     const date = new Date(day+'T12:00:00Z')
@@ -34,8 +43,10 @@ export async function api(req,res,db,path){
        !Number.isFinite(date.valueOf()) || date.toISOString().slice(0,10)!==day ||
        typeof time!=='string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) ||
        !['personal','meeting-room','shoot'].includes(kind)) return res.writeHead(400).end()
-    return send(db.prepare('INSERT INTO events(title,day,time,kind) VALUES (?,?,?,?) RETURNING *')
-      .get(title.trim(),day,time,kind))
+    if(data.member && !db.prepare('SELECT id FROM members WHERE id=?').get(data.member))
+      return res.writeHead(400).end()
+    return send(db.prepare('INSERT INTO events(title,day,time,kind,member) VALUES (?,?,?,?,?) RETURNING *')
+      .get(title.trim(),day,time,kind,data.member || null))
   }
   if(path==='/api/tasks' && req.method==='POST'){
     const title = typeof data?.title==='string' && data.title.trim()
