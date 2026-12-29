@@ -32,7 +32,7 @@ export function calendar(content,weekly){
       agenda.append(row)
     }
     if(!agenda.childElementCount) agenda.textContent='No events scheduled.'
-    if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    if(location.hash && document.getElementById(location.hash.slice(1))) location.replace(location.hash)
   }
   async function load(){
     try { events = await request('events'); render() }
@@ -54,7 +54,7 @@ export function calendar(content,weekly){
   function select(value){
     day=value || today
     date.value=day
-    history.replaceState(null,'','/calendar?day='+day)
+    if(new URLSearchParams(location.search).get('day')!==day) history.replaceState(null,'','/calendar?day='+day)
     const start = (new Date(day+'T12:00:00Z').getUTCDay()+6)%7
     week.replaceChildren()
     for(let i=0;i<7;i++){
@@ -103,4 +103,6 @@ export function calendar(content,weekly){
     finally{e.submitter.disabled=false}
   }
 }
+
+
 

@@ -1,8 +1,8 @@
 | ID | Name | Description | Completion % | Effort (days) |
 | --- | --- | --- | --- | --- |
 | J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. | 100% | 0 |
-| J02 | Search across the workspace | Find records across domains and open a matching result. | 0% | 4 |
-| J03 | Review notifications | Open a notification and act on the related item. | 0% | 3 |
+| J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
+| J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. | 0% | 2 |
 | J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
 | J06 | Schedule an event | Choose a day, validate event times and save the event. | 100% | 0 |

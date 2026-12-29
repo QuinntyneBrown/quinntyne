@@ -22,6 +22,8 @@ test('validate, retry and complete a task',async t=>{
   assert.equal(await input.inputValue(),'Review <proofs>')
   await save.click()
   await p.getByText('Task added',{exact:true}).waitFor()
+  await p.getByText('View task').click()
+  await p.locator('.task:target').waitFor()
   const checkbox=p.getByRole('checkbox',{name:'Review <proofs>'})
   await Promise.all([p.waitForResponse(r=>r.request().method()==='PATCH'),checkbox.check()])
   await p.reload()
@@ -44,3 +46,4 @@ test('saved tasks survive service restart',async t=>{
     }finally{await host.close()}
   }
 })
+

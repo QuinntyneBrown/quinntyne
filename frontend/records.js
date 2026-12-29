@@ -53,7 +53,7 @@ export function taskList(content){
       const tasks = await request('tasks')
       list.replaceChildren(...tasks.map(row))
       if(!tasks.length) list.textContent = 'No tasks yet.'
-      if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+      if(location.hash && document.getElementById(location.hash.slice(1))) location.replace(location.hash)
     } catch {
       const retry = document.createElement('button')
       retry.textContent = 'Try again'
@@ -80,3 +80,4 @@ export function taskList(content){
   }
   load()
 }
+

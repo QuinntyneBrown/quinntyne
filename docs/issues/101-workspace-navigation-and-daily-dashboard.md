@@ -5,7 +5,7 @@
 [Capability L1-001](../specs/L1.md#l1-001)
 
 - [x] [002 — Navigate the workspace](002-navigate-the-workspace.md)
-- [ ] [003 — Search the workspace](003-search-the-workspace.md)
+- [x] [003 — Search the workspace](003-search-the-workspace.md)
 - [x] [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - [x] [005 — Capture a task](005-capture-a-task.md)
 - [ ] [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)

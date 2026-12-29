@@ -1,6 +1,6 @@
 # 003 — Search the workspace
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Find pages and persisted records with the keyboard. Verify criteria 2 and 3.
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
+
+tests/search.test.js verifies keyboard access, dismissal, validation, no matches and saved task and event destinations. Extend the index as domains ship.
