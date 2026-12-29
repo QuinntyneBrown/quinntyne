@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion — Quinntyne design system</title>
+<meta name="description" content="Five duration tokens, four cubic-bezier easings, replayable demos, choreography rules, and token-level reduced motion.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+.motion-track { width: 9rem; padding: var(--space-1); background: var(--color-bg-surface-sunken); border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-full); flex: none; }
+.ds-motion-demo { padding-block: var(--space-2); border-bottom: var(--border-width-hairline) solid var(--color-border-default); }
+.ds-motion-demo:last-child { border-bottom: 0; }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Motion</p>
+      <h1>Motion</h1>
+      <p class="ds-lead">Purposeful timing and easing curves that keep transitions crisp and automatically respect prefers-reduced-motion.</p>
+      <div class="ds-meta"><span class="ds-pill">9 tokens</span><span class="ds-pill ds-pill--ok">WCAG 2.3.3 reduced motion</span><span class="ds-pill">Interactive demos</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#durations">Durations</a></li><li><a href="#easings">Easings</a></li><li><a href="#choreography">Choreography</a></li><li><a href="#usage">Usage</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Motion in Quinntyne Life OS is calm, purposeful, and brief. Five duration tokens (<code>0ms</code> to <code>500ms</code>) and four cubic-bezier curves handle every micro-interaction, overlay reveal, and ambient loading pulse — and collapse automatically to <code>0.01ms</code> when a visitor prefers reduced motion.</p>
+    </section>
+
+    <section class="ds-section" id="durations">
+      <h2><a href="#durations">Durations</a></h2>
+      <p>Click any Replay button to compare duration speeds side by side. Notice how hover and press feedback stays snappy (<code>120ms</code>) while overlays settle deliberately (<code>320ms</code>).</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="ds-motion-demo" style="--demo-duration: var(--duration-instant); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay instant</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--duration-instant</code> (<span data-token="--duration-instant"></span>) — Immediate state swap</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-fast); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay fast</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--duration-fast</code> (<span data-token="--duration-fast"></span>) — hover, colour &amp; border transitions</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-base); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay base</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--duration-base</code> (<span data-token="--duration-base"></span>) — reveal, menus, tooltips, switches</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-slow); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay slow</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--duration-slow</code> (<span data-token="--duration-slow"></span>) — dialogs, sheets, drawers</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-deliberate); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay deliberate</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--duration-deliberate</code> (<span data-token="--duration-deliberate"></span>) — progress fills, ambient pulse/shimmer base</span>
+        </div>
+        </div>
+        <div class="ds-example__caption"><span>Interactive duration demos — activate Replay or emulate <code>prefers-reduced-motion: reduce</code> to observe automatic collapse.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="easings">
+      <h2><a href="#easings">Easing curves</a></h2>
+      <p>All four easing demos below run at <code>--duration-deliberate</code> (<code>500ms</code>) so the acceleration profile is easy to compare.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="ds-motion-demo" style="--demo-duration: var(--duration-deliberate); --demo-ease: var(--ease-standard);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay standard</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--ease-standard</code> — Default for state transitions, moving between on-screen positions</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-deliberate); --demo-ease: var(--ease-enter);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay enter</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--ease-enter</code> — Decelerates smoothly into rest (dialogs, menus, toasts entering)</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-deliberate); --demo-ease: var(--ease-exit);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay exit</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--ease-exit</code> — Accelerates briskly off-screen (dismissed toasts, closing drawers)</span>
+        </div><div class="ds-motion-demo" style="--demo-duration: var(--duration-deliberate); --demo-ease: var(--ease-spring);">
+          <button class="btn btn--sm" type="button" data-motion-run>Replay spring</button>
+          <div class="motion-track"><div class="dot" aria-hidden="true"></div></div>
+          <span class="text-xs text-muted"><code>--ease-spring</code> — Subtle tactile overshoot for switches and star toggles</span>
+        </div>
+        </div>
+        <div class="ds-example__caption"><span>Compare deceleration (<code>enter</code>), acceleration (<code>exit</code>), symmetric ease (<code>standard</code>), and gentle overshoot (<code>spring</code>).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="choreography">
+      <h2><a href="#choreography">Choreography &amp; derived loops</a></h2>
+      <ul>
+        <li><strong>Asymmetric enter &amp; exit:</strong> overlays enter with <code>--ease-enter</code> at <code>--duration-slow</code> (<code>320ms</code>) and exit faster with <code>--ease-exit</code> at <code>--duration-fast</code> (<code>120ms</code>) so closing feels immediate.</li>
+        <li><strong>Compositor-only properties:</strong> animate <code>transform</code>/<code>translate</code>, <code>opacity</code>, <code>color</code>, and <code>border-color</code>; never animate <code>width</code>, <code>height</code>, or <code>top</code>/<code>left</code> on main-thread layout.</li>
+        <li><strong>Derived ambient loops:</strong> continuous animations derive from <code>--duration-deliberate</code> so zero raw millisecond values appear in <code>components.css</code>: spinner rotation uses <code>calc(var(--duration-deliberate) * 1.6)</code> (<code>800ms</code>), progress indeterminate uses <code>* 2.8</code> (<code>1400ms</code>), and skeleton shimmer uses <code>* 3.2</code> (<code>1600ms</code>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Usage rules</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <span class="spinner" role="status"><span class="visually-hidden">Loading</span></span>
+            <span class="text-sm">Token-derived duration via <code>calc(var(--duration-deliberate) * 1.6)</code></span>
+          </div>
+          <figcaption>Express every transition and animation through <code>--duration-*</code> and <code>--ease-*</code> tokens.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <span class="text-sm"><code>transition: all 0.35s ease-in-out;</code></span>
+          </div>
+          <figcaption>Hardcode raw durations or animate <code>all</code> (which accidentally transitions layout properties and ignores reduced-motion tokens).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility &amp; reduced motion</a></h2>
+      <p>To satisfy <strong>WCAG 2.2 SC 2.3.3 (Animation from Interactions)</strong>, <code>tokens.css</code> includes a single global override that reduces all non-zero durations to <code>0.01ms</code> (rather than <code>0ms</code> so <code>transitionend</code> listeners still fire reliably):</p>
+      <pre><code>@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-deliberate: 0.01ms;
+  }
+}</code></pre>
+      <p>In addition, <code>components.css</code> replaces skeleton shimmer animations with a static subtle surface under <code>prefers-reduced-motion: reduce</code>, and <code>ds.css</code> switches <code>scroll-behavior</code> from <code>smooth</code> to <code>auto</code>.</p>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Tokens (9)</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Computed value</th><th>Usage</th></tr></thead>
+          <tbody><tr>
+          <td><code>--duration-instant</code> <button class="ds-copy" type="button" data-copy="--duration-instant" aria-label="Copy --duration-instant">Copy</button></td>
+          <td data-token="--duration-instant"></td>
+          <td>0ms</td>
+        </tr><tr>
+          <td><code>--duration-fast</code> <button class="ds-copy" type="button" data-copy="--duration-fast" aria-label="Copy --duration-fast">Copy</button></td>
+          <td data-token="--duration-fast"></td>
+          <td>hover, colour &amp; border transitions</td>
+        </tr><tr>
+          <td><code>--duration-base</code> <button class="ds-copy" type="button" data-copy="--duration-base" aria-label="Copy --duration-base">Copy</button></td>
+          <td data-token="--duration-base"></td>
+          <td>reveal, menus, tooltips, switches</td>
+        </tr><tr>
+          <td><code>--duration-slow</code> <button class="ds-copy" type="button" data-copy="--duration-slow" aria-label="Copy --duration-slow">Copy</button></td>
+          <td data-token="--duration-slow"></td>
+          <td>dialogs, sheets, drawers</td>
+        </tr><tr>
+          <td><code>--duration-deliberate</code> <button class="ds-copy" type="button" data-copy="--duration-deliberate" aria-label="Copy --duration-deliberate">Copy</button></td>
+          <td data-token="--duration-deliberate"></td>
+          <td>progress fills, ambient pulse/shimmer base</td>
+        </tr><tr>
+          <td><code>--ease-standard</code> <button class="ds-copy" type="button" data-copy="--ease-standard" aria-label="Copy --ease-standard">Copy</button></td>
+          <td data-token="--ease-standard"></td>
+          <td>Default for state transitions, moving between on-screen positions</td>
+        </tr><tr>
+          <td><code>--ease-enter</code> <button class="ds-copy" type="button" data-copy="--ease-enter" aria-label="Copy --ease-enter">Copy</button></td>
+          <td data-token="--ease-enter"></td>
+          <td>Decelerates smoothly into rest (dialogs, menus, toasts entering)</td>
+        </tr><tr>
+          <td><code>--ease-exit</code> <button class="ds-copy" type="button" data-copy="--ease-exit" aria-label="Copy --ease-exit">Copy</button></td>
+          <td data-token="--ease-exit"></td>
+          <td>Accelerates briskly off-screen (dismissed toasts, closing drawers)</td>
+        </tr><tr>
+          <td><code>--ease-spring</code> <button class="ds-copy" type="button" data-copy="--ease-spring" aria-label="Copy --ease-spring">Copy</button></td>
+          <td data-token="--ease-spring"></td>
+          <td>Subtle tactile overshoot for switches and star toggles</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

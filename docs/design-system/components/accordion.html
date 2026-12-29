@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion — Quinntyne design system</title>
+<meta name="description" content="Accordions progressively disclose secondary details—such as policy rules, EXIF metadata or review notes—using native &lt;details&gt; and &lt;summary&gt; elements.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Accordion</h1>
+      <p class="ds-lead">Accordions keep dense workspace pages scannable by tucking secondary specifications, policy notes and audit details behind keyboard-native disclosures.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Native <code>&lt;details&gt;</code></span><span class="ds-pill">Mock-evidenced</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use an accordion when people only need one or two subsections of auxiliary detail at a time (for example, expanded EXIF metadata, bot policy boundaries or backup FAQs). Never hide required form inputs or primary error messages inside a collapsed accordion. Use <a href="tabs.html">tabs</a> when switching mutually exclusive peer views of equal importance.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="accordion" style="width: min(28rem, 100%);"><details open><summary>Usage rights &amp; client proofing</summary><div class="accordion__body"><p class="text-sm">Oak Studio holds private proofing rights. Originals stay locked on local storage until an editorial licence is recorded.</p></div></details><details><summary>Trusted local folders</summary><div class="accordion__body"><p class="text-sm">Shutter can read <code>C:/projects/studio-tools</code> and stage proof previews without modifying RAW files.</p></div></details><details><summary>Backup &amp; retention schedule</summary><div class="accordion__body"><p class="text-sm">Nightly encrypted snapshots run at 02:00 Toronto time.</p></div></details></div>
+          <span class="ds-callout" style="left: 28%; top: 14%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 93%; top: 14%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 42%; top: 38%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 50%; top: 66%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Summary header</b><small><code>&lt;summary&gt;</code> trigger with <code>44px</code> comfortable height and medium label typography.</small></div></li>
+          <li><div><b>Rotating +/× indicator</b><small>CSS <code>::after</code> glyph rotating <code>45deg</code> when <code>details[open]</code> is active.</small></div></li>
+          <li><div><b>Disclosure body</b><small><code>.accordion__body</code> padded with <code>--space-4</code> in muted readable prose.</small></div></li>
+          <li><div><b>Hairline separator</b><small><code>1px --color-border-default</code> dividing stacked items inside <code>.accordion</code>.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Multi-open accordions allow comparing several disclosures simultaneously; add identical <code>name="…"</code> attributes on sibling <code>&lt;details&gt;</code> elements for native single-open (exclusive) behaviour, and include leading icons when category scanning helps.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid grid--2" style="width: 100%; align-items: start;"><div class="accordion" style="width: min(28rem, 100%);"><details open><summary>Usage rights &amp; client proofing</summary><div class="accordion__body"><p class="text-sm">Oak Studio holds private proofing rights. Originals stay locked on local storage until an editorial licence is recorded.</p></div></details><details><summary>Trusted local folders</summary><div class="accordion__body"><p class="text-sm">Shutter can read <code>C:/projects/studio-tools</code> and stage proof previews without modifying RAW files.</p></div></details><details><summary>Backup &amp; retention schedule</summary><div class="accordion__body"><p class="text-sm">Nightly encrypted snapshots run at 02:00 Toronto time.</p></div></details></div><div class="accordion"><details name="single-acc" open><summary><span class="cluster cluster--sm"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Original protection</span></summary><div class="accordion__body"><p class="text-sm">RAW <code>.ARW</code> originals are mounted read-only; edits render to sidecar copies.</p></div></details><details name="single-acc"><summary><span class="cluster cluster--sm"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Static release target</span></summary><div class="accordion__body"><p class="text-sm">Builds stage to a local folder for review before domain upload.</p></div></details></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Left: multi-open accordion. Right: exclusive single-open accordion (details[name]) with leading icons.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;accordion&quot;&gt;
+  &lt;details open&gt;
+    &lt;summary&gt;Usage rights &amp;amp; client proofing&lt;/summary&gt;
+    &lt;div class=&quot;accordion__body&quot;&gt;…&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Accordion headers enforce a single 44px (--target-comfortable) minimum height with 16px (--space-4) padding across all viewports."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Accordion headers enforce a single 44px (--target-comfortable) minimum height with 16px (--space-4) padding across all viewports.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Native <code>&lt;details&gt;</code> manages collapsed and expanded states without JavaScript while exposing hover and focus-visible rings on <code>&lt;summary&gt;</code>.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">State</th><th scope="col">Specimen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Collapsed (default)</th><td><div class="accordion"><details><summary>Trusted local folders</summary><div class="accordion__body">Details</div></details></div></td></tr>
+          <tr><th scope="row">Summary hover</th><td><div class="accordion"><details><summary data-state="hover">Trusted local folders</summary><div class="accordion__body">Details</div></details></div></td></tr>
+          <tr><th scope="row">Summary focus</th><td><div class="accordion"><details><summary data-state="focus">Trusted local folders</summary><div class="accordion__body">Details</div></details></div></td></tr>
+          <tr><th scope="row">Expanded (<code>open</code>)</th><td><div class="accordion"><details open><summary>Trusted local folders</summary><div class="accordion__body">C:/projects/tutti</div></details></div></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="accordion"><details open><summary>Review note</summary><div class="accordion__body"><p class="text-sm">Tab stays in this sheet. Escape returns to the workspace.</p></div></details></div></div>
+        <div data-theme="dark"><div class="accordion"><details open><summary>Review note</summary><div class="accordion__body"><p class="text-sm">Tab stays in this sheet. Escape returns to the workspace.</p></div></details></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Spans <code>100%</code> of its container column; summary text wraps cleanly with <code>--space-4</code> clearance before the <code>+</code> indicator on <code>360px</code> phones.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Container uses <code>--color-bg-surface</code> and <code>--color-border-default</code>; hovered headers tint to <code>--color-bg-subtle</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Native HTML <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> provide built-in disclosure role, expanded/collapsed state announcement and in-page Ctrl+F search auto-expansion in modern browsers (or use the WAI-ARIA APG <b>Accordion</b> pattern with <code>&lt;h3&gt;&lt;button aria-expanded aria-controls&gt;</code> when heading landmarks per row are required).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves focus between summary triggers and any interactive links inside open panels.</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Toggles the focused disclosure open or closed.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Shared <code>2px --color-focus-ring</code> appears around the <code>&lt;summary&gt;</code> row.</p>
+      <h3>Labelling</h3>
+      <p>Summary text serves directly as the accessible button label—keep it specific and concise.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Summary heading on surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Body copy on surface (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Indicator glyph on surface (<code>--color-fg-subtle</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>The <code>+</code> indicator rotation animates over <code>--duration-base</code> (<code>200ms</code>) and snaps immediately under reduced motion.</p>
+      <h3>Touch</h3>
+      <p><code>44px</code> minimum summary height meets comfortable mobile tap targets.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Write summary labels as noun phrases or clear questions so users know what is inside before expanding.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="accordion" style="width: 100%;"><details><summary>EXIF &amp; camera metadata</summary><div class="accordion__body">Sony A7R V · 35mm f/1.4 · ISO 100</div></details></div></div><figcaption>Tuck optional reference metadata into an accordion so the main view stays uncluttered.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="accordion" style="width: 100%;"><details><summary>Required client fields</summary><div class="accordion__body"><label class="field__label" for="bad-acc">Client name</label><input class="input" id="bad-acc" type="text"></div></details></div></div><figcaption>Hide required form fields inside a collapsed accordion where submit errors occur off-screen.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="accordion" style="width: 100%;"><details><summary>Backup schedule</summary><div class="accordion__body">Nightly at 02:00.</div></details></div></div><figcaption>Use native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> for zero-JS progressive enhancement.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="card" style="padding: var(--space-3); width: 100%;"><div>▾ Fake div accordion with no keyboard support</div></div></div><figcaption>Build click-only div disclosures lacking Space/Enter support and expanded state.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Surface</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Border & row dividers</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Summary hover fill</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Body copy ink</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+          <tr><td>Summary min-height & padding</td><td><code>--target-comfortable</code>, <code>--space-4</code></td><td colspan="2"><span data-token="--target-comfortable"></span> / <span data-token="--space-4"></span></td></tr>
+          <tr><td>Corner radius</td><td><code>--radius-md</code></td><td colspan="2"><span data-token="--radius-md"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;accordion&quot;&gt;
+  &lt;details open&gt;
+    &lt;summary&gt;Usage rights &amp;amp; client proofing&lt;/summary&gt;
+    &lt;div class=&quot;accordion__body&quot;&gt;
+      &lt;p&gt;Originals stay untouched on disk.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.accordion</code></td><td>Bordered container stacking one or more <code>&lt;details&gt;</code> disclosures.</td></tr>
+        <tr><td><code>details[name]</code></td><td>Optional shared name attribute enforcing single-open accordion mode.</td></tr>
+        <tr><td><code>.accordion__body</code></td><td>Padded muted content region beneath <code>&lt;summary&gt;</code>.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/dialogs/add-a-task/default.html">dialogs/add-a-task/default</a> (<code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> disclosure pattern used in 685 mocks)</li>
+        <li><a href="../../mocks/pages/rights/default.html">pages/rights/default</a> (usage rights terms and consent conditions)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Standardised native <code>&lt;details&gt;/&lt;summary&gt;</code> disclosures from starter <code>ui.css</code> and mock disclosures onto <code>44px</code> comfortable touch targets and <code>--duration-base</code> indicator rotation.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive — Quinntyne design system</title>
+<meta name="description" content="Mobile-first breakpoints, control height and padding scale, per-component responsive rules, touch safe areas, and viewport testing matrix.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Responsive</p>
+      <h1>Responsive</h1>
+      <p class="ds-lead">Mobile-first progressive enhancement from 360px phones to 1280px desktops, with touch-ready control heights and safe areas.</p>
+      <div class="ds-meta"><span class="ds-pill">3 tokens</span><span class="ds-pill">360 / 768 / 1280px</span><span class="ds-pill ds-pill--ok">WCAG 1.4.10 Reflow</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#breakpoints">Breakpoints</a></li><li><a href="#control-sizes">Control sizes</a></li><li><a href="#component-rules">Component rules</a></li><li><a href="#touch">Touch &amp; safe areas</a></li><li><a href="#testing">Testing matrix</a></li><li><a href="#usage">Usage</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Quinntyne Life OS is engineered <strong>mobile-first</strong>: base rules target a <code>360px</code> phone viewport, and <code>min-width</code> breakpoints in <code>rem</code> progressively expand columns, gutters, margins, and persistent navigation. Every control height already exceeds WCAG 2.5.8 minimum target sizes without pointer-specific hacks.</p>
+    </section>
+
+    <section class="ds-section" id="breakpoints">
+      <h2><a href="#breakpoints">Mobile-first breakpoints</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Tier</th><th>Query</th><th>Viewport</th><th>Layout change</th></tr></thead>
+          <tbody>
+            <tr><td>Base</td><td><em>(no query)</em></td><td>0–639px</td><td>4 columns, 16px gutter/margin; sidebar hidden behind menu drawer; dialogs render as full-width bottom sheets</td></tr>
+            <tr><td><code>sm</code></td><td><code>@media (min-width: 40rem)</code></td><td>≥ 640px</td><td>Dialogs centre in viewport; drawers become <code>28rem</code> panels; toasts anchor bottom-right (<code>24rem</code>)</td></tr>
+            <tr><td><code>md</code></td><td><code>@media (min-width: 48rem)</code></td><td>≥ 768px</td><td>8 columns, 24px gutter, 32px margin; topbar links &amp; full breadcrumbs appear; 2-column related form fields allowed</td></tr>
+            <tr><td><code>lg</code></td><td><code>@media (min-width: 64rem)</code></td><td>≥ 1024px</td><td>12 columns, 32px gutter, 48px margin; persistent <code>256px</code> sidebar visible; <code>.grid--split</code> activates</td></tr>
+            <tr><td><code>xl</code> / <code>2xl</code></td><td><code>80rem</code> / <code>96rem</code></td><td>≥ 1280px</td><td>Content caps at <code>--layout-container-max</code> (<code>1280px</code>) and centres with automatic margins</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="control-sizes">
+      <h2><a href="#control-sizes">Control heights &amp; padding scale</a></h2>
+      <p>Buttons, inputs, and selects share three tokenised heights (<code>--control-height-sm</code>, <code>md</code>, <code>lg</code>) so horizontal clusters and input-button groups align to the pixel across breakpoints.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="cluster">
+            <button class="btn btn--sm btn--ink" type="button">Small (32px)</button>
+            <input class="input input--sm" type="text" aria-label="Small input example" value="Compact filter" style="max-width: 14rem;">
+          </div>
+          <div class="cluster">
+            <button class="btn btn--ink" type="button">Medium (40px · default)</button>
+            <input class="input" type="text" aria-label="Default input example" value="Confirm the studio booking" style="max-width: 16rem;">
+          </div>
+          <div class="cluster">
+            <button class="btn btn--lg btn--primary" type="button">Large (48px · touch)</button>
+            <input class="input input--lg" type="text" aria-label="Large input example" value="Search workspace" style="max-width: 18rem;">
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Matching <code>--control-height-{sm,md,lg}</code> tokens keep buttons and inputs aligned at every density.</span></div>
+      </div>
+
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Size</th><th>Height token</th><th>Horizontal padding</th><th>Type size</th></tr></thead>
+          <tbody>
+            <tr><td><code>sm</code></td><td><code>32px</code> (<code>--control-height-sm</code>)</td><td><code>12px</code> (<code>--space-3</code>)</td><td><code>--font-size-sm</code> (14px)</td></tr>
+            <tr><td><code>md</code> (default)</td><td><code>40px</code> (<code>--control-height-md</code>)</td><td><code>16px</code> (<code>--space-4</code>)</td><td><code>--font-size-md</code> (16px)</td></tr>
+            <tr><td><code>lg</code></td><td><code>48px</code> (<code>--control-height-lg</code>)</td><td><code>24px</code> (<code>--space-6</code>)</td><td><code>--font-size-lg</code> (18px)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="component-rules">
+      <h2><a href="#component-rules">Per-component responsive rules</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Component</th><th>&lt; sm (phones)</th><th>sm–md (tablets)</th><th>≥ lg (desktop)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Navigation</strong></td><td>Sidebar collapsed behind menu button; topbar links hidden; breadcrumbs show parent only</td><td>Topbar links &amp; full breadcrumbs visible; sidebar stays drawer until <code>lg</code></td><td>Persistent <code>256px</code> sidebar visible beside main content</td></tr>
+            <tr><td><strong>Dialogs</strong></td><td>Full-width bottom sheet (<code>--radius-xl</code> top) with sticky footer</td><td>Centred modal (<code>max-width: 34rem</code>)</td><td>Centred modal (<code>sm: 24rem</code>, <code>md: 34rem</code>, <code>lg: 48rem</code>)</td></tr>
+            <tr><td><strong>Drawers</strong></td><td>Full viewport width</td><td><code>28rem</code> side panel</td><td><code>28rem</code> side panel</td></tr>
+            <tr><td><strong>Tables</strong></td><td>Horizontal scroll inside <code>.table-wrap</code> (first column optionally sticky) or card list for ≤ 4 cols</td><td>Horizontal scroll inside <code>.table-wrap</code></td><td>Full table with sortable headers</td></tr>
+            <tr><td><strong>Toasts</strong></td><td>Full-width bottom dock with safe-area padding</td><td>Bottom-right <code>24rem</code> stack</td><td>Bottom-right <code>24rem</code> stack</td></tr>
+            <tr><td><strong>Forms</strong></td><td>Single column; primary action full-width</td><td>2 columns only for short related pairs (e.g. date + time)</td><td>Single column capped at <code>65ch</code> or 2-column paired fields</td></tr>
+            <tr><td><strong>Tabs</strong></td><td>Single-row horizontal scroll; never wraps to 2 rows</td><td>Single-row horizontal scroll</td><td>Inline tab strip</td></tr>
+            <tr><td><strong>Page header</strong></td><td>Actions stack below title; primary CTA full-width</td><td>Title and actions align horizontally</td><td>Title and actions align horizontally</td></tr>
+            <tr><td><strong>Stepper</strong></td><td>Labels hidden except active step</td><td>All step labels visible</td><td>All step labels visible</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="touch">
+      <h2><a href="#touch">Touch, pointer &amp; safe areas</a></h2>
+      <ul>
+        <li><strong>Reveal hover-only affordances on touch:</strong> <code>@media (hover: none)</code> permanently shows secondary row actions (such as <code>.row-actions</code>) that appear on hover on pointer devices.</li>
+        <li><strong>Built-in touch targets:</strong> we do not resize controls with <code>(pointer: coarse)</code>; every control already meets <code>≥ 24×24px</code> and primary mobile buttons use <code>--control-height-md</code> (<code>40px</code>) or <code>--target-comfortable</code> (<code>44px</code>).</li>
+        <li><strong>Dynamic viewport &amp; safe areas:</strong> full-height shells use <code>min-height: 100dvh</code> so mobile browser toolbars never clip footers, and fixed bottom sheets/toasts add <code>env(safe-area-inset-bottom)</code>.</li>
+        <li><strong>Fluid type vs. fixed spacing:</strong> body copy stays at fixed <code>rem</code> steps (never <code>vw</code>) to preserve browser zoom; spacing shifts only at breakpoints.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="testing">
+      <h2><a href="#testing">Responsive verification matrix</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Viewport</th><th>Profile</th><th>Required pass criteria</th></tr></thead>
+          <tbody>
+            <tr><td class="num"><code>360 × 800</code></td><td>Phone portrait (both themes)</td><td>Zero horizontal page overflow; dialogs dock as bottom sheets; sidebar collapses; primary CTAs ≥ 40px</td></tr>
+            <tr><td class="num"><code>768 × 1024</code></td><td>Tablet portrait</td><td>8-column grid active; breadcrumbs &amp; topbar links visible; modals centred</td></tr>
+            <tr><td class="num"><code>1280 × 800</code></td><td>Desktop (both themes)</td><td>12-column grid &amp; <code>256px</code> sidebar active; prose capped at <code>65ch</code>; no clipped specimens</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Usage rules</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <div class="tabs" role="tablist" aria-label="Scrollable tab example">
+              <button class="tab" role="tab" aria-selected="true" type="button">Today</button>
+              <button class="tab" role="tab" aria-selected="false" type="button">Calendar</button>
+              <button class="tab" role="tab" aria-selected="false" type="button">Family</button>
+              <button class="tab" role="tab" aria-selected="false" type="button">Business</button>
+            </div>
+          </div>
+          <figcaption>Keep tabs on a single scrollable row at narrow viewports so active indicators remain clear.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <p class="text-sm">Wrapping tabs into two uneven rows or forcing wide tables to overflow <code>&lt;body&gt;</code> instead of wrapping them in <code>.table-wrap</code>.</p>
+          </div>
+          <figcaption>Allow page-level horizontal scroll at <code>320–360px</code> or lock orientation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <ul>
+        <li><strong>Reflow (WCAG 1.4.10):</strong> every page reflows cleanly down to <code>320px</code> CSS width with no two-dimensional scrolling except data tables inside <code>.table-wrap</code>.</li>
+        <li><strong>Orientation (WCAG 1.3.4):</strong> never lock portrait or landscape orientation.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Tokens (3)</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Computed value</th><th>Pixels</th><th>Role</th></tr></thead>
+          <tbody><tr>
+          <td><code>--control-height-sm</code> <button class="ds-copy" type="button" data-copy="--control-height-sm" aria-label="Copy --control-height-sm">Copy</button></td>
+          <td data-token="--control-height-sm"></td>
+          <td class="num">32px</td>
+          <td>32px</td>
+        </tr><tr>
+          <td><code>--control-height-md</code> <button class="ds-copy" type="button" data-copy="--control-height-md" aria-label="Copy --control-height-md">Copy</button></td>
+          <td data-token="--control-height-md"></td>
+          <td class="num">40px</td>
+          <td>40px (snaps mock 38px)</td>
+        </tr><tr>
+          <td><code>--control-height-lg</code> <button class="ds-copy" type="button" data-copy="--control-height-lg" aria-label="Copy --control-height-lg">Copy</button></td>
+          <td data-token="--control-height-lg"></td>
+          <td class="num">48px</td>
+          <td>48px</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

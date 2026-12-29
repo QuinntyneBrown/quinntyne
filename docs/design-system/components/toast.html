@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast — Quinntyne design system</title>
+<meta name="description" content="Transient or persistent floating inverse-surface confirmation (.toast inside .toast-region) extracted from Quinntyne&#x27;s 39 notification suites (.q .notice).">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Feedback</p>
+      <h1>Toast</h1>
+      <p class="ds-lead">Toasts confirm background actions—such as saving a draft locally, staging edited copies, or queuing a task—without interrupting focus or blocking the workspace.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Core ★</span><span class="ds-pill">39 notification suites</span><span class="ds-pill">Extracted from .q .notice</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="toast-region toast-region--static">
+  <div class="toast toast--static toast--success" role="status">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+    <div class="toast__body">
+      <span class="toast__title">Added six photographs to Northern Light</span>
+      <span class="toast__text">Originals stayed read-only · 6 proofing previews queued locally.</span>
+      <div class="toast__actions">
+        <button class="toast__action" type="button">Undo</button>
+        <a href="#overview">Open collection</a>
+      </div>
+    </div>
+    <button class="toast__close" type="button" aria-label="Dismiss notification"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <span class="toast__progress" aria-hidden="true"></span>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Inverse-surface .toast inside .toast-region--static with status icon, trust confirmation copy, Undo action, dismiss button, and progress bar.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;toast-region toast-region--static&quot;&gt;
+  &lt;div class=&quot;toast toast--static toast--success&quot; role=&quot;status&quot;&gt;
+    &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;toast__body&quot;&gt;
+      &lt;span class=&quot;toast__title&quot;&gt;Added six photographs to Northern Light&lt;/span&gt;
+      &lt;span class=&quot;toast__text&quot;&gt;Originals stayed read-only · 6 proofing previews queued locally.&lt;/span&gt;
+      &lt;div class=&quot;toast__actions&quot;&gt;
+        &lt;button class=&quot;toast__action&quot; type=&quot;button&quot;&gt;Undo&lt;/button&gt;
+        &lt;a href=&quot;#overview&quot;&gt;Open collection&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;toast__close&quot; type=&quot;button&quot; aria-label=&quot;Dismiss notification&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;/&gt;&lt;path d=&quot;m6 6 12 12&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;span class=&quot;toast__progress&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use a toast to confirm completed user actions (<em>Draft saved on this device</em>, <em>Task added to Today</em>, <em>Permission recorded</em>) or surface non-blocking background failures with a quick retry action.</p>
+      <h3>When not to use</h3>
+      <p>Do not put validation errors for a form field inside a toast—bind them directly below the input via <a href="inline-message.html">Inline message</a>. For persistent page-wide warnings (like offline mode), use <a href="alert.html">Alert</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="toast-region toast-region--static"><div class="toast toast--static toast--info" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div class="toast__body"><span class="toast__title">Draft saved locally</span><span class="toast__text">Nothing uploaded externally.</span><div class="toast__actions"><button class="toast__action" type="button">View history</button></div></div><button class="toast__close" type="button" aria-label="Dismiss notification"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="toast__progress" aria-hidden="true"></span></div></div>
+          <span class="ds-callout" style="left: 8%; top: 24%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 42%; top: 22%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 34%; top: 76%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 92%; top: 22%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Semantic icon (.toast--* .icon)</b><small>20px leading status glyph tinted to info, success, warning, or danger.</small></div></li>
+          <li><div><b>Body (.toast__title + .toast__text)</b><small>14px medium headline + optional 14px supporting trust detail on --color-bg-inverse.</small></div></li>
+          <li><div><b>Action row (.toast__actions)</b><small>Underlined --color-fg-link-inverse button/link (≥ 24px height) for Undo or Open.</small></div></li>
+          <li><div><b>Close & timer (.toast__close + .toast__progress)</b><small>24×24px dismiss button and optional 2px bottom remaining-time bar.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: grid; gap: var(--space-3); width: 100%; max-width: 24rem;">
+  <div class="toast toast--static toast--info" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div class="toast__body"><span class="toast__title">Static folder prepared</span><span class="toast__text">Nothing uploaded to remote host.</span></div><button class="toast__close" type="button" aria-label="Dismiss info toast"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="toast toast--static toast--success" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div class="toast__body"><span class="toast__title">Estimate saved</span></div><button class="toast__close" type="button" aria-label="Dismiss success toast"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="toast toast--static toast--warning" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="toast__body"><span class="toast__title">Collection linked — verify rights again</span></div><button class="toast__close" type="button" aria-label="Dismiss warning toast"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="toast toast--static toast--danger" role="alert"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="toast__body"><span class="toast__title">Could not stage trusted folder</span><div class="toast__actions"><button class="toast__action" type="button">Retry</button></div></div><button class="toast__close" type="button" aria-label="Dismiss error toast"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Four semantic tones (info, success, warning, danger) share the high-contrast inverse toast shell.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Toasts share a single responsive width: full-width minus 16px margins on mobile (&lt; 40rem) and fixed 24rem (384px) anchored bottom-right on tablet and desktop."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Toasts share a single responsive width: full-width minus 16px margins on mobile (&lt; 40rem) and fixed 24rem (384px) anchored bottom-right on tablet and desktop.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Lifecycle state</th><th scope="col">Specimen</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Auto-dismissing</th><td><div class="toast toast--static toast--success" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div class="toast__body"><span class="toast__title">Task added to Today</span></div><button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="toast__progress" aria-hidden="true"></span></div></td><td>6s timer; pauses on <code>:hover</code> &amp; <code>:focus-within</code></td></tr>
+          <tr><th scope="row">Persistent (actionable)</th><td><div class="toast toast--static toast--warning" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="toast__body"><span class="toast__title">Queued for review · Nothing sent</span><div class="toast__actions"><a href="#states">Review decision</a></div></div><button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></td><td>No timer when user action is offered (WCAG 2.2.1)</td></tr>
+          <tr><th scope="row">Stacked region (max 3)</th><td><div style="display:flex; flex-direction:column; gap:var(--space-2);"><div class="toast toast--static toast--info" role="status"><div class="toast__body"><span class="toast__title">1. Draft saved locally</span></div></div><div class="toast toast--static toast--success" role="status"><div class="toast__body"><span class="toast__title">2. Proofs queued</span></div></div></div></td><td><code>.toast-region</code> stacks newest at bottom</td></tr>
+          <tr><th scope="row">Leaving</th><td><div class="toast toast--static toast--info" data-state="leaving" role="status"><div class="toast__body"><span class="toast__title">Dismissing notification…</span></div></div></td><td><code>data-state="leaving"</code> fade + 4px drop</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="toast toast--static toast--success" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div class="toast__body"><span class="toast__title">Draft saved on this device</span><div class="toast__actions"><button class="toast__action" type="button">Undo</button></div></div><button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+        <div data-theme="dark"><div class="toast toast--static toast--success" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div class="toast__body"><span class="toast__title">Draft saved on this device</span><div class="toast__actions"><button class="toast__action" type="button">Undo</button></div></div><button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>Below <code>40rem</code> (<code>640px</code>), <code>.toast-region</code> spans <code>left: var(--space-4); right: var(--space-4); bottom: var(--space-4)</code>. At <code>≥ 40rem</code>, it docks bottom-right at <code>width: 24rem</code> with <code>24px</code> viewport inset. Outer region sets <code>pointer-events: none</code> while each <code>.toast</code> restores <code>pointer-events: auto</code> so underlying controls remain clickable.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>In light mode, toasts use dark charcoal ink (<code>--color-bg-inverse: #202621</code>) with white text and warm peach action links (<code>--color-fg-link-inverse: #ffdbc7</code>). In dark mode, <code>--color-bg-inverse</code> flips to warm off-white (<code>#f3f3eb</code>) with charcoal text and vermilion-800 action links so floating toasts pop unmistakably off dark cards.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Mount a persistent empty live container in the DOM and inject toast items dynamically. Use <code>role="status"</code> (polite) for confirmations, info, and warnings; reserve <code>role="alert"</code> (assertive) exclusively for danger failures requiring immediate attention. Never steal keyboard focus when a toast appears.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Reaches .toast__action and .toast__close in normal document order; pauses any auto-dismiss timer while :focus-within matches.</td></tr>
+        <tr><td><kbd>Escape</kbd></td><td>Optional global shortcut dismissing the most recent non-critical toast.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Spawning a toast never moves focus away from the user's active control. Focusing an action inside the toast pauses auto-dismiss.</p>
+      <h3>Labelling</h3>
+      <p>Always provide <code>aria-label="Dismiss notification"</code> on <code>.toast__close</code>. Per WCAG 2.2.1 (Timing Adjustable), any toast containing an <em>Undo</em>, <em>Retry</em>, or <em>Open</em> action must either persist until dismissed or pause timers on hover/focus and provide at least 10 seconds.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Toast title & body on inverse surface (<code>--color-fg-inverse</code> on <code>--color-bg-inverse</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Toast action link on inverse surface (<code>--color-fg-link-inverse</code> on <code>--color-bg-inverse</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-link-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p><code>slide-up</code> entrance runs at <code>--duration-base</code> (200ms) with <code>--ease-enter</code> and reduces to an instant fade under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Both <code>.toast__close</code> and <code>.toast__action</code> enforce <code>min-height: var(--target-min)</code> (24px).</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Lead with the concrete outcome in past tense (<em>Added six photographs to Northern Light</em>, <em>Queued for review — nothing sent</em>). Whenever a local-first action might look like an external send, add a brief trust clause confirming nothing left the device.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="toast toast--static toast--info" role="status"><div class="toast__body"><span class="toast__title">Queued for review · Nothing sent</span><div class="toast__actions"><a href="#do-dont">Open review queue</a></div></div><button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><figcaption>Do keep actionable toasts persistent (no short auto-hide timer) so keyboard and screen-reader users can reach the link.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="toast toast--static toast--info" role="alert"><div class="toast__body"><span class="toast__title">Operation completed successfully!</span></div></div></div><figcaption>Don't use vague boilerplate ('Operation completed!') or assertive role='alert' on routine confirmations.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="toast toast--static toast--success" role="status"><div class="toast__body"><span class="toast__title">Task added to Today</span><div class="toast__actions"><button class="toast__action" type="button">Undo</button></div></div></div></div><figcaption>Do underline .toast__action links using --color-fg-link-inverse for >= 4.5:1 legibility.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="toast toast--static toast--danger" role="alert"><div class="toast__body"><span class="toast__title">Email field is required and title is too long</span></div></div></div><figcaption>Don't dump form field validation errors into floating toasts—place them inline beneath each field.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Toast inverse surface</td><td><code>--toast-bg</code> → <code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr>
+          <tr><td>Toast primary text</td><td><code>--toast-fg</code> → <code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr>
+          <tr><td>Toast action link</td><td><code>--toast-link</code> → <code>--color-fg-link-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td></tr>
+          <tr><td>Toast border</td><td><code>--color-border-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-inverse" data-swatch></i><span data-token="--color-border-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-inverse" data-swatch></i><span data-token="--color-border-inverse"></span></span></td></tr>
+          <tr><td>Elevation, z-index & motion</td><td><code>--shadow-3</code>, <code>--z-toast</code>, <code>--duration-base</code></td><td colspan="2"><span data-token="--shadow-3"></span> / <span data-token="--z-toast"></span> / <span data-token="--duration-base"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;toast-region&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;div class=&quot;toast toast--success&quot; role=&quot;status&quot;&gt;
+    &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;...&lt;/svg&gt;
+    &lt;div class=&quot;toast__body&quot;&gt;
+      &lt;span class=&quot;toast__title&quot;&gt;Draft saved on this device&lt;/span&gt;
+      &lt;div class=&quot;toast__actions&quot;&gt;&lt;button class=&quot;toast__action&quot; type=&quot;button&quot;&gt;Undo&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;toast__close&quot; type=&quot;button&quot; aria-label=&quot;Dismiss notification&quot;&gt;×&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.toast-region / --top / --static</code></td><td>Fixed bottom-right stack (z-toast: 1500), top modifier, or static doc container.</td></tr>
+        <tr><td><code>.toast / .toast--static</code></td><td>Inverse floating notification card; --static disables entrance animation.</td></tr>
+        <tr><td><code>.toast--info / --success / --warning / --danger</code></td><td>Tints the leading 20px status icon.</td></tr>
+        <tr><td><code>.toast__action / .toast__close / .toast__progress</code></td><td>Underlined inverse action link, 24px dismiss button, and bottom timer bar.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/notifications/today-feedback/task-added.html">notifications/today-feedback/task-added</a> (single confirmation toast with Undo action)</li>
+        <li><a href="../../mocks/notifications/today-feedback/stacked.html">notifications/today-feedback/stacked</a> (multi-toast vertical stack)</li>
+        <li><a href="../../mocks/notifications/today-feedback/persistent.html">notifications/today-feedback/persistent</a> (persistent actionable notification without auto-dismiss)</li>
+        <li><a href="../../mocks/notifications/photography-feedback/added-six-photographs-to-northern-light.html">notifications/photography-feedback/added-six-photographs-to-northern-light</a> (domain-specific photography import confirmation)</li>
+        <li><a href="../../mocks/notifications/today-feedback/danger.html">notifications/today-feedback/danger</a> (error notification with retry action)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Extracted mock <code>.notice</code> / <code>.notice-stack</code> across all 39 notification folders into <code>.toast-region</code> and <code>.toast</code>.</li>
+        <li>Inverted toast surfaces cleanly in dark mode (<code>--color-bg-inverse</code> → <code>#f3f3eb</code>) so floating toasts never blend into dark workspace cards.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

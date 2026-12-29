@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo grid &amp; viewer — Quinntyne design system</title>
+<meta name="description" content="Contact-sheet proofing grid (.photo-grid + .photo-card) and neutral stone-950 single-frame loupe stage with filmstrip (.photo-viewer).">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Photography &amp; Studio</p>
+      <h1>Photo grid &amp; viewer</h1>
+      <p class="ds-lead">Quinntyne's photography workflow pairs a responsive 4:3 contact-sheet grid for rapid culling with a neutral dark loupe stage and horizontal filmstrip for frame-by-frame inspection.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Quinntyne product</span><span class="ds-pill">Contact sheet + Loupe stage</span><span class="ds-pill">Neutral dark stage</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-6); width: 100%;">
+  <div class="photo-viewer">
+    <div class="photo-viewer__stage">
+      <img class="photo-viewer__img" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Frame 04: Mist rising over Georgian Bay pines">
+    </div>
+    <div class="photo-viewer__strip" role="region" aria-label="Collection filmstrip">
+      <a class="photo-viewer__thumb" href="#overview" aria-current="true" aria-label="Frame 04 (current)"><img src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt=""></a>
+      <a class="photo-viewer__thumb" href="#variants" aria-label="Frame 05"><img src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt=""></a>
+      <a class="photo-viewer__thumb" href="#states" aria-label="Frame 06"><img src="../../mocks/assets/1464822759023-fed622ff2c3b.jpg" alt=""></a>
+      <a class="photo-viewer__thumb" href="#theming" aria-label="Frame 07"><img src="../../mocks/assets/1470252649378-9c29740c9fa8.jpg" alt=""></a>
+    </div>
+  </div>
+  <div class="photo-grid">
+    <article class="photo-card" aria-selected="true">
+      <img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Frame 04: Georgian Bay pines">
+      <button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick Frame 04"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <div class="photo-card__caption"><span>NL-004.RAF</span><span>★ Picked</span></div>
+    </article>
+    <article class="photo-card">
+      <img class="photo-card__media" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Frame 05: Sunlit valley fog">
+      <button class="photo-card__pick" type="button" aria-pressed="false" aria-label="Pick Frame 05"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="photo-card__caption"><span>NL-005.RAF</span><span>1/320 · f/5.6</span></div>
+    </article>
+    <article class="photo-card">
+      <img class="photo-card__media" src="../../mocks/assets/1464822759023-fed622ff2c3b.jpg" alt="Frame 06: Granite summit">
+      <button class="photo-card__pick" type="button" aria-pressed="false" aria-label="Pick Frame 06"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="photo-card__caption"><span>NL-006.RAF</span><span>1/500 · f/8</span></div>
+    </article>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Top: .photo-viewer single-frame stage with 4-frame filmstrip. Bottom: 3-up .photo-grid contact sheet showing picked vs unpicked .photo-card items.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div style=&quot;display: flex; flex-direction: column; gap: var(--space-6); width: 100%;&quot;&gt;
+  &lt;div class=&quot;photo-viewer&quot;&gt;
+    &lt;div class=&quot;photo-viewer__stage&quot;&gt;
+      &lt;img class=&quot;photo-viewer__img&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Frame 04: Mist rising over Georgian Bay pines&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;photo-viewer__strip&quot; role=&quot;region&quot; aria-label=&quot;Collection filmstrip&quot;&gt;
+      &lt;a class=&quot;photo-viewer__thumb&quot; href=&quot;#overview&quot; aria-current=&quot;true&quot; aria-label=&quot;Frame 04 (current)&quot;&gt;&lt;img src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+      &lt;a class=&quot;photo-viewer__thumb&quot; href=&quot;#variants&quot; aria-label=&quot;Frame 05&quot;&gt;&lt;img src=&quot;../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+      &lt;a class=&quot;photo-viewer__thumb&quot; href=&quot;#states&quot; aria-label=&quot;Frame 06&quot;&gt;&lt;img src=&quot;../../mocks/assets/1464822759023-fed622ff2c3b.jpg&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+      &lt;a class=&quot;photo-viewer__thumb&quot; href=&quot;#theming&quot; aria-label=&quot;Frame 07&quot;&gt;&lt;img src=&quot;../../mocks/assets/1470252649378-9c29740c9fa8.jpg&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;photo-grid&quot;&gt;
+    &lt;article class=&quot;photo-card&quot; aria-selected=&quot;true&quot;&gt;
+      &lt;img class=&quot;photo-card__media&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Frame 04: Georgian Bay pines&quot;&gt;
+      &lt;button class=&quot;photo-card__pick&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Unpick Frame 04&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class=&quot;photo-card__caption&quot;&gt;&lt;span&gt;NL-004.RAF&lt;/span&gt;&lt;span&gt;★ Picked&lt;/span&gt;&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;photo-card&quot;&gt;
+      &lt;img class=&quot;photo-card__media&quot; src=&quot;../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg&quot; alt=&quot;Frame 05: Sunlit valley fog&quot;&gt;
+      &lt;button class=&quot;photo-card__pick&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Pick Frame 05&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M5 12h14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class=&quot;photo-card__caption&quot;&gt;&lt;span&gt;NL-005.RAF&lt;/span&gt;&lt;span&gt;1/320 · f/5.6&lt;/span&gt;&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;photo-card&quot;&gt;
+      &lt;img class=&quot;photo-card__media&quot; src=&quot;../../mocks/assets/1464822759023-fed622ff2c3b.jpg&quot; alt=&quot;Frame 06: Granite summit&quot;&gt;
+      &lt;button class=&quot;photo-card__pick&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Pick Frame 06&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M5 12h14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class=&quot;photo-card__caption&quot;&gt;&lt;span&gt;NL-006.RAF&lt;/span&gt;&lt;span&gt;1/500 · f/8&lt;/span&gt;&lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use <code>.photo-grid</code> on Photography, Collection, and Delivery proofing screens so photographers and clients can scan dozens of frames and toggle picks. Use <code>.photo-viewer</code> on the Photograph detail screen for uncropped aspect-accurate inspection.</p>
+      <h3>When not to use</h3>
+      <p>When comparing an original RAW frame directly against an edited copy with a split divider, use <a href="photo-compare.html">Image compare</a>. For single editorial feature banners, use <a href="hero-card.html">Hero media card</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div style="width: 100%; max-width: 24rem;"><article class="photo-card" aria-selected="true"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Frame 04: Georgian Bay"><button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick Frame 04"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><div class="photo-card__caption"><span>NL-004.RAF</span><span>Picked</span></div></article></div>
+          <span class="ds-callout" style="left: 35%; top: 45%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 91%; top: 14%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 20%; top: 94%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>4:3 thumbnail (.photo-card__media)</b><small>Aspect-ratio 4/3 cover thumbnail with 2px vermilion outline when aria-selected='true'.</small></div></li>
+          <li><div><b>Pick toggle (.photo-card__pick)</b><small>32px circular overlay button in top-right corner; switches from scrim backdrop to solid vermilion when picked.</small></div></li>
+          <li><div><b>Metadata caption (.photo-card__caption)</b><small>12px justify-between row showing filename and pick/EXIF summary.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid-2" style="width: 100%;">
+  <div class="photo-viewer">
+    <div class="photo-viewer__stage" style="height: 14rem;">
+      <img class="photo-viewer__img" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Fit to stage view">
+    </div>
+    <span style="font: var(--text-caption); color: var(--color-fg-muted);">Fit to stage (<code>.photo-viewer__img</code> · <code>object-fit: contain</code>)</span>
+  </div>
+  <div class="photo-viewer">
+    <div class="photo-viewer__stage" style="height: 14rem;">
+      <img class="photo-viewer__img photo-viewer__img--zoomed" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="160% detail zoom view">
+    </div>
+    <span style="font: var(--text-caption); color: var(--color-fg-muted);">1.6× detail check (<code>.photo-viewer__img--zoomed</code>)</span>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Loupe stage supports full-frame uncropped contain mode and 1.6× sharpness inspection (.photo-viewer__img--zoomed).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p><code>.photo-viewer__stage</code> scales fluidly via <code>height: clamp(16rem, 30vw, 32rem)</code>; filmstrip thumbnails are fixed at <code>64×48px</code> (<code>--space-16 × --space-12</code>); contact-sheet cards auto-fill <code>minmax(min(10rem, 45%), 1fr)</code> so at least two columns fit on 360px phones.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Element & state</th><th scope="col">Preview</th><th scope="col">Hook</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unpicked card</th><td><article class="photo-card" style="max-width:12rem;"><img class="photo-card__media" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="NL-005"><button class="photo-card__pick" type="button" aria-pressed="false" aria-label="Pick NL-005"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="photo-card__caption"><span>NL-005.RAF</span><span>Unpicked</span></div></article></td><td><code>aria-pressed="false"</code></td></tr>
+          <tr><th scope="row">Picked / selected card</th><td><article class="photo-card" aria-selected="true" style="max-width:12rem;"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="NL-004"><button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick NL-004"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><div class="photo-card__caption"><span>NL-004.RAF</span><span>★ Picked</span></div></article></td><td><code>aria-selected="true"</code></td></tr>
+          <tr><th scope="row">Filmstrip thumb (resting / hover / active)</th><td><div class="photo-viewer__strip"><a class="photo-viewer__thumb" href="#states" aria-label="Frame 1"><img src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt=""></a><a class="photo-viewer__thumb" href="#states" data-state="hover" aria-label="Frame 2"><img src="../../mocks/assets/1464822759023-fed622ff2c3b.jpg" alt=""></a><a class="photo-viewer__thumb" href="#states" aria-current="true" aria-label="Frame 3 (current)"><img src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt=""></a></div></td><td><code>aria-current="true"</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="photo-grid"><article class="photo-card" aria-selected="true"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="NL-004"><button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick NL-004"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><div class="photo-card__caption"><span>NL-004.RAF</span><span>Picked</span></div></article></div></div>
+        <div data-theme="dark"><div class="photo-grid"><article class="photo-card" aria-selected="true"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="NL-004"><button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick NL-004"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><div class="photo-card__caption"><span>NL-004.RAF</span><span>Picked</span></div></article></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p><code>min(10rem, 45%)</code> inside <code>.photo-grid</code> guarantees a 2-column contact sheet on 360px phones, expanding automatically to 3–5 columns on tablet and desktop viewports. <code>.photo-viewer__strip</code> scrolls horizontally with touch momentum without shrinking thumbnails below 64×48px.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Like professional darkroom tools, <code>.photo-viewer__stage</code> stays neutral dark (<code>--color-stage-bg: #161a17</code>) in both light and dark themes so bright paper surroundings do not bias exposure judgement.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Each contact-sheet cell is an <code>&lt;article class="photo-card"&gt;</code> with a native <code>&lt;button class="photo-card__pick" aria-pressed="true|false"&gt;</code>. Filmstrip thumbnails are links or buttons with <code>aria-current="true"</code> on the active frame.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus through pick buttons, frame links, and filmstrip thumbnails.</td></tr>
+        <tr><td><kbd>Space</kbd> / <kbd>Enter</kbd></td><td>Toggles pick status on .photo-card__pick or loads the focused filmstrip frame.</td></tr>
+        <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Optional photograph-page shortcut stepping to previous/next frame in the filmstrip.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Active filmstrip thumbnails and selected cards render a 2px vermilion outline with 2px offset.</p>
+      <h3>Labelling</h3>
+      <p>Every stage and grid <code>&lt;img&gt;</code> carries frame identifier + descriptive <code>alt</code> text. Filmstrip anchor thumbnails carry <code>aria-label="Frame 04 (current)"</code> with <code>alt=""</code> on the inner <code>&lt;img&gt;</code> to prevent double announcement.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Picked toggle glyph on accent fill (<code>--color-fg-on-accent</code> on <code>--color-accent</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Selected card & thumb outline vs surface (1.4.11) (<code>--color-accent</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-surface" data-min="3"></span></div>
+        <div class="ds-pair"><span>Caption text on surface (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Thumbnail opacity transitions run at <code>--duration-fast</code> (120ms).</p>
+      <h3>Touch</h3>
+      <p><code>.photo-card__pick</code> is 32×32px and filmstrip thumbnails are 64×48px.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Display exact camera filenames in uppercase or original casing (<code>NL-004.RAF</code>) so photographers can cross-reference local RAW folders unambiguously.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="photo-viewer__stage" style="height:9rem; width:100%;"><img class="photo-viewer__img" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Uncropped alpine frame"></div></div><figcaption>Do use object-fit: contain inside .photo-viewer__stage so full aspect ratio and composition edges are never cropped.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="photo-viewer__stage" style="height:9rem; width:100%;"><img src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Cropped frame" style="width:100%; height:100%; object-fit:cover;"></div></div><figcaption>Don't crop single-frame loupe previews with object-fit: cover—photographers cannot judge edge framing.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><article class="photo-card" aria-selected="true" style="width:10rem;"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="NL-004"><button class="photo-card__pick" type="button" aria-pressed="true" aria-label="Unpick NL-004"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><div class="photo-card__caption"><span>NL-004.RAF</span><span>★ Picked</span></div></article></div><figcaption>Do indicate picked frames via outline + check icon + 'Picked' caption text.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><article class="photo-card" aria-selected="true" style="width:10rem;"><img class="photo-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="NL-004"></article></div><figcaption>Don't rely on a thin border colour change alone to distinguish picked frames.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Loupe darkroom stage</td><td><code>--stage-bg</code> → <code>--color-stage-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td></tr>
+          <tr><td>Thumbnail placeholder surface</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Selected outline & picked button</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+          <tr><td>Picked check icon</td><td><code>--color-fg-on-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td></tr>
+          <tr><td>Caption metadata</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+          <tr><td>Filmstrip thumb & grid gap</td><td><code>--space-16</code>, <code>--space-12</code>, <code>--space-3</code></td><td colspan="2"><span data-token="--space-16"></span> / <span data-token="--space-12"></span> / <span data-token="--space-3"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;photo-viewer&quot;&gt;
+  &lt;div class=&quot;photo-viewer__stage&quot;&gt;
+    &lt;img class=&quot;photo-viewer__img&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Frame 04: Georgian Bay pines&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;photo-viewer__strip&quot;&gt;
+    &lt;a class=&quot;photo-viewer__thumb&quot; href=&quot;#code&quot; aria-current=&quot;true&quot; aria-label=&quot;Frame 04&quot;&gt;&lt;img src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.photo-grid / .photo-card</code></td><td>Responsive 4:3 contact-sheet grid and card.</td></tr>
+        <tr><td><code>.photo-card__pick</code></td><td>Top-right 32px circular pick toggle button.</td></tr>
+        <tr><td><code>.photo-viewer / .photo-viewer__stage</code></td><td>Single-frame darkroom stage with fluid clamp height.</td></tr>
+        <tr><td><code>.photo-viewer__img / --zoomed</code></td><td>Uncropped contain image and 1.6× zoom modifier.</td></tr>
+        <tr><td><code>.photo-viewer__strip / __thumb</code></td><td>Horizontal filmstrip and 64×48px frame thumbnails.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/collection/default.html">pages/collection/default</a> (Northern Light contact-sheet proofing grid)</li>
+        <li><a href="../../mocks/pages/collection/selected.html">pages/collection/selected</a> (multi-frame picked selection state)</li>
+        <li><a href="../../mocks/pages/photograph/default.html">pages/photograph/default</a> (single-frame loupe stage and 17-frame filmstrip)</li>
+        <li><a href="../../mocks/pages/photograph/view-5-true.html">pages/photograph/view-5-true</a> (1.6× zoomed sharpness inspection state)</li>
+        <li><a href="../../mocks/pages/photograph/unpicked.html">pages/photograph/unpicked</a> (unpicked frame state)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Extracted inline aspect-ratio and dark-stage hex literals from collection and photograph mocks into <code>.photo-grid</code>, <code>.photo-card</code>, and <code>.photo-viewer</code> backed by <code>--color-stage-bg</code>.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

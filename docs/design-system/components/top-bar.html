@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top bar — Quinntyne design system</title>
+<meta name="description" content="The sticky 64px top bar anchors the mobile sidebar menu button, contextual breadcrumb trail, global Search ⌘K trigger and Approvals shortcut.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Navigation</p>
+      <h1>Top bar</h1>
+      <p class="ds-lead">The top bar provides orientation and global reach across all 39 Quinntyne Life OS screens without competing with page headings.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>&lt;header&gt;</code> landmark</span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use the top bar at the top of the primary workspace column alongside <a href="sidebar.html">sidebar navigation</a>. It carries contextual wayfinding (<a href="breadcrumb.html">breadcrumb</a>), the mobile drawer toggle, the <a href="command-palette.html">command palette</a> trigger (<kbd>⌘K</kbd>) and the <em>Approvals</em> inbox icon. Keep page-specific creation buttons (such as <em>Add task</em>) inside <code>.page-header</code> below the top bar rather than crowding global chrome.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <header class="topbar topbar--static" style="width: 100%; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg);"><button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-sidebar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#variants">Personal</a></li><li><span aria-current="page">Today</span></li></ol></nav><div class="topbar__spacer"></div><div class="topbar__actions"><button class="btn btn--ghost btn--sm" type="button" aria-label="Search workspace"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Search</span><span class="chip chip--sm chip--static">⌘ K</span></button><a class="btn btn--ghost btn--icon btn--sm" href="#variants" aria-label="Review approvals"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></a></div></header>
+          <span class="ds-callout" style="left: 8%; top: 50%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 24%; top: 50%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 74%; top: 50%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 94%; top: 50%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Mobile drawer trigger</b><small><code>.topbar__menu</code> icon button (visible <code>&lt; 64rem</code>, hidden on desktop when the persistent sidebar is visible).</small></div></li>
+          <li><div><b>Contextual breadcrumb</b><small><code>&lt;nav aria-label="Breadcrumb"&gt;</code> orienting the current section and page.</small></div></li>
+          <li><div><b>Search ⌘K launcher</b><small>Opens the workspace command palette via click or <kbd>⌘K</kbd>.</small></div></li>
+          <li><div><b>Global utility action</b><small>Direct icon link to <em>Review approvals</em> with accessible label.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>The top bar adapts across standard workspace views (breadcrumb + global utilities), standalone search headers, and compact mobile chrome.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="stack" style="width: 100%;"><header class="topbar topbar--static" style="width: 100%; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg);"><button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-sidebar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#variants">Personal</a></li><li><span aria-current="page">Today</span></li></ol></nav><div class="topbar__spacer"></div><div class="topbar__actions"><button class="btn btn--ghost btn--sm" type="button" aria-label="Search workspace"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Search</span><span class="chip chip--sm chip--static">⌘ K</span></button><a class="btn btn--ghost btn--icon btn--sm" href="#variants" aria-label="Review approvals"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></a></div></header><header class="topbar topbar--static" style="width: 100%; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg);"><a class="topbar__brand" href="#variants"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 64 64"><path d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z" fill="currentColor"/><path d="M30 30H40L62 52V62H52L30 40Z" fill="currentColor"/></svg><span>Quinntyne</span></a><div class="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input class="input input--sm" type="search" aria-label="Search repositories" placeholder="Find a repository or issue…"></div><div class="topbar__spacer"></div><div class="topbar__actions"><button class="btn btn--ink btn--sm" type="button">New issue</button></div></header></div>
+        </div>
+        <div class="ds-example__caption"><span>Top: canonical workspace top bar with breadcrumb, Search ⌘K and Approvals. Bottom: standalone header variant with inline search and CTA.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;header class=&quot;topbar&quot;&gt;
+  &lt;button class=&quot;btn btn--ghost btn--icon topbar__menu&quot; type=&quot;button&quot;
+          aria-label=&quot;Open menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;app-sidebar&quot;&gt;…&lt;/button&gt;
+  &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;&lt;ol class=&quot;breadcrumb&quot;&gt;…&lt;/ol&gt;&lt;/nav&gt;
+  &lt;div class=&quot;topbar__spacer&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;topbar__actions&quot;&gt;…&lt;/div&gt;
+&lt;/header&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="The top bar uses a single --layout-topbar-height (4rem / 64px) across viewports, matching html scroll-padding-top so sticky chrome never obscures anchor targets."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">The top bar uses a single --layout-topbar-height (4rem / 64px) across viewports, matching html scroll-padding-top so sticky chrome never obscures anchor targets.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Controls inside the top bar expose standard hover, focus-visible and expanded drawer states.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Control</th><th scope="col">Rest</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Expanded</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Menu toggle</th><td><button class="btn btn--ghost btn--icon" type="button" aria-label="Open menu rest" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></td><td><button class="btn btn--ghost btn--icon" type="button" aria-label="Open menu hover" data-state="hover" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></td><td><button class="btn btn--ghost btn--icon" type="button" aria-label="Open menu focus" data-state="focus" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></td><td><button class="btn btn--ghost btn--icon" type="button" aria-label="Close menu" aria-pressed="true" aria-expanded="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><header class="topbar topbar--static" style="width: 100%; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg);"><button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-sidebar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#variants">Personal</a></li><li><span aria-current="page">Today</span></li></ol></nav><div class="topbar__spacer"></div><div class="topbar__actions"><button class="btn btn--ghost btn--sm" type="button" aria-label="Search workspace"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Search</span><span class="chip chip--sm chip--static">⌘ K</span></button><a class="btn btn--ghost btn--icon btn--sm" href="#variants" aria-label="Review approvals"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></a></div></header></div>
+        <div data-theme="dark"><header class="topbar topbar--static" style="width: 100%; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg);"><button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-sidebar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#variants">Personal</a></li><li><span aria-current="page">Today</span></li></ol></nav><div class="topbar__spacer"></div><div class="topbar__actions"><button class="btn btn--ghost btn--sm" type="button" aria-label="Search workspace"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Search</span><span class="chip chip--sm chip--static">⌘ K</span></button><a class="btn btn--ghost btn--icon btn--sm" href="#variants" aria-label="Review approvals"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></a></div></header></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><code>.topbar__menu</code> displays below <code>--layout-breakpoint-lg</code> (<code>64rem</code> / <code>1024px</code>) and hides automatically at <code>≥ 64rem</code> when the persistent <code>256px</code> sidebar appears.</li>
+        <li>Below <code>48rem</code>, the text label and <kbd>⌘K</kbd> badge on the search launcher collapse to an icon-only button so breadcrumbs never collide with right-hand utilities on <code>360px</code> phones.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Uses <code>--color-bg-canvas</code> with a <code>1px --color-border-default</code> bottom rule so the header blends calmly into the warm paper canvas in light mode and stone-950 charcoal in dark mode.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Semantic <code>&lt;header class="topbar"&gt;</code> banner landmark. The mobile menu button sets <code>aria-expanded="true|false"</code> and <code>aria-controls</code> referencing the sidebar ID. <code>html { scroll-padding-top: var(--layout-topbar-height); }</code> prevents focused elements from hiding behind sticky chrome (WCAG 2.4.11 Focus Not Obscured).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Traverses menu toggle, breadcrumb links, search trigger and approvals link.</td></tr>
+        <tr><td><kbd>⌘</kbd>+<kbd>K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Opens the Search workspace command palette from anywhere on the page.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Every control inside <code>.topbar</code> displays the shared <code>2px --color-focus-ring</code> inside the <code>64px</code> height without clipping.</p>
+      <h3>Labelling</h3>
+      <p>Icon-only controls carry explicit labels: <code>aria-label="Open menu"</code> and <code>aria-label="Review approvals"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Topbar text & icons on canvas (<code>--color-fg-default</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Breadcrumb ancestor on canvas (<code>--color-fg-muted</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Focus ring on canvas (<code>--color-focus-ring</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-canvas" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Button hover fills transition over <code>--duration-fast</code> (<code>120ms</code>) and snap under reduced motion.</p>
+      <h3>Touch</h3>
+      <p>Icon buttons are <code>32–40px</code> square with <code>--space-2</code> spacing inside a <code>64px</code> bar.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Keep topbar utilities global and stable across every page—never swap global icons per route.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="cluster"><button class="btn btn--ghost btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Search</button><a class="btn btn--ghost btn--icon btn--sm" href="#do-dont" aria-label="Review approvals"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></a></div></div><figcaption>Reserve the top bar for global orientation, search and approvals.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="cluster"><button class="btn btn--primary btn--sm" type="button">Add task</button><button class="btn btn--ink btn--sm" type="button">Export</button><button class="btn btn--danger btn--sm" type="button">Delete</button></div></div><figcaption>Stuff page-level CRUD buttons into the global top bar.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><button class="btn btn--ghost btn--icon" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div><figcaption>Expose aria-expanded and aria-controls on the mobile drawer button.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><button class="btn btn--ghost btn--icon" type="button" aria-label="Menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div><figcaption>Omit aria-expanded state from the mobile navigation toggle.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Background</td><td><code>--color-bg-canvas</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td></tr>
+          <tr><td>Bottom hairline</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Foreground ink</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+          <tr><td>Height</td><td><code>--layout-topbar-height</code></td><td colspan="2"><span data-token="--layout-topbar-height"></span></td></tr>
+          <tr><td>Horizontal padding</td><td><code>--layout-margin</code></td><td colspan="2"><span data-token="--layout-margin"></span></td></tr>
+          <tr><td>Sticky layer</td><td><code>--z-sticky</code></td><td colspan="2"><span data-token="--z-sticky"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;header class=&quot;topbar&quot;&gt;
+  &lt;button class=&quot;btn btn--ghost btn--icon topbar__menu&quot; type=&quot;button&quot;
+          aria-label=&quot;Open menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;workspace-nav&quot;&gt;…&lt;/button&gt;
+  &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;
+    &lt;ol class=&quot;breadcrumb&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Personal&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;Today&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;topbar__spacer&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;topbar__actions&quot;&gt;…&lt;/div&gt;
+&lt;/header&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.topbar / .topbar--static</code></td><td>Sticky 64px top bar (--static disables sticky positioning in specimens).</td></tr>
+        <tr><td><code>.topbar__menu</code></td><td>Mobile drawer button hidden automatically at >= 64rem.</td></tr>
+        <tr><td><code>.topbar__nav</code></td><td>Optional horizontal navigation links shown at >= 48rem.</td></tr>
+        <tr><td><code>.topbar__spacer / .topbar__actions</code></td><td>Flex spacer and right-pinned utility cluster.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (Personal > Today top bar with Search ⌘K and Review approvals)</li>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> (Repositories top bar)</li>
+        <li><a href="../../mocks/pages/photograph/tab-compare.html">pages/photograph/tab-compare</a> (Photography > Photograph top bar)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Snapped off-grid <code>65px</code> mock <code>.top</code> height to <code>--layout-topbar-height</code> (<code>64px</code>) and unified the <code>1020px/1023px</code> breakpoint mismatch onto <code>64rem</code> (<code>1024px</code>).</li>
+        <li>Wrapped the mock's bare <code>&lt;div class="top"&gt;</code> in a semantic <code>&lt;header&gt;</code> landmark and added <code>aria-expanded</code> to the menu button.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -1,0 +1,2734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color — Quinntyne design system</title>
+<meta name="description" content="Quinntyne Life OS colour primitives, semantic roles, light and dark themes, and all 79 verified WCAG 2.2 AA contrast pairs.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Color</p>
+      <h1>Color</h1>
+      <p class="ds-lead">Warm paper and charcoal-moss neutrals paired with vermilion brand accent, forest green secondary, and 158 verified contrast checks.</p>
+      <div class="ds-meta"><span class="ds-pill">141 tokens</span><span class="ds-pill ds-pill--ok">158/158 WCAG 2.2 AA</span><span class="ds-pill">Light + Dark</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#primitives">Primitives</a></li><li><a href="#semantic-roles">Semantic roles</a></li><li><a href="#themes">Themes</a></li><li><a href="#contrast">Contrast pairs</a></li><li><a href="#usage">Usage</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Quinntyne Life OS pairs warm paper light surfaces (<code>#faf9f6</code> canvas, pure white cards) and calm charcoal-moss dark surfaces (<code>#161a17</code> canvas stepping up to <code>#272e28</code> dialogs) with a terracotta vermilion brand accent (<code>#bd381b</code> light / <code>#ff9978</code> dark) and botanical forest green for healthy states.</p>
+      <p>Every colour is split into two tiers in <code>tokens/tokens.css</code>: <strong>68 primitives</strong> (<code>--palette-*</code>) store raw hex and translucent values once, and <strong>73 semantic tokens</strong> (<code>--color-*</code>) assign meaning by surface, ink, border, status, or product role. Components and pages read semantic tokens only.</p>
+    </section>
+
+    <section class="ds-section" id="primitives">
+      <h2><a href="#primitives">Primitive ramps</a></h2>
+      <p>Primitives establish hue and lightness ladders. Never reference <code>--palette-*</code> directly in component CSS or page styles; alias them through semantic tokens so themes can swap values without touching components.</p>
+      <h3>Stone neutrals</h3><p>Warm paper light canvas and charcoal-moss dark surfaces.</p><div class="ds-ramp"><span style="--swatch: var(--palette-stone-25);" data-step="25" title="--palette-stone-25: #faf9f6"></span><span style="--swatch: var(--palette-stone-50);" data-step="50" title="--palette-stone-50: #f3f3eb"></span><span style="--swatch: var(--palette-stone-100);" data-step="100" title="--palette-stone-100: #f0f0e9"></span><span style="--swatch: var(--palette-stone-150);" data-step="150" title="--palette-stone-150: #e6e7df"></span><span style="--swatch: var(--palette-stone-200);" data-step="200" title="--palette-stone-200: #dedfd8"></span><span style="--swatch: var(--palette-stone-300);" data-step="300" title="--palette-stone-300: #b6bfb5"></span><span style="--swatch: var(--palette-stone-400);" data-step="400" title="--palette-stone-400: #9aa499"></span><span style="--swatch: var(--palette-stone-450);" data-step="450" title="--palette-stone-450: #8a9489"></span><span style="--swatch: var(--palette-stone-500);" data-step="500" title="--palette-stone-500: #676c66"></span><span style="--swatch: var(--palette-stone-600);" data-step="600" title="--palette-stone-600: #50564e"></span><span style="--swatch: var(--palette-stone-700);" data-step="700" title="--palette-stone-700: #424941"></span><span style="--swatch: var(--palette-stone-750);" data-step="750" title="--palette-stone-750: #353e36"></span><span style="--swatch: var(--palette-stone-800);" data-step="800" title="--palette-stone-800: #2e352f"></span><span style="--swatch: var(--palette-stone-850);" data-step="850" title="--palette-stone-850: #272e28"></span><span style="--swatch: var(--palette-stone-900);" data-step="900" title="--palette-stone-900: #202621"></span><span style="--swatch: var(--palette-stone-925);" data-step="925" title="--palette-stone-925: #1b201c"></span><span style="--swatch: var(--palette-stone-950);" data-step="950" title="--palette-stone-950: #161a17"></span></div><h3>Vermilion (brand accent)</h3><p>Terracotta primary accent, focus rings, active tabs, and bot avatars.</p><div class="ds-ramp"><span style="--swatch: var(--palette-vermilion-50);" data-step="50" title="--palette-vermilion-50: #fbece5"></span><span style="--swatch: var(--palette-vermilion-100);" data-step="100" title="--palette-vermilion-100: #f6d8c8"></span><span style="--swatch: var(--palette-vermilion-200);" data-step="200" title="--palette-vermilion-200: #ffdbc7"></span><span style="--swatch: var(--palette-vermilion-300);" data-step="300" title="--palette-vermilion-300: #ff9978"></span><span style="--swatch: var(--palette-vermilion-400);" data-step="400" title="--palette-vermilion-400: #e06543"></span><span style="--swatch: var(--palette-vermilion-500);" data-step="500" title="--palette-vermilion-500: #c44122"></span><span style="--swatch: var(--palette-vermilion-600);" data-step="600" title="--palette-vermilion-600: #bd381b"></span><span style="--swatch: var(--palette-vermilion-700);" data-step="700" title="--palette-vermilion-700: #a23017"></span><span style="--swatch: var(--palette-vermilion-800);" data-step="800" title="--palette-vermilion-800: #842510"></span><span style="--swatch: var(--palette-vermilion-900);" data-step="900" title="--palette-vermilion-900: #5a261a"></span><span style="--swatch: var(--palette-vermilion-950);" data-step="950" title="--palette-vermilion-950: #402218"></span></div><h3>Forest (secondary &amp; success)</h3><p>Calm botanical green for healthy states, C# language dots, and dark calendar selection.</p><div class="ds-ramp"><span style="--swatch: var(--palette-forest-50);" data-step="50" title="--palette-forest-50: #e6f0e8"></span><span style="--swatch: var(--palette-forest-100);" data-step="100" title="--palette-forest-100: #cde2d2"></span><span style="--swatch: var(--palette-forest-300);" data-step="300" title="--palette-forest-300: #8bd9ab"></span><span style="--swatch: var(--palette-forest-500);" data-step="500" title="--palette-forest-500: #3f7856"></span><span style="--swatch: var(--palette-forest-600);" data-step="600" title="--palette-forest-600: #2d694b"></span><span style="--swatch: var(--palette-forest-700);" data-step="700" title="--palette-forest-700: #254e38"></span><span style="--swatch: var(--palette-forest-800);" data-step="800" title="--palette-forest-800: #31543d"></span><span style="--swatch: var(--palette-forest-900);" data-step="900" title="--palette-forest-900: #223e2a"></span><span style="--swatch: var(--palette-forest-950);" data-step="950" title="--palette-forest-950: #16291c"></span></div><h3>Slate blue (info)</h3><p>Dedicated informational status hue and TypeScript mark — separated from vermilion accent.</p><div class="ds-ramp"><span style="--swatch: var(--palette-blue-50);" data-step="50" title="--palette-blue-50: #eaf1f8"></span><span style="--swatch: var(--palette-blue-100);" data-step="100" title="--palette-blue-100: #d2e1f0"></span><span style="--swatch: var(--palette-blue-200);" data-step="200" title="--palette-blue-200: #b3cdea"></span><span style="--swatch: var(--palette-blue-300);" data-step="300" title="--palette-blue-300: #8db5e6"></span><span style="--swatch: var(--palette-blue-500);" data-step="500" title="--palette-blue-500: #426d9e"></span><span style="--swatch: var(--palette-blue-600);" data-step="600" title="--palette-blue-600: #2f5a8a"></span><span style="--swatch: var(--palette-blue-700);" data-step="700" title="--palette-blue-700: #244870"></span><span style="--swatch: var(--palette-blue-800);" data-step="800" title="--palette-blue-800: #1f3b5c"></span><span style="--swatch: var(--palette-blue-950);" data-step="950" title="--palette-blue-950: #152436"></span></div><h3>Amber (warning &amp; star)</h3><p>Warm ochre for warnings, repository star fills, and Markdown language dots.</p><div class="ds-ramp"><span style="--swatch: var(--palette-amber-50);" data-step="50" title="--palette-amber-50: #fdf4e3"></span><span style="--swatch: var(--palette-amber-100);" data-step="100" title="--palette-amber-100: #fae3bc"></span><span style="--swatch: var(--palette-amber-200);" data-step="200" title="--palette-amber-200: #f1a86e"></span><span style="--swatch: var(--palette-amber-300);" data-step="300" title="--palette-amber-300: #f2b963"></span><span style="--swatch: var(--palette-amber-500);" data-step="500" title="--palette-amber-500: #9e6108"></span><span style="--swatch: var(--palette-amber-700);" data-step="700" title="--palette-amber-700: #7c4906"></span><span style="--swatch: var(--palette-amber-800);" data-step="800" title="--palette-amber-800: #5e3808"></span><span style="--swatch: var(--palette-amber-950);" data-step="950" title="--palette-amber-950: #33200a"></span></div><h3>Crimson (danger)</h3><p>Destructive buttons, validation errors, and critical alerts.</p><div class="ds-ramp"><span style="--swatch: var(--palette-red-50);" data-step="50" title="--palette-red-50: #fcecea"></span><span style="--swatch: var(--palette-red-100);" data-step="100" title="--palette-red-100: #f7d3cf"></span><span style="--swatch: var(--palette-red-300);" data-step="300" title="--palette-red-300: #ff9b91"></span><span style="--swatch: var(--palette-red-500);" data-step="500" title="--palette-red-500: #c93323"></span><span style="--swatch: var(--palette-red-600);" data-step="600" title="--palette-red-600: #ad3017"></span><span style="--swatch: var(--palette-red-700);" data-step="700" title="--palette-red-700: #8f2410"></span><span style="--swatch: var(--palette-red-800);" data-step="800" title="--palette-red-800: #6b1e14"></span><span style="--swatch: var(--palette-red-950);" data-step="950" title="--palette-red-950: #3b1612"></span></div>
+      <h3>Base &amp; translucent scrims</h3>
+      <p>Pure anchors and modal/hero scrims used behind dialogs and photography titles.</p>
+      <div class="ds-swatches"><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-white);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-white</span>
+            <span class="ds-swatch__value" data-token="--palette-white"></span>
+          </div>
+        </div><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-black);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-black</span>
+            <span class="ds-swatch__value" data-token="--palette-black"></span>
+          </div>
+        </div><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-scrim-light);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-scrim-light</span>
+            <span class="ds-swatch__value" data-token="--palette-scrim-light"></span>
+          </div>
+        </div><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-scrim-dark);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-scrim-dark</span>
+            <span class="ds-swatch__value" data-token="--palette-scrim-dark"></span>
+          </div>
+        </div><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-hero-top);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-hero-top</span>
+            <span class="ds-swatch__value" data-token="--palette-hero-top"></span>
+          </div>
+        </div><div class="ds-swatch">
+          <div class="ds-swatch__chip" style="--swatch: var(--palette-hero-bottom);"></div>
+          <div class="ds-swatch__body">
+            <span class="ds-swatch__name">--palette-hero-bottom</span>
+            <span class="ds-swatch__value" data-token="--palette-hero-bottom"></span>
+          </div>
+        </div></div>
+    </section>
+
+    <section class="ds-section" id="semantic-roles">
+      <h2><a href="#semantic-roles">Semantic roles</a></h2>
+      <p>Semantic tokens flip automatically when the theme toggles (press <kbd>t</kbd> or use the sidebar switch). Each swatch below reads its live computed value from <code>tokens.css</code>.</p>
+      <h3>Surfaces &amp; backdrops</h3><div class="ds-swatches"><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-canvas);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-canvas</span>
+                <span class="ds-swatch__value" data-token="--color-bg-canvas"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-sidebar);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-sidebar</span>
+                <span class="ds-swatch__value" data-token="--color-bg-sidebar"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-surface);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-surface</span>
+                <span class="ds-swatch__value" data-token="--color-bg-surface"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-surface-raised);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-surface-raised</span>
+                <span class="ds-swatch__value" data-token="--color-bg-surface-raised"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-surface-sunken);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-surface-sunken</span>
+                <span class="ds-swatch__value" data-token="--color-bg-surface-sunken"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-subtle);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-subtle</span>
+                <span class="ds-swatch__value" data-token="--color-bg-subtle"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-subtle-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-subtle-hover</span>
+                <span class="ds-swatch__value" data-token="--color-bg-subtle-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-inverse);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-inverse</span>
+                <span class="ds-swatch__value" data-token="--color-bg-inverse"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-inverse-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-inverse-hover</span>
+                <span class="ds-swatch__value" data-token="--color-bg-inverse-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bg-backdrop);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bg-backdrop</span>
+                <span class="ds-swatch__value" data-token="--color-bg-backdrop"></span>
+              </div>
+            </div></div><h3>Foregrounds &amp; links</h3><div class="ds-swatches"><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-default);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-default</span>
+                <span class="ds-swatch__value" data-token="--color-fg-default"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-muted);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-muted</span>
+                <span class="ds-swatch__value" data-token="--color-fg-muted"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-subtle);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-subtle</span>
+                <span class="ds-swatch__value" data-token="--color-fg-subtle"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-disabled);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-disabled</span>
+                <span class="ds-swatch__value" data-token="--color-fg-disabled"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-inverse);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-inverse</span>
+                <span class="ds-swatch__value" data-token="--color-fg-inverse"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-link);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-link</span>
+                <span class="ds-swatch__value" data-token="--color-fg-link"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-link-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-link-hover</span>
+                <span class="ds-swatch__value" data-token="--color-fg-link-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-link-inverse);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-link-inverse</span>
+                <span class="ds-swatch__value" data-token="--color-fg-link-inverse"></span>
+              </div>
+            </div></div><h3>Borders, accent &amp; focus</h3><div class="ds-swatches"><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-border-default);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-border-default</span>
+                <span class="ds-swatch__value" data-token="--color-border-default"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-border-strong);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-border-strong</span>
+                <span class="ds-swatch__value" data-token="--color-border-strong"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-border-inverse);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-border-inverse</span>
+                <span class="ds-swatch__value" data-token="--color-border-inverse"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-accent);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-accent</span>
+                <span class="ds-swatch__value" data-token="--color-accent"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-accent-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-accent-hover</span>
+                <span class="ds-swatch__value" data-token="--color-accent-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-accent-active);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-accent-active</span>
+                <span class="ds-swatch__value" data-token="--color-accent-active"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-accent-subtle);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-accent-subtle</span>
+                <span class="ds-swatch__value" data-token="--color-accent-subtle"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-accent-subtle-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-accent-subtle-hover</span>
+                <span class="ds-swatch__value" data-token="--color-accent-subtle-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-accent);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-accent</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-accent"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-accent);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-accent</span>
+                <span class="ds-swatch__value" data-token="--color-fg-accent"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-focus-ring);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-focus-ring</span>
+                <span class="ds-swatch__value" data-token="--color-focus-ring"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-focus-ring-offset);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-focus-ring-offset</span>
+                <span class="ds-swatch__value" data-token="--color-focus-ring-offset"></span>
+              </div>
+            </div></div><h3>Status: info, success, warning, danger</h3><div class="ds-swatches"><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-info-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-info-bg</span>
+                <span class="ds-swatch__value" data-token="--color-info-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-info-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-info-fg</span>
+                <span class="ds-swatch__value" data-token="--color-info-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-info-border);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-info-border</span>
+                <span class="ds-swatch__value" data-token="--color-info-border"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-info-icon);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-info-icon</span>
+                <span class="ds-swatch__value" data-token="--color-info-icon"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-info-solid);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-info-solid</span>
+                <span class="ds-swatch__value" data-token="--color-info-solid"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-info);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-info</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-info"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-success-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-success-bg</span>
+                <span class="ds-swatch__value" data-token="--color-success-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-success-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-success-fg</span>
+                <span class="ds-swatch__value" data-token="--color-success-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-success-border);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-success-border</span>
+                <span class="ds-swatch__value" data-token="--color-success-border"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-success-icon);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-success-icon</span>
+                <span class="ds-swatch__value" data-token="--color-success-icon"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-success-solid);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-success-solid</span>
+                <span class="ds-swatch__value" data-token="--color-success-solid"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-success);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-success</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-success"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-warning-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-warning-bg</span>
+                <span class="ds-swatch__value" data-token="--color-warning-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-warning-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-warning-fg</span>
+                <span class="ds-swatch__value" data-token="--color-warning-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-warning-border);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-warning-border</span>
+                <span class="ds-swatch__value" data-token="--color-warning-border"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-warning-icon);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-warning-icon</span>
+                <span class="ds-swatch__value" data-token="--color-warning-icon"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-warning-solid);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-warning-solid</span>
+                <span class="ds-swatch__value" data-token="--color-warning-solid"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-warning);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-warning</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-warning"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-bg</span>
+                <span class="ds-swatch__value" data-token="--color-danger-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-fg</span>
+                <span class="ds-swatch__value" data-token="--color-danger-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-border);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-border</span>
+                <span class="ds-swatch__value" data-token="--color-danger-border"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-icon);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-icon</span>
+                <span class="ds-swatch__value" data-token="--color-danger-icon"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-solid);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-solid</span>
+                <span class="ds-swatch__value" data-token="--color-danger-solid"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-danger-solid-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-danger-solid-hover</span>
+                <span class="ds-swatch__value" data-token="--color-danger-solid-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-danger);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-danger</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-danger"></span>
+              </div>
+            </div></div><h3>Product-specific roles</h3><div class="ds-swatches"><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-overlay-surface);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-overlay-surface</span>
+                <span class="ds-swatch__value" data-token="--color-overlay-surface"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-overlay-scrim-top);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-overlay-scrim-top</span>
+                <span class="ds-swatch__value" data-token="--color-overlay-scrim-top"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-overlay-scrim-bottom);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-overlay-scrim-bottom</span>
+                <span class="ds-swatch__value" data-token="--color-overlay-scrim-bottom"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-overlay);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-overlay</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-overlay"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-fg-on-overlay-hover);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-fg-on-overlay-hover</span>
+                <span class="ds-swatch__value" data-token="--color-fg-on-overlay-hover"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-stage-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-stage-bg</span>
+                <span class="ds-swatch__value" data-token="--color-stage-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-stage-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-stage-fg</span>
+                <span class="ds-swatch__value" data-token="--color-stage-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-stage-muted);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-stage-muted</span>
+                <span class="ds-swatch__value" data-token="--color-stage-muted"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-calendar-selected-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-calendar-selected-bg</span>
+                <span class="ds-swatch__value" data-token="--color-calendar-selected-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-calendar-selected-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-calendar-selected-fg</span>
+                <span class="ds-swatch__value" data-token="--color-calendar-selected-fg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-star-fill);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-star-fill</span>
+                <span class="ds-swatch__value" data-token="--color-star-fill"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-star-stroke);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-star-stroke</span>
+                <span class="ds-swatch__value" data-token="--color-star-stroke"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-star-empty);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-star-empty</span>
+                <span class="ds-swatch__value" data-token="--color-star-empty"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-mark-code-primary);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-mark-code-primary</span>
+                <span class="ds-swatch__value" data-token="--color-mark-code-primary"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-mark-code-secondary);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-mark-code-secondary</span>
+                <span class="ds-swatch__value" data-token="--color-mark-code-secondary"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-mark-code-tertiary);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-mark-code-tertiary</span>
+                <span class="ds-swatch__value" data-token="--color-mark-code-tertiary"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bot-bg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bot-bg</span>
+                <span class="ds-swatch__value" data-token="--color-bot-bg"></span>
+              </div>
+            </div><div class="ds-swatch">
+              <div class="ds-swatch__chip" style="--swatch: var(--color-bot-fg);"></div>
+              <div class="ds-swatch__body">
+                <span class="ds-swatch__name">--color-bot-fg</span>
+                <span class="ds-swatch__value" data-token="--color-bot-fg"></span>
+              </div>
+            </div></div>
+      <h3>Status components in context</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="cluster">
+            <span class="badge badge--info">In review</span>
+            <span class="badge badge--success">Healthy</span>
+            <span class="badge badge--warning">Needs review</span>
+            <span class="badge badge--danger">Failed</span>
+            <span class="badge badge--accent">Today</span>
+          </div>
+          <div class="alert" role="status">
+            <div class="alert__body"><strong class="alert__title">Offline · Saved copy</strong><p class="text-sm">Today is available for viewing. Reconnect to edit.</p></div>
+          </div>
+          <div class="alert alert--danger" role="alert">
+            <div class="alert__body"><strong class="alert__title">Could not finish this action</strong><p class="text-sm">Add a task needs a connection to the local service. Your input is preserved.</p></div>
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Status hues always pair tinted surfaces, high-contrast ink, and clear copy (WCAG 1.4.1).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="themes">
+      <h2><a href="#themes">Light and dark themes</a></h2>
+      <p>Dark theme is built from semantic roles rather than inverting light values: surfaces become <em>lighter</em> as they rise (canvas &lt; sidebar &lt; card &lt; dialog), accents desaturate and lighten so text on accent switches to dark stone ink, and the selected calendar day switches to forest-300 (<code>9.27:1</code> tile contrast, <code>10.56:1</code> text contrast).</p>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="stack stack--sm">
+          <div class="card">
+            <div class="cluster cluster--between">
+              <strong class="text-sm">My tasks</strong>
+              <span class="badge badge--success">Healthy</span>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: var(--space-2);">Confirm the studio booking before 16:00.</p>
+            <div class="cluster cluster--sm" style="margin-top: var(--space-3);">
+              <button class="btn btn--primary btn--sm" type="button">Save</button>
+              <button class="btn btn--ink btn--sm" type="button">Add task</button>
+              <button class="btn btn--danger btn--sm" type="button">Delete</button>
+            </div>
+          </div>
+          <div class="day-strip" role="group" aria-label="Week preview">
+            <button class="day-strip__item" type="button"><span class="day-strip__weekday">Mon</span><span class="day-strip__date">28</span></button>
+            <button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">29</span></button>
+            <button class="day-strip__item" type="button"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">30</span></button>
+          </div>
+        </div></div>
+        <div data-theme="dark"><div class="stack stack--sm">
+          <div class="card">
+            <div class="cluster cluster--between">
+              <strong class="text-sm">My tasks</strong>
+              <span class="badge badge--success">Healthy</span>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: var(--space-2);">Confirm the studio booking before 16:00.</p>
+            <div class="cluster cluster--sm" style="margin-top: var(--space-3);">
+              <button class="btn btn--primary btn--sm" type="button">Save</button>
+              <button class="btn btn--ink btn--sm" type="button">Add task</button>
+              <button class="btn btn--danger btn--sm" type="button">Delete</button>
+            </div>
+          </div>
+          <div class="day-strip" role="group" aria-label="Week preview">
+            <button class="day-strip__item" type="button"><span class="day-strip__weekday">Mon</span><span class="day-strip__date">28</span></button>
+            <button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">29</span></button>
+            <button class="day-strip__item" type="button"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">30</span></button>
+          </div>
+        </div></div>
+      </div>
+      <h3>Adding a brand theme</h3>
+      <p>Introduce a new product or workspace theme by overriding semantic <code>--color-*</code> tokens inside a <code>[data-theme="name"]</code> block — never redefine primitives or edit component rules. See <a href="../foundations/theming.html">Theming</a> for the full recipe.</p>
+      <pre><code>[data-theme="studio"] {
+  --color-accent: var(--palette-forest-600);
+  --color-accent-hover: var(--palette-forest-700);
+  --color-accent-subtle: var(--palette-forest-50);
+  --color-fg-accent: var(--palette-forest-700);
+  --color-focus-ring: var(--palette-forest-600);
+}</code></pre>
+    </section>
+
+    <section class="ds-section" id="contrast">
+      <h2><a href="#contrast">Verified contrast pairs (79 × 2 themes)</a></h2>
+      <p>Every foreground/background pairing relied on by components is declared in <code>tokens/contrast-pairs.json</code> and validated by <code>scripts/check_contrast.py</code> (<strong>158 passed, 0 failed</strong>). Each badge below computes the live WCAG 2.2 ratio in both themes.</p>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pair</th>
+              <th>Usage</th>
+              <th>Min</th>
+              <th>Light</th>
+              <th>Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>body text on paper canvas</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>2</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-sidebar</code></span></td>
+              <td>nav text in sidebar</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>3</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>body text on cards/inputs</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>4</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>body text in dialogs/menus</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>5</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-sunken</code></span></td>
+              <td>body text in wells/table headers</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-sunken" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-sunken" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>6</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-subtle</code></span></td>
+              <td>text on inset blocks/tags/hover rows</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>7</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-bg-subtle-hover</code></span></td>
+              <td>text on hovered nav/chips</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-subtle-hover" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-subtle-hover" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>8</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>secondary text on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>9</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-sidebar</code></span></td>
+              <td>inactive nav items in sidebar</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>10</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>secondary text on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>11</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>secondary text in dialogs</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>12</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-sunken</code></span></td>
+              <td>secondary text in wells/headers</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-sunken" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-sunken" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>13</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-subtle</code></span></td>
+              <td>neutral tag/chip label on subtle</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>14</td>
+              <td><code>--color-fg-muted</code><br><span class="text-xs text-muted">on <code>--color-bg-subtle-hover</code></span></td>
+              <td>secondary text on subtle-hover</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-subtle-hover" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-subtle-hover" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>15</td>
+              <td><code>--color-fg-subtle</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>eyebrows/metadata on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>16</td>
+              <td><code>--color-fg-subtle</code><br><span class="text-xs text-muted">on <code>--color-bg-sidebar</code></span></td>
+              <td>group headings in sidebar</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-sidebar" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>17</td>
+              <td><code>--color-fg-subtle</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>placeholders inside inputs</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>18</td>
+              <td><code>--color-fg-subtle</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>metadata in dialogs</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>19</td>
+              <td><code>--color-fg-inverse</code><br><span class="text-xs text-muted">on <code>--color-bg-inverse</code></span></td>
+              <td>tooltip, toast and ink CTA text</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>20</td>
+              <td><code>--color-fg-inverse</code><br><span class="text-xs text-muted">on <code>--color-bg-inverse-hover</code></span></td>
+              <td>hovered ink CTA label</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse-hover" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse-hover" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>21</td>
+              <td><code>--color-fg-link-inverse</code><br><span class="text-xs text-muted">on <code>--color-bg-inverse</code></span></td>
+              <td>action link inside toast/inverse surface</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-inverse|--color-bg-inverse" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-inverse|--color-bg-inverse" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>22</td>
+              <td><code>--color-fg-link</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>links on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>23</td>
+              <td><code>--color-fg-link</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>links on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>24</td>
+              <td><code>--color-fg-link</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>links in dialogs</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>25</td>
+              <td><code>--color-fg-link-hover</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>hovered links on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-hover|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-hover|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>26</td>
+              <td><code>--color-fg-link-hover</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>hovered links on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-hover|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-link-hover|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>27</td>
+              <td><code>--color-fg-accent</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>accent text (selected tab label)</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>28</td>
+              <td><code>--color-fg-accent</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>accent text on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>29</td>
+              <td><code>--color-fg-accent</code><br><span class="text-xs text-muted">on <code>--color-accent-subtle</code></span></td>
+              <td>accent tag/chip/selected row label</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-accent-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-accent-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>30</td>
+              <td><code>--color-fg-default</code><br><span class="text-xs text-muted">on <code>--color-accent-subtle</code></span></td>
+              <td>body text on selected row</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-accent-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-accent-subtle" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>31</td>
+              <td><code>--color-fg-on-accent</code><br><span class="text-xs text-muted">on <code>--color-accent</code></span></td>
+              <td>primary button label</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>32</td>
+              <td><code>--color-fg-on-accent</code><br><span class="text-xs text-muted">on <code>--color-accent-hover</code></span></td>
+              <td>primary button label (hover)</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-hover" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-hover" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>33</td>
+              <td><code>--color-fg-on-accent</code><br><span class="text-xs text-muted">on <code>--color-accent-active</code></span></td>
+              <td>primary button label (active)</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-active" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-active" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>34</td>
+              <td><code>--color-accent</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>primary button edge &amp; active tab bar vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>35</td>
+              <td><code>--color-accent</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>primary button edge vs page</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>36</td>
+              <td><code>--color-border-strong</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>input borders (1.4.11)</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>37</td>
+              <td><code>--color-border-strong</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>input borders in dialogs (1.4.11)</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>38</td>
+              <td><code>--color-border-strong</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>input borders on page</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>39</td>
+              <td><code>--color-focus-ring</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>focus ring vs card (2.4.11)</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>40</td>
+              <td><code>--color-focus-ring</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>focus ring in dialogs (2.4.11)</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>41</td>
+              <td><code>--color-focus-ring</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>focus ring vs page</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-canvas" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>42</td>
+              <td><code>--color-fg-on-danger</code><br><span class="text-xs text-muted">on <code>--color-danger-solid</code></span></td>
+              <td>destructive button label</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>43</td>
+              <td><code>--color-fg-on-danger</code><br><span class="text-xs text-muted">on <code>--color-danger-solid-hover</code></span></td>
+              <td>destructive button label (hover)</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid-hover" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid-hover" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>44</td>
+              <td><code>--color-danger-solid</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>destructive button &amp; invalid input edge</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>45</td>
+              <td><code>--color-danger-solid</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>invalid input edge in dialogs</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-solid|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-solid|--color-bg-surface-raised" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>46</td>
+              <td><code>--color-info-fg</code><br><span class="text-xs text-muted">on <code>--color-info-bg</code></span></td>
+              <td>info alert/badge text</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-fg|--color-info-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-fg|--color-info-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>47</td>
+              <td><code>--color-info-icon</code><br><span class="text-xs text-muted">on <code>--color-info-bg</code></span></td>
+              <td>info alert icon</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-icon|--color-info-bg" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-icon|--color-info-bg" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>48</td>
+              <td><code>--color-info-border</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>info alert border (decorative; bg + icon + text carry meaning)</td>
+              <td class="num">1:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-border|--color-bg-surface" data-min="1"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-border|--color-bg-surface" data-min="1"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>49</td>
+              <td><code>--color-info-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>info text on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>50</td>
+              <td><code>--color-info-solid</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>solid info badge vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-info-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>51</td>
+              <td><code>--color-fg-on-info</code><br><span class="text-xs text-muted">on <code>--color-info-solid</code></span></td>
+              <td>label on solid info badge</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-info|--color-info-solid" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-info|--color-info-solid" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>52</td>
+              <td><code>--color-success-fg</code><br><span class="text-xs text-muted">on <code>--color-success-bg</code></span></td>
+              <td>success alert &amp; green tag text</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-success-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-success-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>53</td>
+              <td><code>--color-success-icon</code><br><span class="text-xs text-muted">on <code>--color-success-bg</code></span></td>
+              <td>success alert icon &amp; rail dot</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-icon|--color-success-bg" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-icon|--color-success-bg" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>54</td>
+              <td><code>--color-success-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>success text on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>55</td>
+              <td><code>--color-success-solid</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>solid success badge &amp; status dot vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-success-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>56</td>
+              <td><code>--color-fg-on-success</code><br><span class="text-xs text-muted">on <code>--color-success-solid</code></span></td>
+              <td>label on solid success badge</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-success|--color-success-solid" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-success|--color-success-solid" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>57</td>
+              <td><code>--color-warning-fg</code><br><span class="text-xs text-muted">on <code>--color-warning-bg</code></span></td>
+              <td>warning alert/badge text</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-fg|--color-warning-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-fg|--color-warning-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>58</td>
+              <td><code>--color-warning-icon</code><br><span class="text-xs text-muted">on <code>--color-warning-bg</code></span></td>
+              <td>warning alert icon</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-icon|--color-warning-bg" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-icon|--color-warning-bg" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>59</td>
+              <td><code>--color-warning-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>warning text on cards</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>60</td>
+              <td><code>--color-warning-solid</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>solid warning badge vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-warning-solid|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>61</td>
+              <td><code>--color-fg-on-warning</code><br><span class="text-xs text-muted">on <code>--color-warning-solid</code></span></td>
+              <td>label on solid warning badge</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-warning|--color-warning-solid" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-warning|--color-warning-solid" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>62</td>
+              <td><code>--color-danger-fg</code><br><span class="text-xs text-muted">on <code>--color-danger-bg</code></span></td>
+              <td>danger alert / red tag text</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-danger-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-danger-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>63</td>
+              <td><code>--color-danger-icon</code><br><span class="text-xs text-muted">on <code>--color-danger-bg</code></span></td>
+              <td>danger alert icon</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-icon|--color-danger-bg" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-icon|--color-danger-bg" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>64</td>
+              <td><code>--color-danger-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>field error text under input</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>65</td>
+              <td><code>--color-danger-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface-raised</code></span></td>
+              <td>field error text in dialog</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-surface-raised" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>66</td>
+              <td><code>--color-danger-fg</code><br><span class="text-xs text-muted">on <code>--color-bg-canvas</code></span></td>
+              <td>error text on page</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-canvas" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>67</td>
+              <td><code>--color-fg-on-overlay</code><br><span class="text-xs text-muted">on <code>--color-overlay-surface</code></span></td>
+              <td>hero card text over fallback surface</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-surface" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-surface" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>68</td>
+              <td><code>--color-fg-on-overlay</code><br><span class="text-xs text-muted">on <code>--color-overlay-scrim-bottom</code></span></td>
+              <td>hero card text over bottom scrim</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-scrim-bottom" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-scrim-bottom" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>69</td>
+              <td><code>--color-fg-on-overlay-hover</code><br><span class="text-xs text-muted">on <code>--color-overlay-scrim-bottom</code></span></td>
+              <td>hero card hovered link over scrim</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay-hover|--color-overlay-scrim-bottom" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay-hover|--color-overlay-scrim-bottom" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>70</td>
+              <td><code>--color-stage-fg</code><br><span class="text-xs text-muted">on <code>--color-stage-bg</code></span></td>
+              <td>text on dark photo &amp; device preview stage</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-stage-fg|--color-stage-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-stage-fg|--color-stage-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>71</td>
+              <td><code>--color-stage-muted</code><br><span class="text-xs text-muted">on <code>--color-stage-bg</code></span></td>
+              <td>muted metadata on dark preview stage</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-stage-muted|--color-stage-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-stage-muted|--color-stage-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>72</td>
+              <td><code>--color-calendar-selected-fg</code><br><span class="text-xs text-muted">on <code>--color-calendar-selected-bg</code></span></td>
+              <td>selected calendar day label</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-calendar-selected-fg|--color-calendar-selected-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-calendar-selected-fg|--color-calendar-selected-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>73</td>
+              <td><code>--color-calendar-selected-bg</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>selected calendar day tile vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-calendar-selected-bg|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-calendar-selected-bg|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>74</td>
+              <td><code>--color-star-stroke</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>starred repository icon stroke vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-star-stroke|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-star-stroke|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>75</td>
+              <td><code>--color-star-empty</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>unstarred repository icon stroke vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-star-empty|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-star-empty|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>76</td>
+              <td><code>--color-mark-code-primary</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>C# language dot vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-primary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-primary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>77</td>
+              <td><code>--color-mark-code-secondary</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>TypeScript language dot vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-secondary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-secondary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>78</td>
+              <td><code>--color-mark-code-tertiary</code><br><span class="text-xs text-muted">on <code>--color-bg-surface</code></span></td>
+              <td>Markdown language dot vs card</td>
+              <td class="num">3:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-tertiary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-mark-code-tertiary|--color-bg-surface" data-min="3"></span>
+                </div>
+              </td>
+            </tr><tr>
+              <td>79</td>
+              <td><code>--color-bot-fg</code><br><span class="text-xs text-muted">on <code>--color-bot-bg</code></span></td>
+              <td>bot avatar icon/initials (Shutter)</td>
+              <td class="num">4.5:1</td>
+              <td>
+                <div class="ds-pair" data-theme="light">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-bot-fg|--color-bot-bg" data-min="4.5"></span>
+                </div>
+              </td>
+              <td>
+                <div class="ds-pair" data-theme="dark">
+                  <span>Aa</span>
+                  <span class="ds-pair__ratio" data-contrast="--color-bot-fg|--color-bot-bg" data-min="4.5"></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Usage rules</a></h2>
+      <ul>
+        <li><strong>Always use semantic tokens:</strong> components read <code>--color-*</code> or their own component aliases (<code>--btn-bg</code>), never <code>--palette-*</code> or raw hex/rgb literals.</li>
+        <li><strong>Never convey meaning by colour alone:</strong> status badges, alerts, invalid fields, and repository marks always combine colour with text labels or distinct icons (WCAG 1.4.1).</li>
+        <li><strong>Respect surface hierarchy:</strong> place cards (<code>--color-bg-surface</code>) on canvas (<code>--color-bg-canvas</code>) and dialogs/menus on <code>--color-bg-surface-raised</code> so dark elevation reads clearly.</li>
+        <li><strong>Preserve accent restraint:</strong> reserve <code>--color-accent</code> (vermilion) for one primary CTA, active tab indicators, links, and focus rings; use <code>--color-bg-inverse</code> (<code>.btn--ink</code>) for Quinntyne's signature workspace action buttons.</li>
+      </ul>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <span class="badge badge--danger">Failed · 2 errors</span>
+            <span class="badge badge--success">Healthy · synced</span>
+          </div>
+          <figcaption>Pair semantic status colours with explicit status words and verify every fg/bg pair in <code>contrast-pairs.json</code>.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <span class="status-dot status-dot--danger" aria-hidden="true"></span>
+            <span class="status-dot status-dot--success" aria-hidden="true"></span>
+          </div>
+          <figcaption>Rely on unlabelled coloured dots or hardcoded hex fills (like the 528 raw SVG hexes removed from mocks).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <ul>
+        <li><strong>Text contrast (SC 1.4.3):</strong> All body, muted, subtle, link, status, overlay, and stage text pairs meet or exceed <code>4.5:1</code> in both light and dark themes (body ink on surface achieves <code>17.58:1</code> light / <code>14.23:1</code> dark).</li>
+        <li><strong>Non-text contrast (SC 1.4.11 &amp; 2.4.11):</strong> Form control borders (<code>--color-border-strong</code>), focus rings (<code>--color-focus-ring</code>), status icons, star strokes, language dots, and selected calendar tiles all meet <code>≥ 3:1</code> against adjacent surfaces.</li>
+        <li><strong>High contrast &amp; forced colours:</strong> <code>@media (prefers-contrast: more)</code> promotes default borders to strong and muted text to default; <code>@media (forced-colors: active)</code> maps focus rings to <code>Highlight</code> and borders to <code>CanvasText</code>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Tokens (141)</a></h2>
+      <h3>Semantic colour tokens (73)</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Role</th></tr></thead>
+          <tbody><tr>
+              <td><code>--color-bg-canvas</code> <button class="ds-copy" type="button" data-copy="--color-bg-canvas" aria-label="Copy --color-bg-canvas">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td>
+              <td>warm paper page background</td>
+            </tr><tr>
+              <td><code>--color-bg-sidebar</code> <button class="ds-copy" type="button" data-copy="--color-bg-sidebar" aria-label="Copy --color-bg-sidebar">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-sidebar" data-swatch></i><span data-token="--color-bg-sidebar"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-sidebar" data-swatch></i><span data-token="--color-bg-sidebar"></span></span></td>
+              <td>persistent workspace sidebar</td>
+            </tr><tr>
+              <td><code>--color-bg-surface</code> <button class="ds-copy" type="button" data-copy="--color-bg-surface" aria-label="Copy --color-bg-surface">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td>
+              <td>cards, panels, inputs</td>
+            </tr><tr>
+              <td><code>--color-bg-surface-raised</code> <button class="ds-copy" type="button" data-copy="--color-bg-surface-raised" aria-label="Copy --color-bg-surface-raised">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td>
+              <td>dialogs, menus, popovers</td>
+            </tr><tr>
+              <td><code>--color-bg-surface-sunken</code> <button class="ds-copy" type="button" data-copy="--color-bg-surface-sunken" aria-label="Copy --color-bg-surface-sunken">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td>
+              <td>wells, code blocks, table headers</td>
+            </tr><tr>
+              <td><code>--color-bg-subtle</code> <button class="ds-copy" type="button" data-copy="--color-bg-subtle" aria-label="Copy --color-bg-subtle">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td>
+              <td>inset blocks, tags, hover rows</td>
+            </tr><tr>
+              <td><code>--color-bg-subtle-hover</code> <button class="ds-copy" type="button" data-copy="--color-bg-subtle-hover" aria-label="Copy --color-bg-subtle-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle-hover" data-swatch></i><span data-token="--color-bg-subtle-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle-hover" data-swatch></i><span data-token="--color-bg-subtle-hover"></span></span></td>
+              <td>hovered nav items, chips</td>
+            </tr><tr>
+              <td><code>--color-bg-inverse</code> <button class="ds-copy" type="button" data-copy="--color-bg-inverse" aria-label="Copy --color-bg-inverse">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td>
+              <td>tooltips, dark toasts, ink CTAs</td>
+            </tr><tr>
+              <td><code>--color-bg-inverse-hover</code> <button class="ds-copy" type="button" data-copy="--color-bg-inverse-hover" aria-label="Copy --color-bg-inverse-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse-hover" data-swatch></i><span data-token="--color-bg-inverse-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse-hover" data-swatch></i><span data-token="--color-bg-inverse-hover"></span></span></td>
+              <td>hovered ink CTAs</td>
+            </tr><tr>
+              <td><code>--color-bg-backdrop</code> <button class="ds-copy" type="button" data-copy="--color-bg-backdrop" aria-label="Copy --color-bg-backdrop">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-backdrop" data-swatch></i><span data-token="--color-bg-backdrop"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-backdrop" data-swatch></i><span data-token="--color-bg-backdrop"></span></span></td>
+              <td>modal scrim</td>
+            </tr><tr>
+              <td><code>--color-fg-default</code> <button class="ds-copy" type="button" data-copy="--color-fg-default" aria-label="Copy --color-fg-default">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td>
+              <td>primary body &amp; heading ink</td>
+            </tr><tr>
+              <td><code>--color-fg-muted</code> <button class="ds-copy" type="button" data-copy="--color-fg-muted" aria-label="Copy --color-fg-muted">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td>
+              <td>secondary text, tags, nav labels</td>
+            </tr><tr>
+              <td><code>--color-fg-subtle</code> <button class="ds-copy" type="button" data-copy="--color-fg-subtle" aria-label="Copy --color-fg-subtle">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td>
+              <td>placeholders, metadata (&gt;= 4.5:1)</td>
+            </tr><tr>
+              <td><code>--color-fg-disabled</code> <button class="ds-copy" type="button" data-copy="--color-fg-disabled" aria-label="Copy --color-fg-disabled">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-disabled" data-swatch></i><span data-token="--color-fg-disabled"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-disabled" data-swatch></i><span data-token="--color-fg-disabled"></span></span></td>
+              <td>disabled text; exempt from contrast</td>
+            </tr><tr>
+              <td><code>--color-fg-inverse</code> <button class="ds-copy" type="button" data-copy="--color-fg-inverse" aria-label="Copy --color-fg-inverse">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td>
+              <td>text on inverse / ink / toast backgrounds</td>
+            </tr><tr>
+              <td><code>--color-fg-link</code> <button class="ds-copy" type="button" data-copy="--color-fg-link" aria-label="Copy --color-fg-link">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link" data-swatch></i><span data-token="--color-fg-link"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link" data-swatch></i><span data-token="--color-fg-link"></span></span></td>
+              <td>inline links</td>
+            </tr><tr>
+              <td><code>--color-fg-link-hover</code> <button class="ds-copy" type="button" data-copy="--color-fg-link-hover" aria-label="Copy --color-fg-link-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link-hover" data-swatch></i><span data-token="--color-fg-link-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link-hover" data-swatch></i><span data-token="--color-fg-link-hover"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-link-inverse</code> <button class="ds-copy" type="button" data-copy="--color-fg-link-inverse" aria-label="Copy --color-fg-link-inverse">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td>
+              <td>links inside dark toasts/inverse</td>
+            </tr><tr>
+              <td><code>--color-border-default</code> <button class="ds-copy" type="button" data-copy="--color-border-default" aria-label="Copy --color-border-default">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td>
+              <td>decorative dividers, card edges</td>
+            </tr><tr>
+              <td><code>--color-border-strong</code> <button class="ds-copy" type="button" data-copy="--color-border-strong" aria-label="Copy --color-border-strong">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td>
+              <td>form control &amp; button edges (&gt;= 3:1)</td>
+            </tr><tr>
+              <td><code>--color-border-inverse</code> <button class="ds-copy" type="button" data-copy="--color-border-inverse" aria-label="Copy --color-border-inverse">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-inverse" data-swatch></i><span data-token="--color-border-inverse"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-inverse" data-swatch></i><span data-token="--color-border-inverse"></span></span></td>
+              <td>borders inside inverse regions</td>
+            </tr><tr>
+              <td><code>--color-accent</code> <button class="ds-copy" type="button" data-copy="--color-accent" aria-label="Copy --color-accent">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td>
+              <td>brand vermilion: primary actions, tabs</td>
+            </tr><tr>
+              <td><code>--color-accent-hover</code> <button class="ds-copy" type="button" data-copy="--color-accent-hover" aria-label="Copy --color-accent-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-accent-active</code> <button class="ds-copy" type="button" data-copy="--color-accent-active" aria-label="Copy --color-accent-active">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-active" data-swatch></i><span data-token="--color-accent-active"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-active" data-swatch></i><span data-token="--color-accent-active"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-accent-subtle</code> <button class="ds-copy" type="button" data-copy="--color-accent-subtle" aria-label="Copy --color-accent-subtle">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td>
+              <td>selected rows, warm tint chips/tags</td>
+            </tr><tr>
+              <td><code>--color-accent-subtle-hover</code> <button class="ds-copy" type="button" data-copy="--color-accent-subtle-hover" aria-label="Copy --color-accent-subtle-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle-hover" data-swatch></i><span data-token="--color-accent-subtle-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle-hover" data-swatch></i><span data-token="--color-accent-subtle-hover"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-on-accent</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-accent" aria-label="Copy --color-fg-on-accent">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-accent</code> <button class="ds-copy" type="button" data-copy="--color-fg-accent" aria-label="Copy --color-fg-accent">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-accent" data-swatch></i><span data-token="--color-fg-accent"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-accent" data-swatch></i><span data-token="--color-fg-accent"></span></span></td>
+              <td>accent text on light surfaces</td>
+            </tr><tr>
+              <td><code>--color-focus-ring</code> <button class="ds-copy" type="button" data-copy="--color-focus-ring" aria-label="Copy --color-focus-ring">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-focus-ring-offset</code> <button class="ds-copy" type="button" data-copy="--color-focus-ring-offset" aria-label="Copy --color-focus-ring-offset">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-focus-ring-offset" data-swatch></i><span data-token="--color-focus-ring-offset"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-focus-ring-offset" data-swatch></i><span data-token="--color-focus-ring-offset"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-info-bg</code> <button class="ds-copy" type="button" data-copy="--color-info-bg" aria-label="Copy --color-info-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-info-bg" data-swatch></i><span data-token="--color-info-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-info-bg" data-swatch></i><span data-token="--color-info-bg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-info-fg</code> <button class="ds-copy" type="button" data-copy="--color-info-fg" aria-label="Copy --color-info-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-info-fg" data-swatch></i><span data-token="--color-info-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-info-fg" data-swatch></i><span data-token="--color-info-fg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-info-border</code> <button class="ds-copy" type="button" data-copy="--color-info-border" aria-label="Copy --color-info-border">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-info-border" data-swatch></i><span data-token="--color-info-border"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-info-border" data-swatch></i><span data-token="--color-info-border"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-info-icon</code> <button class="ds-copy" type="button" data-copy="--color-info-icon" aria-label="Copy --color-info-icon">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-info-icon" data-swatch></i><span data-token="--color-info-icon"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-info-icon" data-swatch></i><span data-token="--color-info-icon"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-info-solid</code> <button class="ds-copy" type="button" data-copy="--color-info-solid" aria-label="Copy --color-info-solid">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-info-solid" data-swatch></i><span data-token="--color-info-solid"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-info-solid" data-swatch></i><span data-token="--color-info-solid"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-on-info</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-info" aria-label="Copy --color-fg-on-info">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-info" data-swatch></i><span data-token="--color-fg-on-info"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-info" data-swatch></i><span data-token="--color-fg-on-info"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-success-bg</code> <button class="ds-copy" type="button" data-copy="--color-success-bg" aria-label="Copy --color-success-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-bg" data-swatch></i><span data-token="--color-success-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-bg" data-swatch></i><span data-token="--color-success-bg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-success-fg</code> <button class="ds-copy" type="button" data-copy="--color-success-fg" aria-label="Copy --color-success-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-fg" data-swatch></i><span data-token="--color-success-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-fg" data-swatch></i><span data-token="--color-success-fg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-success-border</code> <button class="ds-copy" type="button" data-copy="--color-success-border" aria-label="Copy --color-success-border">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-border" data-swatch></i><span data-token="--color-success-border"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-border" data-swatch></i><span data-token="--color-success-border"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-success-icon</code> <button class="ds-copy" type="button" data-copy="--color-success-icon" aria-label="Copy --color-success-icon">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-icon" data-swatch></i><span data-token="--color-success-icon"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-icon" data-swatch></i><span data-token="--color-success-icon"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-success-solid</code> <button class="ds-copy" type="button" data-copy="--color-success-solid" aria-label="Copy --color-success-solid">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-solid" data-swatch></i><span data-token="--color-success-solid"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-solid" data-swatch></i><span data-token="--color-success-solid"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-on-success</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-success" aria-label="Copy --color-fg-on-success">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-success" data-swatch></i><span data-token="--color-fg-on-success"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-success" data-swatch></i><span data-token="--color-fg-on-success"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-warning-bg</code> <button class="ds-copy" type="button" data-copy="--color-warning-bg" aria-label="Copy --color-warning-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-bg" data-swatch></i><span data-token="--color-warning-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-bg" data-swatch></i><span data-token="--color-warning-bg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-warning-fg</code> <button class="ds-copy" type="button" data-copy="--color-warning-fg" aria-label="Copy --color-warning-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-fg" data-swatch></i><span data-token="--color-warning-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-fg" data-swatch></i><span data-token="--color-warning-fg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-warning-border</code> <button class="ds-copy" type="button" data-copy="--color-warning-border" aria-label="Copy --color-warning-border">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-border" data-swatch></i><span data-token="--color-warning-border"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-border" data-swatch></i><span data-token="--color-warning-border"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-warning-icon</code> <button class="ds-copy" type="button" data-copy="--color-warning-icon" aria-label="Copy --color-warning-icon">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-icon" data-swatch></i><span data-token="--color-warning-icon"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-icon" data-swatch></i><span data-token="--color-warning-icon"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-warning-solid</code> <button class="ds-copy" type="button" data-copy="--color-warning-solid" aria-label="Copy --color-warning-solid">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-solid" data-swatch></i><span data-token="--color-warning-solid"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-solid" data-swatch></i><span data-token="--color-warning-solid"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-on-warning</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-warning" aria-label="Copy --color-fg-on-warning">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-warning" data-swatch></i><span data-token="--color-fg-on-warning"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-warning" data-swatch></i><span data-token="--color-fg-on-warning"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-danger-bg</code> <button class="ds-copy" type="button" data-copy="--color-danger-bg" aria-label="Copy --color-danger-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-danger-fg</code> <button class="ds-copy" type="button" data-copy="--color-danger-fg" aria-label="Copy --color-danger-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-danger-border</code> <button class="ds-copy" type="button" data-copy="--color-danger-border" aria-label="Copy --color-danger-border">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-border" data-swatch></i><span data-token="--color-danger-border"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-border" data-swatch></i><span data-token="--color-danger-border"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-danger-icon</code> <button class="ds-copy" type="button" data-copy="--color-danger-icon" aria-label="Copy --color-danger-icon">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-icon" data-swatch></i><span data-token="--color-danger-icon"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-icon" data-swatch></i><span data-token="--color-danger-icon"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-danger-solid</code> <button class="ds-copy" type="button" data-copy="--color-danger-solid" aria-label="Copy --color-danger-solid">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td>
+              <td>destructive buttons (.bt.hot)</td>
+            </tr><tr>
+              <td><code>--color-danger-solid-hover</code> <button class="ds-copy" type="button" data-copy="--color-danger-solid-hover" aria-label="Copy --color-danger-solid-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid-hover" data-swatch></i><span data-token="--color-danger-solid-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid-hover" data-swatch></i><span data-token="--color-danger-solid-hover"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-fg-on-danger</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-danger" aria-label="Copy --color-fg-on-danger">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-danger" data-swatch></i><span data-token="--color-fg-on-danger"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-danger" data-swatch></i><span data-token="--color-fg-on-danger"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-overlay-surface</code> <button class="ds-copy" type="button" data-copy="--color-overlay-surface" aria-label="Copy --color-overlay-surface">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-overlay-surface" data-swatch></i><span data-token="--color-overlay-surface"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-overlay-surface" data-swatch></i><span data-token="--color-overlay-surface"></span></span></td>
+              <td>hero fallback before image loads</td>
+            </tr><tr>
+              <td><code>--color-overlay-scrim-top</code> <button class="ds-copy" type="button" data-copy="--color-overlay-scrim-top" aria-label="Copy --color-overlay-scrim-top">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-overlay-scrim-top" data-swatch></i><span data-token="--color-overlay-scrim-top"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-overlay-scrim-top" data-swatch></i><span data-token="--color-overlay-scrim-top"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-overlay-scrim-bottom</code> <button class="ds-copy" type="button" data-copy="--color-overlay-scrim-bottom" aria-label="Copy --color-overlay-scrim-bottom">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-overlay-scrim-bottom" data-swatch></i><span data-token="--color-overlay-scrim-bottom"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-overlay-scrim-bottom" data-swatch></i><span data-token="--color-overlay-scrim-bottom"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-fg-on-overlay</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-overlay" aria-label="Copy --color-fg-on-overlay">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-overlay" data-swatch></i><span data-token="--color-fg-on-overlay"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-overlay" data-swatch></i><span data-token="--color-fg-on-overlay"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-fg-on-overlay-hover</code> <button class="ds-copy" type="button" data-copy="--color-fg-on-overlay-hover" aria-label="Copy --color-fg-on-overlay-hover">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-overlay-hover" data-swatch></i><span data-token="--color-fg-on-overlay-hover"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-overlay-hover" data-swatch></i><span data-token="--color-fg-on-overlay-hover"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-stage-bg</code> <button class="ds-copy" type="button" data-copy="--color-stage-bg" aria-label="Copy --color-stage-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td>
+              <td>neutral dark photo &amp; device preview stage</td>
+            </tr><tr>
+              <td><code>--color-stage-fg</code> <button class="ds-copy" type="button" data-copy="--color-stage-fg" aria-label="Copy --color-stage-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-fg" data-swatch></i><span data-token="--color-stage-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-fg" data-swatch></i><span data-token="--color-stage-fg"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-stage-muted</code> <button class="ds-copy" type="button" data-copy="--color-stage-muted" aria-label="Copy --color-stage-muted">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-muted" data-swatch></i><span data-token="--color-stage-muted"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-muted" data-swatch></i><span data-token="--color-stage-muted"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-calendar-selected-bg</code> <button class="ds-copy" type="button" data-copy="--color-calendar-selected-bg" aria-label="Copy --color-calendar-selected-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-calendar-selected-bg" data-swatch></i><span data-token="--color-calendar-selected-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-calendar-selected-bg" data-swatch></i><span data-token="--color-calendar-selected-bg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-calendar-selected-fg</code> <button class="ds-copy" type="button" data-copy="--color-calendar-selected-fg" aria-label="Copy --color-calendar-selected-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-calendar-selected-fg" data-swatch></i><span data-token="--color-calendar-selected-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-calendar-selected-fg" data-swatch></i><span data-token="--color-calendar-selected-fg"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-star-fill</code> <button class="ds-copy" type="button" data-copy="--color-star-fill" aria-label="Copy --color-star-fill">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-star-fill" data-swatch></i><span data-token="--color-star-fill"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-star-fill" data-swatch></i><span data-token="--color-star-fill"></span></span></td>
+              <td>Shared across themes</td>
+            </tr><tr>
+              <td><code>--color-star-stroke</code> <button class="ds-copy" type="button" data-copy="--color-star-stroke" aria-label="Copy --color-star-stroke">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-star-stroke" data-swatch></i><span data-token="--color-star-stroke"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-star-stroke" data-swatch></i><span data-token="--color-star-stroke"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-star-empty</code> <button class="ds-copy" type="button" data-copy="--color-star-empty" aria-label="Copy --color-star-empty">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-star-empty" data-swatch></i><span data-token="--color-star-empty"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-star-empty" data-swatch></i><span data-token="--color-star-empty"></span></span></td>
+              <td>Theme-adaptive role</td>
+            </tr><tr>
+              <td><code>--color-mark-code-primary</code> <button class="ds-copy" type="button" data-copy="--color-mark-code-primary" aria-label="Copy --color-mark-code-primary">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-mark-code-primary" data-swatch></i><span data-token="--color-mark-code-primary"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-mark-code-primary" data-swatch></i><span data-token="--color-mark-code-primary"></span></span></td>
+              <td>C#</td>
+            </tr><tr>
+              <td><code>--color-mark-code-secondary</code> <button class="ds-copy" type="button" data-copy="--color-mark-code-secondary" aria-label="Copy --color-mark-code-secondary">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-mark-code-secondary" data-swatch></i><span data-token="--color-mark-code-secondary"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-mark-code-secondary" data-swatch></i><span data-token="--color-mark-code-secondary"></span></span></td>
+              <td>TypeScript</td>
+            </tr><tr>
+              <td><code>--color-mark-code-tertiary</code> <button class="ds-copy" type="button" data-copy="--color-mark-code-tertiary" aria-label="Copy --color-mark-code-tertiary">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-mark-code-tertiary" data-swatch></i><span data-token="--color-mark-code-tertiary"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-mark-code-tertiary" data-swatch></i><span data-token="--color-mark-code-tertiary"></span></span></td>
+              <td>Markdown</td>
+            </tr><tr>
+              <td><code>--color-bot-bg</code> <button class="ds-copy" type="button" data-copy="--color-bot-bg" aria-label="Copy --color-bot-bg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bot-bg" data-swatch></i><span data-token="--color-bot-bg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bot-bg" data-swatch></i><span data-token="--color-bot-bg"></span></span></td>
+              <td>bot avatar background (Shutter)</td>
+            </tr><tr>
+              <td><code>--color-bot-fg</code> <button class="ds-copy" type="button" data-copy="--color-bot-fg" aria-label="Copy --color-bot-fg">Copy</button></td>
+              <td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bot-fg" data-swatch></i><span data-token="--color-bot-fg"></span></span></td>
+              <td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bot-fg" data-swatch></i><span data-token="--color-bot-fg"></span></span></td>
+              <td>bot avatar icon/initials</td>
+            </tr></tbody>
+        </table>
+      </div>
+      <h3>Primitive palette tokens (68)</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Notes</th></tr></thead>
+          <tbody><tr>
+              <td><code>--palette-white</code> <button class="ds-copy" type="button" data-copy="--palette-white" aria-label="Copy --palette-white">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-white" data-swatch></i><span data-token="--palette-white"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-black</code> <button class="ds-copy" type="button" data-copy="--palette-black" aria-label="Copy --palette-black">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-black" data-swatch></i><span data-token="--palette-black"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-stone-25</code> <button class="ds-copy" type="button" data-copy="--palette-stone-25" aria-label="Copy --palette-stone-25">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-25" data-swatch></i><span data-token="--palette-stone-25"></span></span></td>
+              <td>warm paper canvas</td>
+            </tr><tr>
+              <td><code>--palette-stone-50</code> <button class="ds-copy" type="button" data-copy="--palette-stone-50" aria-label="Copy --palette-stone-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-50" data-swatch></i><span data-token="--palette-stone-50"></span></span></td>
+              <td>dark primary ink, warm off-white</td>
+            </tr><tr>
+              <td><code>--palette-stone-100</code> <button class="ds-copy" type="button" data-copy="--palette-stone-100" aria-label="Copy --palette-stone-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-100" data-swatch></i><span data-token="--palette-stone-100"></span></span></td>
+              <td>sidebar, inset, sunken surface</td>
+            </tr><tr>
+              <td><code>--palette-stone-150</code> <button class="ds-copy" type="button" data-copy="--palette-stone-150" aria-label="Copy --palette-stone-150">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-150" data-swatch></i><span data-token="--palette-stone-150"></span></span></td>
+              <td>hover fill</td>
+            </tr><tr>
+              <td><code>--palette-stone-200</code> <button class="ds-copy" type="button" data-copy="--palette-stone-200" aria-label="Copy --palette-stone-200">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-200" data-swatch></i><span data-token="--palette-stone-200"></span></span></td>
+              <td>hairline border &amp; row divider</td>
+            </tr><tr>
+              <td><code>--palette-stone-300</code> <button class="ds-copy" type="button" data-copy="--palette-stone-300" aria-label="Copy --palette-stone-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-300" data-swatch></i><span data-token="--palette-stone-300"></span></span></td>
+              <td>dark muted text</td>
+            </tr><tr>
+              <td><code>--palette-stone-400</code> <button class="ds-copy" type="button" data-copy="--palette-stone-400" aria-label="Copy --palette-stone-400">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-400" data-swatch></i><span data-token="--palette-stone-400"></span></span></td>
+              <td>dark subtle text, light disabled</td>
+            </tr><tr>
+              <td><code>--palette-stone-450</code> <button class="ds-copy" type="button" data-copy="--palette-stone-450" aria-label="Copy --palette-stone-450">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-450" data-swatch></i><span data-token="--palette-stone-450"></span></span></td>
+              <td>dark strong border (&gt;= 3:1 on raised)</td>
+            </tr><tr>
+              <td><code>--palette-stone-500</code> <button class="ds-copy" type="button" data-copy="--palette-stone-500" aria-label="Copy --palette-stone-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-500" data-swatch></i><span data-token="--palette-stone-500"></span></span></td>
+              <td>light subtle text &amp; strong border</td>
+            </tr><tr>
+              <td><code>--palette-stone-600</code> <button class="ds-copy" type="button" data-copy="--palette-stone-600" aria-label="Copy --palette-stone-600">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-600" data-swatch></i><span data-token="--palette-stone-600"></span></span></td>
+              <td>light muted text &amp; tag text</td>
+            </tr><tr>
+              <td><code>--palette-stone-700</code> <button class="ds-copy" type="button" data-copy="--palette-stone-700" aria-label="Copy --palette-stone-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-700" data-swatch></i><span data-token="--palette-stone-700"></span></span></td>
+              <td>dark default border, light inverse border</td>
+            </tr><tr>
+              <td><code>--palette-stone-750</code> <button class="ds-copy" type="button" data-copy="--palette-stone-750" aria-label="Copy --palette-stone-750">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-750" data-swatch></i><span data-token="--palette-stone-750"></span></span></td>
+              <td>dark subtle-hover, light ink hover</td>
+            </tr><tr>
+              <td><code>--palette-stone-800</code> <button class="ds-copy" type="button" data-copy="--palette-stone-800" aria-label="Copy --palette-stone-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-800" data-swatch></i><span data-token="--palette-stone-800"></span></span></td>
+              <td>dark subtle/inset surface</td>
+            </tr><tr>
+              <td><code>--palette-stone-850</code> <button class="ds-copy" type="button" data-copy="--palette-stone-850" aria-label="Copy --palette-stone-850">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-850" data-swatch></i><span data-token="--palette-stone-850"></span></span></td>
+              <td>dark raised surface (dialogs, menus)</td>
+            </tr><tr>
+              <td><code>--palette-stone-900</code> <button class="ds-copy" type="button" data-copy="--palette-stone-900" aria-label="Copy --palette-stone-900">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-900" data-swatch></i><span data-token="--palette-stone-900"></span></span></td>
+              <td>dark card surface, light inverse surface</td>
+            </tr><tr>
+              <td><code>--palette-stone-925</code> <button class="ds-copy" type="button" data-copy="--palette-stone-925" aria-label="Copy --palette-stone-925">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-925" data-swatch></i><span data-token="--palette-stone-925"></span></span></td>
+              <td>dark sidebar &amp; sunken surface</td>
+            </tr><tr>
+              <td><code>--palette-stone-950</code> <button class="ds-copy" type="button" data-copy="--palette-stone-950" aria-label="Copy --palette-stone-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-stone-950" data-swatch></i><span data-token="--palette-stone-950"></span></span></td>
+              <td>dark canvas, light primary ink</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-50</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-50" aria-label="Copy --palette-vermilion-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-50" data-swatch></i><span data-token="--palette-vermilion-50"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-100</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-100" aria-label="Copy --palette-vermilion-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-100" data-swatch></i><span data-token="--palette-vermilion-100"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-200</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-200" aria-label="Copy --palette-vermilion-200">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-200" data-swatch></i><span data-token="--palette-vermilion-200"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-300</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-300" aria-label="Copy --palette-vermilion-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-300" data-swatch></i><span data-token="--palette-vermilion-300"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-400</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-400" aria-label="Copy --palette-vermilion-400">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-400" data-swatch></i><span data-token="--palette-vermilion-400"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-500</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-500" aria-label="Copy --palette-vermilion-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-500" data-swatch></i><span data-token="--palette-vermilion-500"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-600</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-600" aria-label="Copy --palette-vermilion-600">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-600" data-swatch></i><span data-token="--palette-vermilion-600"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-700</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-700" aria-label="Copy --palette-vermilion-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-700" data-swatch></i><span data-token="--palette-vermilion-700"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-800</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-800" aria-label="Copy --palette-vermilion-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-800" data-swatch></i><span data-token="--palette-vermilion-800"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-900</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-900" aria-label="Copy --palette-vermilion-900">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-900" data-swatch></i><span data-token="--palette-vermilion-900"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-vermilion-950</code> <button class="ds-copy" type="button" data-copy="--palette-vermilion-950" aria-label="Copy --palette-vermilion-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-vermilion-950" data-swatch></i><span data-token="--palette-vermilion-950"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-50</code> <button class="ds-copy" type="button" data-copy="--palette-forest-50" aria-label="Copy --palette-forest-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-50" data-swatch></i><span data-token="--palette-forest-50"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-100</code> <button class="ds-copy" type="button" data-copy="--palette-forest-100" aria-label="Copy --palette-forest-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-100" data-swatch></i><span data-token="--palette-forest-100"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-300</code> <button class="ds-copy" type="button" data-copy="--palette-forest-300" aria-label="Copy --palette-forest-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-300" data-swatch></i><span data-token="--palette-forest-300"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-500</code> <button class="ds-copy" type="button" data-copy="--palette-forest-500" aria-label="Copy --palette-forest-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-500" data-swatch></i><span data-token="--palette-forest-500"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-600</code> <button class="ds-copy" type="button" data-copy="--palette-forest-600" aria-label="Copy --palette-forest-600">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-600" data-swatch></i><span data-token="--palette-forest-600"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-700</code> <button class="ds-copy" type="button" data-copy="--palette-forest-700" aria-label="Copy --palette-forest-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-700" data-swatch></i><span data-token="--palette-forest-700"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-800</code> <button class="ds-copy" type="button" data-copy="--palette-forest-800" aria-label="Copy --palette-forest-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-800" data-swatch></i><span data-token="--palette-forest-800"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-900</code> <button class="ds-copy" type="button" data-copy="--palette-forest-900" aria-label="Copy --palette-forest-900">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-900" data-swatch></i><span data-token="--palette-forest-900"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-forest-950</code> <button class="ds-copy" type="button" data-copy="--palette-forest-950" aria-label="Copy --palette-forest-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-forest-950" data-swatch></i><span data-token="--palette-forest-950"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-50</code> <button class="ds-copy" type="button" data-copy="--palette-blue-50" aria-label="Copy --palette-blue-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-50" data-swatch></i><span data-token="--palette-blue-50"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-100</code> <button class="ds-copy" type="button" data-copy="--palette-blue-100" aria-label="Copy --palette-blue-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-100" data-swatch></i><span data-token="--palette-blue-100"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-200</code> <button class="ds-copy" type="button" data-copy="--palette-blue-200" aria-label="Copy --palette-blue-200">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-200" data-swatch></i><span data-token="--palette-blue-200"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-300</code> <button class="ds-copy" type="button" data-copy="--palette-blue-300" aria-label="Copy --palette-blue-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-300" data-swatch></i><span data-token="--palette-blue-300"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-500</code> <button class="ds-copy" type="button" data-copy="--palette-blue-500" aria-label="Copy --palette-blue-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-500" data-swatch></i><span data-token="--palette-blue-500"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-600</code> <button class="ds-copy" type="button" data-copy="--palette-blue-600" aria-label="Copy --palette-blue-600">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-600" data-swatch></i><span data-token="--palette-blue-600"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-700</code> <button class="ds-copy" type="button" data-copy="--palette-blue-700" aria-label="Copy --palette-blue-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-700" data-swatch></i><span data-token="--palette-blue-700"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-800</code> <button class="ds-copy" type="button" data-copy="--palette-blue-800" aria-label="Copy --palette-blue-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-800" data-swatch></i><span data-token="--palette-blue-800"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-blue-950</code> <button class="ds-copy" type="button" data-copy="--palette-blue-950" aria-label="Copy --palette-blue-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-blue-950" data-swatch></i><span data-token="--palette-blue-950"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-50</code> <button class="ds-copy" type="button" data-copy="--palette-amber-50" aria-label="Copy --palette-amber-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-50" data-swatch></i><span data-token="--palette-amber-50"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-100</code> <button class="ds-copy" type="button" data-copy="--palette-amber-100" aria-label="Copy --palette-amber-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-100" data-swatch></i><span data-token="--palette-amber-100"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-200</code> <button class="ds-copy" type="button" data-copy="--palette-amber-200" aria-label="Copy --palette-amber-200">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-200" data-swatch></i><span data-token="--palette-amber-200"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-300</code> <button class="ds-copy" type="button" data-copy="--palette-amber-300" aria-label="Copy --palette-amber-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-300" data-swatch></i><span data-token="--palette-amber-300"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-500</code> <button class="ds-copy" type="button" data-copy="--palette-amber-500" aria-label="Copy --palette-amber-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-500" data-swatch></i><span data-token="--palette-amber-500"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-700</code> <button class="ds-copy" type="button" data-copy="--palette-amber-700" aria-label="Copy --palette-amber-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-700" data-swatch></i><span data-token="--palette-amber-700"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-800</code> <button class="ds-copy" type="button" data-copy="--palette-amber-800" aria-label="Copy --palette-amber-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-800" data-swatch></i><span data-token="--palette-amber-800"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-amber-950</code> <button class="ds-copy" type="button" data-copy="--palette-amber-950" aria-label="Copy --palette-amber-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-amber-950" data-swatch></i><span data-token="--palette-amber-950"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-50</code> <button class="ds-copy" type="button" data-copy="--palette-red-50" aria-label="Copy --palette-red-50">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-50" data-swatch></i><span data-token="--palette-red-50"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-100</code> <button class="ds-copy" type="button" data-copy="--palette-red-100" aria-label="Copy --palette-red-100">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-100" data-swatch></i><span data-token="--palette-red-100"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-300</code> <button class="ds-copy" type="button" data-copy="--palette-red-300" aria-label="Copy --palette-red-300">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-300" data-swatch></i><span data-token="--palette-red-300"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-500</code> <button class="ds-copy" type="button" data-copy="--palette-red-500" aria-label="Copy --palette-red-500">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-500" data-swatch></i><span data-token="--palette-red-500"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-600</code> <button class="ds-copy" type="button" data-copy="--palette-red-600" aria-label="Copy --palette-red-600">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-600" data-swatch></i><span data-token="--palette-red-600"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-700</code> <button class="ds-copy" type="button" data-copy="--palette-red-700" aria-label="Copy --palette-red-700">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-700" data-swatch></i><span data-token="--palette-red-700"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-800</code> <button class="ds-copy" type="button" data-copy="--palette-red-800" aria-label="Copy --palette-red-800">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-800" data-swatch></i><span data-token="--palette-red-800"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-red-950</code> <button class="ds-copy" type="button" data-copy="--palette-red-950" aria-label="Copy --palette-red-950">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-red-950" data-swatch></i><span data-token="--palette-red-950"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-scrim-light</code> <button class="ds-copy" type="button" data-copy="--palette-scrim-light" aria-label="Copy --palette-scrim-light">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-scrim-light" data-swatch></i><span data-token="--palette-scrim-light"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-scrim-dark</code> <button class="ds-copy" type="button" data-copy="--palette-scrim-dark" aria-label="Copy --palette-scrim-dark">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-scrim-dark" data-swatch></i><span data-token="--palette-scrim-dark"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-hero-top</code> <button class="ds-copy" type="button" data-copy="--palette-hero-top" aria-label="Copy --palette-hero-top">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-hero-top" data-swatch></i><span data-token="--palette-hero-top"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr><tr>
+              <td><code>--palette-hero-bottom</code> <button class="ds-copy" type="button" data-copy="--palette-hero-bottom" aria-label="Copy --palette-hero-bottom">Copy</button></td>
+              <td><span class="ds-swatch-cell"><i data-token="--palette-hero-bottom" data-swatch></i><span data-token="--palette-hero-bottom"></span></span></td>
+              <td>Primitive ramp step</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

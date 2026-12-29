@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Quinntyne design system</title>
+<meta name="description" content="Dropdown menus reveal a list of secondary commands, keyboard shortcuts, checkable view options and danger actions from a single button trigger.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Actions</p>
+      <h1>Menu</h1>
+      <p class="ds-lead">Menus tuck secondary commands behind a single trigger button so card headers, table rows and editor bars stay calm.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">APG Menu Button</span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a menu when a surface offers three or more secondary commands (such as <em>Rename</em>, <em>Duplicate</em>, <em>Export</em>, <em>Remove</em>) that would clutter the header if rendered side by side. Use a <a href="select.html">select</a> when the user is choosing a value inside a form, and use <a href="command-palette.html">command palette</a> for global keyboard search across the workspace.</p>
+      <ul>
+        <li><b>Action items (<code>role="menuitem"</code>)</b> execute an immediate command or open a dialog.</li>
+        <li><b>Checkable items (<code>role="menuitemcheckbox"</code> / <code>menuitemradio</code>)</b> toggle persistent view preferences such as <em>Watch pull requests</em>.</li>
+        <li><b>Section labels &amp; dividers (<code>.menu__label</code>, <code>.menu__divider</code>)</b> group related commands and isolate destructive items at the bottom.</li>
+        <li><b>Danger item (<code>.menu__item--danger</code>)</b> highlights destructive actions and opens a confirmation dialog.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <ul class="menu menu--static" role="menu" aria-label="Repository actions"><li class="menu__label" role="presentation">Repository</li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Rename project<kbd>F2</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg>Open local folder<kbd>⌘O</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Watch pull requests</button></li><li class="menu__divider" role="separator"></li><li role="none"><button class="menu__item" type="button" role="menuitem" aria-disabled="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Push to remote</button></li><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Remove from workspace</button></li></ul>
+          <span class="ds-callout" style="left: 18%; top: 12%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 50%; top: 34%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 86%; top: 26%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 50%; top: 88%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Section overline</b><small><code>.menu__label</code> in uppercase monospace <code>--text-overline</code>.</small></div></li>
+          <li><div><b>Menu item</b><small>32px tall row (<code>.menu__item</code>) with optional leading 16px icon and sentence-case label.</small></div></li>
+          <li><div><b>Shortcut hint (optional)</b><small>Right-aligned <code>&lt;kbd&gt;</code> badge documenting the direct workspace shortcut.</small></div></li>
+          <li><div><b>Separator & danger zone</b><small>1px <code>.menu__divider</code> isolating <code>.menu__item--danger</code> at the bottom of the surface.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Menus combine icons, right-aligned shortcut badges, grouped sections, checkable items and bottom-pinned danger actions inside a raised surface.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="cluster" style="align-items: flex-start; gap: var(--space-6);"><div><button class="btn" type="button" aria-haspopup="menu" aria-expanded="true">Actions <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="menu menu--static" role="menu" aria-label="Repository actions"><li class="menu__label" role="presentation">Repository</li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Rename project<kbd>F2</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg>Open local folder<kbd>⌘O</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Watch pull requests</button></li><li class="menu__divider" role="separator"></li><li role="none"><button class="menu__item" type="button" role="menuitem" aria-disabled="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Push to remote</button></li><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Remove from workspace</button></li></ul></div>
+        </div>
+        <div class="ds-example__caption"><span>Trigger button paired with static specimen showing section labels, shortcuts, checked item, disabled item and danger item.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;menu-anchor&quot;&gt;
+  &lt;button class=&quot;btn&quot; type=&quot;button&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;true&quot;&gt;Actions&lt;/button&gt;
+  &lt;ul class=&quot;menu&quot; role=&quot;menu&quot; aria-label=&quot;Repository actions&quot;&gt;
+    &lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot;&gt;Rename project&lt;kbd&gt;F2&lt;/kbd&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li class=&quot;menu__divider&quot; role=&quot;separator&quot;&gt;&lt;/li&gt;
+    &lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;menu__item menu__item--danger&quot; type=&quot;button&quot; role=&quot;menuitem&quot;&gt;Remove from workspace&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Menus use a single compact density (32px item height, 12rem minimum width) optimised for pointer and arrow-key scanning."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Menus use a single compact density (32px item height, 12rem minimum width) optimised for pointer and arrow-key scanning.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Arrow-key focus and pointer hover share <code>--color-bg-subtle</code> highlight inside the menu; danger items tint to <code>--color-danger-bg</code> on hover/focus.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Item type</th><th scope="col">Default</th><th scope="col">Hover / Focus</th><th scope="col">Active</th><th scope="col">Checked</th><th scope="col">Disabled</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Standard item</th><td><button class="menu__item" type="button">Open folder</button></td><td><button class="menu__item" type="button" data-state="hover">Open folder</button></td><td><button class="menu__item" type="button" data-state="active">Open folder</button></td><td><button class="menu__item" type="button" aria-checked="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Watched</button></td><td><button class="menu__item" type="button" aria-disabled="true">Push remote</button></td></tr>
+          <tr><th scope="row">Danger item</th><td><button class="menu__item menu__item--danger" type="button">Delete bot</button></td><td><button class="menu__item menu__item--danger" type="button" data-state="hover">Delete bot</button></td><td><button class="menu__item menu__item--danger" type="button" data-state="active">Delete bot</button></td><td><span class="text-caption">—</span></td><td><button class="menu__item menu__item--danger" type="button" aria-disabled="true">Delete bot</button></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><ul class="menu menu--static" role="menu" aria-label="Repository actions"><li class="menu__label" role="presentation">Repository</li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Rename project<kbd>F2</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg>Open local folder<kbd>⌘O</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Watch pull requests</button></li><li class="menu__divider" role="separator"></li><li role="none"><button class="menu__item" type="button" role="menuitem" aria-disabled="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Push to remote</button></li><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Remove from workspace</button></li></ul></div>
+        <div data-theme="dark"><ul class="menu menu--static" role="menu" aria-label="Repository actions"><li class="menu__label" role="presentation">Repository</li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Rename project<kbd>F2</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg>Open local folder<kbd>⌘O</kbd></button></li><li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Watch pull requests</button></li><li class="menu__divider" role="separator"></li><li role="none"><button class="menu__item" type="button" role="menuitem" aria-disabled="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Push to remote</button></li><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Remove from workspace</button></li></ul></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Above <code>--layout-breakpoint-sm</code> (<code>40rem</code>), menus anchor to their trigger edge and flip horizontally/vertically to stay inside viewport margins.</li>
+        <li>On narrow touch viewports where a menu holds more than six actions or sub-descriptions, promote it to a bottom-sheet <a href="dialog.html">dialog</a> so thumb reach stays effortless.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Menus render on <code>--color-bg-surface-raised</code> (<code>--menu-bg</code>) with <code>--shadow-3</code>. In dark mode, <code>--color-bg-surface-raised</code> lightens to stone-850 (<code>#272e28</code>) above the stone-900 card surface so the menu clearly floats without relying on shadow alone.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Follows the WAI-ARIA Authoring Practices <b>Menu Button</b> pattern: trigger carries <code>aria-haspopup="menu"</code> and <code>aria-expanded="true|false"</code>; popup carries <code>role="menu"</code>; items carry <code>role="menuitem"</code>, <code>menuitemcheckbox</code> or <code>menuitemradio</code> inside <code>&lt;li role="none"&gt;</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Enter</kbd>, <kbd>Space</kbd>, <kbd>↓</kbd> (on trigger)</td><td>Opens the menu and moves focus to the first enabled item.</td></tr>
+        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>Moves focus to the next / previous menu item, wrapping at ends.</td></tr>
+        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Moves focus to the first / last item.</td></tr>
+        <tr><td>A–Z type-ahead</td><td>Jumps focus to the next item starting with the typed character.</td></tr>
+        <tr><td><kbd>Esc</kbd> / <kbd>Tab</kbd></td><td>Closes the menu; <kbd>Esc</kbd> returns focus to the trigger button.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Roving <code>tabindex</code> or active focus highlights the current <code>.menu__item</code>; closing the menu always restores focus to the trigger button.</p>
+      <h3>Labelling</h3>
+      <p>Every menu carries <code>aria-label</code> or <code>aria-labelledby</code> pointing to its trigger button ID. Disabled items that benefit from explanation remain focusable via <code>aria-disabled="true"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Item label on raised surface (<code>--color-fg-default</code> on <code>--color-bg-surface-raised</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-raised" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Section overline on raised surface (<code>--color-fg-subtle</code> on <code>--color-bg-surface-raised</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface-raised" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Danger item on danger hover (<code>--color-danger-fg</code> on <code>--color-danger-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-danger-bg" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Opens with <code>scale-in</code> over <code>--duration-fast</code> (<code>120ms</code>, <code>--ease-enter</code>); animation zeroes under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Every <code>.menu__item</code> is <code>32px</code> tall (exceeding the <code>24px</code> AA target floor) with <code>4px</code> outer menu padding.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Start every action item with a clear verb in sentence case: <em>Rename project</em>, <em>Export call sheet</em>, <em>Remove from workspace</em>.</li>
+        <li>Keep menus flat—never nest flyout submenus in Quinntyne Life OS; open a focused dialog instead.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><ul class="menu menu--static" role="menu" aria-label="Good menu"><li role="none"><button class="menu__item" type="button" role="menuitem">Edit details</button></li><li class="menu__divider" role="separator"></li><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem">Delete shoot</button></li></ul></div><figcaption>Separate destructive items at the bottom behind a divider.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><ul class="menu menu--static" role="menu" aria-label="Bad menu"><li role="none"><button class="menu__item menu__item--danger" type="button" role="menuitem">Delete shoot</button></li><li role="none"><button class="menu__item" type="button" role="menuitem">Edit details</button></li></ul></div><figcaption>Place a destructive action first where an accidental double-click or Enter key activates it.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="field" style="min-width: 12rem;"><label class="field__label" for="do-sort">Order by</label><select class="select" id="do-sort"><option>Recent activity</option><option>Name</option></select></div></div><figcaption>Use a native Select for choosing a value or sort order.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><ul class="menu menu--static" role="menu" aria-label="Wrong menu for form"><li role="none"><button class="menu__item" type="button" role="menuitem">Public</button></li><li role="none"><button class="menu__item" type="button" role="menuitem">Private</button></li></ul></div><figcaption>Use an action menu to capture form data such as repository visibility.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Menu surface</td><td><code>--menu-bg</code> → <code>--color-bg-surface-raised</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td></tr>
+          <tr><td>Menu border</td><td><code>--menu-border</code> → <code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Item hover / focus fill</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Checked item ink</td><td><code>--color-fg-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-accent" data-swatch></i><span data-token="--color-fg-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-accent" data-swatch></i><span data-token="--color-fg-accent"></span></span></td></tr>
+          <tr><td>Danger item ink</td><td><code>--color-danger-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td></tr>
+          <tr><td>Item height</td><td><code>--control-height-sm</code></td><td colspan="2"><span data-token="--control-height-sm"></span></td></tr>
+          <tr><td>Corner radius (menu / item)</td><td><code>--menu-radius</code> → <code>--radius-md</code>, <code>--radius-sm</code></td><td colspan="2"><span data-token="--radius-md"></span> / <span data-token="--radius-sm"></span></td></tr>
+          <tr><td>Elevation & z-index</td><td><code>--shadow-3</code>, <code>--z-dropdown</code></td><td colspan="2"><span data-token="--shadow-3"></span> / <span data-token="--z-dropdown"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;menu-anchor&quot;&gt;
+  &lt;button class=&quot;btn btn--ghost btn--icon&quot; id=&quot;row-menu-btn&quot; type=&quot;button&quot;
+          aria-label=&quot;More actions for tutti&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;…&lt;/button&gt;
+  &lt;ul class=&quot;menu&quot; role=&quot;menu&quot; aria-labelledby=&quot;row-menu-btn&quot; hidden&gt;
+    &lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot;&gt;Open folder&lt;/button&gt;&lt;/li&gt;
+    &lt;li class=&quot;menu__divider&quot; role=&quot;separator&quot;&gt;&lt;/li&gt;
+    &lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;menu__item menu__item--danger&quot; type=&quot;button&quot; role=&quot;menuitem&quot;&gt;Remove&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.menu-anchor</code></td><td>Relative wrapper anchoring the dropdown menu to its trigger.</td></tr>
+        <tr><td><code>.menu / .menu--static</code></td><td>Floating z-dropdown menu list; --static embeds inline for documentation.</td></tr>
+        <tr><td><code>.menu__item / .menu__item--danger</code></td><td>Interactive command row and destructive red variant.</td></tr>
+        <tr><td><code>.menu__label / .menu__divider</code></td><td>Non-interactive uppercase group heading and hairline separator.</td></tr>
+        <tr><td><code>aria-checked=&quot;true&quot;</code></td><td>Highlights active menuitemcheckbox / menuitemradio items.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Core ★ catalog component normalized from starter <code>ui.css</code> to support row overflow and toolbar menus alongside these workspace screens:</p>
+      <ul>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> (dense repository rows where overflow actions consolidate as row density grows)</li>
+        <li><a href="../../mocks/pages/bot-profile/default.html">pages/bot-profile/default</a> (bot control center actions)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Core ★ catalog component normalized from starter <code>ui.css</code> (not yet rendered as a floating popup in static <code>docs/mocks/</code>); retargeted onto <code>--color-bg-surface-raised</code> and <code>--z-dropdown</code> with zero raw literals.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

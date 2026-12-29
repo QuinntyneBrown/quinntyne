@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider — Quinntyne design system</title>
+<meta name="description" content="Dividers draw quiet 1px hairline boundaries—horizontal, vertical or text-labelled—when whitespace alone cannot separate distinct groups.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Divider</h1>
+      <p class="ds-lead">Dividers create a calm 1px structural pause between thematic sections, toolbar clusters or alternative sign-in/import paths.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>&lt;hr&gt;</code> / <code>role="separator"</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Reach for whitespace (<code>--space-6</code> to <code>--space-8</code>) first. Add a divider only when adjacent groups share the same surface and need an explicit boundary—such as separating danger zones at the bottom of a <a href="menu.html">menu</a>, splitting unrelated toolbar clusters, or marking an <em>or</em> break between local folder selection and GitHub URL import.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div style="width: min(22rem, 100%);"><div class="divider divider--labeled" role="separator">or link a remote</div></div>
+          <span class="ds-callout" style="left: 18%; top: 50%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 50%; top: 50%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 82%; top: 50%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Leading hairline</b><small>1px (<code>--border-width-hairline</code>) <code>--color-border-default</code> flex rule.</small></div></li>
+          <li><div><b>Optional centre label</b><small><code>--text-caption</code> in <code>--color-fg-subtle</code> with <code>--space-3</code> side clearance.</small></div></li>
+          <li><div><b>Trailing hairline</b><small>Matching 1px flex rule completing the separator.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Dividers ship in horizontal (<code>&lt;hr class="divider"&gt;</code>), vertical inline toolbar (<code>.divider--vertical</code>) and centre-labelled (<code>.divider--labeled</code>) forms.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="stack" style="width: 100%;"><div><p class="text-sm">Studio call sheet details</p><hr class="divider"><p class="text-sm">Client billing &amp; rights</p></div><div class="cluster"><span class="text-sm"><b>Northern light</b></span><span class="divider divider--vertical" role="separator" aria-orientation="vertical"></span><span class="text-sm text-muted">6 photographs</span><span class="divider divider--vertical" role="separator" aria-orientation="vertical"></span><span class="text-sm text-muted">3 picks</span></div><div class="divider divider--labeled" role="separator">or import from trusted folder</div></div>
+        </div>
+        <div class="ds-example__caption"><span>Horizontal <code>&lt;hr&gt;</code>, vertical inline cluster dividers, and labelled section divider.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;hr class=&quot;divider&quot;&gt;
+&lt;span class=&quot;divider divider--vertical&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;divider divider--labeled&quot; role=&quot;separator&quot;&gt;or import from trusted folder&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Dividers always render at 1px (--border-width-hairline) thickness so chrome stays whisper-quiet."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Dividers always render at 1px (--border-width-hairline) thickness so chrome stays whisper-quiet.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Dividers are non-interactive structural elements; under <code>prefers-contrast: more</code> and <code>forced-colors: active</code>, <code>--color-border-default</code> automatically upgrades to high-contrast <code>--color-border-strong</code> / <code>CanvasText</code>.</p>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div><p class="text-sm">Active workspace</p><div class="divider divider--labeled" role="separator">Archive</div><p class="text-sm text-muted">Completed 2026 shoots</p></div></div>
+        <div data-theme="dark"><div><p class="text-sm">Active workspace</p><div class="divider divider--labeled" role="separator">Archive</div><p class="text-sm text-muted">Completed 2026 shoots</p></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>When an inline toolbar wraps onto two lines below <code>40rem</code>, hide vertical dividers or switch to gap spacing so a stray vertical tick never hangs at the end of a wrapped row.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Uses decorative <code>--color-border-default</code> (stone-200 <code>#dedfd8</code> in light mode, stone-700 <code>#424941</code> in dark mode)—deliberately softer than <code>--color-border-strong</code> so interactive input borders always stand out more than passive dividers.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Semantic <code>&lt;hr class="divider"&gt;</code> for thematic horizontal breaks; <code>role="separator" aria-orientation="vertical"</code> on vertical spans; <code>aria-hidden="true"</code> when purely decorative.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td>None</td><td>Dividers are non-interactive and never enter the keyboard Tab order.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Never focusable.</p>
+      <h3>Labelling</h3>
+      <p>Labelled dividers expose their visible text inside the <code>role="separator"</code> container.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Labelled divider text on surface (<code>--color-fg-subtle</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Labelled divider text on canvas (<code>--color-fg-subtle</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-canvas" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Static; no motion.</p>
+      <h3>Touch</h3>
+      <p>Not interactive.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Keep labelled divider copy lowercase or sentence-cased to 1–4 words: <em>or</em>, <em>or link a remote</em>, <em>Earlier today</em>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="stack" style="width: 100%;"><span class="text-sm">Active bots</span><hr class="divider" style="margin: var(--space-2) 0;"><span class="text-sm text-danger">Danger zone</span></div></div><figcaption>Use a single hairline divider to separate distinct thematic zones.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="stack" style="width: 100%; gap: var(--space-2);"><div class="card" style="padding: var(--space-2);">Item 1</div><hr class="divider" style="margin: 0;"><div class="card" style="padding: var(--space-2);">Item 2</div></div></div><figcaption>Place <code>&lt;hr&gt;</code> dividers between cards that already have borders and gap whitespace.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><hr class="divider" style="width: 100%;"></div><figcaption>Keep dividers subtle on --color-border-default.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><hr class="divider" style="width: 100%; border-top-width: var(--border-width-thick); border-top-color: var(--color-border-strong);"></div><figcaption>Draw heavy 2px high-contrast lines that compete with form controls and active tab indicators.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Hairline stroke</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Centre label ink</td><td><code>--color-fg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td></tr>
+          <tr><td>Thickness</td><td><code>--border-width-hairline</code></td><td colspan="2"><span data-token="--border-width-hairline"></span></td></tr>
+          <tr><td>Block margin / vertical margin</td><td><code>--space-6</code>, <code>--space-3</code></td><td colspan="2"><span data-token="--space-6"></span> / <span data-token="--space-3"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;hr class=&quot;divider&quot;&gt;
+&lt;span class=&quot;divider divider--vertical&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;divider divider--labeled&quot; role=&quot;separator&quot;&gt;or&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>hr, .divider</code></td><td>1px horizontal separator with --space-6 vertical margin.</td></tr>
+        <tr><td><code>.divider--vertical</code></td><td>1px vertical rule stretching across flex clusters.</td></tr>
+        <tr><td><code>.divider--labeled</code></td><td>Flex rule framing a short centred caption.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (sidebar .detail-4 spacer/divider and card row hairlines)</li>
+        <li><a href="../../mocks/pages/estimates/default.html">pages/estimates/default</a> (line-item total divider)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Replaced ad-hoc empty <code>&lt;div class="detail-4"&gt;&lt;/div&gt;</code> border blocks with semantic <code>.divider</code> primitives.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

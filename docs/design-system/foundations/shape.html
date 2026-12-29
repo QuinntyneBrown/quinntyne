@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape — Quinntyne design system</title>
+<meta name="description" content="Five corner radii plus full pills and two border widths governing component geometry across Quinntyne Life OS.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Shape</p>
+      <h1>Shape</h1>
+      <p class="ds-lead">Consistent corner radii from 2px checkboxes to 16px bottom sheets, paired with 1px hairline and 2px emphasis borders.</p>
+      <div class="ds-meta"><span class="ds-pill">8 tokens</span><span class="ds-pill">5 radii + full</span><span class="ds-pill ds-pill--ok">8 mock radii consolidated</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#radii">Corner radii</a></li><li><a href="#borders">Border widths</a></li><li><a href="#usage">Usage</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Shape communicates hierarchy and touchability. Quinntyne Life OS uses <strong>five corner radii</strong> (<code>2px</code> to <code>16px</code>) plus <code>--radius-full</code> for pills and avatars, paired with two border widths (<code>1px</code> hairline and <code>2px</code> thick). Eight inconsistent mock radii (<code>5, 7, 8, 9, 11, 13, 18, 100px</code>) were consolidated onto this scale.</p>
+    </section>
+
+    <section class="ds-section" id="radii">
+      <h2><a href="#radii">Corner radii</a></h2>
+      <p>Corner radius grows proportionally with component footprint: small controls use tighter corners, while cards, dialogs, and mobile bottom sheets soften further.</p>
+      <div class="grid grid--3"><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-xs);"></div>
+          <code>--radius-xs</code>
+          <span class="text-xs text-muted num">2px · <span data-token="--radius-xs"></span></span>
+        </div><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-sm);"></div>
+          <code>--radius-sm</code>
+          <span class="text-xs text-muted num">4px · <span data-token="--radius-sm"></span></span>
+        </div><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-md);"></div>
+          <code>--radius-md</code>
+          <span class="text-xs text-muted num">8px · <span data-token="--radius-md"></span></span>
+        </div><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-lg);"></div>
+          <code>--radius-lg</code>
+          <span class="text-xs text-muted num">12px · <span data-token="--radius-lg"></span></span>
+        </div><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-xl);"></div>
+          <code>--radius-xl</code>
+          <span class="text-xs text-muted num">16px · <span data-token="--radius-xl"></span></span>
+        </div><div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);">
+          <div class="ds-scale__box" style="--size: var(--radius-full);"></div>
+          <code>--radius-full</code>
+          <span class="text-xs text-muted num">9999px · <span data-token="--radius-full"></span></span>
+        </div></div>
+
+      <h3>Radii applied to real components</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <label class="choice"><input type="checkbox" checked><span>Checkbox (<code>xs</code> 2px)</span></label>
+          <span class="badge badge--info">Badge (<code>sm</code> 4px)</span>
+          <button class="btn btn--ink" type="button">Button (<code>md</code> 8px)</button>
+          <span class="badge badge--pill badge--success">Pill (<code>full</code>)</span>
+          <span class="avatar avatar--ink" aria-label="Quinntyne Brown">QB</span>
+        </div>
+        <div class="ds-example__caption"><span>Radius scales smoothly from <code>--radius-xs</code> checkboxes to <code>--radius-full</code> pills and avatars.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="borders">
+      <h2><a href="#borders">Border widths</a></h2>
+      <div class="grid grid--2">
+        <div class="card" style="border-width: var(--border-width-hairline); border-color: var(--color-border-strong);">
+          <p class="overline">Hairline · 1px</p>
+          <p style="margin-top: var(--space-2);"><code>--border-width-hairline</code> — default edges for cards, dividers, table rows, inputs, menus, and buttons.</p>
+        </div>
+        <div class="card" style="border-width: var(--border-width-thick); border-color: var(--color-accent);">
+          <p class="overline">Thick · 2px</p>
+          <p style="margin-top: var(--space-2);"><code>--border-width-thick</code> — high-salience emphasis for focus rings, active tab indicators, and selected card outlines.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Size-to-radius rules</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Size</th><th>Intended elements</th></tr></thead>
+          <tbody>
+            <tr><td><code>--radius-xs</code></td><td class="num">2px</td><td>Checkboxes, inline swatches, compact progress tracks</td></tr>
+            <tr><td><code>--radius-sm</code></td><td class="num">4px</td><td>Tags, status badges, inline code blocks, small thumbnails</td></tr>
+            <tr><td><code>--radius-md</code></td><td class="num">8px</td><td>Buttons, inputs, selects, sidebar nav links, inset wells, toasts</td></tr>
+            <tr><td><code>--radius-lg</code></td><td class="num">12px</td><td>Cards, hero media cards, desktop dialogs, photo viewer stages</td></tr>
+            <tr><td><code>--radius-xl</code></td><td class="num">16px</td><td>Mobile bottom sheets (top corners)</td></tr>
+            <tr><td><code>--radius-full</code></td><td class="num">9999px</td><td>Pill badges, switches, avatars, status dots, calendar toggles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Concentric nested corners:</strong> when placing a rounded inset inside a card, use one step smaller radius (<code>--radius-md</code> inside <code>--radius-lg</code>) so curves track concentrically.</li>
+      </ul>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <div class="card" style="width: 100%; border-radius: var(--radius-lg);">
+              <div class="card card--inset" style="border-radius: var(--radius-md);"><span class="text-sm"><code>--radius-md</code> nested inside <code>--radius-lg</code></span></div>
+            </div>
+          </div>
+          <figcaption>Step down one radius stop for nested containers so corners appear concentric.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <div class="card" style="width: 100%; border-radius: var(--radius-sm);">
+              <div class="card card--inset" style="border-radius: var(--radius-xl);"><span class="text-sm"><code>--radius-xl</code> inside <code>--radius-sm</code></span></div>
+            </div>
+          </div>
+          <figcaption>Put a larger corner radius inside a tighter outer shell, or invent raw values like <code>11px</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Tokens (8)</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Computed value</th><th>Pixels</th><th>Role / drift snapped</th></tr></thead>
+          <tbody><tr>
+          <td><code>--radius-xs</code> <button class="ds-copy" type="button" data-copy="--radius-xs" aria-label="Copy --radius-xs">Copy</button></td>
+          <td data-token="--radius-xs"></td>
+          <td class="num">2px</td>
+          <td>2px  checkbox</td>
+        </tr><tr>
+          <td><code>--radius-sm</code> <button class="ds-copy" type="button" data-copy="--radius-sm" aria-label="Copy --radius-sm">Copy</button></td>
+          <td data-token="--radius-sm"></td>
+          <td class="num">4px</td>
+          <td>4px  tags, badges, compact thumbs (snaps 5px)</td>
+        </tr><tr>
+          <td><code>--radius-md</code> <button class="ds-copy" type="button" data-copy="--radius-md" aria-label="Copy --radius-md">Copy</button></td>
+          <td data-token="--radius-md"></td>
+          <td class="num">8px</td>
+          <td>8px  buttons, inputs, nav items, inset (snaps 7/9px)</td>
+        </tr><tr>
+          <td><code>--radius-lg</code> <button class="ds-copy" type="button" data-copy="--radius-lg" aria-label="Copy --radius-lg">Copy</button></td>
+          <td data-token="--radius-lg"></td>
+          <td class="num">12px</td>
+          <td>12px cards, hero, dialogs, photo stage (snaps 11/13px)</td>
+        </tr><tr>
+          <td><code>--radius-xl</code> <button class="ds-copy" type="button" data-copy="--radius-xl" aria-label="Copy --radius-xl">Copy</button></td>
+          <td data-token="--radius-xl"></td>
+          <td class="num">16px</td>
+          <td>16px mobile bottom sheets (snaps 18px)</td>
+        </tr><tr>
+          <td><code>--radius-full</code> <button class="ds-copy" type="button" data-copy="--radius-full" aria-label="Copy --radius-full">Copy</button></td>
+          <td data-token="--radius-full"></td>
+          <td class="num">9999px</td>
+          <td>pills, avatars, dots (snaps 100px)</td>
+        </tr><tr>
+          <td><code>--border-width-hairline</code> <button class="ds-copy" type="button" data-copy="--border-width-hairline" aria-label="Copy --border-width-hairline">Copy</button></td>
+          <td data-token="--border-width-hairline"></td>
+          <td class="num">1px</td>
+          <td>1px</td>
+        </tr><tr>
+          <td><code>--border-width-thick</code> <button class="ds-copy" type="button" data-copy="--border-width-thick" aria-label="Copy --border-width-thick">Copy</button></td>
+          <td data-token="--border-width-thick"></td>
+          <td class="num">2px</td>
+          <td>2px</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

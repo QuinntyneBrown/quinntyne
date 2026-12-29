@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinntyne Life OS design system</title>
+<meta name="description" content="Complete visual and interaction design system for Quinntyne Life OS: 241 tokens, 12 foundations, 48 components, 8 patterns, light and dark themes, checked for WCAG 2.2 AA contrast.">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+  .ds-preview-swatches { display: flex; gap: var(--space-1); align-items: center; }
+  .ds-preview-swatches span { width: var(--space-6); height: var(--space-6); border-radius: var(--radius-sm); border: var(--border-width-hairline) solid var(--color-border-default); }
+  .ds-preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); width: 70%; }
+  .ds-preview-grid span { height: var(--space-8); background: var(--color-accent-subtle); border: var(--border-width-hairline) dashed var(--color-accent); border-radius: var(--radius-xs); }
+  .ds-preview-type { font: var(--text-h2); font-family: var(--font-family-display); color: var(--color-fg-default); letter-spacing: var(--letter-spacing-tight); }
+  .ds-preview-type small { font: var(--text-body-sm); color: var(--color-fg-muted); margin-left: var(--space-2); }
+  .ds-preview-field { width: 80%; height: var(--control-height-sm); background: var(--color-bg-surface); border: var(--border-width-hairline) solid var(--color-border-strong); border-radius: var(--radius-md); padding: 0 var(--space-2); display: flex; align-items: center; font: var(--text-caption); color: var(--color-fg-subtle); }
+  .ds-preview-dialog { width: 78%; background: var(--color-bg-surface-raised); border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); box-shadow: var(--shadow-2); display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); font: var(--text-caption); color: var(--color-fg-default); }
+  .ds-preview-pill { padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-sm); background: var(--color-danger-solid); color: var(--color-fg-on-danger); font: var(--text-caption); }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="foundations/color.html">Color</a></li>
+      <li><a href="foundations/typography.html">Typography</a></li>
+      <li><a href="foundations/spacing.html">Spacing</a></li>
+      <li><a href="foundations/layout.html">Layout</a></li>
+      <li><a href="foundations/elevation.html">Elevation</a></li>
+      <li><a href="foundations/shape.html">Shape</a></li>
+      <li><a href="foundations/motion.html">Motion</a></li>
+      <li><a href="foundations/iconography.html">Iconography</a></li>
+      <li><a href="foundations/theming.html">Theming</a></li>
+      <li><a href="foundations/responsive.html">Responsive</a></li>
+      <li><a href="foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="components/button.html">Button</a></li>
+      <li><a href="components/button-group.html">Button group</a></li>
+      <li><a href="components/link.html">Link</a></li>
+      <li><a href="components/menu.html">Menu</a></li>
+      <li><a href="components/text-field.html">Text field</a></li>
+      <li><a href="components/textarea.html">Textarea</a></li>
+      <li><a href="components/select.html">Select</a></li>
+      <li><a href="components/combobox.html">Combobox</a></li>
+      <li><a href="components/checkbox.html">Checkbox</a></li>
+      <li><a href="components/radio-group.html">Radio group</a></li>
+      <li><a href="components/switch.html">Switch</a></li>
+      <li><a href="components/date-picker.html">Date picker</a></li>
+      <li><a href="components/file-upload.html">File upload</a></li>
+      <li><a href="components/form-field.html">Form field</a></li>
+      <li><a href="components/form-layout.html">Form layout</a></li>
+      <li><a href="components/top-bar.html">Top bar</a></li>
+      <li><a href="components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="components/tabs.html">Tabs</a></li>
+      <li><a href="components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="components/pagination.html">Pagination</a></li>
+      <li><a href="components/skip-link.html">Skip link</a></li>
+      <li><a href="components/command-palette.html">Command palette</a></li>
+      <li><a href="components/card.html">Card</a></li>
+      <li><a href="components/accordion.html">Accordion</a></li>
+      <li><a href="components/dialog.html">Dialog</a></li>
+      <li><a href="components/tooltip.html">Tooltip</a></li>
+      <li><a href="components/divider.html">Divider</a></li>
+      <li><a href="components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="components/table.html">Table</a></li>
+      <li><a href="components/list.html">List</a></li>
+      <li><a href="components/description-list.html">Description list</a></li>
+      <li><a href="components/avatar.html">Avatar</a></li>
+      <li><a href="components/badge.html">Badge</a></li>
+      <li><a href="components/chip.html">Chip</a></li>
+      <li><a href="components/timeline.html">Timeline rail</a></li>
+      <li><a href="components/toast.html">Toast</a></li>
+      <li><a href="components/alert.html">Alert</a></li>
+      <li><a href="components/inline-message.html">Inline message</a></li>
+      <li><a href="components/progress-bar.html">Progress bar</a></li>
+      <li><a href="components/spinner.html">Spinner</a></li>
+      <li><a href="components/skeleton.html">Skeleton</a></li>
+      <li><a href="components/empty-state.html">Empty state</a></li>
+      <li><a href="components/error-page.html">Error page</a></li>
+      <li><a href="components/hero-card.html">Hero media card</a></li>
+      <li><a href="components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="components/photo-compare.html">Image compare</a></li>
+      <li><a href="components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="patterns/forms.html">Forms</a></li>
+      <li><a href="patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="patterns/notifications.html">Notifications</a></li>
+      <li><a href="patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Design system · v1.0</p>
+      <h1>Quinntyne Life OS design system</h1>
+      <p class="ds-lead">The visual and interaction language of Quinntyne Life OS written down once—warm paper and charcoal stone surfaces, vermilion accent, forest green secondary, DM Serif Display and DM Sans typography—normalised from 1,066 HTML mocks and checked for WCAG 2.2 AA contrast in light and dark themes.</p>
+      <div class="ds-meta">
+        <span class="ds-pill ds-pill--ok">WCAG 2.2 AA · 158/158 pairs</span>
+        <span class="ds-pill">241 CSS tokens · 310 DTCG entries</span>
+        <span class="ds-pill">12 foundations · 48 components · 8 patterns</span>
+      </div>
+      <ul class="ds-toc">
+        <li><a href="#start-here">Start here</a></li>
+        <li><a href="#foundations">Foundations</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#patterns">Patterns</a></li>
+        <li><a href="#how-to-use">How to use</a></li>
+        <li><a href="#provenance">Provenance</a></li>
+      </ul>
+    </header>
+
+    <section class="ds-section" id="start-here">
+      <h2><a href="#start-here">Start here</a></h2>
+      <p>Six essential pages covering the system’s colour and type scales, responsive grid geometry, primary actions, form inputs, and interrupting overlays.</p>
+      <div class="ds-cards">
+        <a class="ds-card" href="foundations/color.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <div class="ds-preview-swatches">
+              <span style="background: var(--color-bg-canvas);"></span>
+              <span style="background: var(--color-accent);"></span>
+              <span style="background: var(--color-success-solid);"></span>
+              <span style="background: var(--color-bg-inverse);"></span>
+            </div>
+          </div>
+          <b>Color</b>
+          <span>Warm stone neutrals, vermilion accent, forest secondary, and 158 verified contrast pairs.</span>
+        </a>
+        <a class="ds-card" href="foundations/typography.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <span class="ds-preview-type">Aa<small>DM Sans</small></span>
+          </div>
+          <b>Typography</b>
+          <span>DM Serif Display headlines paired with variable DM Sans UI text and monospace eyebrows.</span>
+        </a>
+        <a class="ds-card" href="foundations/layout.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <div class="ds-preview-grid"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <b>Layout</b>
+          <span>4, 8, and 12-column responsive grid, gutters, margins, sidebar shell, and page templates.</span>
+        </a>
+        <a class="ds-card" href="components/button.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <div class="cluster cluster--sm">
+              <span class="btn btn--primary btn--sm">Save</span>
+              <span class="btn btn--ink btn--sm">Add task</span>
+            </div>
+          </div>
+          <b>Button</b>
+          <span>Primary, ink, secondary, ghost, link, and danger actions across three sizes and every state.</span>
+        </a>
+        <a class="ds-card" href="components/form-field.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <div class="ds-preview-field">Confirm the studio booking</div>
+          </div>
+          <b>Form field</b>
+          <span>Visible labels, help text, accessible errors, character counters, and 40px control geometry.</span>
+        </a>
+        <a class="ds-card" href="components/dialog.html">
+          <div class="ds-card__preview" aria-hidden="true">
+            <div class="ds-preview-dialog"><span>Delete bot?</span><span class="ds-preview-pill">Delete</span></div>
+          </div>
+          <b>Dialog</b>
+          <span>Modal sheets, destructive confirmations, side drawers, focus trapping, and mobile bottom sheets.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ds-section" id="foundations">
+      <h2><a href="#foundations">Foundations</a></h2>
+      <p>All 241 <code>:root</code> custom properties in <code>tokens/tokens.css</code> are documented across twelve foundation pages, with live light and dark resolution and zero duplicate token ownership.</p>
+      <div class="ds-cards">
+        <a class="ds-card" href="foundations/color.html"><b>Color</b><span>141 tokens · 6 primitive ramps, semantic light/dark roles, and 158 live WCAG 2.2 AA contrast checks.</span></a>
+        <a class="ds-card" href="foundations/typography.html"><b>Typography</b><span>35 tokens · DM Serif Display headlines, variable DM Sans UI text, monospace eyebrows, and 12 role shorthands.</span></a>
+        <a class="ds-card" href="foundations/spacing.html"><b>Spacing</b><span>14 tokens · 4px grid from 0 to 96px with inside-vs-between spatial hierarchy rules.</span></a>
+        <a class="ds-card" href="foundations/layout.html"><b>Layout</b><span>12 tokens · Mobile-first 4/8/12-column responsive grid, gutters, margins, and four page templates.</span></a>
+        <a class="ds-card" href="foundations/elevation.html"><b>Elevation</b><span>15 tokens · Four shadow levels, dark-mode surface lightness hierarchy, and nine-layer z-order.</span></a>
+        <a class="ds-card" href="foundations/shape.html"><b>Shape</b><span>8 tokens · Five radii plus full pill and hairline/thick border widths.</span></a>
+        <a class="ds-card" href="foundations/motion.html"><b>Motion</b><span>9 tokens · Five durations, four easing curves, replayable demos, and automatic reduced-motion zeroing.</span></a>
+        <a class="ds-card" href="foundations/iconography.html"><b>Iconography</b><span>52 Lucide icons on a 24px grid, Quinntyne brand mark and wordmark, sizes, and labelling rules.</span></a>
+        <a class="ds-card" href="foundations/theming.html"><b>Theming</b><span>Three-tier token architecture, light/dark parity, OS preference handling, and DTCG tokens.json.</span></a>
+        <a class="ds-card" href="foundations/responsive.html"><b>Responsive</b><span>3 tokens · Mobile-first breakpoints (40–96rem), control heights, touch targets, and component rules.</span></a>
+        <a class="ds-card" href="foundations/accessibility.html"><b>Accessibility</b><span>4 tokens · WCAG 2.2 AA POUR commitments, unified focus rings, 24px/44px targets, and testing contract.</span></a>
+        <a class="ds-card" href="foundations/content.html"><b>Content</b><span>Editorial calm voice, sentence case, Toronto 24-hour/CAD conventions, error/empty formulas, and microcopy.</span></a>
+      </div>
+    </section>
+
+    <section class="ds-section" id="components">
+      <h2><a href="#components">Components</a></h2>
+      <p>Forty-eight components spanning every starred core primitive, every mock-evidenced UI element, and five Quinntyne Life OS product components—each with anatomy, state matrix, side-by-side themes, WCAG 2.2 AA rules, tokens, and source mock links.</p>
+      <h3>Actions (4)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/button.html"><b>Button</b><span>Primary, ink, secondary, ghost, link, danger, icon-only, star toggle.</span></a>
+        <a class="ds-card" href="components/button-group.html"><b>Button group</b><span>Segmented single-select, toolbar.</span></a>
+        <a class="ds-card" href="components/link.html"><b>Link</b><span>Links move people to another page, record or external destination without mutating workspace state.</span></a>
+        <a class="ds-card" href="components/menu.html"><b>Menu</b><span>Menus tuck secondary commands behind a single trigger button so card headers, table rows and editor bars stay calm.</span></a>
+      </div>
+      <h3>Inputs (11)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/text-field.html"><b>Text field</b><span>Text, email, password, number, search, addons, counter.</span></a>
+        <a class="ds-card" href="components/textarea.html"><b>Textarea</b><span>Default, vertical resize, with character counter.</span></a>
+        <a class="ds-card" href="components/select.html"><b>Select</b><span>Native picker with placeholder option (sm, md, lg).</span></a>
+        <a class="ds-card" href="components/combobox.html"><b>Combobox</b><span>Single select, workspace search autocomplete, async list.</span></a>
+        <a class="ds-card" href="components/checkbox.html"><b>Checkbox</b><span>Checkboxes toggle independent tasks and multi-select choices using Quinntyne Life OS&#x27;s forest-green completion check.</span></a>
+        <a class="ds-card" href="components/radio-group.html"><b>Radio group</b><span>Vertical, horizontal, card-style options.</span></a>
+        <a class="ds-card" href="components/switch.html"><b>Switch</b><span>Switches toggle an immediate on/off system preference in Settings and bot policies.</span></a>
+        <a class="ds-card" href="components/date-picker.html"><b>Date picker</b><span>Date pickers capture single dates, Toronto 24-hour times and date ranges with keyboard-editable native segments.</span></a>
+        <a class="ds-card" href="components/file-upload.html"><b>File upload</b><span>Drop zone, button fallback, file list with progress.</span></a>
+        <a class="ds-card" href="components/form-field.html"><b>Form field</b><span>Label, optional/required hint, help text, error, counter.</span></a>
+        <a class="ds-card" href="components/form-layout.html"><b>Form layout</b><span>Single column, two column, inline, actions bar, error summary.</span></a>
+      </div>
+      <h3>Navigation (7)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/top-bar.html"><b>Top bar</b><span>Breadcrumbs, search trigger, actions, compact mobile.</span></a>
+        <a class="ds-card" href="components/sidebar.html"><b>Sidebar navigation</b><span>Grouped workspace nav, unread dot, footer profile, collapsed.</span></a>
+        <a class="ds-card" href="components/tabs.html"><b>Tabs</b><span>Tabs divide one workspace area into peer views so people can switch lenses without losing page context.</span></a>
+        <a class="ds-card" href="components/breadcrumb.html"><b>Breadcrumb</b><span>Breadcrumbs orient people inside deep photography collections, repositories and bot profiles and provide a fast step back up.</span></a>
+        <a class="ds-card" href="components/pagination.html"><b>Pagination</b><span>Pagination divides multi-hundred-row activity logs and issue histories into stable, linkable pages.</span></a>
+        <a class="ds-card" href="components/skip-link.html"><b>Skip link</b><span>Every page in Quinntyne Life OS begins with a Skip to content link that slides into view on first Tab press.</span></a>
+        <a class="ds-card" href="components/command-palette.html"><b>Command palette</b><span>⌘K workspace search modal with grouped results.</span></a>
+      </div>
+      <h3>Containers &amp; overlays (6)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/card.html"><b>Card</b><span>Default, flush, inset/well, header/footer, interactive.</span></a>
+        <a class="ds-card" href="components/accordion.html"><b>Accordion</b><span>Native details/summary single and multi-open panels.</span></a>
+        <a class="ds-card" href="components/dialog.html"><b>Dialog</b><span>Default, form, destructive confirm, scrollable, side drawer.</span></a>
+        <a class="ds-card" href="components/tooltip.html"><b>Tooltip</b><span>Short label, keyboard shortcut hint.</span></a>
+        <a class="ds-card" href="components/divider.html"><b>Divider</b><span>Dividers create a calm 1px structural pause between thematic sections, toolbar clusters or alternative sign-in/import paths.</span></a>
+        <a class="ds-card" href="components/layout-primitives.html"><b>Layout primitives</b><span>Container, stack, cluster, grid, split, sidebar layout.</span></a>
+      </div>
+      <h3>Data display (7)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/table.html"><b>Table</b><span>Default, dense, sortable, selectable, row actions, numeric.</span></a>
+        <a class="ds-card" href="components/list.html"><b>List</b><span>Simple, two-line, icon/avatar, interactive, star toggle.</span></a>
+        <a class="ds-card" href="components/description-list.html"><b>Description list</b><span>Horizontal key-value, vertical stack, KPI stat block.</span></a>
+        <a class="ds-card" href="components/avatar.html"><b>Avatar</b><span>Image, initials, ink, bot (Shutter), stacked group (sm/md/lg).</span></a>
+        <a class="ds-card" href="components/badge.html"><b>Badge</b><span>Neutral, info, success, warning, danger, accent, solid, dot, count.</span></a>
+        <a class="ds-card" href="components/chip.html"><b>Chip</b><span>Filter toggle, removable tag, static keycap (sm, md).</span></a>
+        <a class="ds-card" href="components/timeline.html"><b>Timeline rail</b><span>The timeline rail anchors scheduled blocks and workspace audit events along a tabular time column and vertical node rail.</span></a>
+      </div>
+      <h3>Feedback (8)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/toast.html"><b>Toast</b><span>Info, success, warning, danger, with action, stacked.</span></a>
+        <a class="ds-card" href="components/alert.html"><b>Alert</b><span>Inline alert (4 tones), persistent page banner, dismissible.</span></a>
+        <a class="ds-card" href="components/inline-message.html"><b>Inline message</b><span>Field hint, field error, inline status (4 tones).</span></a>
+        <a class="ds-card" href="components/progress-bar.html"><b>Progress bar</b><span>Determinate, indeterminate, labelled, success/danger.</span></a>
+        <a class="ds-card" href="components/spinner.html"><b>Spinner</b><span>Small, medium, large, inline with label, button busy.</span></a>
+        <a class="ds-card" href="components/skeleton.html"><b>Skeleton</b><span>Title, text, circle, rect, composed card/row region.</span></a>
+        <a class="ds-card" href="components/empty-state.html"><b>Empty state</b><span>First-run, filtered no-results, compact, error recovery.</span></a>
+        <a class="ds-card" href="components/error-page.html"><b>Error page</b><span>404, 403 forbidden, 500 service error, offline.</span></a>
+      </div>
+      <h3>Product-specific (5)</h3>
+      <div class="ds-cards">
+        <a class="ds-card" href="components/hero-card.html"><b>Hero media card</b><span>Full featured collection card, compact variant.</span></a>
+        <a class="ds-card" href="components/day-strip.html"><b>Calendar day strip</b><span>7-day week selector strip with tabular dates.</span></a>
+        <a class="ds-card" href="components/photo-viewer.html"><b>Photo grid &amp; viewer</b><span>Contact-sheet photo grid, dark stage loupe, filmstrip.</span></a>
+        <a class="ds-card" href="components/photo-compare.html"><b>Image compare</b><span>Before/after split stage with original &amp; edited badges.</span></a>
+        <a class="ds-card" href="components/device-preview.html"><b>Device preview</b><span>Desktop frame, mobile 375px frame for local Sites preview.</span></a>
+      </div>
+    </section>
+
+    <section class="ds-section" id="patterns">
+      <h2><a href="#patterns">Patterns</a></h2>
+      <p>Eight cross-component composition guides documenting how Quinntyne Life OS handles data entry, status feedback, recovery screens, navigation, overlays, dense collections, notifications, and editorial copy.</p>
+      <div class="ds-cards">
+        <a class="ds-card" href="patterns/forms.html"><b>Forms</b><span>Single-column dialog forms, on-blur validation, error summaries, conditional fields, and destructive confirmations.</span></a>
+        <a class="ds-card" href="patterns/feedback.html"><b>Feedback and loading</b><span>Choosing between inline status, toasts, banners, skeletons, spinners, progress bars, and optimistic Undo.</span></a>
+        <a class="ds-card" href="patterns/empty-and-error-states.html"><b>Empty and error states</b><span>Shell-preserving first-run empty, filtered no-results, offline, forbidden, and local service error recovery.</span></a>
+        <a class="ds-card" href="patterns/navigation.html"><b>Navigation and page structure</b><span>Persistent workspace sidebar, topbar with semantic breadcrumb and ⌘K search, serif page headers, and tabs.</span></a>
+        <a class="ds-card" href="patterns/dialogs.html"><b>Dialogs and overlays</b><span>Modal dialog vs side drawer vs command palette, focus trapping, inert backgrounds, and mobile bottom sheets.</span></a>
+        <a class="ds-card" href="patterns/tables-and-lists.html"><b>Data tables and lists</b><span>Dense interactive workspace lists vs sortable/selectable tables with bulk actions, tabular CAD figures, and pagination.</span></a>
+        <a class="ds-card" href="patterns/notifications.html"><b>Notifications</b><span>Polite vs assertive toast regions, stacked spacing, action links, persistent errors, and auto-dismiss timing.</span></a>
+        <a class="ds-card" href="patterns/content.html"><b>Content and tone</b><span>Editorial calm voice in context, sentence case, Toronto 24-hour/CAD conventions, and reusable microcopy formulas.</span></a>
+      </div>
+    </section>
+
+    <section class="ds-section" id="how-to-use">
+      <h2><a href="#how-to-use">How to use</a></h2>
+      <h3>1. Link the stylesheets</h3>
+      <p>Load the token source of truth first, then the product component stylesheet. Self-hosted DM Sans and DM Serif Display WOFF2 fonts load automatically from <code>assets/</code>.</p>
+      <pre><code>&lt;link rel="stylesheet" href="docs/design-system/tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="docs/design-system/assets/components.css"&gt;</code></pre>
+
+      <h3>2. Use semantic classes and theme attributes</h3>
+      <p>Components honour both <code>prefers-color-scheme: dark</code> and explicit <code>data-theme="dark"</code> or <code>data-theme="light"</code> scopes. Use <code>data-state</code> attributes for static review specimens and standard ARIA attributes (<code>aria-current</code>, <code>aria-invalid</code>, <code>aria-busy</code>, <code>aria-pressed</code>) in production.</p>
+      <pre><code>&lt;div class="cluster"&gt;
+  &lt;button class="btn btn--primary" type="button"&gt;Save changes&lt;/button&gt;
+  &lt;button class="btn btn--ink" type="button"&gt;Add task&lt;/button&gt;
+  &lt;button class="btn" type="button"&gt;Cancel&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3>3. Consume DTCG tokens in engineering pipelines</h3>
+      <p><code><a href="tokens/tokens.json">tokens/tokens.json</a></code> exports all 310 W3C Design Tokens Community Group entries with alias paths (<code>{palette.vermilion.600}</code>), resolved values, CSS variable names, and dark-theme overrides under <code>$extensions["com.agent-toolkit"].themes.dark</code>. Contrast pairs live in <code><a href="tokens/contrast-pairs.json">tokens/contrast-pairs.json</a></code>.</p>
+    </section>
+
+    <section class="ds-section" id="provenance">
+      <h2><a href="#provenance">Provenance</a></h2>
+      <p>Extracted on <strong>2026-12-29</strong> from the 141 screens and 1,066 static HTML mock states in <a href="../mocks/index.html">docs/mocks</a> (documented in <a href="../mocks/README.md">docs/mocks/README.md</a>) at repository base commit <code>fd8b00077ac1dc6c5f2cf6fcd560702fcb0914df</code>.</p>
+      <p>Every token traces directly to harvested mock values or a logged drift normalisation recorded in <a href="README.md">README.md</a>. The HTML mocks under <code>docs/mocks/</code> link directly to this system’s <code>tokens/tokens.css</code> and <code>assets/components.css</code> so design decisions stay in one place.</p>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="assets/ds.js"></script>
+</body>
+</html>

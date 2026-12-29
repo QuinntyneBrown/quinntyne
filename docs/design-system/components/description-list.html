@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Description list — Quinntyne design system</title>
+<meta name="description" content="Key-value metadata pairs (.dl) and high-emphasis KPI metric blocks (.stat) for photograph EXIF details, bot profiles, and studio summaries.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data display</p>
+      <h1>Description list</h1>
+      <p class="ds-lead">Description lists pair concise labels with structured values for single-item inspection—such as photograph EXIF metadata, bot capability boundaries, and studio KPI stats.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Core ★</span><span class="ds-pill">EXIF & profile metadata</span><span class="ds-pill">Includes .dl + .stat</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: grid; gap: var(--space-5); width: 100%;">
+  <div class="grid-3">
+    <div class="card"><div class="stat"><span class="stat__label">Picked selects</span><span class="stat__value">24 / 42</span><span class="stat__delta stat__delta--up">+6 added today</span></div></div>
+    <div class="card"><div class="stat"><span class="stat__label">Open estimates</span><span class="stat__value">$14,450</span><span class="stat__delta">3 awaiting client sign-off</span></div></div>
+    <div class="card"><div class="stat"><span class="stat__label">Pending review</span><span class="stat__value">2</span><span class="stat__delta stat__delta--down">1 blocks delivery</span></div></div>
+  </div>
+  <div class="card">
+    <dl class="dl">
+      <dt>Camera &amp; lens</dt><dd> Fujifilm GFX 100S · GF 45mm f/2.8 R WR</dd>
+      <dt>Exposure</dt><dd>1/320 s at f/5.6 · ISO 160 · RAW 16-bit</dd>
+      <dt>Location</dt><dd>Georgian Bay granite ridge · 45.241° N, 81.524° W</dd>
+      <dt>Rights status</dt><dd><span class="badge badge--success badge--dot">Cleared for portfolio &amp; print</span></dd>
+    </dl>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Top: three .stat KPI blocks inside cards. Bottom: two-column .dl metadata grid for photograph EXIF and licensing inspection.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div style=&quot;display: grid; gap: var(--space-5); width: 100%;&quot;&gt;
+  &lt;div class=&quot;grid-3&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;stat__label&quot;&gt;Picked selects&lt;/span&gt;&lt;span class=&quot;stat__value&quot;&gt;24 / 42&lt;/span&gt;&lt;span class=&quot;stat__delta stat__delta--up&quot;&gt;+6 added today&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;stat__label&quot;&gt;Open estimates&lt;/span&gt;&lt;span class=&quot;stat__value&quot;&gt;$14,450&lt;/span&gt;&lt;span class=&quot;stat__delta&quot;&gt;3 awaiting client sign-off&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;span class=&quot;stat__label&quot;&gt;Pending review&lt;/span&gt;&lt;span class=&quot;stat__value&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;stat__delta stat__delta--down&quot;&gt;1 blocks delivery&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;dl class=&quot;dl&quot;&gt;
+      &lt;dt&gt;Camera &amp;amp; lens&lt;/dt&gt;&lt;dd&gt; Fujifilm GFX 100S · GF 45mm f/2.8 R WR&lt;/dd&gt;
+      &lt;dt&gt;Exposure&lt;/dt&gt;&lt;dd&gt;1/320 s at f/5.6 · ISO 160 · RAW 16-bit&lt;/dd&gt;
+      &lt;dt&gt;Location&lt;/dt&gt;&lt;dd&gt;Georgian Bay granite ridge · 45.241° N, 81.524° W&lt;/dd&gt;
+      &lt;dt&gt;Rights status&lt;/dt&gt;&lt;dd&gt;&lt;span class=&quot;badge badge--success badge--dot&quot;&gt;Cleared for portfolio &amp;amp; print&lt;/span&gt;&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use <code>.dl</code> to display named attributes of a single entity (a photograph, a bot profile, a family member record, or a delivery package). Pair with <code>.stat</code> at the top of overview screens when 2–4 headline figures summarize workspace state.</p>
+      <h3>When not to use</h3>
+      <p>Do not repeat identical <code>.dl</code> blocks across ten cards to compare items—put multi-record comparisons in a <a href="table.html">Table</a>. Do not use <code>.dl</code> for editable settings; use <a href="form-field.html">Form field</a> controls.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="card" style="width: 100%; max-width: 26rem;"><dl class="dl"><dt>Trusted folder</dt><dd><code>~/Pictures/2026-Northern-Light</code></dd><dt>Write policy</dt><dd>Edited copies only · Originals read-only</dd></dl></div>
+          <span class="ds-callout" style="left: 12%; top: 32%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 48%; top: 32%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 48%; top: 68%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Container (<code>&lt;dl class=&#x27;dl&#x27;&gt;</code>)</b><small>CSS Grid pairing max-content term column with a flexible 1fr value column.</small></div></li>
+          <li><div><b>Term (<code>&lt;dt&gt;</code>)</b><small>14px medium label (--text-label) in --color-fg-muted naming the attribute without a trailing colon.</small></div></li>
+          <li><div><b>Definition (<code>&lt;dd&gt;</code>)</b><small>16px default ink (--color-fg-default) supporting text, inline code paths, links, or status badges.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid-2" style="width: 100%;">
+  <div class="card">
+    <p style="font: var(--text-overline); color: var(--color-fg-subtle); margin-top: 0;">HORIZONTAL (.dl)</p>
+    <dl class="dl">
+      <dt>Agent</dt><dd>Shutter (Photography assistant)</dd>
+      <dt>Autonomy</dt><dd>Stage drafts locally; ask before export</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <p style="font: var(--text-overline); color: var(--color-fg-subtle); margin-top: 0;">STACKED (.dl--vertical)</p>
+    <dl class="dl dl--vertical">
+      <dt>Agent purpose</dt><dd>Culls RAW shoots, drafts caption metadata, and prepares proofing sets.</dd>
+      <dt>Hard boundary</dt><dd>Never deletes original frames or emails clients directly.</dd>
+    </dl>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Horizontal two-column .dl for short values vs stacked .dl--vertical for narrow sidebars and multi-sentence prose values.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Description lists and .stat blocks have fixed typographic hierarchy (--text-label terms, --text-body definitions, and --text-h2 KPI numerals) rather than size modifiers."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Description lists and .stat blocks have fixed typographic hierarchy (--text-label terms, --text-body definitions, and --text-h2 KPI numerals) rather than size modifiers.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid-3" style="width: 100%;">
+  <div class="card"><div class="stat"><span class="stat__label">Positive delta</span><span class="stat__value">98.4%</span><span class="stat__delta stat__delta--up">↑ +2.1% vs last month</span></div></div>
+  <div class="card"><div class="stat"><span class="stat__label">Neutral baseline</span><span class="stat__value">17 frames</span><span class="stat__delta">Unchanged since 09:00</span></div></div>
+  <div class="card"><div class="stat"><span class="stat__label">Attention delta</span><span class="stat__value">2 overdue</span><span class="stat__delta stat__delta--down">↓ Action needed today</span></div></div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Read-only semantic states on .stat blocks: positive (.stat__delta--up), neutral, and attention (.stat__delta--down), always paired with words or arrows rather than colour alone.</span></div>
+      </div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="card"><dl class="dl"><dt>Collection</dt><dd>Northern Light</dd><dt>Release</dt><dd>photography.quinton.com · r001</dd></dl></div></div>
+        <div data-theme="dark"><div class="card"><dl class="dl"><dt>Collection</dt><dd>Northern Light</dd><dt>Release</dt><dd>photography.quinton.com · r001</dd></dl></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>In narrow drawers or viewports where long <code>&lt;dt&gt;</code> labels squeeze the value column below 24ch, switch to <code>.dl--vertical</code> so each term stacks cleanly above its value with <code>--space-3</code> between pairs.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Terms use <code>--color-fg-muted</code> and values use <code>--color-fg-default</code>; positive and negative KPI deltas switch from forest-600 / red-700 in light mode to forest-300 / red-300 in dark mode.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Uses native HTML <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, and <code>&lt;dd&gt;</code> elements so screen readers announce term-definition associations. Group <code>.stat</code> blocks inside a named <code>&lt;section&gt;</code> or list.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Read-only metadata is skipped during Tab navigation; only interactive links or copy buttons inside <code>&lt;dd&gt;</code> receive focus.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Any link or action inside a <code>&lt;dd&gt;</code> uses the standard 2px vermilion focus outline.</p>
+      <h3>Labelling</h3>
+      <p>Keep <code>&lt;dt&gt;</code> concise and literal. In <code>.stat</code> deltas, include directional text or symbols (<em>+6 added</em>, <em>↓ 1 overdue</em>) so meaning is never conveyed by green/red hue alone.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Definition value on card surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Term & stat label on card surface (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Positive KPI delta on card surface (<code>--color-success-fg</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Negative KPI delta on card surface (<code>--color-danger-fg</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-bg-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Static layout component with zero motion.</p>
+      <h3>Touch</h3>
+      <p>Any interactive link inside <code>&lt;dd&gt;</code> maintains at least 24px line height.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Omit trailing colons on <code>&lt;dt&gt;</code> labels—grid alignment already separates term and value. When a value is absent, write an explicit explanation (<em>Not recorded</em> or <em>No expiration date</em>) rather than a cryptic <code>N/A</code> or blank cell.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><dl class="dl"><dt>Expiration</dt><dd>Perpetual license (no end date)</dd><dt>Territory</dt><dd>North America</dd></dl></div><figcaption>Do state empty or unbounded metadata explicitly in plain language without colons on <code>&lt;dt&gt;</code>.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><dl class="dl"><dt>Expiration:</dt><dd>—</dd><dt>Territory:</dt><dd>N/A</dd></dl></div><figcaption>Don't append colons to <code>&lt;dt&gt;</code> terms or leave ambiguous dashes and N/A placeholders.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="stat"><span class="stat__label">Picked selects</span><span class="stat__value">24</span><span class="stat__delta stat__delta--up">↑ +6 added today</span></div></div><figcaption>Do include explicit direction and context in .stat__delta alongside semantic colour.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="stat"><span class="stat__label">Picked selects</span><span class="stat__value">24</span><span class="stat__delta stat__delta--up">6</span></div></div><figcaption>Don't rely on green or red colour alone to explain whether a number went up or down.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Term & KPI label ink</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+          <tr><td>Value & KPI figure ink</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+          <tr><td>Positive delta ink</td><td><code>--color-success-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-fg" data-swatch></i><span data-token="--color-success-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-fg" data-swatch></i><span data-token="--color-success-fg"></span></span></td></tr>
+          <tr><td>Negative delta ink</td><td><code>--color-danger-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td></tr>
+          <tr><td>Column & row gaps</td><td><code>--space-6</code>, <code>--space-2</code>, <code>--space-1</code></td><td colspan="2"><span data-token="--space-6"></span> / <span data-token="--space-2"></span> / <span data-token="--space-1"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;dl class=&quot;dl&quot;&gt;
+  &lt;dt&gt;Camera&lt;/dt&gt;
+  &lt;dd&gt;Fujifilm GFX 100S&lt;/dd&gt;
+  &lt;dt&gt;Exposure&lt;/dt&gt;
+  &lt;dd&gt;1/320 s · f/5.6 · ISO 160&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.dl</code></td><td>Two-column CSS Grid (max-content label + 1fr definition).</td></tr>
+        <tr><td><code>.dl--vertical</code></td><td>Single-column stacked key-value variant for drawers and long prose values.</td></tr>
+        <tr><td><code>.stat / .stat__label / .stat__value</code></td><td>KPI figure stack using tabular --text-h2 numerals.</td></tr>
+        <tr><td><code>.stat__delta--up / .stat__delta--down</code></td><td>Semantic success and danger delta modifiers.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/photograph/default.html">pages/photograph/default</a> (EXIF camera, exposure, and file path inspector)</li>
+        <li><a href="../../mocks/pages/bot-profile/default.html">pages/bot-profile/default</a> (assistant purpose, autonomy limits, and memory summary)</li>
+        <li><a href="../../mocks/pages/health/default.html">pages/health/default</a> (personal health metrics and service status summary)</li>
+        <li><a href="../../mocks/pages/business/default.html">pages/business/default</a> (headline studio revenue and open-estimate KPIs)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Unified ad-hoc two-column flex rows and <code>.kv</code> pairs into semantic <code>&lt;dl class="dl"&gt;</code> and <code>.stat</code> components.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

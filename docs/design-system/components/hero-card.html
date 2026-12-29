@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero media card — Quinntyne design system</title>
+<meta name="description" content="Full-bleed photographic feature card (.hero-card) with dual-stop scrim gradient and DM Serif Display title, extracted from Quinntyne&#x27;s .q .hero.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Photography &amp; Studio</p>
+      <h1>Hero media card</h1>
+      <p class="ds-lead">The hero media card spotlights an active photography collection or featured shoot on Today and Photography overview screens while guaranteeing crisp WCAG AA text legibility over any photograph.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Quinntyne product</span><span class="ds-pill">Extracted from .q .hero</span><span class="ds-pill">Dual-stop contrast scrim</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <article class="hero-card" style="width: 100%;">
+  <img class="hero-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Mist rising over Georgian Bay pines at first light">
+  <div class="hero-card__header">
+    <span class="hero-card__eyebrow">FEATURED COLLECTION · 42 FRAMES</span>
+    <span class="badge badge--pill badge--solid-success">24 picks ready</span>
+  </div>
+  <div class="hero-card__footer">
+    <a class="hero-card__title" href="#overview">Northern Light <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    <p class="hero-card__subtitle" style="margin: 0;">Autumn dawn studies along the Killarney granite ridge · Proofing locally with Oak Studio.</p>
+  </div>
+</article>
+        </div>
+        <div class="ds-example__caption"><span>Standard 15rem .hero-card combining cover photography, dual-stop scrim, monospace eyebrow, and DM Serif Display collection link.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;article class=&quot;hero-card&quot; style=&quot;width: 100%;&quot;&gt;
+  &lt;img class=&quot;hero-card__media&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Mist rising over Georgian Bay pines at first light&quot;&gt;
+  &lt;div class=&quot;hero-card__header&quot;&gt;
+    &lt;span class=&quot;hero-card__eyebrow&quot;&gt;FEATURED COLLECTION · 42 FRAMES&lt;/span&gt;
+    &lt;span class=&quot;badge badge--pill badge--solid-success&quot;&gt;24 picks ready&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hero-card__footer&quot;&gt;
+    &lt;a class=&quot;hero-card__title&quot; href=&quot;#overview&quot;&gt;Northern Light &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M7 7h10v10&quot;/&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+    &lt;p class=&quot;hero-card__subtitle&quot; style=&quot;margin: 0;&quot;&gt;Autumn dawn studies along the Killarney granite ridge · Proofing locally with Oak Studio.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use at most one <code>.hero-card</code> at the top of a visual workspace hub (Today's creative spotlight, Photography overview, or a Shoot summary) when the photograph itself is the primary landmark.</p>
+      <h3>When not to use</h3>
+      <p>Do not use <code>.hero-card</code> for multi-card browse grids (use <code>.photo-grid</code> + <code>.photo-card</code> in <a href="photo-viewer.html">Photo grid &amp; viewer</a>) or text-only announcements (use <a href="card.html">Card</a>).</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <article class="hero-card hero-card--compact" style="width: 100%; max-width: 30rem;"><img class="hero-card__media" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Snow-dusted alpine ridge at dusk"><div class="hero-card__header"><span class="hero-card__eyebrow">COLLECTION · 18 FRAMES</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#anatomy">Alpine Dusk</a><span class="hero-card__subtitle">Winter editorial selects</span></div></article>
+          <span class="ds-callout" style="left: 85%; top: 22%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 18%; top: 18%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 24%; top: 68%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 24%; top: 88%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Media & scrim (.hero-card__media + ::after)</b><small>Absolute object-fit: cover image over --color-overlay-surface fallback, veiled by a top-to-bottom linear-gradient scrim.</small></div></li>
+          <li><div><b>Header row (.hero-card__header)</b><small>Raised z-index row pairing an uppercase monospace .hero-card__eyebrow with an optional status pill.</small></div></li>
+          <li><div><b>Display title (.hero-card__title)</b><small>30px DM Serif Display link in --color-fg-on-overlay shifting to warm vermilion-200 on hover.</small></div></li>
+          <li><div><b>Subtitle (.hero-card__subtitle)</b><small>14px supporting line anchored over the 85% opacity bottom scrim.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid-2" style="width: 100%;">
+  <article class="hero-card hero-card--compact">
+    <img class="hero-card__media" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Sunlit forest valley through morning fog">
+    <div class="hero-card__header"><span class="hero-card__eyebrow">SHOOT #14</span></div>
+    <div class="hero-card__footer"><a class="hero-card__title" href="#variants">Valley Fog</a><span class="hero-card__subtitle">With image loaded</span></div>
+  </article>
+  <article class="hero-card hero-card--compact">
+    <div class="hero-card__header"><span class="hero-card__eyebrow">OFFLINE ARCHIVE</span></div>
+    <div class="hero-card__footer"><a class="hero-card__title" href="#variants">Coastal Granite</a><span class="hero-card__subtitle">Graceful --color-overlay-surface fallback when media is offline</span></div>
+  </article>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Photographic cover variant alongside the stone-900 fallback surface when external/offline RAW previews have not yet rendered.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%;">
+  <article class="hero-card">
+    <img class="hero-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Georgian Bay lake shore">
+    <div class="hero-card__header"><span class="hero-card__eyebrow">DEFAULT · 15REM MIN-HEIGHT</span></div>
+    <div class="hero-card__footer"><a class="hero-card__title" href="#sizes">Northern Light</a><span class="hero-card__subtitle">Primary workspace spotlight</span></div>
+  </article>
+  <article class="hero-card hero-card--compact">
+    <img class="hero-card__media" src="../../mocks/assets/1464822759023-fed622ff2c3b.jpg" alt="High mountain peaks">
+    <div class="hero-card__header"><span class="hero-card__eyebrow">COMPACT · 10REM (.hero-card--compact)</span></div>
+    <div class="hero-card__footer"><a class="hero-card__title" href="#sizes">High Country</a><span class="hero-card__subtitle">Secondary sidebar or split-column feature</span></div>
+  </article>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Default 15rem (240px) spotlight height vs .hero-card--compact 10rem (160px) secondary banner.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Title link state</th><th scope="col">Preview</th><th scope="col">Hook</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><article class="hero-card hero-card--compact"><img class="hero-card__media" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Alpine ridge"><div class="hero-card__header"><span class="hero-card__eyebrow">ACTIVE</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#states">Alpine Dusk</a></div></article></td><td>Resting link</td></tr>
+          <tr><th scope="row">Hover</th><td><article class="hero-card hero-card--compact"><img class="hero-card__media" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Alpine ridge"><div class="hero-card__header"><span class="hero-card__eyebrow">ACTIVE</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#states" data-state="hover">Alpine Dusk</a></div></article></td><td><code>:hover</code> → <code>--color-fg-on-overlay-hover</code></td></tr>
+          <tr><th scope="row">Focus</th><td><article class="hero-card hero-card--compact"><img class="hero-card__media" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Alpine ridge"><div class="hero-card__header"><span class="hero-card__eyebrow">ACTIVE</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#states" data-state="focus">Alpine Dusk</a></div></article></td><td><code>:focus-visible</code> white high-contrast ring</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><article class="hero-card hero-card--compact"><img class="hero-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Georgian Bay pines"><div class="hero-card__header"><span class="hero-card__eyebrow">COLLECTION</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#theming">Northern Light</a><span class="hero-card__subtitle">42 frames · 24 picks</span></div></article></div>
+        <div data-theme="dark"><article class="hero-card hero-card--compact"><img class="hero-card__media" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Georgian Bay pines"><div class="hero-card__header"><span class="hero-card__eyebrow">COLLECTION</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#theming">Northern Light</a><span class="hero-card__subtitle">42 frames · 24 picks</span></div></article></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p><code>.hero-card</code> uses flexible column justification instead of fixed pixel height so multi-line serif titles on 360px phones expand the card upward rather than colliding with the eyebrow header.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Photographic overlay tokens (<code>--color-overlay-surface</code>, <code>--color-overlay-scrim-top</code>, <code>--color-overlay-scrim-bottom</code>, and <code>--color-fg-on-overlay</code>) intentionally stay dark and luminous across both light and dark workspace themes so photography never washes out.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Wrap in <code>&lt;article class="hero-card"&gt;</code> or <code>&lt;section&gt;</code>. Render the photograph as a real <code>&lt;img class="hero-card__media" alt="..."&gt;</code> rather than an unlabelled CSS <code>background-image</code> so screen-reader users receive a rich visual description of the featured photograph.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Focuses the .hero-card__title link (and any secondary action link).</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Opens the featured collection or shoot.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Over dark photography, standard vermilion focus outlines can lose contrast; <code>.hero-card a:focus-visible</code> overrides <code>outline-color</code> to pure white (<code>--color-fg-on-overlay</code>) for > 12:1 contrast against the bottom scrim.</p>
+      <h3>Labelling</h3>
+      <p>Write evocative, factual <code>alt</code> text describing the featured frame (<em>Mist rising over Georgian Bay pines at first light</em>), never <code>alt="hero image"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Title & subtitle over bottom scrim (<code>--color-fg-on-overlay</code> on <code>--color-overlay-scrim-bottom</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-scrim-bottom" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Hovered title link over bottom scrim (<code>--color-fg-on-overlay-hover</code> on <code>--color-overlay-scrim-bottom</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay-hover|--color-overlay-scrim-bottom" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Fallback text on stone-900 overlay surface (<code>--color-fg-on-overlay</code> on <code>--color-overlay-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-overlay|--color-overlay-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Link hover colour transitions run for <code>--duration-fast</code> (120ms); zero parallax or auto-zoom motion.</p>
+      <h3>Touch</h3>
+      <p>The 30px display link exceeds 44px tap height.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Keep <code>.hero-card__eyebrow</code> under 35 characters in uppercase metadata format (<code>COLLECTION · 42 FRAMES</code>), title in Title Case matching the collection name, and subtitle to a single sentence.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><article class="hero-card hero-card--compact" style="width:100%;"><img class="hero-card__media" src="../../mocks/assets/1470252649378-9c29740c9fa8.jpg" alt="Golden sunrise over meadow"><div class="hero-card__header"><span class="hero-card__eyebrow">FEATURED</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#do-dont">Golden Meadow</a></div></article></div><figcaption>Do rely on .hero-card::after scrim so bright high-key sky photos still preserve >= 4.5:1 text contrast.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div style="position:relative; border-radius:var(--radius-lg); overflow:hidden; padding:var(--space-5); width:100%;"><img src="../../mocks/assets/1470252649378-9c29740c9fa8.jpg" alt="Golden sunrise" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"><span style="position:relative; color:var(--color-fg-on-overlay); font:var(--text-h3);">Unscrimmed white text on bright sky</span></div></div><figcaption>Don't place raw white text over un-scrimmed photography—bright skies reduce contrast below 1.5:1.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><article class="hero-card hero-card--compact" style="width:100%;"><div class="hero-card__header"><span class="hero-card__eyebrow">COLLECTION</span></div><div class="hero-card__footer"><a class="hero-card__title" href="#do-dont">Northern Light</a></div></article></div><figcaption>Do use heading/link classes (.hero-card__title) rather than a second page <code>&lt;h1&gt;</code> inside hero cards.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><article class="hero-card hero-card--compact" style="width:100%;"><div class="hero-card__footer"><p style="margin:0; font:var(--text-caption);">CLICK HERE TO VIEW COLLECTION 1470770841072.JPG</p></div></article></div><figcaption>Don't use raw filenames or 'Click here' as the hero call-to-action.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Fallback surface</td><td><code>--hero-bg</code> → <code>--color-overlay-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-overlay-surface" data-swatch></i><span data-token="--color-overlay-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-overlay-surface" data-swatch></i><span data-token="--color-overlay-surface"></span></span></td></tr>
+          <tr><td>Overlay text & white focus ring</td><td><code>--hero-fg</code> → <code>--color-fg-on-overlay</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-overlay" data-swatch></i><span data-token="--color-fg-on-overlay"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-overlay" data-swatch></i><span data-token="--color-fg-on-overlay"></span></span></td></tr>
+          <tr><td>Hovered title tint</td><td><code>--hero-fg-hover</code> → <code>--color-fg-on-overlay-hover</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-overlay-hover" data-swatch></i><span data-token="--color-fg-on-overlay-hover"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-overlay-hover" data-swatch></i><span data-token="--color-fg-on-overlay-hover"></span></span></td></tr>
+          <tr><td>Bottom & top scrims</td><td><code>--color-overlay-scrim-bottom</code>, <code>--color-overlay-scrim-top</code></td><td colspan="2"><span data-token="--color-overlay-scrim-bottom"></span> / <span data-token="--color-overlay-scrim-top"></span></td></tr>
+          <tr><td>Padding & radius</td><td><code>--space-5</code>, <code>--radius-lg</code></td><td colspan="2"><span data-token="--space-5"></span> / <span data-token="--radius-lg"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;article class=&quot;hero-card&quot;&gt;
+  &lt;img class=&quot;hero-card__media&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Mist rising over Georgian Bay pines&quot;&gt;
+  &lt;div class=&quot;hero-card__header&quot;&gt;
+    &lt;span class=&quot;hero-card__eyebrow&quot;&gt;FEATURED COLLECTION · 42 FRAMES&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hero-card__footer&quot;&gt;
+    &lt;a class=&quot;hero-card__title&quot; href=&quot;#code&quot;&gt;Northern Light&lt;/a&gt;
+    &lt;p class=&quot;hero-card__subtitle&quot;&gt;Autumn dawn studies along Killarney Ridge.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.hero-card / .hero-card--compact</code></td><td>15rem default or 10rem compact scrimmed media card.</td></tr>
+        <tr><td><code>.hero-card__media</code></td><td>Full-bleed object-fit: cover <code>&lt;img&gt;</code> beneath the ::after gradient scrim.</td></tr>
+        <tr><td><code>.hero-card__header / .hero-card__footer</code></td><td>Raised z-index top and bottom content slots.</td></tr>
+        <tr><td><code>.hero-card__eyebrow / .hero-card__title / .hero-card__subtitle</code></td><td>Monospace overline, DM Serif Display title link, and caption.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (Today screen Northern Light photography spotlight card)</li>
+        <li><a href="../../mocks/pages/photography/default.html">pages/photography/default</a> (Photography workspace featured collection banner)</li>
+        <li><a href="../../mocks/pages/collection/default.html">pages/collection/default</a> (collection cover header)</li>
+        <li><a href="../../mocks/pages/shoot/default.html">pages/shoot/default</a> (active shoot overview media card)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Replaced inline background-image URLs and raw rgba() gradient literals in mock <code>.q .hero</code> with an accessible <code>&lt;img class="hero-card__media"&gt;</code> and verified <code>--color-overlay-scrim-*</code> tokens.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

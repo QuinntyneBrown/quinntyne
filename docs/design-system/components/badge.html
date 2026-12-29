@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge — Quinntyne design system</title>
+<meta name="description" content="Non-interactive status labels (.badge) and compact semantic/language indicators (.status-dot) extracted from Quinntyne&#x27;s .tag and .dot vocabulary.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data display</p>
+      <h1>Badge</h1>
+      <p class="ds-lead">Badges and status dots communicate record state, queue counts, and programming-language classification in a compact, non-interactive footprint.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Core ★</span><span class="ds-pill">Soft + Solid + Count + Dots</span><span class="ds-pill">12px text floor</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);">
+  <span class="badge">Local draft</span>
+  <span class="badge badge--accent">Proofing</span>
+  <span class="badge badge--info badge--dot">Queued</span>
+  <span class="badge badge--success badge--dot">Cleared</span>
+  <span class="badge badge--warning badge--dot">Needs review</span>
+  <span class="badge badge--danger badge--dot">Blocked</span>
+  <span class="badge badge--pill badge--solid-success">Published</span>
+  <span class="badge badge--count" aria-label="4 pending reviews">4</span>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Soft surface badges, leading-dot status badges, solid high-emphasis pill, and numeric queue count badge.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div style=&quot;display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);&quot;&gt;
+  &lt;span class=&quot;badge&quot;&gt;Local draft&lt;/span&gt;
+  &lt;span class=&quot;badge badge--accent&quot;&gt;Proofing&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--dot&quot;&gt;Queued&lt;/span&gt;
+  &lt;span class=&quot;badge badge--success badge--dot&quot;&gt;Cleared&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning badge--dot&quot;&gt;Needs review&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger badge--dot&quot;&gt;Blocked&lt;/span&gt;
+  &lt;span class=&quot;badge badge--pill badge--solid-success&quot;&gt;Published&lt;/span&gt;
+  &lt;span class=&quot;badge badge--count&quot; aria-label=&quot;4 pending reviews&quot;&gt;4&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use a badge to label read-only state (<em>Cleared</em>, <em>Needs review</em>, <em>Local-only</em>), numeric unread/pending counts, or repository language dots.</p>
+      <h3>When not to use</h3>
+      <p>Never make a <code>.badge</code> clickable or removable. When users toggle filters or remove selected tags, use <a href="chip.html">Chip</a> so interactive affordance (border + pointer + focus ring) is unmistakable.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div style="display:flex; align-items:center; gap: var(--space-4);"><span class="badge badge--success badge--dot">Permission recorded</span><span style="display:inline-flex; align-items:center; gap: var(--space-2); font: var(--text-body-sm);"><span class="status-dot status-dot--code-primary"></span>C#</span></div>
+          <span class="ds-callout" style="left: 14%; top: 50%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 36%; top: 50%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 78%; top: 50%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Leading dot (.badge--dot::before)</b><small>Optional 8px (--space-2) currentColor circle reinforcing status shape inside the badge.</small></div></li>
+          <li><div><b>Label container (.badge)</b><small>12px medium (--text-caption) inline-flex container with --radius-sm (or --radius-full on .badge--pill) and 24px min-height.</small></div></li>
+          <li><div><b>Standalone indicator (.status-dot)</b><small>8px semantic or code-language dot ALWAYS accompanied by adjacent visible text (e.g., C#, TypeScript, Live).</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%;">
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
+    <span class="badge">Neutral</span>
+    <span class="badge badge--accent">Accent</span>
+    <span class="badge badge--info">Info</span>
+    <span class="badge badge--success">Success</span>
+    <span class="badge badge--warning">Warning</span>
+    <span class="badge badge--danger">Danger</span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
+    <span class="badge badge--solid">Solid info</span>
+    <span class="badge badge--solid-success">Solid success</span>
+    <span class="badge badge--solid-warning">Solid warning</span>
+    <span class="badge badge--solid-danger">Solid danger</span>
+    <span class="badge badge--count">12</span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; font: var(--text-body-sm);">
+    <span style="display:inline-flex; align-items:center; gap:var(--space-2);"><span class="status-dot status-dot--pulse"></span>Service healthy</span>
+    <span style="display:inline-flex; align-items:center; gap:var(--space-2);"><span class="status-dot status-dot--code-primary"></span>C#</span>
+    <span style="display:inline-flex; align-items:center; gap:var(--space-2);"><span class="status-dot status-dot--code-secondary"></span>TypeScript</span>
+    <span style="display:inline-flex; align-items:center; gap:var(--space-2);"><span class="status-dot status-dot--code-tertiary"></span>Markdown</span>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Row 1: subtle surface tints (default in dense lists/tables). Row 2: high-emphasis solid fills & numeric count pill. Row 3: standalone .status-dot markers.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);">
+  <span class="badge badge--info">Standard (.badge · 4px radius)</span>
+  <span class="badge badge--pill badge--info">Pill (.badge--pill · full radius)</span>
+  <span class="badge badge--count">7</span>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>All badges share --font-size-xs (12px) and --target-min (24px) height; shape shifts between rounded-sm, pill, and circular count.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); font: var(--text-body-sm);">
+  <span class="badge badge--success badge--dot">Static status</span>
+  <span style="display:inline-flex; align-items:center; gap:var(--space-2);"><span class="status-dot status-dot--accent status-dot--pulse"></span>Live recording (<code>.status-dot--pulse</code>)</span>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Badges have no hover/focus/disabled interaction states because they are read-only labels; live ongoing activity uses .status-dot--pulse.</span></div>
+      </div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div style="display:flex; flex-wrap:wrap; gap:var(--space-2);"><span class="badge">Draft</span><span class="badge badge--accent">Proofing</span><span class="badge badge--info">Queued</span><span class="badge badge--success">Cleared</span><span class="badge badge--warning">Review</span><span class="badge badge--danger">Failed</span><span class="badge badge--count">3</span></div></div>
+        <div data-theme="dark"><div style="display:flex; flex-wrap:wrap; gap:var(--space-2);"><span class="badge">Draft</span><span class="badge badge--accent">Proofing</span><span class="badge badge--info">Queued</span><span class="badge badge--success">Cleared</span><span class="badge badge--warning">Review</span><span class="badge badge--danger">Failed</span><span class="badge badge--count">3</span></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>Badges set <code>white-space: nowrap</code> so two-word labels never break mid-pill. Keep labels to 1–2 words so mobile list rows do not overflow.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Every soft badge pairs a dedicated <code>--color-*-bg</code> tint (50-step in light mode, 950-step in dark mode) with its matching <code>--color-*-fg</code> token (600/700-step in light mode, 300-step in dark mode), verified ≥ 4.5:1 in both themes.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Render badges with <code>&lt;span class="badge"&gt;</code>. Never rely on colour alone: the badge text itself must state the status (<em>Cleared</em>, <em>Blocked</em>, not a bare coloured dot).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td>None</td><td>Badges are non-interactive and excluded from the Tab order.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Not focusable.</p>
+      <h3>Labelling</h3>
+      <p>When a numeric <code>.badge--count</code> stands next to a generic noun, provide context via <code>aria-label</code> (e.g., <code>aria-label="4 pending reviews"</code>) or include it inside the control's accessible name.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Neutral badge label (<code>--color-fg-muted</code> on <code>--color-bg-subtle</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-subtle" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Accent badge label (<code>--color-fg-accent</code> on <code>--color-accent-subtle</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-accent-subtle" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Info badge label (<code>--color-info-fg</code> on <code>--color-info-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-info-fg|--color-info-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Success badge label (<code>--color-success-fg</code> on <code>--color-success-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-success-fg|--color-success-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Warning badge label (<code>--color-warning-fg</code> on <code>--color-warning-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-warning-fg|--color-warning-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Danger badge label (<code>--color-danger-fg</code> on <code>--color-danger-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-danger-fg|--color-danger-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Solid count badge label (<code>--color-fg-on-danger</code> on <code>--color-danger-solid</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>C# code dot vs card (non-text 3:1) (<code>--color-mark-code-primary</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-mark-code-primary|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p><code>.status-dot--pulse</code> runs a gentle opacity cycle and stops automatically under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Not interactive; 24px height aligns cleanly beside 32px and 40px controls.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Use sentence-case adjectives or past participles (<em>Queued</em>, <em>Accepted</em>, <em>Local-only</em>, <em>Needs review</em>). Cap numeric counts at <code>99+</code> when space is constrained.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div style="display:flex; gap:var(--space-2); align-items:center;"><span class="badge badge--warning badge--dot">Awaiting approval</span></div></div><figcaption>Do pair semantic hue with explicit status wording so meaning is clear without colour perception.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div style="display:flex; gap:var(--space-2); align-items:center;"><span class="status-dot status-dot--warning"></span><span>EST-044</span></div></div><figcaption>Don't attach an unexplained coloured dot to a record ID with no text explaining what yellow means.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div style="display:flex; gap:var(--space-2);"><span class="badge">Read-only status</span><button class="chip" type="button" aria-pressed="true">Filter: Open</button></div></div><figcaption>Do use .badge for static status and .chip for interactive filter toggles.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div style="display:flex; gap:var(--space-2);"><span class="badge badge--accent" style="cursor:pointer;">Click to filter</span></div></div><figcaption>Don't wire click handlers onto borderless .badge elements.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Neutral badge fill / fg</td><td><code>--badge-bg</code> → <code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Accent badge fill</td><td><code>--color-accent-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td></tr>
+          <tr><td>Success badge fill</td><td><code>--color-success-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-success-bg" data-swatch></i><span data-token="--color-success-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-success-bg" data-swatch></i><span data-token="--color-success-bg"></span></span></td></tr>
+          <tr><td>Warning badge fill</td><td><code>--color-warning-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-warning-bg" data-swatch></i><span data-token="--color-warning-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-warning-bg" data-swatch></i><span data-token="--color-warning-bg"></span></span></td></tr>
+          <tr><td>Danger badge fill</td><td><code>--color-danger-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td></tr>
+          <tr><td>Count badge solid fill</td><td><code>--color-danger-solid</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td></tr>
+          <tr><td>Code mark dots (C# / TS / MD)</td><td><code>--color-mark-code-primary</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-mark-code-primary" data-swatch></i><span data-token="--color-mark-code-primary"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-mark-code-primary" data-swatch></i><span data-token="--color-mark-code-primary"></span></span></td></tr>
+          <tr><td>Height, padding & radius</td><td><code>--target-min</code>, <code>--space-1</code>, <code>--space-2</code>, <code>--radius-sm</code></td><td colspan="2"><span data-token="--target-min"></span> / <span data-token="--space-1"></span> / <span data-token="--space-2"></span> / <span data-token="--radius-sm"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;span class=&quot;badge badge--success badge--dot&quot;&gt;Accepted&lt;/span&gt;
+&lt;span class=&quot;badge badge--count&quot; aria-label=&quot;3 pending decisions&quot;&gt;3&lt;/span&gt;
+&lt;span&gt;&lt;span class=&quot;status-dot status-dot--code-secondary&quot;&gt;&lt;/span&gt; TypeScript&lt;/span&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.badge</code></td><td>Base 12px neutral status badge.</td></tr>
+        <tr><td><code>.badge--info / --success / --warning / --danger / --accent</code></td><td>Soft semantic surface + foreground pairings.</td></tr>
+        <tr><td><code>.badge--solid / --solid-success / --solid-warning / --solid-danger</code></td><td>High-contrast solid semantic fills.</td></tr>
+        <tr><td><code>.badge--pill / .badge--dot / .badge--count</code></td><td>Full-pill radius, leading 8px dot, and tabular counter badge.</td></tr>
+        <tr><td><code>.status-dot / .status-dot--code-* / .status-dot--pulse</code></td><td>8px status and repository language dots.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> (C#, TypeScript, and Markdown language dots + visibility tags)</li>
+        <li><a href="../../mocks/pages/work-queue/default.html">pages/work-queue/default</a> (Queued, Running, and Cancelled job status tags)</li>
+        <li><a href="../../mocks/pages/estimates/default.html">pages/estimates/default</a> (Draft, Sent, and Accepted estimate badges)</li>
+        <li><a href="../../mocks/pages/health/default.html">pages/health/default</a> (service health status badges and dots)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Renamed mock <code>.tag</code> / <code>.tag.ok</code> / <code>.tag.warn</code> / <code>.tag.hot</code> / <code>.tag.brand</code> to <code>.badge</code> semantic modifiers and raised 10–11px tag text to the 12px <code>--font-size-xs</code> legibility floor.</li>
+        <li>Replaced raw inline hex values on repository language dots with <code>--color-mark-code-primary|secondary|tertiary</code> (≥ 3:1 against card surfaces in both themes).</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

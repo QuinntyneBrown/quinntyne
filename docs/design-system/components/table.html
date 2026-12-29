@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table — Quinntyne design system</title>
+<meta name="description" content="Structured two-dimensional tabular grid for comparing estimates, rights ledgers, client accounts, and delivery manifests.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data display</p>
+      <h1>Table</h1>
+      <p class="ds-lead">Tables align structured records across shared columns so people can scan, sort, and compare values such as studio estimates, usage rights windows, and delivery manifests.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Core ★</span><span class="ds-pill">5+ mock screens</span><span class="ds-pill">Native <code>&lt;table&gt;</code> + aria-sort</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="table-wrap" style="width: 100%;">
+  <table class="table">
+    <caption>Active client estimates · Q4 studio pipeline</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button">Estimate</button></th>
+        <th scope="col">Client</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="num">Total</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>EST-041</strong> · Northern Light Campaign</td>
+        <td>Mira &amp; Co.</td>
+        <td><span class="badge badge--success badge--dot">Accepted</span></td>
+        <td class="num">$6,400.00</td>
+        <td class="num"><div class="row-actions" style="opacity: 1;"><button class="btn btn--ghost btn--sm" type="button">Open</button></div></td>
+      </tr>
+      <tr aria-selected="true">
+        <td><strong>EST-044</strong> · Winter Lookbook Proofing</td>
+        <td>Oak Studio</td>
+        <td><span class="badge badge--warning badge--dot">Awaiting review</span></td>
+        <td class="num">$4,850.00</td>
+        <td class="num"><div class="row-actions" style="opacity: 1;"><button class="btn btn--ghost btn--sm" type="button">Review</button></div></td>
+      </tr>
+      <tr>
+        <td><strong>EST-047</strong> · Coastal Architecture Series</td>
+        <td>Pine Collective</td>
+        <td><span class="badge badge--info badge--dot">Draft</span></td>
+        <td class="num">$3,200.00</td>
+        <td class="num"><div class="row-actions" style="opacity: 1;"><button class="btn btn--ghost btn--sm" type="button">Edit</button></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Standard data table inside .table-wrap with sortable column header, tabular-numeral currency column, and selected row.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;table-wrap&quot; style=&quot;width: 100%;&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;Active client estimates · Q4 studio pipeline&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; aria-sort=&quot;ascending&quot;&gt;&lt;button type=&quot;button&quot;&gt;Estimate&lt;/button&gt;&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Client&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;num&quot;&gt;Total&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Actions&lt;/span&gt;&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;strong&gt;EST-041&lt;/strong&gt; · Northern Light Campaign&lt;/td&gt;
+        &lt;td&gt;Mira &amp;amp; Co.&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--success badge--dot&quot;&gt;Accepted&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;$6,400.00&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;&lt;div class=&quot;row-actions&quot; style=&quot;opacity: 1;&quot;&gt;&lt;button class=&quot;btn btn--ghost btn--sm&quot; type=&quot;button&quot;&gt;Open&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr aria-selected=&quot;true&quot;&gt;
+        &lt;td&gt;&lt;strong&gt;EST-044&lt;/strong&gt; · Winter Lookbook Proofing&lt;/td&gt;
+        &lt;td&gt;Oak Studio&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--warning badge--dot&quot;&gt;Awaiting review&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;$4,850.00&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;&lt;div class=&quot;row-actions&quot; style=&quot;opacity: 1;&quot;&gt;&lt;button class=&quot;btn btn--ghost btn--sm&quot; type=&quot;button&quot;&gt;Review&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;strong&gt;EST-047&lt;/strong&gt; · Coastal Architecture Series&lt;/td&gt;
+        &lt;td&gt;Pine Collective&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--info badge--dot&quot;&gt;Draft&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;$3,200.00&lt;/td&gt;
+        &lt;td class=&quot;num&quot;&gt;&lt;div class=&quot;row-actions&quot; style=&quot;opacity: 1;&quot;&gt;&lt;button class=&quot;btn btn--ghost btn--sm&quot; type=&quot;button&quot;&gt;Edit&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use a table when users compare three or more attributes across homogeneous records—such as estimate totals, licensing expiration dates, or client invoice statuses.</p>
+      <h3>When not to use</h3>
+      <p>Do not use a table for two-field navigation feeds (repository lists, work-queue items, today's tasks); use <a href="list.html">List</a>. Do not use a table for single-record key-value metadata; use <a href="description-list.html">Description list</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="table-wrap" style="width: 100%; max-width: 30rem;"><table class="table"><caption>Licensing ledger</caption><thead><tr><th scope="col" aria-sort="descending"><button type="button">Client</button></th><th scope="col" class="num">Fee</th></tr></thead><tbody><tr><td>Oak Studio</td><td class="num">$4,850</td></tr></tbody></table></div>
+          <span class="ds-callout" style="left: 8%; top: 16%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 24%; top: 50%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 86%; top: 50%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 24%; top: 82%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Scroll wrapper (.table-wrap)</b><small>Hairline-bordered radius-lg surface with overflow-x: auto so wide tables scroll horizontally instead of clipping.</small></div></li>
+          <li><div><b>Column header (th[scope='col'])</b><small>Sunken surface (--color-bg-surface-sunken), sticky top: 0, medium 14px label, optional aria-sort button.</small></div></li>
+          <li><div><b>Numeric alignment (.num)</b><small>Right-aligned header and cell with font-variant-numeric: tabular-nums so decimal columns line up.</small></div></li>
+          <li><div><b>Data row & hover actions</b><small>Body row with subtle hover fill, aria-selected highlight, and progressive .row-actions buttons.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-5); width: 100%;">
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Collection</th><th scope="col">Rights</th><th scope="col" class="num">Frames</th></tr></thead>  <tbody><tr><td>Northern Light</td><td>Editorial · 24 mo</td><td class="num">42</td></tr><tr><td>Ridge Trail</td><td>Print + Web · Perpetual</td><td class="num">18</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="table table--dense"><thead><tr><th scope="col">Build ID</th><th scope="col">Target</th><th scope="col" class="num">Duration</th></tr></thead>  <tbody><tr><td>r001-9f4c</td><td>photography.quinton.com</td><td class="num">1.4s</td></tr><tr><td>r000-2a18</td><td>studio.quinton.com</td><td class="num">1.1s</td></tr></tbody></table></div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Top: comfortable default table (--space-3 × --space-4 cell padding). Bottom: .table--dense (--space-2 × --space-3) for technical logs and build ledgers.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack">
+          <div class="table-wrap" style="width: 100%;"><table class="table table--dense"><thead><tr><th scope="col">Density</th><th scope="col">Cell padding</th><th scope="col">Primary context</th></tr></thead><tbody><tr><td>Default (<code>.table</code>)</td><td>12px × 16px (<code>--space-3</code> × <code>--space-4</code>)</td><td>Estimates, client directories, licensing rights</td></tr><tr><td>Compact (<code>.table--dense</code>)</td><td>8px × 12px (<code>--space-2</code> × <code>--space-3</code>)</td><td>Site release logs, EXIF audit tables, batch queues</td></tr></tbody></table></div>
+        </div>
+        <div class="ds-example__caption"><span>Two row densities share the same 14px (--text-body-sm) font scale and sticky header mechanics.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Row / header state</th><th scope="col">Preview</th><th scope="col">Hook / attribute</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default row</th><td><div class="table-wrap"><table class="table"><tbody><tr><td>EST-041 · Northern Light</td><td class="num">$6,400</td></tr></tbody></table></div></td><td><code>&lt;tr&gt;</code></td></tr>
+          <tr><th scope="row">Hover row</th><td><div class="table-wrap"><table class="table"><tbody><tr data-state="hover"><td>EST-041 · Northern Light</td><td class="num"><span class="row-actions" style="opacity:1;"><button class="btn btn--ghost btn--sm" type="button">Open</button></span></td></tr></tbody></table></div></td><td><code>:hover</code> / <code>data-state="hover"</code></td></tr>
+          <tr><th scope="row">Selected row</th><td><div class="table-wrap"><table class="table"><tbody><tr aria-selected="true"><td>EST-044 · Winter Lookbook</td><td class="num">$4,850</td></tr></tbody></table></div></td><td><code>aria-selected="true"</code></td></tr>
+          <tr><th scope="row">Sorted ascending</th><td><div class="table-wrap"><table class="table"><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Client</button></th></tr></thead></table></div></td><td><code>aria-sort="ascending"</code></td></tr>
+          <tr><th scope="row">Sorted descending</th><td><div class="table-wrap"><table class="table"><thead><tr><th scope="col" aria-sort="descending"><button type="button">Total</button></th></tr></thead></table></div></td><td><code>aria-sort="descending"</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Total</th></tr></thead><tbody><tr><td>EST-041 · Mira &amp; Co.</td><td class="num">$6,400</td></tr><tr aria-selected="true"><td>EST-044 · Oak Studio</td><td class="num">$4,850</td></tr></tbody></table></div></div>
+        <div data-theme="dark"><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Total</th></tr></thead><tbody><tr><td>EST-041 · Mira &amp; Co.</td><td class="num">$6,400</td></tr><tr aria-selected="true"><td>EST-044 · Oak Studio</td><td class="num">$4,850</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>Wrap every <code>.table</code> in <code>.table-wrap</code> (<code>overflow-x: auto</code>) so narrow viewports below <code>--layout-breakpoint-md</code> (<code>48rem</code>) scroll horizontally without breaking page width. On touch devices (<code>@media (hover: none)</code>), <code>.row-actions</code> forces <code>opacity: 1</code> so row controls are never hidden behind hover.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Header cells sit on <code>--color-bg-surface-sunken</code> while body rows sit on <code>--color-bg-surface</code>. Hovered rows shift to <code>--color-bg-subtle</code> and selected rows shift to <code>--color-accent-subtle</code>, keeping at least 4.5:1 text contrast in both warm-paper light mode and stone-900 dark mode.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Use native <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code> (or <code>aria-labelledby</code> pointing to the card heading), <code>&lt;thead&gt;</code>, and <code>&lt;th scope="col"&gt;</code>. When a column is sortable, place a real <code>&lt;button type="button"&gt;</code> inside the <code>&lt;th&gt;</code> and set <code>aria-sort="ascending|descending|none"</code> on the <code>&lt;th&gt;</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus sequentially through sortable header buttons, row checkboxes, links, and row action buttons.</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Toggles sort direction on a focused header button or activates a row action.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focusing any interactive element inside a row triggers <code>tr:focus-within .row-actions { opacity: 1 }</code> so keyboard users see row actions immediately.</p>
+      <h3>Labelling</h3>
+      <p>Every table requires an accessible name via <code>&lt;caption&gt;</code> or <code>aria-label</code> / <code>aria-labelledby</code>. Action-only columns must include a visually hidden <code>&lt;span class="sr-only"&gt;Actions&lt;/span&gt;</code> header rather than an empty <code>&lt;th&gt;&lt;/th&gt;</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Body cell text on table surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Column header label on sunken header (<code>--color-fg-muted</code> on <code>--color-bg-surface-sunken</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-sunken" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Selected row text on accent-subtle fill (<code>--color-fg-default</code> on <code>--color-accent-subtle</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-accent-subtle" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Row hover and action-reveal transitions run at <code>--duration-fast</code> (120ms) and collapse under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Sortable header buttons and row actions meet the 24×24px minimum target size, and default rows exceed 44px height.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Write column headers as short singular or plural nouns in sentence case (<em>Client</em>, <em>Rights window</em>, <em>Total</em>), never all-caps. Format numbers, currencies, and ISO/short dates consistently down a column and right-align quantitative values with <code>.num</code>.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="table-wrap" style="width:100%;"><table class="table"><thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Total</th></tr></thead><tbody><tr><td>EST-041</td><td class="num">$6,400.00</td></tr><tr><td>EST-047</td><td class="num">$850.00</td></tr></tbody></table></div></div><figcaption>Do right-align numeric and currency columns with .num so tabular digits and decimal points align vertically.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="table-wrap" style="width:100%;"><table class="table"><thead><tr><th scope="col">Estimate</th><th scope="col">Total</th></tr></thead><tbody><tr><td>EST-041</td><td>$6,400.00</td></tr><tr><td>EST-047</td><td>$850.00</td></tr></tbody></table></div></div><figcaption>Don't left-align currency or counts with proportional digits—magnitude comparisons become error-prone.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="table-wrap" style="width:100%;"><table class="table"><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Client</button></th></tr></thead><tbody><tr><td>Mira &amp; Co.</td></tr></tbody></table></div></div><figcaption>Do nest a real <code>&lt;button&gt;</code> inside <code>&lt;th scope=&#x27;col&#x27; aria-sort=&#x27;...&#x27;&gt;</code> for keyboard-accessible sorting.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="table-wrap" style="width:100%;"><table class="table"><thead><tr><th scope="col">CLIENT ▲</th></tr></thead><tbody><tr><td>Mira &amp; Co.</td></tr></tbody></table></div></div><figcaption>Don't attach click listeners to bare <code>&lt;th&gt;</code> elements or hard-code ASCII arrows in all-caps headers.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Table surface</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Sticky header fill</td><td><code>--color-bg-surface-sunken</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td></tr>
+          <tr><td>Row hover fill</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Selected row fill</td><td><code>--color-accent-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td></tr>
+          <tr><td>Grid & row divider</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Wrapper radius & cell padding</td><td><code>--radius-lg</code>, <code>--space-3</code>, <code>--space-4</code></td><td colspan="2"><span data-token="--radius-lg"></span> / <span data-token="--space-3"></span> / <span data-token="--space-4"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;Studio estimates&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; aria-sort=&quot;ascending&quot;&gt;&lt;button type=&quot;button&quot;&gt;Estimate&lt;/button&gt;&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;num&quot;&gt;Total&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr aria-selected=&quot;true&quot;&gt;&lt;td&gt;EST-044 · Oak Studio&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;$4,850.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.table-wrap</code></td><td>Scrollable outer container with hairline border and --radius-lg.</td></tr>
+        <tr><td><code>.table / .table--dense</code></td><td>Base 14px table (12×16px cells) or compact variant (8×12px cells).</td></tr>
+        <tr><td><code>.num</code></td><td>Right-aligns headers/cells and enables tabular-nums.</td></tr>
+        <tr><td><code>th[aria-sort] button</code></td><td>Renders accessible sort trigger with automatic ↑ / ↓ indicator.</td></tr>
+        <tr><td><code>.row-actions</code></td><td>Reveals trailing row buttons on row hover, :focus-within, and touch screens.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/estimates/default.html">pages/estimates/default</a> (estimate ledger comparing client, status, and fee columns)</li>
+        <li><a href="../../mocks/pages/rights/default.html">pages/rights/default</a> (usage rights and licensing expiration matrix)</li>
+        <li><a href="../../mocks/pages/delivery/default.html">pages/delivery/default</a> (client delivery package manifest)</li>
+        <li><a href="../../mocks/pages/business/default.html">pages/business/default</a> (quarterly studio revenue and invoice summary)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Normalized ad-hoc flex pseudo-tables in financial and licensing views into semantic <code>&lt;table class="table"&gt;</code> inside <code>.table-wrap</code> with <code>scope="col"</code> headers.</li>
+        <li>Enforced <code>font-variant-numeric: tabular-nums</code> via <code>.num</code> on currency, count, and duration columns.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

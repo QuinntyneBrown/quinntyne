@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications — Quinntyne design system</title>
+<meta name="description" content="Toasts vs banners vs activity feed, priority levels, stacking, action links and auto-dismiss timing rules in Quinntyne Life OS.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Pattern · Messaging &amp; timing</p>
+      <h1>Notifications</h1>
+      <p class="ds-lead">Deliver timely confirmations, background sync warnings and recovery actions through a single quiet toast region without interrupting typing or hiding workspace controls.</p>
+      <div class="ds-meta">
+        <span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span>
+        <span class="ds-pill">Status: stable</span>
+        <span class="ds-pill">Composes Toast, Alert, Banner, Badge</span>
+      </div>
+      <ul class="ds-toc">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#when">When to use</a></li>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="#responsive">Responsive</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#content">Content</a></li>
+        <li><a href="#do-dont">Do and don't</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Every one of Quinntyne Life OS's 39 screens owns a matching <code>*-feedback</code> notification suite covering info, success, warning, danger, action links, stacked queues, and persistent offline notices. High-contrast inverse <a href="../components/toast.html">toasts</a> sit cleanly over the warm paper canvas (and flip to warm light ink surfaces in dark mode) so they register in peripheral vision without stealing focus.</p>
+    </section>
+
+    <section class="ds-section" id="when">
+      <h2><a href="#when">When to use</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead>
+          <tr><th scope="col">Channel</th><th scope="col">Priority &amp; lifespan</th><th scope="col">Auto-dismiss rule</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Toast — info / success</b></td>
+            <td>Low–medium; confirms a just-finished mutation (<code>Task added to My tasks</code>, <code>Bot paused</code>).</td>
+            <td><code>&gt;= 8s</code> minimum; pauses on hover and focus; dismissible via close button.</td>
+          </tr>
+          <tr>
+            <td><b>Toast — with Undo / View</b></td>
+            <td>Medium; offers immediate reversal or navigation after an action.</td>
+            <td><code>&gt;= 8–10s</code> minimum; pauses on hover/focus so keyboard users can reach the link.</td>
+          </tr>
+          <tr>
+            <td><b>Toast — warning / danger / persistent</b></td>
+            <td>High; sync stalled, offline transition, or background job failure (<code>Today could not sync. The local copy is safe.</code>).</td>
+            <td><b>Never auto-dismisses.</b> Stays visible until resolved or explicitly dismissed.</td>
+          </tr>
+          <tr>
+            <td><b>Page banner (<code>.alert.banner</code>)</b></td>
+            <td>Persistent workspace condition affecting editing rights (<code>Offline · Saved copy</code>).</td>
+            <td>Stays pinned until reconnection; never replaced by a transient toast alone.</td>
+          </tr>
+          <tr>
+            <td><b>Activity log &amp; Approvals badge</b></td>
+            <td>Asynchronous history and items waiting for later review (<code>pages/activity/default</code>, sidebar unread dot).</td>
+            <td>Persists in the Activity feed — never floods the toast stack with historical events.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="structure">
+      <h2><a href="#structure">Structure</a></h2>
+      <p>Mount one <code>.toast-region</code> at the root of the application shell. Stack at most <b>3 visible toasts</b> simultaneously with <code>--space-3</code> (12px) vertical gap; queue additional low-priority toasts or collapse identical repeats (<code>3 tasks added</code>). Each toast contains a tone icon, concise title, optional single-line detail, at most one primary action link (<code>Undo</code>, <code>View</code>, <code>Retry</code>, <code>Reconnect</code>), and an explicit <code>×</code> dismiss button.</p>
+
+      <h3>Composed example — Stacked queue and persistent error toast</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--canvas" style="align-items: flex-start;">
+          <div class="toast-region toast-region--static" role="status" aria-live="polite" aria-label="Workspace notifications">
+            <article class="toast toast--info toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Today · Showing the local copy from 09:00.</strong>
+                <div class="toast__actions"><a class="toast__action" href="#">Open log</a></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss info notification">×</button>
+            </article>
+
+            <article class="toast toast--success toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Task added to My tasks</strong>
+                <div class="toast__actions"><button class="toast__action" type="button">Undo</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss task added notification">×</button>
+              <span class="toast__progress" aria-hidden="true"></span>
+            </article>
+
+            <article class="toast toast--warning toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Today · Changes are waiting for the local worker.</strong>
+                <div class="toast__actions"><a class="toast__action" href="#">Check health</a></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss worker warning">×</button>
+            </article>
+          </div>
+
+          <div class="toast-region toast-region--static" role="alert" aria-live="assertive" aria-label="Urgent error notifications">
+            <article class="toast toast--danger toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Today could not sync. The local copy is safe.</strong>
+                <span class="toast__text">Stays visible until retried or dismissed.</span>
+                <div class="toast__actions"><button class="toast__action" type="button">Retry</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss sync error">×</button>
+            </article>
+
+            <article class="toast toast--warning toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Today is offline. Changes will sync after reconnection.</strong>
+                <div class="toast__actions"><button class="toast__action" type="button">Reconnect</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss offline notice">×</button>
+            </article>
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Left: stacked polite queue (<code>notifications/today-feedback/stacked</code> + <code>with-action</code>). Right: persistent danger and offline notices (<code>danger</code> + <code>persistent</code>).</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class="toast-region" role="status" aria-live="polite"&gt;
+  &lt;article class="toast toast--success"&gt;
+    &lt;svg class="icon" aria-hidden="true" viewBox="0 0 24 24"&gt;&lt;path d="M20 6 9 17l-5-5"/&gt;&lt;/svg&gt;
+    &lt;div class="toast__body"&gt;
+      &lt;strong class="toast__title"&gt;Task added to My tasks&lt;/strong&gt;
+      &lt;div class="toast__actions"&gt;&lt;button class="toast__action" type="button"&gt;Undo&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="toast__close" type="button" aria-label="Dismiss"&gt;×&lt;/button&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states">
+      <h2><a href="#states">States</a></h2>
+      <p>Toasts transition through entering (<code>slide-up</code> over <code>--duration-base</code>), resting (with optional timer bar <code>.toast__progress</code> paused on hover/focus), and leaving (<code>data-state="leaving"</code>).</p>
+
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light">
+          <div class="toast-region toast-region--static" role="status" aria-live="polite">
+            <article class="toast toast--success toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Task added to My tasks</strong>
+                <div class="toast__actions"><button class="toast__action" type="button">Undo</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss light preview">×</button>
+            </article>
+            <article class="toast toast--info toast--static" data-state="leaving">
+              <div class="toast__body"><strong class="toast__title">Leaving state preview</strong></div>
+              <button class="toast__close" type="button" aria-label="Dismiss leaving light preview">×</button>
+            </article>
+          </div>
+        </div>
+        <div data-theme="dark">
+          <div class="toast-region toast-region--static" role="status" aria-live="polite">
+            <article class="toast toast--success toast--static">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Task added to My tasks</strong>
+                <div class="toast__actions"><button class="toast__action" type="button">Undo</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss dark preview">×</button>
+            </article>
+            <article class="toast toast--info toast--static" data-state="leaving">
+              <div class="toast__body"><strong class="toast__title">Leaving state preview</strong></div>
+              <button class="toast__close" type="button" aria-label="Dismiss leaving dark preview">×</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive">
+      <h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><b>Phones (<code>&lt; 40rem</code> / 640px):</b> <code>.toast-region</code> spans full width with <code>--space-4</code> side insets at the bottom of the viewport (respecting <code>env(safe-area-inset-bottom)</code>). Cap visible stack to <b>2 toasts</b> on phones so content stays visible.</li>
+        <li><b>Tablet &amp; desktop (<code>&gt;= 40rem</code>):</b> Anchored bottom-right at <code>24rem</code> width with <code>--space-6</code> edge offset so it never covers sidebar links, page headers, or primary topbar controls (WCAG 2.4.11).</li>
+        <li><b>Pointer pass-through:</b> <code>.toast-region</code> sets <code>pointer-events: none</code> while each <code>.toast</code> sets <code>pointer-events: auto</code> so empty space beside a toast remains clickable.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Live regions, timing and focus</h3>
+      <p>Keep two persistent, pre-mounted regions in the DOM: one with <code>role="status" aria-live="polite"</code> for info/success/warning toasts, and one with <code>role="alert" aria-live="assertive"</code> for errors (WCAG 4.1.3). Never move focus into a toast on arrival; users must be able to keep typing undisturbed. Honour WCAG 2.2.1 (Timing Adjustable) by keeping auto-dismiss timeouts at <code>&gt;= 8 seconds</code>, pausing timers whenever the pointer hovers or keyboard focus enters the toast, and disabling auto-dismiss entirely on errors.</p>
+      <h3>Keyboard</h3>
+      <table class="ds-table ds-keys">
+        <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Tab</kbd></td><td>Reaches the toast action (<b>Undo</b>, <b>Retry</b>) and the <b>Dismiss</b> button; entering focus pauses the auto-dismiss timer.</td></tr>
+          <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Activates the toast action or dismisses the toast.</td></tr>
+        </tbody>
+      </table>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Toast title on inverse surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Toast action link on inverse surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-link-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Slide-up entrance transitions respect <code>prefers-reduced-motion: reduce</code> by flattening to an instant reveal.</p>
+    </section>
+
+    <section class="ds-section" id="content">
+      <h2><a href="#content">Content</a></h2>
+      <ul>
+        <li><b>One sentence, past tense for completions:</b> <i>Task added to My tasks</i>, <i>Bot paused</i>, <i>Schedule saved</i>.</li>
+        <li><b>Prefix with domain only for background events:</b> <i>Today · Changes are waiting for the local worker.</i></li>
+        <li><b>One action link maximum:</b> <code>Undo</code>, <code>View</code>, <code>Open log</code>, <code>Check health</code>, <code>Retry</code>, or <code>Reconnect</code>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont">
+      <h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <article class="toast toast--danger toast--static" style="width: 100%;">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+              <div class="toast__body">
+                <strong class="toast__title">Today could not sync. The local copy is safe.</strong>
+                <div class="toast__actions"><button class="toast__action" type="button">Retry</button></div>
+              </div>
+              <button class="toast__close" type="button" aria-label="Dismiss do example">×</button>
+            </article>
+          </div>
+          <figcaption>Keep error toasts persistent with a plain reassurance and a single <b>Retry</b> button.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <article class="toast toast--danger toast--static" style="width: 100%;">
+              <div class="toast__body"><strong class="toast__title">Sync failed (500)</strong></div>
+              <span class="toast__progress" aria-hidden="true"></span>
+            </article>
+          </div>
+          <figcaption>Auto-dismiss an error after 3 seconds with no dismiss button and no recovery action.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sources">
+      <h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS mocks:</p>
+      <ul>
+        <li><a href="../../mocks/notifications/today-feedback/task-added.html">notifications/today-feedback/task-added</a>, <a href="../../mocks/notifications/today-feedback/info.html">info</a>, <a href="../../mocks/notifications/today-feedback/success.html">success</a>, <a href="../../mocks/notifications/today-feedback/warning.html">warning</a>, and <a href="../../mocks/notifications/today-feedback/danger.html">danger</a></li>
+        <li><a href="../../mocks/notifications/today-feedback/with-action.html">notifications/today-feedback/with-action</a>, <a href="../../mocks/notifications/today-feedback/stacked.html">stacked</a>, and <a href="../../mocks/notifications/today-feedback/persistent.html">persistent</a></li>
+        <li><a href="../../mocks/notifications/bot-profile-feedback/bot-paused.html">notifications/bot-profile-feedback/bot-paused</a> and <a href="../../mocks/notifications/repositories-feedback/danger.html">notifications/repositories-feedback/danger</a></li>
+      </ul>
+      <p><b>Drift fixed during extraction:</b> Mock danger notifications shared the polite <code>role="status"</code> region with routine confirmations; split into dedicated polite (<code>role="status"</code>) and assertive error (<code>role="alert"</code>) regions with guaranteed <code>--color-fg-link-inverse</code> contrast (<code>11.91:1</code> light / <code>6.39:1</code> dark).</p>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

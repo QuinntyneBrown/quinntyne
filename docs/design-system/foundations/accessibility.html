@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility — Quinntyne design system</title>
+<meta name="description" content="WCAG 2.2 AA commitments across Perceivable, Operable, Understandable, and Robust, focus ring and target size tokens, and verification procedures.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+.target-box { display: inline-grid; place-items: center; border: var(--border-width-thick) dashed var(--color-accent); background: var(--color-accent-subtle); color: var(--color-fg-accent); border-radius: var(--radius-sm); font: var(--text-caption); }
+.target-box--min { width: var(--target-min); height: var(--target-min); }
+.target-box--comf { width: var(--target-comfortable); height: var(--target-comfortable); }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Accessibility</p>
+      <h1>Accessibility</h1>
+      <p class="ds-lead">WCAG 2.2 AA built into tokens and components: unified focus rings, 24px/44px targets, keyboard parity, and OS preference safeguards.</p>
+      <div class="ds-meta"><span class="ds-pill">4 tokens</span><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">POUR checklist</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#focus-and-targets">Focus &amp; targets</a></li><li><a href="#commitments">WCAG 2.2 AA</a></li><li><a href="#preferences">OS preferences</a></li><li><a href="#contract">Component contract</a></li><li><a href="#testing">Testing</a></li><li><a href="#usage">Do &amp; don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Quinntyne Life OS is <strong>accessible by construction to WCAG 2.2 Level AA</strong>. Contrast ratios, focus indicators, target dimensions, keyboard patterns, semantic landmarks, and reduced-motion safeguards are encoded directly in tokens and component CSS — and verified mechanically on every build.</p>
+    </section>
+
+    <section class="ds-section" id="focus-and-targets">
+      <h2><a href="#focus-and-targets">Shared focus ring &amp; target sizes</a></h2>
+      <p>Every interactive control shares one unmistakable <code>:focus-visible</code> ring: <code>--focus-ring-width</code> (<code>2px</code>) solid <code>--color-focus-ring</code> with <code>--focus-ring-offset</code> (<code>2px</code>), achieving <code>5.61:1</code> in light mode and <code>7.41:1</code> in dark mode against card surfaces.</p>
+      <div class="ds-themes">
+        <div data-theme="light">
+          <div class="cluster">
+            <button class="btn btn--primary" type="button" data-state="focus">Focused primary</button>
+            <button class="btn" type="button" data-state="focus">Focused default</button>
+            <input class="input input--sm" type="text" aria-label="Light focus input" value="Focus ring" data-state="focus" style="max-width: 10rem;">
+          </div>
+        </div>
+        <div data-theme="dark">
+          <div class="cluster">
+            <button class="btn btn--primary" type="button" data-state="focus">Focused primary</button>
+            <button class="btn" type="button" data-state="focus">Focused default</button>
+            <input class="input input--sm" type="text" aria-label="Dark focus input" value="Focus ring" data-state="focus" style="max-width: 10rem;">
+          </div>
+        </div>
+      </div>
+
+      <h3>Minimum vs. comfortable touch targets</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="cluster">
+            <span class="target-box target-box--min" aria-hidden="true">24</span>
+            <div>
+              <strong><code>--target-min</code> (24 × 24px)</strong>
+              <p class="text-xs text-muted">WCAG 2.2 SC 2.5.8 floor for every clickable target (icon buttons, close buttons, inline pagination).</p>
+            </div>
+          </div>
+          <div class="cluster">
+            <span class="target-box target-box--comf" aria-hidden="true">44</span>
+            <div>
+              <strong><code>--target-comfortable</code> (44 × 44px)</strong>
+              <p class="text-xs text-muted">Recommended comfortable touch target for primary mobile controls and drawer triggers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="commitments">
+      <h2><a href="#commitments">WCAG 2.2 AA commitments</a></h2>
+
+      <h3>Perceivable</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Requirement</th><th>SC</th><th>System rule</th></tr></thead>
+          <tbody>
+            <tr><td>Text contrast</td><td>1.4.3</td><td>Body, muted, subtle, and label text ≥ <code>4.5:1</code>; large text (≥ 24px or ≥ 18.7px bold) ≥ <code>3:1</code>. All 79 pairs verified in <code>tokens/contrast-pairs.json</code>.</td></tr>
+            <tr><td>Non-text contrast</td><td>1.4.11</td><td>Input borders, focus rings, meaningful icons, star toggles, language dots, and switch tracks ≥ <code>3:1</code> against adjacent surfaces.</td></tr>
+            <tr><td>Use of colour</td><td>1.4.1</td><td>Status combines colour + icon + text; inline links are underlined; required fields say so explicitly.</td></tr>
+            <tr><td>Resize &amp; reflow</td><td>1.4.4, 1.4.10</td><td>All typography in <code>rem</code>; layouts reflow to <code>320px</code> without horizontal page scroll.</td></tr>
+            <tr><td>Text spacing</td><td>1.4.12</td><td>No clipped text at <code>1.5×</code> line height, <code>2×</code> paragraph spacing, <code>0.12em</code> letter spacing, <code>0.16em</code> word spacing.</td></tr>
+            <tr><td>Images &amp; icons</td><td>1.1.1</td><td>Informative images carry descriptive <code>alt</code>; decorative SVGs carry <code>aria-hidden="true"</code>; icon-only controls carry <code>aria-label</code>.</td></tr>
+            <tr><td>Orientation &amp; motion</td><td>1.3.4, 2.3.3</td><td>No orientation lock; <code>prefers-reduced-motion: reduce</code> zeroes durations centrally in <code>tokens.css</code>.</td></tr>
+            <tr><td>Identify input purpose</td><td>1.3.5</td><td>Use semantic <code>autocomplete</code> tokens on name, email, address, phone, and billing fields.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Operable</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Requirement</th><th>SC</th><th>System rule</th></tr></thead>
+          <tbody>
+            <tr><td>Keyboard access</td><td>2.1.1, 2.1.2</td><td>All widgets operate via Tab/Shift+Tab, Enter/Space, and APG arrow keys; only modal dialogs trap focus and always release on Escape.</td></tr>
+            <tr><td>Focus visible &amp; not obscured</td><td>2.4.7, 2.4.11</td><td>Shared <code>2px</code> ring with <code>2px</code> offset (≥ <code>3:1</code>); <code>scroll-padding-top</code> matches topbar height so sticky chrome never hides focus.</td></tr>
+            <tr><td>Focus order</td><td>2.4.3</td><td>DOM order matches visual order; zero positive <code>tabindex</code>; dialogs move focus in on open and restore it on close.</td></tr>
+            <tr><td>Target size &amp; dragging</td><td>2.5.8, 2.5.7</td><td>Every target ≥ <code>24×24px</code> (<code>44×44px</code> primary mobile); every drag interaction (e.g. image compare) offers single-pointer controls.</td></tr>
+            <tr><td>Timing</td><td>2.2.1, 2.2.2</td><td>Auto-dismissing toasts stay visible ≥ 8s, pause on hover/focus, and error toasts never auto-dismiss.</td></tr>
+            <tr><td>Skip, titles &amp; link purpose</td><td>2.4.1, 2.4.2, 2.4.4, 2.4.6</td><td>Skip link to <code>#main</code>, landmarks (<code>nav</code>, <code>main</code>, <code>footer</code>), unique <code>&lt;title&gt;</code>, single <code>&lt;h1&gt;</code>, self-explanatory link labels.</td></tr>
+            <tr><td>Pointer cancellation</td><td>2.5.2</td><td>Actions fire on <code>click</code>/<code>keyup</code>, never <code>mousedown</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Understandable</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Requirement</th><th>SC</th><th>System rule</th></tr></thead>
+          <tbody>
+            <tr><td>Labels &amp; errors</td><td>3.3.1, 3.3.2, 3.3.3</td><td>Visible <code>&lt;label&gt;</code> for every input; placeholders never replace labels; errors set <code>aria-invalid="true"</code> + <code>aria-describedby</code> and link from a top error summary.</td></tr>
+            <tr><td>Error prevention</td><td>3.3.4</td><td>Destructive actions (such as <em>Delete bot</em>) require explicit typed confirmation or provide Undo.</td></tr>
+            <tr><td>Redundant entry &amp; auth</td><td>3.3.7, 3.3.8</td><td>Pre-fill previously entered values; permit paste and password managers; avoid cognitive puzzles.</td></tr>
+            <tr><td>Consistent nav, language &amp; input</td><td>3.1.1, 3.2.2–3.2.6</td><td><code>&lt;html lang="en"&gt;</code>; changing selects or checkboxes never auto-navigates; consistent nav order across every view.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Robust</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Requirement</th><th>SC</th><th>System rule</th></tr></thead>
+          <tbody>
+            <tr><td>Name, role, value</td><td>4.1.2</td><td>Prefer native HTML (<code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>); apply WAI-ARIA APG patterns only where native semantics fall short.</td></tr>
+            <tr><td>Status messages</td><td>4.1.3</td><td>Polite live regions (<code>role="status"</code>) for confirmations/counts; assertive (<code>role="alert"</code>) for blocking errors.</td></tr>
+            <tr><td>Valid HTML</td><td>—</td><td>Unique <code>id</code>s, valid nesting (no interactive elements inside buttons or links).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-section" id="preferences">
+      <h2><a href="#preferences">OS preference safety nets</a></h2>
+      <ul>
+        <li><code>prefers-reduced-motion: reduce</code> — zeroes durations in <code>tokens.css</code> and halts skeleton shimmer.</li>
+        <li><code>prefers-contrast: more</code> — promotes <code>--color-border-default</code> to <code>--color-border-strong</code> and increases muted text contrast.</li>
+        <li><code>forced-colors: active</code> — preserves focus rings (<code>Highlight</code>) and borders (<code>CanvasText</code>) under Windows High Contrast mode.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="contract">
+      <h2><a href="#contract">Component page accessibility contract</a></h2>
+      <p>Every component page under <code>components/</code> must answer all seven subsections under <code>#accessibility</code>:</p>
+      <ol>
+        <li><strong>Role and pattern</strong> — native element or WAI-ARIA Authoring Practices Guide pattern.</li>
+        <li><strong>Keyboard map</strong> — table of keys (<code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>Esc</code>, arrows, <code>Home</code>/<code>End</code>).</li>
+        <li><strong>Focus</strong> — entry point, restoration target on close, and ring visibility.</li>
+        <li><strong>Labelling</strong> — visible labels, <code>aria-label</code>/<code>aria-describedby</code>, and screen-reader announcements.</li>
+        <li><strong>Contrast</strong> — live <code>data-contrast</code> ratios in both themes.</li>
+        <li><strong>Motion</strong> — animated properties and reduced-motion behaviour.</li>
+        <li><strong>Touch</strong> — target dimensions and hover alternatives.</li>
+      </ol>
+      <p class="text-sm text-muted">Note: Two mock accessibility drifts identified during harvest — 66 duplicate <code>aria-label="Today options"</code> checkboxes and breadcrumb lists missing <code>&lt;nav aria-label="Breadcrumb"&gt;</code> — are corrected in <code>components.css</code> and documented on their respective component pages.</p>
+    </section>
+
+    <section class="ds-section" id="testing">
+      <h2><a href="#testing">Testing procedure</a></h2>
+      <ul class="ds-checklist">
+        <li>Run <code>python3 scripts/check_contrast.py docs/design-system/tokens/tokens.css</code> — must exit <code>0</code> across both light and dark themes.</li>
+        <li>Run <code>python3 scripts/check_design_system.py docs/design-system</code> — verifies doctype, lang, title, landmarks, single <code>&lt;h1&gt;</code>, labels, alt text, accessible names, links, and zero raw colour literals.</li>
+        <li>Tab through every interactive example using keyboard only; verify focus ring visibility and zero traps.</li>
+        <li>Test at <code>200%</code> and <code>400%</code> browser zoom (<code>320px</code> effective width) and verify zero clipped text or horizontal page scroll.</li>
+        <li>Emulate <code>prefers-reduced-motion: reduce</code> and <code>forced-colors: active</code> in browser DevTools.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <div class="field" style="width: 100%;">
+              <label class="field__label" for="a11y-do-task">Task</label>
+              <input class="input" id="a11y-do-task" type="text" placeholder="e.g. Confirm the studio booking">
+            </div>
+          </div>
+          <figcaption>Pair every input with a visible <code>&lt;label for&gt;</code> and keep placeholders strictly as optional hints.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <input class="input" type="text" aria-label="Example showing placeholder without visible label" placeholder="Task *">
+          </div>
+          <figcaption>Omit visible labels or hide focus outlines with <code>outline: none</code> without replacing them.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Tokens (4)</a></h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Computed value</th><th>Pixels</th><th>Role</th></tr></thead>
+          <tbody><tr>
+          <td><code>--target-min</code> <button class="ds-copy" type="button" data-copy="--target-min" aria-label="Copy --target-min">Copy</button></td>
+          <td data-token="--target-min"></td>
+          <td class="num">24px</td>
+          <td>24px  WCAG 2.2 AA minimum target size</td>
+        </tr><tr>
+          <td><code>--target-comfortable</code> <button class="ds-copy" type="button" data-copy="--target-comfortable" aria-label="Copy --target-comfortable">Copy</button></td>
+          <td data-token="--target-comfortable"></td>
+          <td class="num">44px</td>
+          <td>44px  recommended touch target</td>
+        </tr><tr>
+          <td><code>--focus-ring-width</code> <button class="ds-copy" type="button" data-copy="--focus-ring-width" aria-label="Copy --focus-ring-width">Copy</button></td>
+          <td data-token="--focus-ring-width"></td>
+          <td class="num">2px</td>
+          <td>2px</td>
+        </tr><tr>
+          <td><code>--focus-ring-offset</code> <button class="ds-copy" type="button" data-copy="--focus-ring-offset" aria-label="Copy --focus-ring-offset">Copy</button></td>
+          <td data-token="--focus-ring-offset"></td>
+          <td class="num">2px</td>
+          <td>2px</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

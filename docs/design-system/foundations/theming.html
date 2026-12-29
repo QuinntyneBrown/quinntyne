@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theming — Quinntyne design system</title>
+<meta name="description" content="Three-tier token theming, light and dark parity, OS preference overrides, adding brand themes, and DTCG tokens.json consumption.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+.tier-flow { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-block: var(--space-4); }
+.tier-card { background: var(--color-bg-surface); border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Theming</p>
+      <h1>Theming</h1>
+      <p class="ds-lead">Role-based light and dark themes with OS preference parity, custom brand theme extension, and DTCG JSON export.</p>
+      <div class="ds-meta"><span class="ds-pill">69 dark token overrides</span><span class="ds-pill ds-pill--ok">DTCG tokens.json</span><span class="ds-pill">Light + Dark parity</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#tiers">Three tiers</a></li><li><a href="#comparison">Live themes</a></li><li><a href="#authoring">Adding a theme</a></li><li><a href="#dtcg">tokens.json</a></li><li><a href="#usage">Do &amp; don&#x27;t</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#tokens">Summary</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Themes in Quinntyne Life OS work by rebinding semantic tokens — never by duplicating component stylesheets. Light is the default on <code>:root</code>; Dark activates automatically via <code>@media (prefers-color-scheme: dark)</code> (when <code>data-theme="light"</code> is not set) or explicitly via <code>[data-theme="dark"]</code> on <code>&lt;html&gt;</code> or any subtree container.</p>
+      <p>Both dark blocks declare the exact same <strong>69 token overrides</strong> plus <code>color-scheme: dark</code> so native scrollbars, form controls, and date inputs match the active theme.</p>
+    </section>
+
+    <section class="ds-section" id="tiers">
+      <h2><a href="#tiers">Three-tier token architecture</a></h2>
+      <div class="tier-flow">
+        <div class="tier-card">
+          <p class="overline">Tier 1 · Primitive</p>
+          <strong><code>--palette-vermilion-600</code></strong>
+          <p class="text-sm text-muted">Raw hex value stored once in <code>tokens.css</code>. Consumed only by semantic tokens; never referenced by components.</p>
+        </div>
+        <div class="tier-card">
+          <p class="overline">Tier 2 · Semantic</p>
+          <strong><code>--color-accent</code></strong>
+          <p class="text-sm text-muted">Role-based alias. <strong>Themes override this tier only</strong> (<code>vermilion-600</code> light → <code>vermilion-300</code> dark).</p>
+        </div>
+        <div class="tier-card">
+          <p class="overline">Tier 3 · Component</p>
+          <strong><code>--btn-bg</code></strong>
+          <p class="text-sm text-muted">Scoped alias declared in <code>components.css</code> pointing at a semantic token. Enables local overrides without touching global themes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="comparison">
+      <h2><a href="#comparison">Side-by-side themes</a></h2>
+      <p>Any container with <code>data-theme="light"</code> or <code>data-theme="dark"</code> creates an isolated theme scope. Press <kbd>t</kbd> anywhere on this site to toggle the page theme and verify that both scoped previews remain true to their own tokens.</p>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="stack stack--sm">
+          <div class="card">
+            <div class="cluster cluster--between">
+              <strong class="text-sm">tutti <span class="badge">Public</span></strong>
+              <span class="badge badge--success">Healthy</span>
+            </div>
+            <p class="text-xs text-muted" style="margin-top: var(--space-1);"><span class="status-dot status-dot--code-primary" aria-hidden="true"></span> C# · updated 12 min ago</p>
+            <div class="field" style="margin-top: var(--space-3);">
+              <label class="field__label" for="th-input-light">Quick note</label>
+              <input class="input input--sm" id="th-input-light" type="text" value="Review the Tutti pull request">
+            </div>
+            <div class="cluster cluster--sm" style="margin-top: var(--space-3);">
+              <button class="btn btn--primary btn--sm" type="button">Save</button>
+              <button class="btn btn--sm" type="button">Cancel</button>
+            </div>
+          </div>
+        </div></div>
+        <div data-theme="dark"><div class="stack stack--sm">
+          <div class="card">
+            <div class="cluster cluster--between">
+              <strong class="text-sm">tutti <span class="badge">Public</span></strong>
+              <span class="badge badge--success">Healthy</span>
+            </div>
+            <p class="text-xs text-muted" style="margin-top: var(--space-1);"><span class="status-dot status-dot--code-primary" aria-hidden="true"></span> C# · updated 12 min ago</p>
+            <div class="field" style="margin-top: var(--space-3);">
+              <label class="field__label" for="th-input-dark">Quick note</label>
+              <input class="input input--sm" id="th-input-dark" type="text" value="Review the Tutti pull request">
+            </div>
+            <div class="cluster cluster--sm" style="margin-top: var(--space-3);">
+              <button class="btn btn--primary btn--sm" type="button">Save</button>
+              <button class="btn btn--sm" type="button">Cancel</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="authoring">
+      <h2><a href="#authoring">Adding a new theme</a></h2>
+      <p>Create an additional brand or workspace theme by overriding semantic tokens inside a <code>[data-theme="&lt;name&gt;"]</code> block, keeping <code>color-scheme</code> accurate and verifying every contrast pair with <code>scripts/check_contrast.py</code>:</p>
+      <pre><code>[data-theme="botanical"] {
+  --color-accent: var(--palette-forest-600);
+  --color-accent-hover: var(--palette-forest-700);
+  --color-accent-active: var(--palette-forest-900);
+  --color-accent-subtle: var(--palette-forest-50);
+  --color-accent-subtle-hover: var(--palette-forest-100);
+  --color-fg-accent: var(--palette-forest-700);
+  --color-fg-link: var(--palette-forest-700);
+  --color-fg-link-hover: var(--palette-forest-900);
+  --color-focus-ring: var(--palette-forest-600);
+  color-scheme: light;
+}</code></pre>
+      <h3>User preference layers</h3>
+      <p>Three OS preference queries layer cleanly on top of any theme in <code>tokens.css</code>:</p>
+      <ul>
+        <li><code>@media (prefers-reduced-motion: reduce)</code> — collapses all four non-zero motion durations to <code>0.01ms</code>.</li>
+        <li><code>@media (prefers-contrast: more)</code> — promotes <code>--color-border-default</code> to strong and elevates muted/subtle inks.</li>
+        <li><code>@media (forced-colors: active)</code> — maps focus rings and borders to system keywords (<code>Highlight</code>, <code>CanvasText</code>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="dtcg">
+      <h2><a href="#dtcg">Consuming tokens.json (DTCG export)</a></h2>
+      <p><code>tokens/tokens.json</code> is generated directly from <code>tokens/tokens.css</code> via <code>scripts/tokens_to_json.py</code> in the W3C Design Tokens Community Group format (<code>$type</code>, <code>$value</code>, <code>{group.token}</code> aliases, and dark overrides under <code>$extensions.modes.dark</code>). Feed it straight into Style Dictionary, iOS/Android generators, or Figma Variables.</p>
+      <pre><code>{
+  &quot;color&quot;: {
+    &quot;bg&quot;: {
+      &quot;canvas&quot;: {
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$value&quot;: &quot;{palette.stone.25}&quot;,
+        &quot;$extensions&quot;: {
+          &quot;com.agent-toolkit&quot;: {
+            &quot;css&quot;: &quot;--color-bg-canvas&quot;,
+            &quot;resolved&quot;: &quot;#faf9f6&quot;,
+            &quot;themes&quot;: {
+              &quot;dark&quot;: {
+                &quot;$value&quot;: &quot;{palette.stone.950}&quot;,
+                &quot;resolved&quot;: &quot;#161a17&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;surface&quot;: {
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$value&quot;: &quot;{palette.white}&quot;,
+        &quot;$extensions&quot;: {
+          &quot;com.agent-toolkit&quot;: {
+            &quot;css&quot;: &quot;--color-bg-surface&quot;,
+            &quot;resolved&quot;: &quot;#ffffff&quot;,
+            &quot;themes&quot;: {
+              &quot;dark&quot;: {
+                &quot;$value&quot;: &quot;{palette.stone.900}&quot;,
+                &quot;resolved&quot;: &quot;#202621&quot;
+              }
+            }
+          }
+        },
+        &quot;raised&quot;: {
+          &quot;$type&quot;: &quot;color&quot;,
+          &quot;$value&quot;: &quot;{palette.white}&quot;,
+          &quot;$extensions&quot;: {
+            &quot;com.agent-toolkit&quot;: {
+              &quot;css&quot;: &quot;--color-bg-surface-raised&quot;,
+              &quot;resolved&quot;: &quot;#ffffff&quot;,
+              &quot;themes&quot;: {
+                &quot;dark&quot;: {
+                  &quot;$value&quot;: &quot;{palette.stone.850}&quot;,
+                  &quot;resolved&quot;: &quot;#272e28&quot;
+                }
+              }
+            }
+          }
+        },
+        &quot;sunken&quot;: {
+          &quot;$type&quot;: &quot;color&quot;,
+          &quot;$value&quot;: &quot;{palette.stone.100}&quot;,
+          &quot;$extensions&quot;: {
+            &quot;com.agent-toolkit&quot;: {
+              &quot;css&quot;: &quot;--color-bg-surface-sunken&quot;,
+              &quot;resolved&quot;: &quot;#f0f0e9&quot;,
+              &quot;themes&quot;: {
+                &quot;dark&quot;: {
+                  &quot;$value&quot;: &quot;{palette.stone.925}&quot;,
+                  &quot;resolved&quot;: &quot;#1b201c&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;accent&quot;: {
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$value&quot;: &quot;{palette.vermilion.600}&quot;,
+      &quot;$extensions&quot;: {
+        &quot;com.agent-toolkit&quot;: {
+          &quot;css&quot;: &quot;--color-accent&quot;,
+          &quot;resolved&quot;: &quot;#bd381b&quot;,
+          &quot;themes&quot;: {
+            &quot;dark&quot;: {
+              &quot;$value&quot;: &quot;{palette.vermilion.300}&quot;,
+              &quot;resolved&quot;: &quot;#ff9978&quot;
+            }
+          }
+        }
+      },
+      &quot;hover&quot;: {
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$value&quot;: &quot;{palette.vermilion.700}&quot;,
+        &quot;$extensions&quot;: {
+          &quot;com.agent-toolkit&quot;: {
+            &quot;css&quot;: &quot;--color-accent-hover&quot;,
+            &quot;resolved&quot;: &quot;#a23017&quot;,
+            &quot;themes&quot;: {
+              &quot;dark&quot;: {
+                &quot;$value&quot;: &quot;{palette.vermilion.200}&quot;,
+                &quot;resolved&quot;: &quot;#ffdbc7&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;active&quot;: {
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$value&quot;: &quot;{palette.vermilion.800}&quot;,
+        &quot;$extensions&quot;: {
+          &quot;com.agent-toolkit&quot;: {
+            &quot;css&quot;: &quot;--color-accent-active&quot;,
+            &quot;resolved&quot;: &quot;#842510&quot;,
+            &quot;themes&quot;: {
+              &quot;dark&quot;: {
+                &quot;$value&quot;: &quot;{palette.vermilion.100}&quot;,
+                &quot;resolved&quot;: &quot;#f6d8c8&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;subtle&quot;: {
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$value&quot;: &quot;{palette.vermilion.50}&quot;,
+        &quot;$extensions&quot;: {
+          &quot;com.agent-toolkit&quot;: {
+            &quot;css&quot;: &quot;--color-accent-subtle&quot;,
+            &quot;resolved&quot;: &quot;#fbece5&quot;,
+            &quot;themes&quot;: {
+              &quot;dark&quot;: {
+                &quot;$value&quot;: &quot;{palette.vermilion.950}&quot;,
+                &quot;resolved&quot;: &quot;#402218&quot;
+              }
+            }
+          }
+        },
+        &quot;hover&quot;: {
+          &quot;$type&quot;: &quot;color&quot;,
+          &quot;$value&quot;: &quot;{palette.vermilion.100}&quot;,
+          &quot;$extensions&quot;: {
+            &quot;com.agent-toolkit&quot;: {
+              &quot;css&quot;: &quot;--color-accent-subtle-hover&quot;,
+              &quot;resolved&quot;: &quot;#f6d8c8&quot;,
+              &quot;themes&quot;: {
+                &quot;dark&quot;: {
+                  &quot;$value&quot;: &quot;{palette.vermilion.900}&quot;,
+                  &quot;resolved&quot;: &quot;#5a261a&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section class="ds-section" id="usage">
+      <h2><a href="#usage">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <p class="text-sm">Override <code>--color-bg-surface</code> and <code>--color-fg-default</code> inside <code>[data-theme="dark"]</code> and mirror identically in <code>prefers-color-scheme: dark</code>.</p>
+          </div>
+          <figcaption>Keep explicit attribute themes and OS media-query dark blocks 100% identical (70/70 declarations).</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <p class="text-sm"><code>.card { background: #ffffff; }</code> or <code>[data-theme="dark"] .card { filter: invert(1); }</code></p>
+          </div>
+          <figcaption>Hardcode colours inside components, invert light palettes blindly, or bypass <code>tokens.css</code> dark overrides.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <ul>
+        <li><strong>Both themes pass WCAG 2.2 AA:</strong> every one of the 79 pairs in <code>contrast-pairs.json</code> is checked against both <code>:root</code> (light) and <code>[data-theme="dark"]</code> (<code>158 passed, 0 failed</code>).</li>
+        <li><strong>Native control parity:</strong> setting <code>color-scheme: light | dark</code> guarantees browser scrollbars, date pickers, and select popups stay legible in both modes.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="tokens">
+      <h2><a href="#tokens">Dark-overridden token summary</a></h2>
+      <p>All <strong>69</strong> dark-overridden semantic tokens are documented with live light and dark <code>data-token</code> cells on their owning foundation pages:</p>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Category</th><th>Dark overrides</th><th>Owner page</th></tr></thead>
+          <tbody>
+            <tr><td>Semantic colours (<code>--color-*</code>)</td><td class="num">64</td><td><a href="../foundations/color.html#tokens">Color</a></td></tr>
+            <tr><td>Elevation shadows (<code>--shadow-color</code>, <code>--shadow-1..4</code>)</td><td class="num">5</td><td><a href="../foundations/elevation.html#tokens">Elevation</a></td></tr>
+            <tr><td>Native rendering hint (<code>color-scheme</code>)</td><td class="num">1</td><td><code>tokens/tokens.css</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

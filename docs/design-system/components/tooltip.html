@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip — Quinntyne design system</title>
+<meta name="description" content="Tooltips reveal brief clarifying labels and keyboard shortcuts on hover and keyboard focus for icon-only buttons and compact workspace controls.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Tooltip</h1>
+      <p class="ds-lead">Tooltips surface a short label or shortcut hint on both pointer hover and keyboard focus—never hiding critical instructions or interactive links.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>role="tooltip"</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a tooltip to visually expose the accessible name and keyboard shortcut of an icon-only <a href="button.html">button</a> (such as <em>Zoom photograph · Z</em> or <em>Review approvals</em>). Never put links, buttons or forms inside a tooltip—if content is interactive, use a <a href="menu.html">menu</a> or <a href="dialog.html">dialog</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <span class="has-tooltip" data-state="open" style="margin-top: var(--space-8);"><button class="btn btn--icon" type="button" aria-label="Zoom photograph" aria-describedby="tt-anat-ana"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><span class="tooltip" id="tt-anat-ana" role="tooltip">Zoom photograph · Z</span></span>
+          <span class="ds-callout" style="left: 50%; top: 18%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 50%; top: 44%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 50%; top: 74%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Inverse bubble</b><small><code>.tooltip</code> on <code>--color-bg-inverse</code> with <code>--color-fg-inverse</code> caption text and <code>--shadow-2</code>.</small></div></li>
+          <li><div><b>Pointer caret</b><small>4px CSS triangle pointing down to the trigger control.</small></div></li>
+          <li><div><b>Trigger control</b><small>Focusable button or link inside <code>.has-tooltip</code> referencing the tooltip via <code>aria-describedby</code> (or <code>aria-label</code> when identical).</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Tooltips show either a concise text label (1–4 words) or a label paired with a single-key / modifier shortcut.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="cluster" style="gap: var(--space-8); padding-top: var(--space-6);"><span class="has-tooltip" data-state="open"><button class="btn btn--ghost btn--icon" type="button" aria-label="Review approvals"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></button><span class="tooltip" role="tooltip">Review approvals</span></span><span class="has-tooltip" data-state="open"><button class="btn btn--icon" type="button" aria-label="Toggle pick (P)"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><span class="tooltip" role="tooltip">Toggle pick · P</span></span><span class="tooltip tooltip--static" role="tooltip">Static inline specimen</span></div>
+        </div>
+        <div class="ds-example__caption"><span>Plain text tooltip, shortcut-annotated tooltip, and inline static modifier.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;span class=&quot;has-tooltip&quot;&gt;
+  &lt;button class=&quot;btn btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Review approvals&quot;&gt;…&lt;/button&gt;
+  &lt;span class=&quot;tooltip&quot; role=&quot;tooltip&quot;&gt;Review approvals&lt;/span&gt;
+&lt;/span&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Tooltips have one compact caption size (--text-caption, --space-1 × --space-2 padding, --radius-sm corners)."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Tooltips have one compact caption size (--text-caption, --space-1 × --space-2 padding, --radius-sm corners).</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Hidden (<code>opacity: 0</code>) at rest; visible on <code>:hover</code>, <code>:focus-within</code> or <code>data-state="open"</code>; dismissed immediately on <kbd>Esc</kbd> without moving focus (WCAG 1.4.13).</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Trigger state</th><th scope="col">Specimen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Resting (hidden)</th><td><span class="has-tooltip"><button class="btn btn--icon" type="button" aria-label="Resting edit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button><span class="tooltip" role="tooltip">Edit shoot</span></span></td></tr>
+          <tr><th scope="row">Hovered / Focused (visible)</th><td><div style="padding-top: var(--space-6);"><span class="has-tooltip" data-state="open"><button class="btn btn--icon" type="button" data-state="focus" aria-label="Focused edit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button><span class="tooltip" role="tooltip">Edit shoot</span></span></div></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div style="padding-top: var(--space-6);"><span class="has-tooltip" data-state="open"><button class="btn btn--icon" type="button" aria-label="Chat with Shutter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></button><span class="tooltip" role="tooltip">Chat with Shutter</span></span></div></div>
+        <div data-theme="dark"><div style="padding-top: var(--space-6);"><span class="has-tooltip" data-state="open"><button class="btn btn--icon" type="button" aria-label="Chat with Shutter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></button><span class="tooltip" role="tooltip">Chat with Shutter</span></span></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Touch devices have no hover state: never rely on a tooltip as the sole way to learn critical data. Primary mobile actions show visible text labels, and single-key photo viewer shortcuts are also documented in visible caption text below the stage.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Maps <code>--tooltip-bg</code> to <code>--color-bg-inverse</code> (warm charcoal <code>#202621</code> in light mode, warm paper <code>#f3f3eb</code> in dark mode) and <code>--tooltip-fg</code> to <code>--color-fg-inverse</code> (<code>15.43:1</code> / <code>15.77:1</code> contrast).</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Follows WAI-ARIA APG <b>Tooltip</b> and WCAG 1.4.13 <b>Content on Hover or Focus</b>: shows on both pointer hover (300ms open delay in JS) and keyboard focus, remains hoverable, and dismisses on <kbd>Esc</kbd>. When the tooltip text equals the button's <code>aria-label</code>, mark the tooltip <code>aria-hidden="true"</code> so screen readers do not read the same phrase twice; when it adds extra shortcut info, link via <code>aria-describedby</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Focusing the trigger control reveals the tooltip immediately.</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Dismisses the open tooltip without blurring the focused button.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Tooltip never steals keyboard focus; focus stays on the trigger button.</p>
+      <h3>Labelling</h3>
+      <p>Never put a tooltip on a non-focusable <code>&lt;span&gt;</code> or <code>&lt;div&gt;</code> where keyboard users cannot reach it.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Tooltip text on inverse bubble (<code>--color-fg-inverse</code> on <code>--color-bg-inverse</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Opacity fades over <code>--duration-fast</code> (<code>120ms</code>) and snaps immediately under reduced motion.</p>
+      <h3>Touch</h3>
+      <p><code>pointer-events: none</code> prevents the tooltip bubble from blocking adjacent touch taps.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Keep tooltips to 1–4 words in sentence case without trailing periods: <em>Zoom photograph</em>, <em>Review approvals</em>, <em>Chat with Shutter</em>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div style="padding-top: var(--space-6);"><span class="has-tooltip" data-state="open"><button class="btn btn--icon" type="button" aria-label="Zoom photograph"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><span class="tooltip" role="tooltip">Zoom photograph</span></span></div></div><figcaption>Use .has-tooltip + .tooltip so keyboard focus reveals the label just like mouse hover.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><button class="btn btn--icon" type="button" aria-label="Native title anti-pattern" title="Invisible to keyboard focus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button></div><figcaption>Rely solely on the browser's native title='…' attribute, which never appears on keyboard Tab focus.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="tooltip tooltip--static" role="tooltip">Toggle pick · P</span></div><figcaption>Keep tooltip content strictly non-interactive text.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><span class="tooltip tooltip--static" role="tooltip">Locked · <a href="#do-dont" style="color: inherit;">Learn more</a></span></div><figcaption>Embed links or buttons inside a tooltip where keyboard focus can never reach them.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Bubble fill</td><td><code>--tooltip-bg</code> → <code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr>
+          <tr><td>Bubble text</td><td><code>--tooltip-fg</code> → <code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr>
+          <tr><td>Padding & radius</td><td><code>--space-1</code>, <code>--space-2</code>, <code>--radius-sm</code></td><td colspan="2"><span data-token="--space-1"></span> / <span data-token="--space-2"></span> / <span data-token="--radius-sm"></span></td></tr>
+          <tr><td>Shadow & layer</td><td><code>--shadow-2</code>, <code>--z-tooltip</code></td><td colspan="2"><span data-token="--shadow-2"></span> / <span data-token="--z-tooltip"></span></td></tr>
+          <tr><td>Fade duration</td><td><code>--duration-fast</code></td><td colspan="2"><span data-token="--duration-fast"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;span class=&quot;has-tooltip&quot;&gt;
+  &lt;button class=&quot;btn btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Zoom photograph&quot; aria-describedby=&quot;tt-zoom&quot;&gt;
+    &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;tooltip&quot; id=&quot;tt-zoom&quot; role=&quot;tooltip&quot;&gt;Zoom photograph · Z&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.has-tooltip</code></td><td>Relative wrapper revealing child .tooltip on :hover and :focus-within.</td></tr>
+        <tr><td><code>.tooltip / .tooltip--static</code></td><td>Inverse z-tooltip caption bubble (--static renders inline).</td></tr>
+        <tr><td><code>data-state=&quot;open|hover&quot;</code></td><td>Static documentation hook forcing tooltip visibility.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (icon-only controls currently relying on native title='Review approvals' and title='Chat with Shutter')</li>
+        <li><a href="../../mocks/pages/photograph/tab-compare.html">pages/photograph/tab-compare</a> (title='Zoom photograph', 'Previous photograph', 'Next photograph')</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Mocks relied on native HTML <code>title="…"</code> attributes across icon-only links/buttons, which do not appear on keyboard focus or mobile; replaced by keyboard-accessible <code>.has-tooltip</code> + <code>.tooltip</code>.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

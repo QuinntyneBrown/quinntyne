@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List — Quinntyne design system</title>
+<meta name="description" content="Divided vertical stack of records (.list and .list__item) extracted from Quinntyne&#x27;s primary .box + .item workspace rows.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data display</p>
+      <h1>List</h1>
+      <p class="ds-lead">Lists are Quinntyne Life OS's workhorse collection pattern—presenting tasks, repositories, work-queue jobs, issues, and documents as clean hairline-divided rows inside a flush card.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Core ★</span><span class="ds-pill">34+ mock screens</span><span class="ds-pill">Extracted from .box > .item</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="card card--flush" style="width: 100%; max-width: 36rem;">
+  <ul class="list" aria-label="Tracked repositories">
+    <li class="list__item">
+      <span class="icon-box"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg></span>
+      <div class="list__body">
+        <a class="list__title" href="#overview">QuinntyneBrown/quinntyne</a>
+        <span class="list__meta"><span class="status-dot status-dot--code-primary"></span> C# · Local + GitHub · Updated 14m ago</span>
+      </div>
+      <div class="list__trailing">
+        <span class="badge badge--success">Clean</span>
+        <button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar QuinntyneBrown/quinntyne"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+      </div>
+    </li>
+    <li class="list__item">
+      <span class="icon-box"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+      <div class="list__body">
+        <a class="list__title" href="#variants">photography.quinton.com</a>
+        <span class="list__meta"><span class="status-dot status-dot--code-secondary"></span> TypeScript · Static release r001 · 3 collections</span>
+      </div>
+      <div class="list__trailing">
+        <span class="badge">Local draft</span>
+        <button class="star-toggle" type="button" aria-pressed="false" aria-label="Star photography.quinton.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+      </div>
+    </li>
+  </ul>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Repository list inside .card--flush combining leading .icon-box, two-line .list__body, status badges, and .star-toggle.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;card card--flush&quot; style=&quot;width: 100%; max-width: 36rem;&quot;&gt;
+  &lt;ul class=&quot;list&quot; aria-label=&quot;Tracked repositories&quot;&gt;
+    &lt;li class=&quot;list__item&quot;&gt;
+      &lt;span class=&quot;icon-box&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M18 19a5 5 0 0 1-5-5v8&quot;/&gt;&lt;path d=&quot;M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5&quot;/&gt;&lt;circle cx=&quot;13&quot; cy=&quot;12&quot; r=&quot;2&quot;/&gt;&lt;circle cx=&quot;20&quot; cy=&quot;19&quot; r=&quot;2&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;div class=&quot;list__body&quot;&gt;
+        &lt;a class=&quot;list__title&quot; href=&quot;#overview&quot;&gt;QuinntyneBrown/quinntyne&lt;/a&gt;
+        &lt;span class=&quot;list__meta&quot;&gt;&lt;span class=&quot;status-dot status-dot--code-primary&quot;&gt;&lt;/span&gt; C# · Local + GitHub · Updated 14m ago&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;list__trailing&quot;&gt;
+        &lt;span class=&quot;badge badge--success&quot;&gt;Clean&lt;/span&gt;
+        &lt;button class=&quot;star-toggle&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Unstar QuinntyneBrown/quinntyne&quot;&gt;&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;list__item&quot;&gt;
+      &lt;span class=&quot;icon-box&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20&quot;/&gt;&lt;path d=&quot;M2 12h20&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;div class=&quot;list__body&quot;&gt;
+        &lt;a class=&quot;list__title&quot; href=&quot;#variants&quot;&gt;photography.quinton.com&lt;/a&gt;
+        &lt;span class=&quot;list__meta&quot;&gt;&lt;span class=&quot;status-dot status-dot--code-secondary&quot;&gt;&lt;/span&gt; TypeScript · Static release r001 · 3 collections&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;list__trailing&quot;&gt;
+        &lt;span class=&quot;badge&quot;&gt;Local draft&lt;/span&gt;
+        &lt;button class=&quot;star-toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Star photography.quinton.com&quot;&gt;&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use <code>.list</code> inside <code>.card.card--flush</code> whenever a collection is scanned primarily by title plus one concise metadata line and one or two trailing actions or badges.</p>
+      <h3>When not to use</h3>
+      <p>When users need to sort or compare three or more aligned columns across rows, use <a href="table.html">Table</a>. When entries represent chronological time slots along a vertical rail, use <a href="timeline.html">Timeline rail</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="card card--flush" style="width: 100%; max-width: 28rem;"><ul class="list"><li class="list__item"><span class="icon-box"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></svg></span><div class="list__body"><span class="list__title">Northern Light Call Sheet.pdf</span><span class="list__meta">Documents · Verified 08:30</span></div><div class="list__trailing"><span class="badge badge--accent">Pinned</span></div></li></ul></div>
+          <span class="ds-callout" style="left: 8%; top: 50%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 34%; top: 34%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 34%; top: 72%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 86%; top: 50%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Leading visual (.icon-box / .avatar / checkbox)</b><small>Optional 32px icon tile, avatar, or task checkbox anchoring the row left edge.</small></div></li>
+          <li><div><b>Primary title (.list__title)</b><small>14px medium label (--text-label) in --color-fg-default; shifts to --color-fg-accent when an interactive row is hovered.</small></div></li>
+          <li><div><b>Secondary metadata (.list__meta)</b><small>12px caption (--text-caption) in --color-fg-muted carrying timestamps, repository language dots, or folder paths.</small></div></li>
+          <li><div><b>Trailing slot (.list__trailing)</b><small>Non-shrinking flex cluster holding status badges, .star-toggle buttons, or chevron indicators.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 34rem;">
+  <div class="card card--flush">
+    <div class="list">
+      <a class="list__item list__item--interactive" href="#variants">
+        <div class="list__body"><span class="list__title">Confirm quote for Oak Studio</span><span class="list__meta">Review queue · Requested by Shutter · Nothing sent externally</span></div>
+        <span class="list__trailing"><span class="badge badge--warning">Needs decision</span><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+      </a>
+      <a class="list__item list__item--interactive" href="#states">
+        <div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">Work queue · 6 landscape selects staged locally</span></div>
+        <span class="list__trailing"><span class="badge badge--info">Queued</span><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Full-row navigation variant (.list__item--interactive) used for review decisions, issues, and drill-down queues.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="List rows use a single comfortable 3.5rem (56px) minimum height with 16px (--space-4) padding across all workspace queues; denser multi-column records use .table--dense instead."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">List rows use a single comfortable 3.5rem (56px) minimum height with 16px (--space-4) padding across all workspace queues; denser multi-column records use .table--dense instead.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">State</th><th scope="col">Row specimen</th><th scope="col">Trigger / hook</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><div class="card card--flush"><div class="list"><a class="list__item list__item--interactive" href="#states"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">6 frames · Local folder</span></div></a></div></div></td><td>Resting <code>.list__item</code></td></tr>
+          <tr><th scope="row">Hover</th><td><div class="card card--flush"><div class="list"><a class="list__item list__item--interactive" href="#states" data-state="hover"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">6 frames · Local folder</span></div></a></div></div></td><td><code>:hover</code> / <code>data-state="hover"</code></td></tr>
+          <tr><th scope="row">Focus</th><td><div class="card card--flush"><div class="list"><a class="list__item list__item--interactive" href="#states" data-state="focus"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">6 frames · Local folder</span></div></a></div></div></td><td><code>:focus-visible</code></td></tr>
+          <tr><th scope="row">Selected</th><td><div class="card card--flush"><div class="list"><div class="list__item" aria-selected="true"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">Selected for batch export</span></div><span class="badge badge--accent">Selected</span></div></div></div></td><td><code>aria-selected="true"</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="card card--flush"><ul class="list"><li class="list__item"><div class="list__body"><span class="list__title">Review 6 landscape selects</span><span class="list__meta">Northern Light · Today 09:30</span></div><span class="badge badge--accent">Open</span></li><li class="list__item" aria-selected="true"><div class="list__body"><span class="list__title">Confirm Oak Studio estimate</span><span class="list__meta">Selected item</span></div><span class="badge badge--success">Ready</span></li></ul></div></div>
+        <div data-theme="dark"><div class="card card--flush"><ul class="list"><li class="list__item"><div class="list__body"><span class="list__title">Review 6 landscape selects</span><span class="list__meta">Northern Light · Today 09:30</span></div><span class="badge badge--accent">Open</span></li><li class="list__item" aria-selected="true"><div class="list__body"><span class="list__title">Confirm Oak Studio estimate</span><span class="list__meta">Selected item</span></div><span class="badge badge--success">Ready</span></li></ul></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p><code>.list__body</code> sets <code>min-width: 0</code> so long repository paths and file names wrap cleanly without pushing <code>.list__trailing</code> off-screen at 360px. Keep trailing clusters to at most two compact elements (for example, one badge + one icon button).</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Inside <code>.card--flush</code>, rows inherit <code>--color-bg-surface</code> and divide with <code>--color-border-default</code>. Hovering an interactive row applies <code>--color-bg-subtle</code> and shifts <code>.list__title</code> to <code>--color-fg-accent</code>; selection applies <code>--color-accent-subtle</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Use semantic <code>&lt;ul class="list"&gt;</code> and <code>&lt;li class="list__item"&gt;</code> for grouped records. Never nest interactive buttons inside an <code>&lt;a class="list__item--interactive"&gt;</code>: when a row has secondary buttons (such as <code>.star-toggle</code>), make the row an <code>&lt;li&gt;</code> and place the link on <code>.list__title</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus to the row link (or title link) and then to any trailing action buttons such as .star-toggle.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Follows the focused row or title link.</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Toggles a trailing button (e.g., star toggle aria-pressed) or leading task checkbox.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Interactive rows and inner links display the 2px vermilion focus ring (<code>--color-focus-ring</code>).</p>
+      <h3>Labelling</h3>
+      <p>Label the <code>&lt;ul&gt;</code> with <code>aria-label</code> or <code>aria-labelledby</code> when multiple lists appear on one screen. Trailing icon buttons must include the record name in their <code>aria-label</code> (e.g., <em>Star QuinntyneBrown/quinntyne</em>).</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Row title on card surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Hovered row title on subtle fill (<code>--color-fg-accent</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Row metadata on card surface (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Background-color hover transitions run for <code>--duration-fast</code> (120ms).</p>
+      <h3>Touch</h3>
+      <p>Every <code>.list__item</code> enforces <code>min-height: 3.5rem</code> (56px), exceeding the 44×44px touch guideline.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Start <code>.list__title</code> with the distinguishing noun or verb (<em>Confirm quote for Oak Studio</em>, <em>QuinntyneBrown/quinntyne</em>). Separate <code>.list__meta</code> segments with middle dots (<code>·</code>) and keep metadata to a single scannable line.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="card card--flush" style="width:100%;"><ul class="list"><li class="list__item"><div class="list__body"><a class="list__title" href="#do-dont">QuinntyneBrown/quinntyne</a><span class="list__meta">C# · Updated 14m ago</span></div><button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar QuinntyneBrown/quinntyne"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></li></ul></div></div><figcaption>Do keep the title link and trailing .star-toggle as sibling controls inside an <code>&lt;li&gt;</code>.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="card card--flush" style="width:100%;"><div class="list"><div class="list__item"><div class="list__body"><span class="list__title">QuinntyneBrown/quinntyne</span><span class="list__meta">C# · Updated 14m ago · Branch main · 14 commits · Clean working tree · Local path /Users/quinton/src</span></div></div></div></div></div><figcaption>Don't cram six metadata clauses into .list__meta—move extended attributes to a detail drawer or description list.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="card card--flush" style="width:100%;"><ul class="list"><li class="list__item"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span><span class="list__meta">Work queue · 6 frames</span></div><span class="badge badge--info">Queued</span></li></ul></div></div><figcaption>Do flush the list inside .card--flush so row dividers span edge-to-edge cleanly.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="card" style="width:100%;"><ul class="list"><li class="list__item" style="border: var(--border-width-hairline) solid var(--color-border-strong);"><div class="list__body"><span class="list__title">Prepare Northern Light proofs</span></div></li></ul></div></div><figcaption>Don't put individual outer borders around every list row inside an already bordered card.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Row surface (via .card--flush)</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Interactive hover fill</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Selected row fill</td><td><code>--color-accent-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td></tr>
+          <tr><td>Primary title ink</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+          <tr><td>Metadata ink</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+          <tr><td>Row divider</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Row padding & gap</td><td><code>--space-4</code>, <code>--space-3</code></td><td colspan="2"><span data-token="--space-4"></span> / <span data-token="--space-3"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;card card--flush&quot;&gt;
+  &lt;ul class=&quot;list&quot; aria-label=&quot;Today tasks&quot;&gt;
+    &lt;li class=&quot;list__item&quot;&gt;
+      &lt;div class=&quot;list__body&quot;&gt;
+        &lt;a class=&quot;list__title&quot; href=&quot;#code&quot;&gt;Review 6 landscape selects&lt;/a&gt;
+        &lt;span class=&quot;list__meta&quot;&gt;Northern Light · Due today&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;list__trailing&quot;&gt;&lt;span class=&quot;badge badge--accent&quot;&gt;Proofing&lt;/span&gt;&lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.list</code></td><td>Reset vertical flex list container (use on <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, or <code>&lt;div&gt;</code>).</td></tr>
+        <tr><td><code>.list__item</code></td><td>56px min-height horizontal row with hairline bottom divider.</td></tr>
+        <tr><td><code>.list__item--interactive</code></td><td>Full-row anchor/button style with subtle hover fill and accent title shift.</td></tr>
+        <tr><td><code>.list__body / .list__title / .list__meta</code></td><td>Flexible primary + caption text column.</td></tr>
+        <tr><td><code>.list__trailing</code></td><td>Right-aligned cluster for badges, timestamps, or icon actions.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> (repository rows with language status dots and star toggles)</li>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (daily priority task list and review queue items)</li>
+        <li><a href="../../mocks/pages/work-queue/default.html">pages/work-queue/default</a> (local automation job queue rows)</li>
+        <li><a href="../../mocks/pages/issues/default.html">pages/issues/default</a> (filterable engineering issue list)</li>
+        <li><a href="../../mocks/pages/documents/default.html">pages/documents/default</a> (trusted local document library list)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Extracted mock <code>.box &gt; .item</code> / <code>.item-body</code> / <code>.item-sub</code> classes into BEM <code>.list</code>, <code>.list__item</code>, <code>.list__body</code>, <code>.list__title</code>, and <code>.list__meta</code>.</li>
+        <li>Raised row metadata from 11px low-contrast grey to 12px <code>--text-caption</code> in <code>--color-fg-muted</code> (≥ 4.5:1).</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

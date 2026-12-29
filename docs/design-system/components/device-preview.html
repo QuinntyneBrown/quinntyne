@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device preview — Quinntyne design system</title>
+<meta name="description" content="Simulated desktop and 376px mobile viewport stage (.device-preview) for inspecting static portfolio builds locally before publishing.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Sites &amp; Publishing</p>
+      <h1>Device preview</h1>
+      <p class="ds-lead">Device preview frames a locally generated portfolio website at desktop or mobile dimensions so the user can verify navigation, gallery layout, and copy before any static files leave the machine.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Quinntyne product</span><span class="ds-pill">Desktop + 23.5rem Mobile</span><span class="ds-pill">Sites local preview</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="device-preview" role="region" aria-label="Desktop site preview: photography.quinton.com" style="width: 100%;">
+  <div class="device-preview__header">
+    <div>
+      <strong style="font-family: var(--font-family-display); font-size: var(--font-size-xl); font-weight: var(--font-weight-regular);">Quinton Brown Photography</strong>
+      <div style="font: var(--text-caption); color: var(--color-stage-muted);">Local preview · photography.quinton.com · Release r001 (nothing uploaded)</div>
+    </div>
+    <nav class="device-preview__nav" aria-label="Previewed site pages">
+      <a href="#overview" aria-current="page">Selected Work</a>
+      <a href="#variants">Collections</a>
+      <a href="#states">About</a>
+      <a href="#code">Inquiry</a>
+    </nav>
+  </div>
+  <div class="device-preview__grid">
+    <img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Portfolio tile 1: Georgian Bay">
+    <img class="device-preview__tile" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Portfolio tile 2: Alpine Dusk">
+    <img class="device-preview__tile" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Portfolio tile 3: Valley Fog">
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Desktop .device-preview frame rendering simulated site header, active page navigation, and 3-column gallery grid.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;device-preview&quot; role=&quot;region&quot; aria-label=&quot;Desktop site preview: photography.quinton.com&quot; style=&quot;width: 100%;&quot;&gt;
+  &lt;div class=&quot;device-preview__header&quot;&gt;
+    &lt;div&gt;
+      &lt;strong style=&quot;font-family: var(--font-family-display); font-size: var(--font-size-xl); font-weight: var(--font-weight-regular);&quot;&gt;Quinton Brown Photography&lt;/strong&gt;
+      &lt;div style=&quot;font: var(--text-caption); color: var(--color-stage-muted);&quot;&gt;Local preview · photography.quinton.com · Release r001 (nothing uploaded)&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;device-preview__nav&quot; aria-label=&quot;Previewed site pages&quot;&gt;
+      &lt;a href=&quot;#overview&quot; aria-current=&quot;page&quot;&gt;Selected Work&lt;/a&gt;
+      &lt;a href=&quot;#variants&quot;&gt;Collections&lt;/a&gt;
+      &lt;a href=&quot;#states&quot;&gt;About&lt;/a&gt;
+      &lt;a href=&quot;#code&quot;&gt;Inquiry&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;device-preview__grid&quot;&gt;
+    &lt;img class=&quot;device-preview__tile&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Portfolio tile 1: Georgian Bay&quot;&gt;
+    &lt;img class=&quot;device-preview__tile&quot; src=&quot;../../mocks/assets/1519681393784-d120267933ba.jpg&quot; alt=&quot;Portfolio tile 2: Alpine Dusk&quot;&gt;
+    &lt;img class=&quot;device-preview__tile&quot; src=&quot;../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg&quot; alt=&quot;Portfolio tile 3: Valley Fog&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Use <code>.device-preview</code> on the Sites <em>Preview</em> and <em>Page editor</em> screens to render a sandboxed visual preview of a static website draft across desktop and mobile viewports.</p>
+      <h3>When not to use</h3>
+      <p>Do not use <code>.device-preview</code> for inspecting single RAW photographs (use <a href="photo-viewer.html">Photo grid &amp; viewer</a>) or general workspace cards.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="device-preview device-preview--mobile"><div class="device-preview__header"><strong>Quinton Brown</strong><nav class="device-preview__nav" aria-label="Mobile site nav"><a href="#anatomy" aria-current="page">Gallery</a><a href="#anatomy">About</a></nav></div><div class="device-preview__grid"><img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Gallery tile"></div></div>
+          <span class="ds-callout" style="left: 8%; top: 12%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 76%; top: 14%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 50%; top: 64%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Viewport frame (.device-preview)</b><small>Bordered stone-950 (--color-stage-bg) simulated browser canvas; full-width in desktop mode, 23.5rem (376px) centered in .device-preview--mobile.</small></div></li>
+          <li><div><b>Simulated site nav (.device-preview__nav)</b><small>12px navigation bar highlighting the inspected page with aria-current='page'.</small></div></li>
+          <li><div><b>Responsive gallery grid (.device-preview__grid)</b><small>3-column 4:3 portfolio grid in desktop mode collapsing automatically to 1 column in .device-preview--mobile.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-5); width: 100%;">
+  <div class="device-preview">
+    <div class="device-preview__header"><strong>Desktop viewport (<code>.device-preview</code>)</strong><nav class="device-preview__nav" aria-label="Desktop sample"><a href="#variants" aria-current="page">Gallery</a><a href="#variants">About</a></nav></div>
+    <div class="device-preview__grid">
+      <img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Tile 1">
+      <img class="device-preview__tile" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Tile 2">
+      <img class="device-preview__tile" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Tile 3">
+    </div>
+  </div>
+  <div class="device-preview device-preview--mobile">
+    <div class="device-preview__header"><strong>Mobile · 376px (<code>.device-preview--mobile</code>)</strong><nav class="device-preview__nav" aria-label="Mobile sample"><a href="#variants" aria-current="page">Gallery</a><a href="#variants">About</a></nav></div>
+    <div class="device-preview__grid">
+      <img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Mobile tile 1">
+    </div>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Pair with a Desktop / Mobile Tabs bar to toggle .device-preview--mobile without reloading the draft.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>Desktop fills <code>100%</code> of the main workspace container; <code>.device-preview--mobile</code> caps <code>max-width: 23.5rem</code> (<code>376px</code>, matching an iPhone-class viewport plus frame border) centered via <code>margin-inline: auto</code>.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-3); width: 100%;">
+  <div class="tabs" role="tablist" aria-label="Preview viewport">
+    <button class="tab" role="tab" type="button" aria-selected="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg> Desktop</button>
+    <button class="tab" role="tab" type="button" aria-selected="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg> Mobile (376px)</button>
+  </div>
+  <div class="device-preview device-preview--mobile">
+    <div class="device-preview__header"><strong>Quinton Brown</strong><nav class="device-preview__nav" aria-label="Inspected page"><a href="#states">Selected Work</a><a href="#states" aria-current="page">Inquiry</a></nav></div>
+    <p style="margin: 0; font: var(--text-body-sm); color: var(--color-stage-muted);">For editorial and commercial commissions, reach out directly to the studio.</p>
+  </div>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Viewport tabs switch between Desktop and Mobile frames while inner .device-preview__nav switches inspected site pages.</span></div>
+      </div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="device-preview"><div class="device-preview__header"><strong>photography.quinton.com</strong><span class="badge">Local build</span></div><div class="device-preview__grid"><img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Tile 1"><img class="device-preview__tile" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Tile 2"><img class="device-preview__tile" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Tile 3"></div></div></div>
+        <div data-theme="dark"><div class="device-preview"><div class="device-preview__header"><strong>photography.quinton.com</strong><span class="badge">Local build</span></div><div class="device-preview__grid"><img class="device-preview__tile" src="../../mocks/assets/1470770841072-f978cf4d019e.jpg" alt="Tile 1"><img class="device-preview__tile" src="../../mocks/assets/1519681393784-d120267933ba.jpg" alt="Tile 2"><img class="device-preview__tile" src="../../mocks/assets/1470071459604-3b5ec3a7fe05.jpg" alt="Tile 3"></div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>On narrow mobile screens (< <code>25rem</code>), <code>.device-preview--mobile</code> shrinks fluidly via <code>width: 100%</code> so the simulated phone frame never causes horizontal overflow inside the real phone viewport.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Because the previewed portfolio website uses a dark gallery theme (<code>--color-stage-bg</code> / <code>--color-stage-fg</code>), its appearance remains faithful regardless of whether the surrounding Quinntyne workspace is in light or dark mode, separated from dark-mode workspace cards by a hairline <code>--color-border-default</code> border.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Wrap the simulated viewport in <code>role="region"</code> with an explicit <code>aria-label</code> (e.g., <em>Mobile site preview: photography.quinton.com</em>) so screen-reader users understand they have entered a previewed guest site rather than the host Quinntyne navigation. Never place an <code>&lt;h1&gt;</code> inside the simulated site header—use <code>&lt;strong&gt;</code> or <code>&lt;h2&gt;</code> so the host page retains a single <code>&lt;h1&gt;</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus through the host viewport tabs and then through the previewed site's navigation links.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Switches the previewed page inside the frame.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Links inside <code>.device-preview</code> inherit the high-contrast focus outline.</p>
+      <h3>Labelling</h3>
+      <p>Distinguish the simulated site's <code>&lt;nav aria-label="Previewed site pages"&gt;</code> from the workspace's own sidebar navigation.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Previewed site primary text on stage (<code>--color-stage-fg</code> on <code>--color-stage-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-stage-fg|--color-stage-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Previewed site muted nav links on stage (<code>--color-stage-muted</code> on <code>--color-stage-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-stage-muted|--color-stage-bg" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Instant viewport width swap with no scaling zoom bounce.</p>
+      <h3>Touch</h3>
+      <p>Viewport switcher tabs meet 40px touch height; inner preview nav links keep 12px gap spacing.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Always display the trust status near the preview header (<em>Local preview · Nothing uploaded</em> or <em>Release r001 staged locally</em>) so the user knows whether they are inspecting an unpublished local folder or a live build.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="device-preview" role="region" aria-label="Site preview: photography.quinton.com" style="width:100%;"><div class="device-preview__header"><strong>Quinton Brown</strong><span style="font:var(--text-caption); color:var(--color-stage-muted);">Local draft · Nothing uploaded</span></div></div></div><figcaption>Do label the preview region and state clearly that the build is local and unpublished.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="device-preview" style="width:100%;"><div class="device-preview__header"><span>Live website</span></div></div></div><figcaption>Don't label local static previews 'Live' before a release has actually been published.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="device-preview device-preview--mobile"><div class="device-preview__header"><strong>Mobile preview</strong></div></div></div><figcaption>Do use max-width: 23.5rem with width: 100% so mobile previews fit cleanly on small screens.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="device-preview" style="width: 390px;"><div class="device-preview__header"><strong>Hardcoded 390px width</strong></div></div></div><figcaption>Don't hardcode fixed pixel widths that overflow a 360px workspace screen.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Preview stage background</td><td><code>--color-stage-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-bg" data-swatch></i><span data-token="--color-stage-bg"></span></span></td></tr>
+          <tr><td>Preview primary text & active nav</td><td><code>--color-stage-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-fg" data-swatch></i><span data-token="--color-stage-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-fg" data-swatch></i><span data-token="--color-stage-fg"></span></span></td></tr>
+          <tr><td>Preview muted text & inactive nav</td><td><code>--color-stage-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-stage-muted" data-swatch></i><span data-token="--color-stage-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-stage-muted" data-swatch></i><span data-token="--color-stage-muted"></span></span></td></tr>
+          <tr><td>Frame border</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Frame padding, grid gap & radius</td><td><code>--space-6</code>, <code>--space-2</code>, <code>--radius-lg</code></td><td colspan="2"><span data-token="--space-6"></span> / <span data-token="--space-2"></span> / <span data-token="--radius-lg"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;device-preview device-preview--mobile&quot; role=&quot;region&quot; aria-label=&quot;Mobile site preview&quot;&gt;
+  &lt;div class=&quot;device-preview__header&quot;&gt;
+    &lt;strong&gt;Quinton Brown Photography&lt;/strong&gt;
+    &lt;nav class=&quot;device-preview__nav&quot; aria-label=&quot;Previewed site pages&quot;&gt;
+      &lt;a href=&quot;#code&quot; aria-current=&quot;page&quot;&gt;Gallery&lt;/a&gt;
+      &lt;a href=&quot;#code&quot;&gt;Inquiry&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;device-preview__grid&quot;&gt;
+    &lt;img class=&quot;device-preview__tile&quot; src=&quot;../../mocks/assets/1470770841072-f978cf4d019e.jpg&quot; alt=&quot;Georgian Bay&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.device-preview</code></td><td>Full-width desktop static site preview frame.</td></tr>
+        <tr><td><code>.device-preview--mobile</code></td><td>23.5rem (376px) centered mobile viewport modifier; collapses gallery grid to 1 column.</td></tr>
+        <tr><td><code>.device-preview__header / __nav</code></td><td>Simulated site header and page switcher.</td></tr>
+        <tr><td><code>.device-preview__grid / __tile</code></td><td>3-column (desktop) / 1-column (mobile) 4:3 portfolio tile grid.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/preview/default.html">pages/preview/default</a> (default desktop portfolio preview for photography.quinton.com)</li>
+        <li><a href="../../mocks/pages/preview/tab-desktop.html">pages/preview/tab-desktop</a> (explicit desktop viewport tab state)</li>
+        <li><a href="../../mocks/pages/preview/tab-mobile.html">pages/preview/tab-mobile</a> (376px mobile viewport tab state)</li>
+        <li><a href="../../mocks/pages/preview/page-gallery.html">pages/preview/page-gallery</a> (previewed Gallery sub-page state)</li>
+        <li><a href="../../mocks/pages/sites/default.html">pages/sites/default</a> (Sites workspace overview linking local previews)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Extracted inline dark preview styles and hardcoded mobile max-widths from <code>pages/preview/*</code> into <code>.device-preview</code> and <code>.device-preview--mobile</code> backed by <code>--color-stage-*</code> tokens.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

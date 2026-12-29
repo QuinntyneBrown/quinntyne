@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar day strip — Quinntyne design system</title>
+<meta name="description" content="Seven-column week selector (.day-strip) pairing three-letter weekday captions with tabular day numerals, extracted from Quinntyne&#x27;s .q .day / .day.on.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Planning &amp; Time</p>
+      <h1>Calendar day strip</h1>
+      <p class="ds-lead">The calendar day strip gives Calendar and Schedule views fast single-tap switching across the seven days of the active week without opening a full month popover.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Quinntyne product</span><span class="ds-pill">Extracted from .q .day</span><span class="ds-pill">7-column responsive grid</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="day-strip" role="group" aria-label="Week of October 12" style="width: 100%; max-width: 36rem;">
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Mon</span><span class="day-strip__date">12</span></button>
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button>
+  <button class="day-strip__item" type="button" aria-current="date" aria-pressed="true"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button>
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button>
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">16</span></button>
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Sat</span><span class="day-strip__date">17</span></button>
+  <button class="day-strip__item" type="button"><span class="day-strip__weekday">Sun</span><span class="day-strip__date">18</span></button>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Seven-day week selector highlighting Wednesday the 14th via aria-current='date' and aria-pressed='true'.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;day-strip&quot; role=&quot;group&quot; aria-label=&quot;Week of October 12&quot; style=&quot;width: 100%; max-width: 36rem;&quot;&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Mon&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;12&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Tue&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;13&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot; aria-current=&quot;date&quot; aria-pressed=&quot;true&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Wed&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;14&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Thu&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;15&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Fri&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;16&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Sat&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;17&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;day-strip__weekday&quot;&gt;Sun&lt;/span&gt;&lt;span class=&quot;day-strip__date&quot;&gt;18&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+      <h3>When to use</h3>
+      <p>Place <code>.day-strip</code> above a daily <a href="timeline.html">Timeline rail</a> when users pivot rapidly among days of the current week to inspect shoots, family routines, or meetings.</p>
+      <h3>When not to use</h3>
+      <p>When entering an arbitrary future or historical date inside a form (such as a contract expiration date), use <a href="date-picker.html">Date picker</a> instead.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="day-strip" style="width: 100%; max-width: 24rem; grid-template-columns: repeat(3, 1fr);"><button class="day-strip__item" type="button"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button><button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button></div>
+          <span class="ds-callout" style="left: 6%; top: 18%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 50%; top: 28%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 50%; top: 74%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Week container (.day-strip)</b><small>7-column equal CSS Grid on --color-bg-surface with hairline border and --radius-lg.</small></div></li>
+          <li><div><b>Weekday label (.day-strip__weekday)</b><small>12px caption (Mon–Sun) in --color-fg-muted; switches to --color-calendar-selected-fg when active.</small></div></li>
+          <li><div><b>Tabular day numeral (.day-strip__date)</b><small>20px semibold (--text-h4) tabular numeral with line-height: 1.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 36rem;">
+  <div class="day-strip" role="group" aria-label="Button mode">
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Mon</span><span class="day-strip__date">12</span></button>
+    <button class="day-strip__item" type="button" aria-pressed="true"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button>
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button>
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button>
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">16</span></button>
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Sat</span><span class="day-strip__date">17</span></button>
+    <button class="day-strip__item" type="button"><span class="day-strip__weekday">Sun</span><span class="day-strip__date">18</span></button>
+  </div>
+  <nav class="day-strip" aria-label="Link navigation mode">
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Mon</span><span class="day-strip__date">12</span></a>
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></a>
+    <a class="day-strip__item" href="#variants" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></a>
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></a>
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">16</span></a>
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Sat</span><span class="day-strip__date">17</span></a>
+    <a class="day-strip__item" href="#variants"><span class="day-strip__weekday">Sun</span><span class="day-strip__date">18</span></a>
+  </nav>
+</div>
+        </div>
+        <div class="ds-example__caption"><span>Supports both in-page filter buttons (<code>&lt;button aria-pressed&gt;</code>) and route links (<code>&lt;a aria-current=&#x27;date&#x27;&gt;</code>) with identical geometry.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Day tiles always enforce --target-comfortable (44px) minimum height across a 7-column grid so every day remains tap-friendly on mobile."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Day tiles always enforce --target-comfortable (44px) minimum height across a 7-column grid so every day remains tap-friendly on mobile.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Tile state</th><th scope="col">Specimen</th><th scope="col">Selector / attribute</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><button class="day-strip__item" type="button"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button></td><td>Resting <code>.day-strip__item</code></td></tr>
+          <tr><th scope="row">Hover</th><td><button class="day-strip__item" type="button" data-state="hover"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button></td><td><code>:hover</code> / <code>data-state="hover"</code></td></tr>
+          <tr><th scope="row">Focus</th><td><button class="day-strip__item" type="button" data-state="focus"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button></td><td><code>:focus-visible</code></td></tr>
+          <tr><th scope="row">Selected / Today</th><td><button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button></td><td><code>aria-current="date"</code> or <code>aria-pressed="true"</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="day-strip" style="grid-template-columns: repeat(4, 1fr);"><button class="day-strip__item" type="button"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button><button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button><button class="day-strip__item" type="button" data-state="hover"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">16</span></button></div></div>
+        <div data-theme="dark"><div class="day-strip" style="grid-template-columns: repeat(4, 1fr);"><button class="day-strip__item" type="button"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button><button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button><button class="day-strip__item" type="button" data-state="hover"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">16</span></button></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <p>At 360px viewport width (<code>328px</code> inner content width), <code>repeat(7, minmax(0, 1fr))</code> with <code>4px</code> gaps and <code>8px</code> inline padding yields roughly <code>41px</code> wide, at least <code>44px</code> tall tiles—well above the 24×24px WCAG 2.2 AA floor without horizontal scrolling. Never print full weekday names (<em>Wednesday</em>) inside the strip.</p>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>In light mode, the active day tile uses crisp stone-900 ink (<code>--color-calendar-selected-bg</code>) with white numerals; in dark mode, <code>tokens.css</code> swaps <code>--color-calendar-selected-bg</code> to forest-300 (<code>#8bd9ab</code>) with dark stone-950 numerals (<code>--color-calendar-selected-fg</code>) so the selected date stands out against the stone-900 card surface with 9.27:1 tile contrast and 10.56:1 numeral contrast.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Wrap buttons in <code>role="group"</code> (or links in <code>&lt;nav&gt;</code>) with an <code>aria-label</code> naming the month and week (<em>Week of October 12, 2026</em>). Mark the active day with <code>aria-current="date"</code> (for links or today) and/or <code>aria-pressed="true"</code> (for buttons).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus through the seven day buttons or links.</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Selects that day and updates the daily timeline below.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focused day tiles display the 2px vermilion focus ring with 2px offset.</p>
+      <h3>Labelling</h3>
+      <p>When abbreviated text like <code>Wed 14</code> could be ambiguous across month boundaries, provide full context via <code>aria-label="Wednesday, October 14"</code> on each tile.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Resting date numeral on card (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Resting weekday caption on card (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Selected date & weekday on selected tile (<code>--color-calendar-selected-fg</code> on <code>--color-calendar-selected-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-calendar-selected-fg|--color-calendar-selected-bg" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Selected tile fill vs card surface (1.4.11) (<code>--color-calendar-selected-bg</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-calendar-selected-bg|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Tile hover and selection fills transition over <code>--duration-fast</code> (120ms).</p>
+      <h3>Touch</h3>
+      <p>Each tile has <code>min-height: var(--target-comfortable)</code> (44px) with 8px (<code>--space-2</code>) gutter spacing between adjacent days.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <p>Always format weekdays as three-letter Title Case abbreviations (<code>Mon</code>, <code>Tue</code>, <code>Wed</code>, <code>Thu</code>, <code>Fri</code>, <code>Sat</code>, <code>Sun</code>) starting on Monday across Quinntyne planning screens.</p>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="day-strip" style="grid-template-columns: repeat(3, 1fr); width:100%;"><button class="day-strip__item" type="button"><span class="day-strip__weekday">Tue</span><span class="day-strip__date">13</span></button><button class="day-strip__item" type="button" aria-current="date"><span class="day-strip__weekday">Wed</span><span class="day-strip__date">14</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">Thu</span><span class="day-strip__date">15</span></button></div></div><figcaption>Do keep 3-letter weekday abbreviations and expose active selection with aria-current='date'.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="day-strip" style="grid-template-columns: repeat(3, 1fr); width:100%;"><div class="day-strip__item"><span class="day-strip__weekday">Wednesday</span><span class="day-strip__date">14th</span></div></div></div><figcaption>Don't use non-focusable <code>&lt;div&gt;</code> tiles, ordinal suffixes (14th), or full weekday names that clip on 360px screens.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div style="width:100%;"><p style="font:var(--text-label); margin:0 0 var(--space-2);">October 2026</p><div class="day-strip" style="grid-template-columns: repeat(3, 1fr);"><button class="day-strip__item" type="button" aria-label="Friday, October 30"><span class="day-strip__weekday">Fri</span><span class="day-strip__date">30</span></button><button class="day-strip__item" type="button" aria-label="Saturday, October 31"><span class="day-strip__weekday">Sat</span><span class="day-strip__date">31</span></button><button class="day-strip__item" type="button" aria-label="Sunday, November 1"><span class="day-strip__weekday">Sun</span><span class="day-strip__date">1</span></button></div></div></div><figcaption>Do pair the strip with a visible month heading and full aria-label dates across month rollovers.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="day-strip" style="grid-template-columns: repeat(3, 1fr); width:100%;"><button class="day-strip__item" type="button"><span class="day-strip__weekday">W</span><span class="day-strip__date">14</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">T</span><span class="day-strip__date">15</span></button><button class="day-strip__item" type="button"><span class="day-strip__weekday">T</span><span class="day-strip__date">16</span></button></div></div><figcaption>Don't collapse weekdays to single-letter initials (T / T and S / S are ambiguous).</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Strip container surface</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Hovered day tile fill</td><td><code>--color-bg-subtle-hover</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle-hover" data-swatch></i><span data-token="--color-bg-subtle-hover"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle-hover" data-swatch></i><span data-token="--color-bg-subtle-hover"></span></span></td></tr>
+          <tr><td>Selected tile fill</td><td><code>--day-bg</code> → <code>--color-calendar-selected-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-calendar-selected-bg" data-swatch></i><span data-token="--color-calendar-selected-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-calendar-selected-bg" data-swatch></i><span data-token="--color-calendar-selected-bg"></span></span></td></tr>
+          <tr><td>Selected tile text</td><td><code>--day-fg</code> → <code>--color-calendar-selected-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-calendar-selected-fg" data-swatch></i><span data-token="--color-calendar-selected-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-calendar-selected-fg" data-swatch></i><span data-token="--color-calendar-selected-fg"></span></span></td></tr>
+          <tr><td>Resting weekday caption</td><td><code>--day-meta</code> → <code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+          <tr><td>Tile min-height, gap & radius</td><td><code>--target-comfortable</code>, <code>--space-1</code>, <code>--radius-md</code></td><td colspan="2"><span data-token="--target-comfortable"></span> / <span data-token="--space-1"></span> / <span data-token="--radius-md"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;day-strip&quot; role=&quot;group&quot; aria-label=&quot;Week of October 12, 2026&quot;&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot; aria-label=&quot;Tuesday, October 13&quot;&gt;
+    &lt;span class=&quot;day-strip__weekday&quot;&gt;Tue&lt;/span&gt;
+    &lt;span class=&quot;day-strip__date&quot;&gt;13&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class=&quot;day-strip__item&quot; type=&quot;button&quot; aria-current=&quot;date&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Wednesday, October 14&quot;&gt;
+    &lt;span class=&quot;day-strip__weekday&quot;&gt;Wed&lt;/span&gt;
+    &lt;span class=&quot;day-strip__date&quot;&gt;14&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.day-strip</code></td><td>7-column responsive week selector grid.</td></tr>
+        <tr><td><code>.day-strip__item</code></td><td>44px+ interactive day button or anchor.</td></tr>
+        <tr><td><code>[aria-current=&#x27;date&#x27;] / [aria-pressed=&#x27;true&#x27;]</code></td><td>Applies high-contrast selected tile tokens.</td></tr>
+        <tr><td><code>.day-strip__weekday / .day-strip__date</code></td><td>12px caption weekday and 20px tabular day numeral.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/calendar/default.html">pages/calendar/default</a> (Wednesday selected week strip above daily events)</li>
+        <li><a href="../../mocks/pages/calendar/view-5-0.html">pages/calendar/view-5-0</a> (Monday selected state)</li>
+        <li><a href="../../mocks/pages/calendar/view-5-3.html">pages/calendar/view-5-3</a> (Thursday selected state)</li>
+        <li><a href="../../mocks/pages/schedule/default.html">pages/schedule/default</a> (booking schedule week strip)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Replaced mock <code>.day.on</code> dark fill (<code>#405b47</code>, 1.81:1 non-text contrast against dark cards) with theme-aware <code>--color-calendar-selected-bg</code> (stone-900 in light mode, forest-300 <code>#8bd9ab</code> with stone-950 numerals in dark mode) and <code>aria-current="date"</code>.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

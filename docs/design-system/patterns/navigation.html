@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation and page structure — Quinntyne design system</title>
+<meta name="description" content="Persistent sidebar, sticky topbar with breadcrumbs and command palette, page headers, route tabs and back behaviour in Quinntyne Life OS.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Pattern · Wayfinding</p>
+      <h1>Navigation and page structure</h1>
+      <p class="ds-lead">One consistent workspace shell across all 39 screens: a grouped sidebar, a topbar with breadcrumbs and ⌘K jump search, an editorial page header, and route-level tabs.</p>
+      <div class="ds-meta">
+        <span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span>
+        <span class="ds-pill">Status: stable</span>
+        <span class="ds-pill">Composes Sidebar, Top bar, Breadcrumb, Tabs, Skip link, Command palette</span>
+      </div>
+      <ul class="ds-toc">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#when">When to use</a></li>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="#responsive">Responsive</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#content">Content</a></li>
+        <li><a href="#do-dont">Do and don't</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Quinntyne Life OS spans personal planning, software repositories, photography proofing, bots, and site publishing. Keeping one predictable four-tier hierarchy lets the user switch domains without re-learning where controls live:</p>
+      <ol>
+        <li><b>Domain level (<a href="../components/sidebar.html">Sidebar</a>):</b> Top-level workspaces grouped into primary domains (Personal, Repositories, Photography, Chat), <i>Workspace</i> (Bots, Meetings, Sites), and <i>Manage</i> (Approvals, Activity, Library), plus Settings and profile footer.</li>
+        <li><b>Context bar (<a href="../components/top-bar.html">Top bar</a>):</b> Mobile drawer trigger, <a href="../components/breadcrumb.html">breadcrumb</a> trail, and global <a href="../components/command-palette.html">command palette</a> trigger (<code>Search ⌘K</code>).</li>
+        <li><b>Page identity (<code>.page-header</code>):</b> Optional date/kicker overline, serif page title, one-line subtitle, and at most one primary CTA (<code>.btn--ink</code>).</li>
+        <li><b>Sibling views (<a href="../components/tabs.html">Tabs</a>):</b> Horizontal underline bar for sibling sub-pages within a domain (<code>Today / Calendar / Family / Business / Life records</code>) or detail tabs inside a profile.</li>
+      </ol>
+    </section>
+
+    <section class="ds-section" id="when">
+      <h2><a href="#when">When to use</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead>
+          <tr><th scope="col">Navigation level</th><th scope="col">Use this control</th><th scope="col">Rule &amp; back behaviour</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Top-level domain switch (Personal → Repositories → Photography)</td>
+            <td><code>.sidebar</code> + <code>.nav-link[aria-current="page"]</code></td>
+            <td>Always a real <code>&lt;a href&gt;</code>; browser Back returns cleanly to the prior route.</td>
+          </tr>
+          <tr>
+            <td>Sibling views within one domain (Today / Calendar / Family)</td>
+            <td><code>.tabs</code> rendered with <code>&lt;a class="tab" aria-current="page"&gt;</code> inside <code>&lt;nav&gt;</code></td>
+            <td>Use route links (not JS-only panels) when each view has its own URL and bookmarkable state.</td>
+          </tr>
+          <tr>
+            <td>In-place view toggle on the same record (Desktop vs Mobile preview, Split vs Compare)</td>
+            <td><code>role="tablist"</code> tabs or segmented <a href="../components/button-group.html">button group</a></td>
+            <td>Keeps the user on the same URL; arrow keys switch panels immediately.</td>
+          </tr>
+          <tr>
+            <td>Hierarchical drill-down (Repositories → tutti → Issue #242)</td>
+            <td><code>&lt;nav aria-label="Breadcrumb"&gt;&lt;ol class="breadcrumb"&gt;</code> in <code>.topbar</code></td>
+            <td>Every ancestor is a clickable link; the current page is plain text with <code>aria-current="page"</code>.</td>
+          </tr>
+          <tr>
+            <td>Fast jump across 39+ screens</td>
+            <td><code>Search ⌘K</code> button opening <code>.command-palette</code></td>
+            <td>Available in every topbar; never replaces primary sidebar links.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="structure">
+      <h2><a href="#structure">Structure</a></h2>
+      <p>The composed shell below shows the exact workspace hierarchy rendered with static modifiers (<code>.sidebar--static</code> and <code>.topbar--static</code>) so every region can be inspected inline.</p>
+
+      <h3>Composed example — Workspace shell, breadcrumb, page header and route tabs</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack ds-example__canvas--canvas" style="padding: 0;">
+          <div class="sidebar-layout" style="min-height: 0;">
+            <aside class="sidebar sidebar--static" aria-label="Workspace preview navigation">
+              <a class="sidebar__brand" href="#"><b>Quinntyne</b></a>
+              <a class="nav-link" href="#" aria-current="page">Personal</a>
+              <a class="nav-link" href="#">Repositories</a>
+              <a class="nav-link" href="#">Photography</a>
+              <a class="nav-link" href="#">Chat</a>
+              <div class="sidebar__group">Workspace</div>
+              <a class="nav-link" href="#">Bots</a>
+              <a class="nav-link" href="#">Meetings</a>
+              <a class="nav-link" href="#">Sites</a>
+              <div class="sidebar__group">Manage</div>
+              <a class="nav-link" href="#">Approvals <span class="nav-link__unread" aria-label="Unread items"></span></a>
+              <a class="nav-link" href="#">Activity</a>
+              <div class="sidebar__footer">
+                <a class="sidebar__profile" href="#">
+                  <span class="avatar avatar--sm avatar--ink" aria-hidden="true">QB</span>
+                  <span><b class="text-sm" style="display: block;">Quinntyne Brown</b><span class="text-caption">Local workspace</span></span>
+                </a>
+              </div>
+            </aside>
+
+            <div style="min-width: 0; display: flex; flex-direction: column;">
+              <div class="topbar topbar--static" style="padding-inline: var(--space-6);">
+                <nav aria-label="Preview breadcrumb">
+                  <ol class="breadcrumb">
+                    <li><a href="#">Personal</a></li>
+                    <li><span aria-current="page">Today</span></li>
+                  </ol>
+                </nav>
+                <div class="topbar__spacer"></div>
+                <div class="topbar__actions">
+                  <button class="btn btn--sm" type="button" aria-label="Search workspace, Command K">Search <kbd>⌘K</kbd></button>
+                </div>
+              </div>
+
+              <div style="padding: var(--space-6);">
+                <div class="page-header" style="margin-top: 0;">
+                  <div>
+                    <p class="overline">Tuesday / December 29, 2026</p>
+                    <p class="display-serif" style="font: var(--text-h2); font-family: var(--font-family-display);">Good morning, Quinntyne.</p>
+                  </div>
+                  <div class="page-header__actions">
+                    <button class="btn btn--ink" type="button">Add task</button>
+                  </div>
+                </div>
+                <nav class="tabs" aria-label="Personal sections">
+                  <a class="tab" href="#" aria-current="page">Today</a>
+                  <a class="tab" href="#">Calendar</a>
+                  <a class="tab" href="#">Family</a>
+                  <a class="tab" href="#">Business</a>
+                  <a class="tab" href="#">Life records</a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Mirrors <code>pages/today/default</code>: grouped sidebar, breadcrumb landmark, ⌘K search trigger, serif header, and horizontal route tabs.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class="sidebar-layout"&gt;
+  &lt;aside class="sidebar" aria-label="Primary"&gt;…&lt;/aside&gt;
+  &lt;div&gt;
+    &lt;header class="topbar"&gt;
+      &lt;button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open navigation" aria-expanded="false"&gt;…&lt;/button&gt;
+      &lt;nav aria-label="Breadcrumb"&gt;&lt;ol class="breadcrumb"&gt;…&lt;/ol&gt;&lt;/nav&gt;
+      &lt;div class="topbar__spacer"&gt;&lt;/div&gt;
+      &lt;button class="btn btn--sm" type="button"&gt;Search &lt;kbd&gt;⌘K&lt;/kbd&gt;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;main id="main" class="container"&gt;
+      &lt;div class="page-header"&gt;…&lt;/div&gt;
+      &lt;nav class="tabs" aria-label="Personal sections"&gt;…&lt;/nav&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states">
+      <h2><a href="#states">States</a></h2>
+      <p>Navigation signals current location with three coordinated cues so colour is never the sole indicator: raised card surface + shadow on the active <code>.nav-link</code>, semibold weight + accent underline bar on the active <code>.tab</code>, and non-link current text on the final <code>.breadcrumb</code> item.</p>
+
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light">
+          <div class="stack">
+            <nav aria-label="Light breadcrumb preview">
+              <ol class="breadcrumb">
+                <li><a href="#">Repositories</a></li>
+                <li><a href="#">tutti</a></li>
+                <li><span aria-current="page">Issue #242</span></li>
+              </ol>
+            </nav>
+            <nav class="tabs" aria-label="Light tabs preview">
+              <a class="tab" href="#" aria-current="page">Overview</a>
+              <a class="tab" href="#" data-state="hover">Capabilities</a>
+              <a class="tab" href="#">Limits</a>
+              <a class="tab" href="#" aria-disabled="true">Audit</a>
+            </nav>
+          </div>
+        </div>
+        <div data-theme="dark">
+          <div class="stack">
+            <nav aria-label="Dark breadcrumb preview">
+              <ol class="breadcrumb">
+                <li><a href="#">Repositories</a></li>
+                <li><a href="#">tutti</a></li>
+                <li><span aria-current="page">Issue #242</span></li>
+              </ol>
+            </nav>
+            <nav class="tabs" aria-label="Dark tabs preview">
+              <a class="tab" href="#" aria-current="page">Overview</a>
+              <a class="tab" href="#" data-state="hover">Capabilities</a>
+              <a class="tab" href="#">Limits</a>
+              <a class="tab" href="#" aria-disabled="true">Audit</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive">
+      <h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><b>Sidebar (<code>&lt; 64rem</code> / 1024px):</b> Hides off-canvas and opens as a left drawer via <code>.topbar__menu</code> (<code>aria-expanded</code> + <code>aria-controls</code>); from <code>64rem</code> up it docks sticky at <code>--layout-sidebar-width</code> (256px) and <code>100dvh</code>.</li>
+        <li><b>Breadcrumbs (<code>&lt; 48rem</code> / 768px):</b> Collapse intermediate ancestors to a single back-to-parent link so the topbar stays on one row without wrapping.</li>
+        <li><b>Page header (<code>&lt; 48rem</code>):</b> <code>.page-header__actions</code> drops beneath the heading; the primary CTA expands cleanly when needed.</li>
+        <li><b>Tabs:</b> Scroll horizontally inside <code>.tabs</code> with <code>scroll-padding-inline</code>; never wrap tabs onto two rows.</li>
+        <li><b>Sticky offset:</b> <code>html</code> sets <code>scroll-padding-top: var(--layout-topbar-height)</code> (64px) so focused elements and anchor targets are never obscured by the sticky topbar (WCAG 2.4.11).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Landmarks and skip navigation</h3>
+      <p>Every screen starts with <a href="../components/skip-link.html">skip link</a> (<code>&lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;</code>, WCAG 2.4.1) and uses unique landmark labels: <code>&lt;nav aria-label="Primary"&gt;</code> for the sidebar, <code>&lt;nav aria-label="Breadcrumb"&gt;</code> for the breadcrumb list, <code>&lt;nav aria-label="Section name"&gt;</code> for route tabs, and one <code>&lt;main id="main"&gt;</code> with a single <code>&lt;h1&gt;</code> (WCAG 2.4.2, 2.4.6). Consistent order across all 39 screens satisfies WCAG 3.2.3.</p>
+      <h3>Keyboard</h3>
+      <table class="ds-table ds-keys">
+        <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Tab</kbd> (first press)</td><td>Reveals the skip link; pressing <kbd>Enter</kbd> jumps straight to <code>#main</code>.</td></tr>
+          <tr><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Opens the workspace command palette from any screen.</td></tr>
+          <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Moves between in-page <code>role="tab"</code> buttons; route-bar <code>&lt;a class="tab"&gt;</code> items use normal <kbd>Tab</kbd>.</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Closes the mobile navigation drawer and restores focus to <code>.topbar__menu</code>.</td></tr>
+        </tbody>
+      </table>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Inactive nav link on sidebar</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-sidebar" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Sidebar group label on sidebar</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-sidebar" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Active tab indicator on surface</span><span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-surface" data-min="3"></span></div>
+        <div class="ds-pair"><span>Focus ring on canvas</span><span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-canvas" data-min="3"></span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="content">
+      <h2><a href="#content">Content</a></h2>
+      <ul>
+        <li><b>Short noun labels:</b> Sidebar and tab items are 1–2 words in sentence case (<code>Life records</code>, <code>Work queue</code>, <code>Repositories</code>).</li>
+        <li><b>Matching page titles:</b> The HTML <code>&lt;title&gt;</code>, final breadcrumb segment, and active tab or sidebar label use the same name so users confirm arrival immediately.</li>
+        <li><b>Unread dots:</b> Never put numbers inside sidebar dots when a simple indicator suffices; expose meaning via <code>aria-label</code> (for example <code>Approvals, unread items</code>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont">
+      <h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <nav aria-label="Do breadcrumb example">
+              <ol class="breadcrumb">
+                <li><a href="#">Personal</a></li>
+                <li><a href="#">Calendar</a></li>
+                <li><span aria-current="page">Tuesday</span></li>
+              </ol>
+            </nav>
+          </div>
+          <figcaption>Wrap breadcrumbs in <code>&lt;nav aria-label="Breadcrumb"&gt;&lt;ol&gt;</code> and mark the current item <code>aria-current="page"</code>.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <div class="text-sm text-muted">Personal / Calendar / Tuesday</div>
+          </div>
+          <figcaption>Render breadcrumbs as plain divs with slash text and no landmark or ancestor links (drift fixed from <code>pages/today/default</code>).</figcaption>
+        </figure>
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <nav class="tabs" aria-label="Do tabs example">
+              <a class="tab" href="#" aria-current="page">Today</a>
+              <a class="tab" href="#">Calendar</a>
+              <a class="tab" href="#">Family</a>
+              <a class="tab" href="#">Business</a>
+            </nav>
+          </div>
+          <figcaption>Keep tabs on one horizontally scrollable row with a clear 2px accent underline on the active route.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas ds-example__canvas--stack">
+            <div class="cluster">
+              <a class="tab" href="#" aria-current="page">Overview</a>
+              <a class="tab" href="#">Capabilities</a>
+              <a class="tab" href="#">Goals</a>
+              <a class="tab" href="#">Limits</a>
+              <a class="tab" href="#">Memories</a>
+            </div>
+            <div class="cluster">
+              <a class="tab" href="#">Purpose</a>
+              <a class="tab" href="#">Watchlist</a>
+            </div>
+          </div>
+          <figcaption>Wrap tabs onto two stacked rows — wrapped tabs break visual hierarchy and jump vertically when selected.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sources">
+      <h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (sidebar, topbar, date eyebrow, serif header, Personal route tabs)</li>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> and <a href="../../mocks/pages/project/default.html">pages/project/default</a></li>
+        <li><a href="../../mocks/pages/bot-profile/default.html">pages/bot-profile/default</a> and <a href="../../mocks/pages/bot-profile/tab-capabilities.html">tab-capabilities</a></li>
+        <li><a href="../../mocks/pages/settings/default.html">pages/settings/default</a> and <a href="../../mocks/pages/review/default.html">pages/review/default</a></li>
+        <li><a href="../../mocks/dialogs/search-workspace/default.html">dialogs/search-workspace/default</a></li>
+      </ul>
+      <p><b>Drift fixed during extraction:</b> Mocks omitted <code>&lt;nav aria-label="Breadcrumb"&gt;</code> around topbar breadcrumbs and had a 3px breakpoint gap (<code>max-width: 1020px</code> vs <code>1023px</code>) when collapsing the sidebar; normalized to mobile-first <code>min-width: 64rem</code> (1024px) with semantic landmark wrappers.</p>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — Quinntyne design system</title>
+<meta name="description" content="Cards group related records, schedules, KPI summaries and action lists on a subtle bordered surface above the warm paper canvas.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Card</h1>
+      <p class="ds-lead">Cards frame self-contained workspace modules—On the calendar, My tasks, Needs your attention, Estimate 02—on crisp raised paper surfaces.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>&lt;section&gt;</code> / <code>&lt;article&gt;</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a card to group closely related information or list rows that belong to one subject on a dashboard or split detail screen. Do not nest cards inside cards; use <code>.card--inset</code> (<code>.well</code>) or a <a href="divider.html">divider</a> when a sub-summary needs visual separation inside a card. For full-bleed photography collection features with dark gradient scrims, use <a href="hero-card.html">hero media card</a>.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <section class="card" style="width: min(24rem, 100%);"><div class="card__header"><h3 class="card__title">Payment ledger</h3><a class="link link--standalone" href="#anatomy">Shoot <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><div class="card--inset"><div class="stat"><span class="stat__label">Estimated total</span><span class="stat__value">$1,500.00</span><span class="stat__delta stat__delta--up">↑ Paid deposit $500.00</span></div></div><div class="card__footer"><button class="btn btn--sm" type="button">Versions</button><button class="btn btn--ink btn--sm" type="button">Record acceptance</button></div></section>
+          <span class="ds-callout" style="left: 24%; top: 14%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 84%; top: 14%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 36%; top: 48%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 76%; top: 88%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Card header & title</b><small><code>.card__header</code> aligning <code>.card__title</code> (<code>--text-h4</code>) with a trailing standalone link.</small></div></li>
+          <li><div><b>Header action link</b><small>Optional secondary drill-down link.</small></div></li>
+          <li><div><b>Body / inset well</b><small><code>--space-6</code> padded body supporting prose, <code>.stat</code> KPIs, <code>.card--inset</code> wells or flush <code>.list</code> rows.</small></div></li>
+          <li><div><b>Card footer (optional)</b><small><code>.card__footer</code> separated by a hairline border for scoped buttons.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Cards support standard padded content, flush list/media containers (<code>.card--flush</code>), sunken inset wells (<code>.card--inset</code>), interactive cards containing a real primary link, and selected states.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid grid--2" style="width: 100%; align-items: start;"><article class="card"><div class="card__header"><h3 class="card__title">Purpose</h3><a class="link link--standalone" href="#variants">Edit</a></div><p class="text-sm text-muted">Manage studio work, prepare proofs and curate the portfolio. Keep every original intact.</p></article><article class="card card--interactive"><div class="card__header"><h3 class="card__title"><a class="link" href="#variants" style="text-decoration: none; color: inherit;">Oak Studio · Team portraits</a></h3><span class="badge badge--warning">Estimate 02</span></div><p class="text-sm text-muted">Jan 8 · 11:30 · West loft, Toronto · CAD $1,500.00</p></article><section class="card card--flush"><div class="card__header" style="padding: var(--space-4) var(--space-4) 0; margin-bottom: 0;"><h3 class="card__title">Local operation</h3></div><ul class="list"><li class="list__item"><div class="list__body"><span class="list__title">Service health</span><span class="list__meta">All 4 local workers connected</span></div><span class="badge badge--success">Healthy</span></li></ul></section><div class="card--inset"><div class="cluster cluster--between"><span class="cluster cluster--sm"><span class="status-dot"></span><b>Local services</b></span><a class="link link--standalone" href="#variants">View health ↗</a></div></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Default card, interactive card with real heading link, flush list card (.card--flush), and sunken well (.card--inset).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Cards adapt fluidly to parent grid columns; default padding is --space-6 (24px), inset wells use --space-4 (16px), and .card--flush removes outer padding."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Cards adapt fluidly to parent grid columns; default padding is --space-6 (24px), inset wells use --space-4 (16px), and .card--flush removes outer padding.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive cards elevate from <code>--shadow-1</code> to <code>--shadow-2</code> and darken their border on hover; selected cards highlight with a <code>2px</code> vermilion ring.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Card state</th><th scope="col">Specimen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><div class="card" style="padding: var(--space-4);"><b>Default card</b><p class="text-sm text-muted">1px border-default + shadow-1.</p></div></td></tr>
+          <tr><th scope="row">Interactive hover</th><td><div class="card card--interactive" data-state="hover" style="padding: var(--space-4);"><a href="#states" style="color: inherit; text-decoration: none;"><b>Hovered card</b></a><p class="text-sm text-muted">Lifts 1px with border-strong + shadow-2.</p></div></td></tr>
+          <tr><th scope="row">Selected</th><td><div class="card card--selected" aria-selected="true" style="padding: var(--space-4);"><b>Selected card</b><p class="text-sm text-muted">2px --color-accent border emphasis.</p></div></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><article class="card" style="padding: var(--space-4);"><div class="card__header" style="margin-bottom: var(--space-2);"><h3 class="card__title">Shutter</h3><span class="badge badge--accent">Active</span></div><p class="text-sm text-muted">Photography specialist · 6 selects ready.</p></article></div>
+        <div data-theme="dark"><article class="card" style="padding: var(--space-4);"><div class="card__header" style="margin-bottom: var(--space-2);"><h3 class="card__title">Shutter</h3><span class="badge badge--accent">Active</span></div><p class="text-sm text-muted">Photography specialist · 6 selects ready.</p></article></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Card grids (<code>.grid--auto</code>, <code>.grid--2</code>, <code>.grid--split</code>) collapse to a single full-width column below <code>40rem</code> so cards retain generous readable measure on <code>360px</code> phones.</li>
+        <li><code>overflow-wrap: anywhere</code> prevents long repository paths or hashes from bursting card edges.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Maps <code>--card-bg</code> (<code>--color-bg-surface</code>), <code>--card-border</code> (<code>--color-border-default</code>), <code>--card-radius</code> (<code>--radius-lg</code>) and <code>--card-shadow</code> (<code>--shadow-1</code>). In dark mode, stone-900 (<code>#202621</code>) cards sit clearly raised above the stone-950 (<code>#161a17</code>) canvas with a stone-700 hairline border.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Use <code>&lt;section&gt;</code> (with a heading) or <code>&lt;article&gt;</code>. <b>Never put <code>onclick</code> or <code>tabindex="0"</code> on a <code>&lt;div class="card"&gt;</code></b>: an interactive card contains one real <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> inside its heading so screen readers don't announce the entire paragraph body as one giant button name.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Focuses the heading link and any secondary links or buttons inside the card in reading order.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Activates the focused heading link.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focus ring appears on the real interactive link or button inside the card.</p>
+      <h3>Labelling</h3>
+      <p>Heading levels inside cards (<code>h2</code> or <code>h3</code>) follow page outline order without skipping levels.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Card title & body on surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Secondary copy on surface (<code>--color-fg-muted</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Inset well text on subtle surface (<code>--color-fg-default</code> on <code>--color-bg-subtle</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-subtle" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p><code>.card--interactive</code> transitions shadow, border and <code>-1px</code> lift over <code>--duration-fast</code> (<code>120ms</code>); disabled under reduced motion.</p>
+      <h3>Touch</h3>
+      <p>Interactive card links cover at least <code>40px</code> target height.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Keep card titles short nouns (<em>On the calendar</em>, <em>My tasks</em>, <em>Needs your attention</em>, <em>Photo details</em>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><article class="card" style="padding: var(--space-4); width: 100%;"><h3 class="card__title">Estimate 02</h3><div class="card--inset" style="margin-top: var(--space-3);">$1,500.00 CAD</div></article></div><figcaption>Use an inset well (.card--inset) or divider for sub-blocks inside a card.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="card" style="padding: var(--space-3); width: 100%;"><div class="card" style="padding: var(--space-3);"><div class="card" style="padding: var(--space-2);">Triple-nested card</div></div></div></div><figcaption>Nest raised bordered cards inside cards, wasting mobile width on triple borders.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><article class="card card--interactive" style="padding: var(--space-4); width: 100%;"><h3 class="card__title"><a class="link" href="#do-dont">Northern light</a></h3><p class="text-sm text-muted">6 photographs</p></article></div><figcaption>Place a real <code>&lt;a&gt;</code> inside the card heading so keyboard and screen-reader users get a concise link name.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="card" style="padding: var(--space-4); width: 100%;"><b>Unfocusable div card with JS click handler</b></div></div><figcaption>Attach click handlers to a non-interactive <code>&lt;div class=&#x27;card&#x27;&gt;</code>.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Card surface</td><td><code>--card-bg</code> → <code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Inset well surface</td><td><code>--color-bg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-subtle" data-swatch></i><span data-token="--color-bg-subtle"></span></span></td></tr>
+          <tr><td>Resting border</td><td><code>--card-border</code> → <code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Interactive hover border</td><td><code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr>
+          <tr><td>Selected border</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+          <tr><td>Padding & corner radius</td><td><code>--card-padding / --card-radius</code> → <code>--space-6</code>, <code>--radius-lg</code></td><td colspan="2"><span data-token="--space-6"></span> / <span data-token="--radius-lg"></span></td></tr>
+          <tr><td>Resting & hover shadows</td><td><code>--card-shadow</code> → <code>--shadow-1</code>, <code>--shadow-2</code></td><td colspan="2"><span data-token="--shadow-1"></span> / <span data-token="--shadow-2"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;section class=&quot;card&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;
+    &lt;h2 class=&quot;card__title&quot;&gt;On the calendar&lt;/h2&gt;
+    &lt;a class=&quot;link link--standalone&quot; href=&quot;#&quot;&gt;Full week&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;text-sm text-muted&quot;&gt;3 events scheduled today.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.card</code></td><td>Base 24px-padded surface container with 12px radius and shadow-1.</td></tr>
+        <tr><td><code>.card--flush</code></td><td>Zero-padding card for edge-to-edge .list rows or media.</td></tr>
+        <tr><td><code>.card--inset / .well</code></td><td>Shadowless sunken block on --color-bg-subtle.</td></tr>
+        <tr><td><code>.card--interactive / .card--selected</code></td><td>Hover elevation and 2px accent selection ring.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (.box workspace cards and .row.inset local services bar)</li>
+        <li><a href="../../mocks/pages/estimates/default.html">pages/estimates/default</a> (Estimate 02 card and .inset Estimated total KPI block)</li>
+        <li><a href="../../mocks/pages/studio/default.html">pages/studio/default</a> (studio shoot and pipeline cards)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Snapped mock <code>.box</code> off-grid <code>11px/13px</code> radii and <code>18px/22px</code> paddings onto <code>--radius-lg</code> (<code>12px</code>) and <code>--space-5/--space-6</code> (<code>20/24px</code>).</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

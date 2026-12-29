@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog — Quinntyne design system</title>
+<meta name="description" content="Modal dialogs (and edge drawers) interrupt the workspace for focused creation tasks, scrollable booking forms or high-consequence destructive confirmations.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Dialog</h1>
+      <p class="ds-lead">Dialogs focus attention on one short creation flow or destructive confirmation—centring on desktop and docking as a bottom sheet on phones.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">APG Modal Dialog</span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a modal dialog when a focused sub-task (<em>Add a task</em>, <em>Add repository</em>, <em>Confirm booking</em>) or an irreversible confirmation (<em>Delete bot</em>, <em>Revoke permission</em>) requires explicit completion or cancellation before returning to the underlying workspace. Use an edge <b>drawer</b> (<code>.drawer</code>, also styled in <code>components.css</code>) when inspecting a detail panel alongside context, and use a dedicated page when a flow has more than 6–7 fields.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="dialog dialog--static" style="width: 100%;"><div class="dialog__panel dialog__panel--sm" role="dialog" aria-modal="false" aria-labelledby="dlg-demo-2-ana"><div class="dialog__header"><span class="dialog__icon dialog__icon--danger" aria-hidden="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><h3 class="dialog__title" id="dlg-demo-2-ana">Delete bot</h3></div><div class="dialog__body"><p class="text-sm text-muted">Stop Shutter, remove its permissions and cancel its scheduled work. Historical messages keep their original author.</p><div class="field"><label class="field__label" for="dlg-confirm-in-ana">Type Shutter to confirm</label><input class="input" id="dlg-confirm-in-ana" type="text" value="Shutter"></div></div><div class="dialog__footer"><button class="btn" type="button">Cancel</button><button class="btn btn--danger" type="button">Delete bot</button></div></div></div>
+          <span class="ds-callout" style="left: 15%; top: 16%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 40%; top: 16%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 45%; top: 48%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 78%; top: 86%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Status badge icon (optional)</b><small>40px circle (<code>.dialog__icon--danger</code> or <code>--info</code>) signalling high-consequence prompts.</small></div></li>
+          <li><div><b>Sticky header & title</b><small><code>.dialog__title</code> (<code>--text-h3</code>) referenced by <code>aria-labelledby</code>, plus optional close button.</small></div></li>
+          <li><div><b>Scrollable body</b><small><code>.dialog__body</code> with <code>overscroll-behavior: contain</code> holding prose and form fields.</small></div></li>
+          <li><div><b>Sticky action footer</b><small><code>.dialog__footer</code> right-aligning <em>Cancel</em> beside the primary or danger button.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Dialogs ship as standard form modals, destructive confirmation modals (with danger badge + red action), scrollable sheets with sticky header/footer, and side drawers (<code>.drawer</code>).</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid grid--2" style="width: 100%; align-items: start;"><div class="dialog dialog--static" style="width: 100%;"><div class="dialog__panel" role="dialog" aria-modal="false" aria-labelledby="dlg-demo-1"><div class="dialog__header"><h3 class="dialog__title" id="dlg-demo-1">Add a task</h3><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Close Add a task"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="dialog__body"><div class="field"><label class="field__label" for="dlg-task-in">Task</label><input class="input" id="dlg-task-in" type="text" placeholder="What needs doing?" value="Rent lights"></div></div><div class="dialog__footer"><button class="btn" type="button">Cancel</button><button class="btn btn--ink" type="button">Add task</button></div></div></div><div class="dialog dialog--static" style="width: 100%;"><div class="dialog__panel dialog__panel--sm" role="dialog" aria-modal="false" aria-labelledby="dlg-demo-2"><div class="dialog__header"><span class="dialog__icon dialog__icon--danger" aria-hidden="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><h3 class="dialog__title" id="dlg-demo-2">Delete bot</h3></div><div class="dialog__body"><p class="text-sm text-muted">Stop Shutter, remove its permissions and cancel its scheduled work. Historical messages keep their original author.</p><div class="field"><label class="field__label" for="dlg-confirm-in">Type Shutter to confirm</label><input class="input" id="dlg-confirm-in" type="text" value="Shutter"></div></div><div class="dialog__footer"><button class="btn" type="button">Cancel</button><button class="btn btn--danger" type="button">Delete bot</button></div></div></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Left: standard creation form dialog (Add a task). Right: destructive confirmation dialog with type-to-confirm guard (Delete bot).</span></div>
+      </div>
+      <h3>Side drawer / sheet (<code>.drawer</code>)</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="drawer drawer--static" role="dialog" aria-modal="false" aria-labelledby="drw-demo-title" style="width: min(26rem, 100%);"><div class="drawer__header"><h3 class="drawer__title" id="drw-demo-title">Pull request #247 · tutti</h3><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Close drawer"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="drawer__body"><p class="text-sm text-muted">Keep last known worker heartbeat across transient LAN drops. 3 files changed · all checks passed.</p></div><div class="drawer__footer"><button class="btn btn--sm" type="button">Close</button><button class="btn btn--primary btn--sm" type="button">Approve change</button></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Edge drawer (.drawer) shares the same APG modal contract while docking to the right or left viewport edge (28rem >= 40rem, full width on phones).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>Three panel widths match payload complexity: small (<code>24rem</code>) for confirmations, medium default (<code>30rem</code>) for single-column forms, and large (<code>48rem</code>) for two-column call sheets or version diffs.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="stack" style="width: 100%;"><div class="card" style="max-width: 24rem; padding: var(--space-3);"><span class="text-sm"><b>Small</b> · <code>.dialog__panel--sm</code> · 24rem (384px)</span></div><div class="card" style="max-width: 30rem; padding: var(--space-3);"><span class="text-sm"><b>Medium (default)</b> · <code>.dialog__panel</code> · 30rem (480px)</span></div><div class="card" style="max-width: 48rem; padding: var(--space-3);"><span class="text-sm"><b>Large</b> · <code>.dialog__panel--lg</code> · 48rem (768px)</span></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Maximum panel widths above 40rem; below 40rem all three dock to 100% viewport width as bottom sheets.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Every form dialog handles <code>default</code>, <code>invalid</code> (top error summary + field message), <code>busy</code> (fields locked + submit spinner) and <code>failed</code> (service alert while keeping typed input).</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Dialog state</th><th scope="col">Behaviour</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><span class="text-sm">First input (or <em>Cancel</em> in destructive dialogs) receives initial focus; background page carries <code>inert</code>.</span></td></tr>
+          <tr><th scope="row">Busy (submitting)</th><td><div class="cluster"><button class="btn btn--sm" type="button" disabled>Cancel</button><button class="btn btn--ink btn--sm" type="button" aria-busy="true">Add task</button></div></td></tr>
+          <tr><th scope="row">Invalid</th><td><span class="badge badge--danger">Check 1 field · Focus moves to .form-summary</span></td></tr>
+          <tr><th scope="row">Failed</th><td><span class="badge badge--warning">Alert shown inside .dialog__body; user input preserved for retry</span></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="dialog dialog--static" style="padding: var(--space-4);"><div class="dialog__panel dialog__panel--sm" role="dialog" aria-modal="false" aria-labelledby="thm-dlg-lt"><div class="dialog__header"><h3 class="dialog__title" id="thm-dlg-lt">Restore draft</h3></div><div class="dialog__body"><p class="text-sm text-muted">Replace the editor working copy with r001 from December 28?</p></div><div class="dialog__footer"><button class="btn btn--sm" type="button">Cancel</button><button class="btn btn--primary btn--sm" type="button">Restore draft</button></div></div></div></div>
+        <div data-theme="dark"><div class="dialog dialog--static" style="padding: var(--space-4);"><div class="dialog__panel dialog__panel--sm" role="dialog" aria-modal="false" aria-labelledby="thm-dlg-dk-dk"><div class="dialog__header"><h3 class="dialog__title" id="thm-dlg-dk-dk">Restore draft</h3></div><div class="dialog__body"><p class="text-sm text-muted">Replace the editor working copy with r001 from December 28?</p></div><div class="dialog__footer"><button class="btn btn--sm" type="button">Cancel</button><button class="btn btn--primary btn--sm" type="button">Restore draft</button></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><b>Mobile bottom sheet (<code>&lt; 40rem</code>):</b> <code>.dialog</code> aligns to the bottom edge (<code>place-items: end center; padding: 0</code>) with <code>16px</code> top corners (<code>--radius-xl</code>) and sticky header/footer so actions stay under the thumb.</li>
+        <li><b>Tablet &amp; desktop modal (<code>≥ 40rem</code>):</b> Centres in the viewport with <code>--space-6</code> margin and <code>12px</code> all-around corners (<code>--radius-lg</code>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Uses <code>--dialog-bg</code> (<code>--color-bg-surface-raised</code>) over <code>--color-bg-backdrop</code> translucent scrim with <code>--shadow-4</code>. In dark mode, stone-850 (<code>#272e28</code>) clearly lifts above the dimmed stone-950 workspace.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Native <code>&lt;dialog&gt;</code> opened via <code>showModal()</code> or WAI-ARIA APG <b>Dialog (Modal)</b> pattern: <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code> pointing to <code>.dialog__title</code>, and <code>inert</code> applied to background workspace siblings (already practiced across all 240 dialog mocks!).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Cycles focus strictly within the open dialog (focus trap).</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cancels and closes the dialog (disabled while an irreversible busy mutation is mid-flight) and restores focus to the trigger button.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Activates the focused button or submits a single-line dialog form.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>On open, move focus to the first form input—EXCEPT in destructive confirmation dialogs without type-to-confirm, where initial focus lands on the safe <em>Cancel</em> button. On close, always restore focus to the exact launch trigger (e.g., <code>#launch-1</code>).</p>
+      <h3>Labelling</h3>
+      <p>Every dialog has a visible title bound via <code>aria-labelledby</code>; close icon buttons set <code>aria-label="Close"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Title & body on raised surface (<code>--color-fg-default</code> on <code>--color-bg-surface-raised</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface-raised" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Secondary copy on raised surface (<code>--color-fg-muted</code> on <code>--color-bg-surface-raised</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-raised" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Danger icon on danger circle (<code>--color-danger-icon</code> on <code>--color-danger-bg</code>)</span><span class="ds-pair__ratio" data-contrast="--color-danger-icon|--color-danger-bg" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Slides up on phones (<code>slide-up</code>) and scales in on desktop (<code>scale-in</code>) over <code>--duration-slow</code> (<code>320ms</code>); animations zero under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Sticky bottom-sheet footer places <code>40px</code> Cancel and Submit buttons within easy thumb reach with <code>env(safe-area-inset-bottom)</code> clearance.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Dialog titles match the trigger verb+noun: button <em>Add task</em> opens <em>Add a task</em>; link <em>Delete bot</em> opens <em>Delete bot</em>.</li>
+        <li>Destructive bodies state exactly what stops, what is deleted and what is preserved (<em>Historical messages keep their original author.</em>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="cluster"><button class="btn btn--sm" type="button">Cancel</button><button class="btn btn--danger btn--sm" type="button">Delete bot</button></div></div><figcaption>Always include an explicit visible Cancel button in the dialog footer alongside the primary/danger action.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="cluster"><button class="btn btn--danger btn--sm" type="button">Confirm</button></div></div><figcaption>Omit Cancel (forcing users to hunt for the tiny × icon) or label a destructive button 'Confirm'.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="text-sm">One modal dialog open over an <code>inert</code> workspace</span></div><figcaption>Keep at most one modal layer open at a time.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><span class="text-sm text-danger">Modal opened on top of another modal</span></div><figcaption>Stack modal dialogs on top of modal dialogs; use inline expansion or step within the same panel.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Panel surface</td><td><code>--dialog-bg</code> → <code>--color-bg-surface-raised</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-raised" data-swatch></i><span data-token="--color-bg-surface-raised"></span></span></td></tr>
+          <tr><td>Backdrop scrim</td><td><code>--color-bg-backdrop</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-backdrop" data-swatch></i><span data-token="--color-bg-backdrop"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-backdrop" data-swatch></i><span data-token="--color-bg-backdrop"></span></span></td></tr>
+          <tr><td>Border & footer divider</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+          <tr><td>Danger icon badge</td><td><code>--color-danger-bg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-bg" data-swatch></i><span data-token="--color-danger-bg"></span></span></td></tr>
+          <tr><td>Radii (mobile sheet / desktop)</td><td><code>--radius-xl</code>, <code>--radius-lg</code></td><td colspan="2"><span data-token="--radius-xl"></span> / <span data-token="--radius-lg"></span></td></tr>
+          <tr><td>Elevation & z-layers</td><td><code>--shadow-4</code>, <code>--z-overlay</code>, <code>--z-modal</code></td><td colspan="2"><span data-token="--shadow-4"></span> / <span data-token="--z-overlay"></span> / <span data-token="--z-modal"></span></td></tr>
+          <tr><td>Entrance transition</td><td><code>--duration-slow</code>, <code>--ease-enter</code></td><td colspan="2"><span data-token="--duration-slow"></span> / <span data-token="--ease-enter"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;backdrop&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dialog&quot;&gt;
+  &lt;div class=&quot;dialog__panel&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;add-task-title&quot;&gt;
+    &lt;div class=&quot;dialog__header&quot;&gt;
+      &lt;h2 class=&quot;dialog__title&quot; id=&quot;add-task-title&quot;&gt;Add a task&lt;/h2&gt;
+      &lt;button class=&quot;btn btn--ghost btn--icon btn--sm&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;×&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dialog__body&quot;&gt;…&lt;/div&gt;
+    &lt;div class=&quot;dialog__footer&quot;&gt;
+      &lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button class=&quot;btn btn--ink&quot; type=&quot;submit&quot;&gt;Add task&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.backdrop + .dialog</code></td><td>Fixed z-overlay scrim and z-modal responsive sheet/centred grid.</td></tr>
+        <tr><td><code>.dialog--static</code></td><td>Inline specimen modifier disabling fixed viewport locking.</td></tr>
+        <tr><td><code>.dialog__panel / --sm / --lg</code></td><td>30rem default, 24rem small confirmation, 48rem wide panel.</td></tr>
+        <tr><td><code>.dialog__header / __body / __footer</code></td><td>Sticky header/footer and scrollable body layout.</td></tr>
+        <tr><td><code>.drawer / .drawer--left</code></td><td>28rem edge-docked sheet variant.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/dialogs/add-a-task/default.html">dialogs/add-a-task/default</a> (creation dialog with inert background workspace)</li>
+        <li><a href="../../mocks/dialogs/delete-bot/confirm.html">dialogs/delete-bot/confirm</a> (destructive Delete bot dialog with type-to-confirm)</li>
+        <li><a href="../../mocks/dialogs/add-repository/linked.html">dialogs/add-repository/linked</a> (conditional form fields inside dialog)</li>
+        <li><a href="../../mocks/dialogs/confirm-booking/scroll.html">dialogs/confirm-booking/scroll</a> (scrollable multi-field booking sheet)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Mocks placed only a single primary button at the bottom of <code>.modal.box</code> (relying on top-right <code>×</code> to cancel) and used raw <code>z-index: 20/21</code>; standardized sticky <code>.dialog__footer</code> with <em>Cancel</em> + primary CTA on <code>--z-overlay/--z-modal</code>.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

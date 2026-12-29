@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data tables and lists — Quinntyne design system</title>
+<meta name="description" content="Choosing between dense interactive lists and structured data tables, plus density, sorting, filtering, selection, bulk actions and responsive rules in Quinntyne Life OS.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Pattern · Collections &amp; scanning</p>
+      <h1>Data tables and lists</h1>
+      <p class="ds-lead">Use dense interactive lists for workspace browsing (repositories, issues, tasks) and structured data tables whenever users compare columns, sort numbers, or act on multiple rows at once.</p>
+      <div class="ds-meta">
+        <span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span>
+        <span class="ds-pill">Status: stable</span>
+        <span class="ds-pill">Composes List, Table, Card, Badge, Chip, Pagination, Checkbox</span>
+      </div>
+      <ul class="ds-toc">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#when">When to use</a></li>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="#responsive">Responsive</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#content">Content</a></li>
+        <li><a href="#do-dont">Do and don't</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </header>
+
+    <section class="ds-section" id="overview">
+      <h2><a href="#overview">Overview</a></h2>
+      <p>Quinntyne Life OS favours calm, scannable <a href="../components/list.html">list</a> rows wrapped inside <code>.card.card--flush</code> for most workspace views (Repositories, Issues, Activity, Today tasks), because rows carry mixed prose descriptions alongside compact status badges and star toggles. When data is genuinely tabular — estimates and invoices in CAD, worker telemetry, or bulk-selectable queues — step up to <a href="../components/table.html">table</a> with sortable headers, tabular numerals, row selection, and a contextual bulk action bar.</p>
+    </section>
+
+    <section class="ds-section" id="when">
+      <h2><a href="#when">When to use</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead>
+          <tr><th scope="col">Pattern</th><th scope="col">Use when</th><th scope="col">Pagination &amp; filtering</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Interactive list</b> (<code>.card.card--flush</code> + <code>.list</code>)</td>
+            <td>Records have a title, short description, and 1–3 metadata chips/badges (<code>Repositories</code>, <code>Issues</code>, <code>Activity</code>).</td>
+            <td>Inline filter toolbar (<code>.search</code> + <code>.select</code> + route tabs); numbered <a href="../components/pagination.html">pagination</a> beyond 50 rows.</td>
+          </tr>
+          <tr>
+            <td><b>Data table</b> (<code>.table-wrap</code> + <code>.table</code>)</td>
+            <td>Users compare exact values across 3+ columns, sort by column header, or select multiple rows for bulk actions (<code>Estimates &amp; invoices</code>, audit logs).</td>
+            <td>Always paginated (never infinite scroll) so users keep a stable footer, count, and bookmarkable page.</td>
+          </tr>
+          <tr>
+            <td><b>Timeline rail</b> (<a href="../components/timeline.html"><code>.timeline</code></a>)</td>
+            <td>Chronological schedule slots anchored to 24-hour times (<code>09:00</code>, <code>11:30</code>, <code>16:00</code>).</td>
+            <td>Scoped by day via <a href="../components/day-strip.html">day strip</a>.</td>
+          </tr>
+          <tr>
+            <td><b>Description list</b> (<a href="../components/description-list.html"><code>.dl</code></a>)</td>
+            <td>Key-value metadata for a single record inside a detail card or side drawer.</td>
+            <td>No pagination; group into cards if &gt; 8 attributes.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="structure">
+      <h2><a href="#structure">Structure</a></h2>
+      <p>Every collection screen follows the same top-to-bottom stack: (1) filter &amp; sort toolbar (<code>.form--inline</code> with search, selects, and active filter chips), (2) contextual bulk-action bar (appears only when <code>&gt;= 1</code> row is selected), (3) the <code>.list</code> card or <code>.table-wrap</code>, and (4) a footer with item count and <code>.pagination</code>.</p>
+
+      <h3>Composed example 1 — Workspace list with filters and star toggles (Repositories)</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack ds-example__canvas--canvas">
+          <div class="stack">
+            <div class="cluster cluster--between">
+              <div class="search" style="flex: 1; min-width: 14rem; max-width: 22rem;">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input input--sm" type="search" placeholder="Search repositories" aria-label="Search repositories">
+              </div>
+              <div class="cluster cluster--sm">
+                <label class="visually-hidden" for="repo-sort">Sort repositories</label>
+                <select class="select select--sm" id="repo-sort" style="width: auto;">
+                  <option selected>Recent activity</option>
+                  <option>Name</option>
+                </select>
+                <button class="chip chip--sm" type="button" aria-pressed="true">Starred</button>
+              </div>
+            </div>
+
+            <section class="card card--flush">
+              <ul class="list">
+                <li class="list__item list__item--interactive">
+                  <button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar tutti">
+                    <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+                  </button>
+                  <div class="list__body">
+                    <span class="list__title">tutti <span class="badge">Public</span></span>
+                    <span class="list__meta"><span class="status-dot status-dot--code-primary"></span> C# · Peer-to-peer coding agents for the local network · 12 min ago</span>
+                  </div>
+                  <div class="list__trailing">
+                    <span class="text-caption tabular-nums">3 open · 2 PRs</span>
+                    <span class="badge badge--success">Healthy</span>
+                  </div>
+                </li>
+                <li class="list__item list__item--interactive">
+                  <button class="star-toggle" type="button" aria-pressed="false" aria-label="Star tutti-protocol">
+                    <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+                  </button>
+                  <div class="list__body">
+                    <span class="list__title">tutti-protocol <span class="badge">Public</span></span>
+                    <span class="list__meta"><span class="status-dot status-dot--code-secondary"></span> TypeScript · Packet layouts, telemetry and code generation · 35 min ago</span>
+                  </div>
+                  <div class="list__trailing">
+                    <span class="text-caption tabular-nums">1 open · 1 PR</span>
+                    <span class="badge badge--info">Synced</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Mirrors <code>pages/repositories/default</code> with tokenised <code>.star-toggle</code> and <code>.status-dot--code-*</code> marks.</span></div>
+      </div>
+
+      <h3>Composed example 2 — Sortable, selectable data table with bulk bar (Estimates &amp; invoices)</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack ds-example__canvas--canvas">
+          <div class="stack" style="min-width: 0; max-width: 100%;">
+            <div class="card card--inset cluster cluster--between" role="region" aria-label="Bulk selection actions">
+              <span class="text-sm"><b>1 selected</b> · Oak Studio</span>
+              <div class="cluster cluster--sm">
+                <button class="btn btn--sm" type="button">Export PDF</button>
+                <button class="btn btn--sm" type="button">Mark sent</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <caption>Estimates &amp; invoices — all amounts in Canadian dollars</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 2.5rem;"><input type="checkbox" aria-label="Select all estimates"></th>
+                    <th scope="col" aria-sort="ascending"><button type="button">Client</button></th>
+                    <th scope="col">Reference</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="num" aria-sort="none"><button type="button">Amount (CAD)</button></th>
+                    <th scope="col"><span class="visually-hidden">Row actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr aria-selected="true">
+                    <td><input type="checkbox" checked aria-label="Select EST-2026-014 for Oak Studio"></td>
+                    <td><b>Oak Studio</b></td>
+                    <td><code>EST-2026-014</code></td>
+                    <td><span class="badge badge--success">Accepted</span></td>
+                    <td class="num">$2,400.00</td>
+                    <td><div class="row-actions"><button class="btn btn--ghost btn--sm" type="button">Open</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" aria-label="Select EST-2026-015 for Mira James"></td>
+                    <td><b>Mira James</b></td>
+                    <td><code>EST-2026-015</code></td>
+                    <td><span class="badge badge--warning">Pending review</span></td>
+                    <td class="num">$1,850.00</td>
+                    <td><div class="row-actions"><button class="btn btn--ghost btn--sm" type="button">Open</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" aria-label="Select INV-2026-009 for Pine and Press"></td>
+                    <td><b>Pine &amp; Press</b></td>
+                    <td><code>INV-2026-009</code></td>
+                    <td><span class="badge badge--info">Sent</span></td>
+                    <td class="num">$3,120.00</td>
+                    <td><div class="row-actions"><button class="btn btn--ghost btn--sm" type="button">Open</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cluster cluster--between">
+              <span class="text-caption tabular-nums">Showing 1–3 of 18 records</span>
+              <nav aria-label="Estimates pagination">
+                <ul class="pagination">
+                  <li><button type="button" disabled>Prev</button></li>
+                  <li><a href="#" aria-current="page">1</a></li>
+                  <li><a href="#">2</a></li>
+                  <li><a href="#">3</a></li>
+                  <li><a href="#">Next</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="ds-example__caption"><span>Demonstrates <code>&lt;caption&gt;</code>, <code>aria-sort</code>, unique per-row checkbox labels, right-aligned <code>.num</code> currency, bulk bar, and pagination.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class="table-wrap"&gt;
+  &lt;table class="table"&gt;
+    &lt;caption&gt;Estimates &amp;amp; invoices — all amounts in Canadian dollars&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope="col" aria-sort="ascending"&gt;&lt;button type="button"&gt;Client&lt;/button&gt;&lt;/th&gt;
+        &lt;th scope="col" class="num"&gt;Amount (CAD)&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr aria-selected="true"&gt;&lt;td&gt;Oak Studio&lt;/td&gt;&lt;td class="num"&gt;$2,400.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states">
+      <h2><a href="#states">States</a></h2>
+      <p>Collections handle five states consistently: <b>default</b>, <b>hover / selected row</b> (<code>--color-bg-subtle</code> / <code>--color-accent-subtle</code>), <b>loading</b> (skeleton rows matching exact row height), <b>no-results</b> (keeping the filter bar mounted above <code>.empty--compact</code>), and <b>empty</b> (first-run prompt).</p>
+
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light">
+          <div class="card card--flush">
+            <ul class="list">
+              <li class="list__item list__item--interactive" data-state="hover">
+                <div class="list__body"><span class="list__title">Show a warning for stale telemetry</span><span class="list__meta">tutti · #242 · 12 min ago</span></div>
+                <div class="list__trailing"><span class="badge">GitHub</span></div>
+              </li>
+              <li class="list__item list__item--interactive" aria-selected="true">
+                <div class="list__body"><span class="list__title">Trace a job across worker nodes</span><span class="list__meta">tutti · #238 · 35 min ago</span></div>
+                <div class="list__trailing"><span class="badge badge--accent">Selected</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div data-theme="dark">
+          <div class="card card--flush">
+            <ul class="list">
+              <li class="list__item list__item--interactive" data-state="hover">
+                <div class="list__body"><span class="list__title">Show a warning for stale telemetry</span><span class="list__meta">tutti · #242 · 12 min ago</span></div>
+                <div class="list__trailing"><span class="badge">GitHub</span></div>
+              </li>
+              <li class="list__item list__item--interactive" aria-selected="true">
+                <div class="list__body"><span class="list__title">Trace a job across worker nodes</span><span class="list__meta">tutti · #238 · 35 min ago</span></div>
+                <div class="list__trailing"><span class="badge badge--accent">Selected</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive">
+      <h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><b>Tables:</b> Wrap every <code>.table</code> in <code>.table-wrap</code> (<code>overflow-x: auto</code>) so wide tables scroll inside their card without causing page-level horizontal scroll (WCAG 1.4.10 exception). When a table has <code>&lt;= 4</code> columns and primarily serves browsing, switch to <code>.list</code> cards below <code>48rem</code>.</li>
+        <li><b>Density:</b> Default table padding (<code>12px × 16px</code>) serves financial and review tables; add <code>.table--dense</code> (<code>8px × 12px</code>) for high-volume logs or issue queues on desktop.</li>
+        <li><b>Hover-only actions:</b> <code>.row-actions</code> fades in on hover and <code>:focus-within</code>, and stays permanently visible under <code>@media (hover: none)</code> for touch devices.</li>
+        <li><b>Lists:</b> Keep <code>.list__body</code> set to <code>min-width: 0</code> so long repository descriptions wrap cleanly beside <code>.list__trailing</code> badges at 360px.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="accessibility">
+      <h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Semantics, sorting and row naming</h3>
+      <p>Every data table must provide a <code>&lt;caption&gt;</code> and <code>scope="col"</code> headers. Sortable headers place a native <code>&lt;button&gt;</code> inside <code>&lt;th aria-sort="ascending|descending|none"&gt;</code>. Every row checkbox or star toggle MUST carry a unique accessible name identifying the row — for example <code>aria-label="Unstar tutti"</code> or <code>aria-label="Select EST-2026-014 for Oak Studio"</code> — never repeated generic strings.</p>
+      <h3>Keyboard</h3>
+      <table class="ds-table ds-keys">
+        <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Tab</kbd></td><td>Moves across filter controls, sortable column headers, row checkboxes, primary row links, and <code>.row-actions</code> buttons (which reveal on <code>:focus-within</code>).</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Toggles row selection checkboxes or <code>.star-toggle</code> buttons.</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Activates sort buttons, opens row links, or triggers pagination controls.</td></tr>
+        </tbody>
+      </table>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Table header label on sunken surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface-sunken" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Body text on selected row</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-accent-subtle" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Starred stroke on surface (1.4.11)</span><span class="ds-pair__ratio" data-contrast="--color-star-stroke|--color-bg-surface" data-min="3"></span></div>
+        <div class="ds-pair"><span>C# language dot on surface (1.4.11)</span><span class="ds-pair__ratio" data-contrast="--color-mark-code-primary|--color-bg-surface" data-min="3"></span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="content">
+      <h2><a href="#content">Content</a></h2>
+      <ul>
+        <li><b>Tabular numbers and alignment:</b> Right-align monetary values, counts, and durations with <code>.num</code> (<code>font-variant-numeric: tabular-nums</code>) so decimal points line up vertically.</li>
+        <li><b>Currency clarity:</b> State the currency once in the caption or column header (<code>Amount (CAD)</code> / <i>"All amounts in Canadian dollars."</i>) rather than repeating <code>CAD</code> in every cell.</li>
+        <li><b>Relative recency:</b> Use compact recency in list metadata (<code>12 min ago</code>, <code>35 min ago</code>) and exact 24-hour timestamps in audit logs.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont">
+      <h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do">
+          <div class="ds-example__canvas ds-example__canvas--stack">
+            <label class="choice"><input type="checkbox"><span>Confirm the studio booking</span></label>
+            <label class="choice"><input type="checkbox"><span>Review the Tutti release notes</span></label>
+          </div>
+          <figcaption>Give every row checkbox its own visible label or row-specific <code>aria-label</code>.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas ds-example__canvas--stack">
+            <div class="cluster"><input type="checkbox" aria-label="Today options"><span class="text-sm">Confirm the studio booking</span></div>
+            <div class="cluster"><input type="checkbox" aria-label="Today options"><span class="text-sm">Review the Tutti release notes</span></div>
+          </div>
+          <figcaption>Reuse one generic <code>aria-label="Today options"</code> across every row (drift logged across 66 checkboxes in <code>docs/mocks/</code>).</figcaption>
+        </figure>
+        <figure class="ds-do">
+          <div class="ds-example__canvas">
+            <button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar tutti">
+              <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+            </button>
+            <span class="text-sm">tutti</span>
+          </div>
+          <figcaption>Drive star toggles with <code>.star-toggle[aria-pressed]</code> and semantic <code>--color-star-*</code> tokens.</figcaption>
+        </figure>
+        <figure class="ds-dont">
+          <div class="ds-example__canvas">
+            <span class="text-sm text-muted">Hardcoded SVG fill/stroke hexes inside list rows</span>
+          </div>
+          <figcaption>Embed raw hex fills on inline SVGs — they break dark theme parity and contrast checks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sources">
+      <h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> and <a href="../../mocks/pages/repositories/no-results.html">no-results</a></li>
+        <li><a href="../../mocks/pages/issues/default.html">pages/issues/default</a> and <a href="../../mocks/pages/estimates/default.html">pages/estimates/default</a></li>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> and <a href="../../mocks/pages/activity/default.html">pages/activity/default</a></li>
+      </ul>
+      <p><b>Drift fixed during extraction:</b> Replaced <code>528</code> hardcoded inline SVG star/language hexes with <code>.star-toggle</code> and <code>.status-dot--code-*</code> semantic tokens, flagged <code>66</code> duplicate <code>aria-label="Today options"</code> row checkboxes, and added full <code>.table</code> + <code>.pagination</code> primitives for tabular screens.</p>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

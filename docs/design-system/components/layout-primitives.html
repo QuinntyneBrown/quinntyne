@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout primitives — Quinntyne design system</title>
+<meta name="description" content="Container, grid, stack, cluster, split and sidebar-layout primitives compose every Quinntyne Life OS screen from shared responsive tokens without custom CSS.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers &amp; overlays</p>
+      <h1>Layout primitives</h1>
+      <p class="ds-lead">Layout primitives turn spacing, column, gutter and margin tokens into reusable building blocks: .container, .grid, .stack, .cluster and .sidebar-layout.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Token-driven CSS Grid &amp; Flex</span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Compose page structure from these six layout classes instead of writing one-off flex/grid rules per screen (eliminating the <code>145</code> opaque <code>.detail-*</code> layout helpers found in the draft mocks):</p>
+      <ul>
+        <li><b><code>.sidebar-layout</code></b> creates the root <code>100dvh</code> shell (1 column <code>&lt; 64rem</code>, <code>256px + 1fr</code> at <code>≥ 64rem</code>).</li>
+        <li><b><code>.container</code> / <code>.container--narrow</code></b> caps width at <code>80rem</code> (<code>1280px</code>) or <code>42rem</code> with responsive <code>--layout-margin</code> side padding.</li>
+        <li><b><code>.page-header</code></b> aligns eyebrow overline, serif <code>h1</code>, subtitle and wrapping right-hand actions.</li>
+        <li><b><code>.grid</code></b> (12/8/4 responsive token columns, plus <code>--auto</code>, <code>--2</code>, <code>--3</code>, and Quinntyne's <code>1.5fr / 1fr</code> <code>.grid--split</code>).</li>
+        <li><b><code>.stack</code></b> (vertical rhythm: <code>--sm</code> 8px, default 16px, <code>--lg</code> 32px) and <b><code>.cluster</code></b> (horizontal wrapping pills/actions).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="stack" style="width: 100%; background: var(--color-bg-surface-sunken); padding: var(--space-4); border-radius: var(--radius-md);"><div class="cluster cluster--between"><span class="overline">Page header (.cluster--between)</span><span class="badge">.page-header__actions</span></div><div class="grid grid--split" style="gap: var(--space-3);"><div class="card" style="padding: var(--space-3);"><b>Primary column (1.5fr)</b><small class="text-muted" style="display: block;">.stack of cards</small></div><div class="card" style="padding: var(--space-3);"><b>Secondary rail (1fr)</b><small class="text-muted" style="display: block;">Hero &amp; approvals</small></div></div></div>
+          <span class="ds-callout" style="left: 24%; top: 18%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 34%; top: 64%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 80%; top: 64%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Cluster / Page header</b><small>Horizontal wrapping flex row distributing heading and action buttons.</small></div></li>
+          <li><div><b>Primary split column</b><small><code>1.5fr</code> main workspace stream in <code>.grid--split</code> at <code>≥ 64rem</code> (full width below <code>64rem</code>).</small></div></li>
+          <li><div><b>Secondary split column</b><small><code>minmax(17rem, 1fr)</code> companion rail holding Hero media cards, client context or bot conversations.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Live token grid below reads <code>--layout-columns</code> (4 on phones, 8 on tablets <code>≥ 48rem</code>, 12 on laptops <code>≥ 64rem</code>), <code>--layout-gutter</code> and <code>--layout-margin</code> directly.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="stack" style="width: 100%;"><div class="ds-grid-demo" aria-label="12-column responsive grid preview"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="grid grid--3"><div class="card--inset"><b>.grid--3 (col 1)</b><p class="text-caption">Northern light</p></div><div class="card--inset"><b>.grid--3 (col 2)</b><p class="text-caption">In good company</p></div><div class="card--inset"><b>.grid--3 (col 3)</b><p class="text-caption">After hours</p></div></div><div class="cluster cluster--between card--inset"><span><b>.cluster--between</b></span><div class="cluster cluster--sm"><span class="badge">Gap 8px</span><span class="badge badge--accent">Wraps cleanly</span></div></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Top: live --layout-columns / --layout-gutter grid demo. Middle: .grid--3 collection row. Bottom: .cluster--between.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;page-header&quot;&gt;
+    &lt;div&gt;&lt;p class=&quot;overline&quot;&gt;Tuesday / December 29, 2026&lt;/p&gt;&lt;h1&gt;Good morning, Quinntyne.&lt;/h1&gt;&lt;/div&gt;
+    &lt;div class=&quot;page-header__actions&quot;&gt;&lt;button class=&quot;btn btn--ink&quot; type=&quot;button&quot;&gt;Add task&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid grid--split&quot;&gt;
+    &lt;div class=&quot;stack&quot;&gt;…&lt;/div&gt;
+    &lt;div class=&quot;stack&quot;&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>Stacks and clusters offer compact (<code>--sm</code>), default and spacious (<code>--lg</code>) gap modifiers mapped to the 4px spacing scale.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid grid--3" style="width: 100%;"><div class="stack stack--sm card--inset"><b>.stack--sm (8px)</b><span class="badge">Row A</span><span class="badge">Row B</span></div><div class="stack card--inset"><b>.stack (16px)</b><span class="badge">Row A</span><span class="badge">Row B</span></div><div class="stack stack--lg card--inset"><b>.stack--lg (32px)</b><span class="badge">Row A</span><span class="badge">Row B</span></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Vertical rhythm steps: --space-2 (8px), --space-4 (16px) and --space-8 (32px).</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Layout primitives are stateless containers that reflow across mobile, tablet and desktop breakpoints identically in light and dark themes.</p>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="stack stack--sm"><div class="cluster cluster--between"><b>Workspace split preview</b><span class="badge">1280px max</span></div><div class="grid grid--2"><div class="card--inset">Left column</div><div class="card--inset">Right column</div></div></div></div>
+        <div data-theme="dark"><div class="stack stack--sm"><div class="cluster cluster--between"><b>Workspace split preview</b><span class="badge">1280px max</span></div><div class="grid grid--2"><div class="card--inset">Left column</div><div class="card--inset">Right column</div></div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li><b><code>0–639px</code> (base):</b> 4 columns, <code>16px</code> gutter, <code>16px</code> margin; all <code>.grid--2</code>, <code>.grid--3</code>, <code>.grid--split</code> and <code>.sidebar-layout</code> render as 1 column with zero horizontal scroll.</li>
+        <li><b><code>≥ 40rem</code> (<code>640px</code>):</b> <code>.grid--2</code> and <code>.grid--3</code> expand to 2 columns.</li>
+        <li><b><code>≥ 48rem</code> (<code>768px</code>):</b> Token grid upgrades to 8 columns, <code>24px</code> gutter (<code>--space-6</code>), <code>32px</code> margin (<code>--space-8</code>).</li>
+        <li><b><code>≥ 64rem</code> (<code>1024px</code>):</b> Token grid upgrades to 12 columns, <code>32px</code> gutter (<code>--space-8</code>), <code>48px</code> margin (<code>--space-12</code>); <code>.sidebar-layout</code> mounts the <code>256px</code> rail; <code>.grid--3</code> hits 3 columns and <code>.grid--split</code> mounts <code>1.5fr / 1fr</code>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Layout primitives carry transparent backgrounds by default so canvas and surface colours shine through untouched.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Pure CSS layout wrappers; pair with semantic HTML landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>). Never use CSS Grid <code>order</code> or explicit column placement to make visual order contradict DOM tab order (WCAG 1.3.2 &amp; 2.4.3).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Follows natural DOM order top-to-bottom, left-to-right.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Child controls preserve unobstructed focus rings because primitives never clip overflow without padding.</p>
+      <h3>Labelling</h3>
+      <p>Landmark sections inside <code>.grid--split</code> use visible headings or <code>aria-labelledby</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Grid demo label on accent subtle (<code>--color-fg-accent</code> on <code>--color-accent-subtle</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-accent|--color-accent-subtle" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Body copy on canvas (<code>--color-fg-default</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Reflows instantly across viewport resizes and <code>400%</code> browser zoom (WCAG 1.4.10 Reflow).</p>
+      <h3>Touch</h3>
+      <p><code>--space-3</code> (<code>12px</code>) cluster gaps prevent adjacent buttons from colliding on touch screens.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Cap long-form prose inside layout columns at <code>--layout-measure</code> (<code>65ch</code>) for effortless reading.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="cluster cluster--sm"><span class="badge">Tag 1</span><span class="badge">Tag 2</span><span class="badge">Tag 3</span></div></div><figcaption>Use .cluster (flex-wrap: wrap) so action and badge rows wrap gracefully at 360px.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div style="display: flex; gap: var(--space-4); white-space: nowrap;"><span class="badge">Fixed non-wrapping row</span><span class="badge">Causes page overflow</span></div></div><figcaption>Use unwrapped fixed-width flex rows that force horizontal page scrolling on mobile.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="grid grid--split" style="width: 100%;"><div class="card--inset">1. First in DOM</div><div class="card--inset">2. Second in DOM</div></div></div><figcaption>Keep DOM source order identical to visual reading order.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="cluster" style="width: 100%;"><span class="badge" style="order: 2;">1st in DOM, 2nd visually</span><span class="badge" style="order: 1;">2nd in DOM, 1st visually</span></div></div><figcaption>Scramble visual order with CSS order properties, breaking keyboard Tab progression.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Breakpoints (sm / md / lg / xl / 2xl)</td><td><code>--layout-breakpoint-sm</code>, <code>--layout-breakpoint-md</code>, <code>--layout-breakpoint-lg</code>, <code>--layout-breakpoint-xl</code>, <code>--layout-breakpoint-2xl</code></td><td colspan="2"><span data-token="--layout-breakpoint-sm"></span> / <span data-token="--layout-breakpoint-md"></span> / <span data-token="--layout-breakpoint-lg"></span> / <span data-token="--layout-breakpoint-xl"></span> / <span data-token="--layout-breakpoint-2xl"></span></td></tr>
+          <tr><td>Columns / gutter / margin</td><td><code>--layout-columns</code>, <code>--layout-gutter</code>, <code>--layout-margin</code></td><td colspan="2"><span data-token="--layout-columns"></span> / <span data-token="--layout-gutter"></span> / <span data-token="--layout-margin"></span></td></tr>
+          <tr><td>Container max & prose measure</td><td><code>--layout-container-max</code>, <code>--layout-measure</code></td><td colspan="2"><span data-token="--layout-container-max"></span> / <span data-token="--layout-measure"></span></td></tr>
+          <tr><td>Sidebar width & topbar height</td><td><code>--layout-sidebar-width</code>, <code>--layout-topbar-height</code></td><td colspan="2"><span data-token="--layout-sidebar-width"></span> / <span data-token="--layout-topbar-height"></span></td></tr>
+          <tr><td>Stack gaps (sm / base / lg)</td><td><code>--space-2</code>, <code>--space-4</code>, <code>--space-8</code></td><td colspan="2"><span data-token="--space-2"></span> / <span data-token="--space-4"></span> / <span data-token="--space-8"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;sidebar-layout&quot;&gt;
+  &lt;aside class=&quot;sidebar&quot;&gt;…&lt;/aside&gt;
+  &lt;div&gt;
+    &lt;header class=&quot;topbar&quot;&gt;…&lt;/header&gt;
+    &lt;main id=&quot;main&quot; class=&quot;container&quot;&gt;
+      &lt;div class=&quot;page-header&quot;&gt;…&lt;/div&gt;
+      &lt;div class=&quot;grid grid--split&quot;&gt;
+        &lt;div class=&quot;stack&quot;&gt;…&lt;/div&gt;
+        &lt;div class=&quot;stack&quot;&gt;…&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.container / .container--narrow</code></td><td>Centred 80rem (1280px) or 42rem wrapper with --layout-margin padding.</td></tr>
+        <tr><td><code>.stack / --sm / --lg</code></td><td>Vertical flex column with 8px, 16px or 32px gap.</td></tr>
+        <tr><td><code>.cluster / --sm / --between / --end</code></td><td>Wrapping horizontal flex row aligned center.</td></tr>
+        <tr><td><code>.grid / --auto / --2 / --3 / --split</code></td><td>Token-driven responsive CSS grids.</td></tr>
+        <tr><td><code>.sidebar-layout / .page-header</code></td><td>Application shell grid and standard screen title bar.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (.q shell, .heading page header, .split 2-column dashboard and .stack columns)</li>
+        <li><a href="../../mocks/pages/photography/default.html">pages/photography/default</a> (.three 3-column collection grid and .flexy.wrap toolbars)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Replaced mock <code>max-width: 1360px</code>, mixed <code>660px/1020px/1023px</code> desktop-first queries, and <code>.flexy/.row/.wrap/.split/.three/.pair</code> helpers with mobile-first <code>.container</code> (<code>1280px</code>), <code>.cluster</code>, <code>.stack</code> and <code>.grid--*</code>.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

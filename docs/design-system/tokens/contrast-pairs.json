@@ -1,0 +1,101 @@
+{
+  "$comment": "Foreground/background token pairs checked by scripts/check_contrast.py for Quinntyne Life OS (light and dark themes). 4.5:1 is WCAG 2.2 AA for normal text (1.4.3); 3:1 is AA for large text, UI component edges, icons, chart marks and focus indicators (1.4.11, 2.4.11).",
+  "pairs": [
+    { "fg": "--color-fg-default", "bg": "--color-bg-canvas", "min": 4.5, "note": "body text on paper canvas" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-sidebar", "min": 4.5, "note": "nav text in sidebar" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-surface", "min": 4.5, "note": "body text on cards/inputs" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-surface-raised", "min": 4.5, "note": "body text in dialogs/menus" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-surface-sunken", "min": 4.5, "note": "body text in wells/table headers" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-subtle", "min": 4.5, "note": "text on inset blocks/tags/hover rows" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-subtle-hover", "min": 4.5, "note": "text on hovered nav/chips" },
+
+    { "fg": "--color-fg-muted", "bg": "--color-bg-canvas", "min": 4.5, "note": "secondary text on page" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-sidebar", "min": 4.5, "note": "inactive nav items in sidebar" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-surface", "min": 4.5, "note": "secondary text on cards" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-surface-raised", "min": 4.5, "note": "secondary text in dialogs" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-surface-sunken", "min": 4.5, "note": "secondary text in wells/headers" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-subtle", "min": 4.5, "note": "neutral tag/chip label on subtle" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-subtle-hover", "min": 4.5, "note": "secondary text on subtle-hover" },
+
+    { "fg": "--color-fg-subtle", "bg": "--color-bg-canvas", "min": 4.5, "note": "eyebrows/metadata on page" },
+    { "fg": "--color-fg-subtle", "bg": "--color-bg-sidebar", "min": 4.5, "note": "group headings in sidebar" },
+    { "fg": "--color-fg-subtle", "bg": "--color-bg-surface", "min": 4.5, "note": "placeholders inside inputs" },
+    { "fg": "--color-fg-subtle", "bg": "--color-bg-surface-raised", "min": 4.5, "note": "metadata in dialogs" },
+
+    { "fg": "--color-fg-inverse", "bg": "--color-bg-inverse", "min": 4.5, "note": "tooltip, toast and ink CTA text" },
+    { "fg": "--color-fg-inverse", "bg": "--color-bg-inverse-hover", "min": 4.5, "note": "hovered ink CTA label" },
+    { "fg": "--color-fg-link-inverse", "bg": "--color-bg-inverse", "min": 4.5, "note": "action link inside toast/inverse surface" },
+
+    { "fg": "--color-fg-link", "bg": "--color-bg-canvas", "min": 4.5, "note": "links on page" },
+    { "fg": "--color-fg-link", "bg": "--color-bg-surface", "min": 4.5, "note": "links on cards" },
+    { "fg": "--color-fg-link", "bg": "--color-bg-surface-raised", "min": 4.5, "note": "links in dialogs" },
+    { "fg": "--color-fg-link-hover", "bg": "--color-bg-surface", "min": 4.5, "note": "hovered links on cards" },
+    { "fg": "--color-fg-link-hover", "bg": "--color-bg-canvas", "min": 4.5, "note": "hovered links on page" },
+
+    { "fg": "--color-fg-accent", "bg": "--color-bg-surface", "min": 4.5, "note": "accent text (selected tab label)" },
+    { "fg": "--color-fg-accent", "bg": "--color-bg-canvas", "min": 4.5, "note": "accent text on page" },
+    { "fg": "--color-fg-accent", "bg": "--color-accent-subtle", "min": 4.5, "note": "accent tag/chip/selected row label" },
+    { "fg": "--color-fg-default", "bg": "--color-accent-subtle", "min": 4.5, "note": "body text on selected row" },
+    { "fg": "--color-fg-on-accent", "bg": "--color-accent", "min": 4.5, "note": "primary button label" },
+    { "fg": "--color-fg-on-accent", "bg": "--color-accent-hover", "min": 4.5, "note": "primary button label (hover)" },
+    { "fg": "--color-fg-on-accent", "bg": "--color-accent-active", "min": 4.5, "note": "primary button label (active)" },
+    { "fg": "--color-accent", "bg": "--color-bg-surface", "min": 3, "note": "primary button edge & active tab bar vs card" },
+    { "fg": "--color-accent", "bg": "--color-bg-canvas", "min": 3, "note": "primary button edge vs page" },
+
+    { "fg": "--color-border-strong", "bg": "--color-bg-surface", "min": 3, "note": "input borders (1.4.11)" },
+    { "fg": "--color-border-strong", "bg": "--color-bg-surface-raised", "min": 3, "note": "input borders in dialogs (1.4.11)" },
+    { "fg": "--color-border-strong", "bg": "--color-bg-canvas", "min": 3, "note": "input borders on page" },
+    { "fg": "--color-focus-ring", "bg": "--color-bg-surface", "min": 3, "note": "focus ring vs card (2.4.11)" },
+    { "fg": "--color-focus-ring", "bg": "--color-bg-surface-raised", "min": 3, "note": "focus ring in dialogs (2.4.11)" },
+    { "fg": "--color-focus-ring", "bg": "--color-bg-canvas", "min": 3, "note": "focus ring vs page" },
+
+    { "fg": "--color-fg-on-danger", "bg": "--color-danger-solid", "min": 4.5, "note": "destructive button label" },
+    { "fg": "--color-fg-on-danger", "bg": "--color-danger-solid-hover", "min": 4.5, "note": "destructive button label (hover)" },
+    { "fg": "--color-danger-solid", "bg": "--color-bg-surface", "min": 3, "note": "destructive button & invalid input edge" },
+    { "fg": "--color-danger-solid", "bg": "--color-bg-surface-raised", "min": 3, "note": "invalid input edge in dialogs" },
+
+    { "fg": "--color-info-fg", "bg": "--color-info-bg", "min": 4.5, "note": "info alert/badge text" },
+    { "fg": "--color-info-icon", "bg": "--color-info-bg", "min": 3, "note": "info alert icon" },
+    { "fg": "--color-info-border", "bg": "--color-bg-surface", "min": 1, "note": "info alert border (decorative; bg + icon + text carry meaning)" },
+    { "fg": "--color-info-fg", "bg": "--color-bg-surface", "min": 4.5, "note": "info text on cards" },
+    { "fg": "--color-info-solid", "bg": "--color-bg-surface", "min": 3, "note": "solid info badge vs card" },
+    { "fg": "--color-fg-on-info", "bg": "--color-info-solid", "min": 4.5, "note": "label on solid info badge" },
+
+    { "fg": "--color-success-fg", "bg": "--color-success-bg", "min": 4.5, "note": "success alert & green tag text" },
+    { "fg": "--color-success-icon", "bg": "--color-success-bg", "min": 3, "note": "success alert icon & rail dot" },
+    { "fg": "--color-success-fg", "bg": "--color-bg-surface", "min": 4.5, "note": "success text on cards" },
+    { "fg": "--color-success-solid", "bg": "--color-bg-surface", "min": 3, "note": "solid success badge & status dot vs card" },
+    { "fg": "--color-fg-on-success", "bg": "--color-success-solid", "min": 4.5, "note": "label on solid success badge" },
+
+    { "fg": "--color-warning-fg", "bg": "--color-warning-bg", "min": 4.5, "note": "warning alert/badge text" },
+    { "fg": "--color-warning-icon", "bg": "--color-warning-bg", "min": 3, "note": "warning alert icon" },
+    { "fg": "--color-warning-fg", "bg": "--color-bg-surface", "min": 4.5, "note": "warning text on cards" },
+    { "fg": "--color-warning-solid", "bg": "--color-bg-surface", "min": 3, "note": "solid warning badge vs card" },
+    { "fg": "--color-fg-on-warning", "bg": "--color-warning-solid", "min": 4.5, "note": "label on solid warning badge" },
+
+    { "fg": "--color-danger-fg", "bg": "--color-danger-bg", "min": 4.5, "note": "danger alert / red tag text" },
+    { "fg": "--color-danger-icon", "bg": "--color-danger-bg", "min": 3, "note": "danger alert icon" },
+    { "fg": "--color-danger-fg", "bg": "--color-bg-surface", "min": 4.5, "note": "field error text under input" },
+    { "fg": "--color-danger-fg", "bg": "--color-bg-surface-raised", "min": 4.5, "note": "field error text in dialog" },
+    { "fg": "--color-danger-fg", "bg": "--color-bg-canvas", "min": 4.5, "note": "error text on page" },
+
+    { "fg": "--color-fg-on-overlay", "bg": "--color-overlay-surface", "min": 4.5, "note": "hero card text over fallback surface" },
+    { "fg": "--color-fg-on-overlay", "bg": "--color-overlay-scrim-bottom", "min": 4.5, "note": "hero card text over bottom scrim" },
+    { "fg": "--color-fg-on-overlay-hover", "bg": "--color-overlay-scrim-bottom", "min": 4.5, "note": "hero card hovered link over scrim" },
+
+    { "fg": "--color-stage-fg", "bg": "--color-stage-bg", "min": 4.5, "note": "text on dark photo & device preview stage" },
+    { "fg": "--color-stage-muted", "bg": "--color-stage-bg", "min": 4.5, "note": "muted metadata on dark preview stage" },
+
+    { "fg": "--color-calendar-selected-fg", "bg": "--color-calendar-selected-bg", "min": 4.5, "note": "selected calendar day label" },
+    { "fg": "--color-calendar-selected-bg", "bg": "--color-bg-surface", "min": 3, "note": "selected calendar day tile vs card" },
+
+    { "fg": "--color-star-stroke", "bg": "--color-bg-surface", "min": 3, "note": "starred repository icon stroke vs card" },
+    { "fg": "--color-star-empty", "bg": "--color-bg-surface", "min": 3, "note": "unstarred repository icon stroke vs card" },
+
+    { "fg": "--color-mark-code-primary", "bg": "--color-bg-surface", "min": 3, "note": "C# language dot vs card" },
+    { "fg": "--color-mark-code-secondary", "bg": "--color-bg-surface", "min": 3, "note": "TypeScript language dot vs card" },
+    { "fg": "--color-mark-code-tertiary", "bg": "--color-bg-surface", "min": 3, "note": "Markdown language dot vs card" },
+
+    { "fg": "--color-bot-fg", "bg": "--color-bot-bg", "min": 4.5, "note": "bot avatar icon/initials (Shutter)" }
+  ]
+}

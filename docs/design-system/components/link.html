@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link — Quinntyne design system</title>
+<meta name="description" content="Links navigate between workspace pages, section views, external GitHub URLs and inline documentation references.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Actions</p>
+      <h1>Link</h1>
+      <p class="ds-lead">Links move people to another page, record or external destination without mutating workspace state.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Native <code>&lt;a href&gt;</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a link when activation navigates to a URL—another workspace view, an approval detail, or an external GitHub repository. Use a <a href="button.html">button</a> when activating the element mutates data, opens a dialog or triggers a command.</p>
+      <ul>
+        <li><b>Inline link (<code>a</code>, <code>.link</code>)</b> sits inside prose and feedback banners with a persistent underline so it never relies on colour alone (WCAG 1.4.1).</li>
+        <li><b>Standalone link (<code>.link--standalone</code>)</b> pairs medium label weight with a trailing directional arrow (<code>Full week →</code>, <code>All issues →</code>) in card headers.</li>
+        <li><b>External link</b> appends a subtle north-east arrow (<code>↗</code>) and announces when opening in a new tab.</li>
+        <li><b>Danger link (<code>.link--danger</code>)</b> highlights low-prominence destructive navigation triggers (such as <em>Delete bot</em> at the bottom of a bot's control center) that open a confirmation dialog.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <a class="link link--standalone" href="#variants">Review usage rights <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <span class="ds-callout" style="left: 38%; top: 24%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 86%; top: 24%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 55%; top: 78%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Destination label</b><small>Descriptive noun or verb-noun phrase that makes sense out of context.</small></div></li>
+          <li><div><b>Directional icon (optional)</b><small><code>→</code> for internal drill-down, <code>↗</code> for external or cross-surface destinations (<code>aria-hidden="true"</code>).</small></div></li>
+          <li><div><b>Underline & target box</b><small><code>0.15em</code> underline offset; standalone links enforce <code>--target-min</code> (<code>24px</code>) height.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Inline links stay underlined at rest; standalone card-header links use medium label typography and directional arrows to distinguish navigation from form buttons.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <p style="margin: 0;">Read the <a class="link" href="#accessibility">accessibility contract</a> before publishing.</p><a class="link link--standalone" href="#variants">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link link--standalone" href="#variants" target="_blank" rel="noopener noreferrer">github.com/QuinntyneBrown/tutti <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="visually-hidden"> (opens in new tab)</span></a><a class="link link--standalone link--danger" href="#variants"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete bot</a>
+        </div>
+        <div class="ds-example__caption"><span>Inline prose link, standalone card-header link, external GitHub link with screen-reader hint, and danger navigation trigger.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;a class=&quot;link&quot; href=&quot;#accessibility&quot;&gt;accessibility contract&lt;/a&gt;
+&lt;a class=&quot;link link--standalone&quot; href=&quot;#variants&quot;&gt;Full week &lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;&lt;/a&gt;
+&lt;a class=&quot;link link--standalone&quot; href=&quot;#variants&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;github.com/QuinntyneBrown/tutti &lt;span class=&quot;visually-hidden&quot;&gt;(opens in new tab)&lt;/span&gt;&lt;/a&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Inline links inherit surrounding text size and line height; standalone links use the --text-label scale with a 24px minimum touch height."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">Inline links inherit surrounding text size and line height; standalone links use the --text-label scale with a 24px minimum touch height.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Hover thickens the underline from <code>1px</code> to <code>2px</code> and deepens vermilion contrast so state feedback is unmistakable even without colour perception.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Active</th><th scope="col">Visited</th><th scope="col">Disabled</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Inline</th><td><a class="link" href="#states">Open Today</a></td><td><a class="link" href="#states" data-state="hover">Open Today</a></td><td><a class="link" href="#states" data-state="focus">Open Today</a></td><td><a class="link" href="#states" data-state="active">Open Today</a></td><td><a class="link" href="#states" data-state="visited">Open Today</a></td><td><a class="link" role="link" aria-disabled="true" data-state="disabled">Open Today</a></td></tr>
+          <tr><th scope="row">Standalone</th><td><a class="link link--standalone" href="#states">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td><td><a class="link link--standalone" href="#states" data-state="hover">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td><td><a class="link link--standalone" href="#states" data-state="focus">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td><td><a class="link link--standalone" href="#states" data-state="active">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td><td><a class="link link--standalone" href="#states" data-state="visited">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td><td><a class="link link--standalone" role="link" aria-disabled="true" data-state="disabled">Full week <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td></tr>
+          <tr><th scope="row">Danger</th><td><a class="link link--danger" href="#states">Delete bot</a></td><td><a class="link link--danger" href="#states" data-state="hover">Delete bot</a></td><td><a class="link link--danger" href="#states" data-state="focus">Delete bot</a></td><td><a class="link link--danger" href="#states" data-state="active">Delete bot</a></td><td><a class="link link--danger" href="#states" data-state="visited">Delete bot</a></td><td><a class="link link--danger" role="link" aria-disabled="true" data-state="disabled">Delete bot</a></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="cluster"><a class="link" href="#states">View health</a><a class="link link--standalone" href="#states">Open studio <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link link--danger" href="#states">Revoke permission</a></div></div>
+        <div data-theme="dark"><div class="cluster"><a class="link" href="#states">View health</a><a class="link link--standalone" href="#states">Open studio <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link link--danger" href="#states">Revoke permission</a></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Standalone links enforce <code>min-height: var(--target-min)</code> (<code>24px</code>) at all breakpoints so card-header links are comfortably tappable on phones.</li>
+        <li>Long repository URLs wrap cleanly via <code>overflow-wrap: anywhere</code> instead of pushing cards wider than <code>360px</code>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Links map <code>--link-fg</code> to <code>--color-fg-link</code> (vermilion-700 in light theme, vermilion-300 in dark theme) and inside inverse surfaces such as dark toasts use <code>--color-fg-link-inverse</code> (vermilion-200) to stay above 7:1 contrast.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Native <code>&lt;a href="…"&gt;</code>. Never omit <code>href</code> on an active link (without <code>href</code> it leaves the tab order). For disabled links, remove <code>href</code> and set <code>role="link" aria-disabled="true"</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves keyboard focus to and from the link.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Follows the link destination (<code>Space</code> scrolls the page, unlike buttons).</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Displays the shared <code>2px</code> <code>--color-focus-ring</code> outline with <code>2px</code> offset around the link box.</p>
+      <h3>Labelling</h3>
+      <p>Link text must describe the destination without surrounding context (WCAG 2.4.4): write <em>Review six landscape selects</em>, never <em>Click here</em> or bare <em>More</em>. External links opening a new tab include <code>&lt;span class="visually-hidden"&gt; (opens in new tab)&lt;/span&gt;</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Link on card surface (<code>--color-fg-link</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Link on paper canvas (<code>--color-fg-link</code> on <code>--color-bg-canvas</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-link|--color-bg-canvas" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Hovered link on card (<code>--color-fg-link-hover</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-link-hover|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Link inside dark toast (<code>--color-fg-link-inverse</code> on <code>--color-bg-inverse</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-link-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Text colour transitions over <code>--duration-fast</code> (<code>120ms</code>) and becomes instant under <code>prefers-reduced-motion: reduce</code>.</p>
+      <h3>Touch</h3>
+      <p>Standalone links meet the <code>24px</code> minimum height; adjacent links in card footers or toasts sit at least <code>--space-3</code>–<code>--space-4</code> apart.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Name the destination concisely: <em>Full week</em>, <em>All issues</em>, <em>Clear filters</em>, <em>Review usage rights</em>.</li>
+        <li>Avoid generic labels (<em>Read more</em>, <em>Here</em>, <em>Link</em>) and never write raw URLs when a repository or domain title works.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><a class="link link--standalone" href="#do-dont">Review all six photographs <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><figcaption>Write self-contained destination text so screen-reader link lists remain clear.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><p style="margin: 0;">To review the selects, <a class="link" href="#do-dont">click here</a>.</p></div><figcaption>Use vague 'click here' copy or strip underlines from inline prose links.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><a class="link" href="#do-dont">Clear filters</a></div><figcaption>Keep inline links underlined so they remain distinguishable without colour.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><a class="link" href="#do-dont" style="text-decoration: none;">Clear filters</a></div><figcaption>Remove the underline from inline links where only hue separates them from body copy.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Default link ink</td><td><code>--link-fg</code> → <code>--color-fg-link</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link" data-swatch></i><span data-token="--color-fg-link"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link" data-swatch></i><span data-token="--color-fg-link"></span></span></td></tr>
+          <tr><td>Hover link ink</td><td><code>--link-fg-hover</code> → <code>--color-fg-link-hover</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link-hover" data-swatch></i><span data-token="--color-fg-link-hover"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link-hover" data-swatch></i><span data-token="--color-fg-link-hover"></span></span></td></tr>
+          <tr><td>Inverse toast link ink</td><td><code>--color-fg-link-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-link-inverse" data-swatch></i><span data-token="--color-fg-link-inverse"></span></span></td></tr>
+          <tr><td>Danger link ink</td><td><code>--color-danger-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td></tr>
+          <tr><td>Underline thickness (rest / hover)</td><td><code>--border-width-hairline</code>, <code>--border-width-thick</code></td><td colspan="2"><span data-token="--border-width-hairline"></span> / <span data-token="--border-width-thick"></span></td></tr>
+          <tr><td>Standalone minimum height</td><td><code>--target-min</code></td><td colspan="2"><span data-token="--target-min"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;p&gt;Open &lt;a class=&quot;link&quot; href=&quot;#sources&quot;&gt;workspace settings&lt;/a&gt; to grant access.&lt;/p&gt;
+&lt;a class=&quot;link link--standalone&quot; href=&quot;#sources&quot;&gt;
+  Full week
+  &lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.link</code></td><td>Underlined inline link with vermilion semantic link tokens.</td></tr>
+        <tr><td><code>.link--standalone</code></td><td>Flex-aligned medium label link with 24px min-height for card headers.</td></tr>
+        <tr><td><code>.link--danger</code></td><td>Destructive navigation trigger colour for opening confirmation dialogs.</td></tr>
+        <tr><td><code>aria-disabled=&quot;true&quot;</code></td><td>Disables pointer interaction when paired with removed href.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (card header links 'Full week', 'Review', and topbar breadcrumb link)</li>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> (row drill-down links '3 open', '2 PRs')</li>
+        <li><a href="../../mocks/pages/repositories/no-results.html">pages/repositories/no-results</a> ('Clear filters' recovery link)</li>
+        <li><a href="../../mocks/dialogs/delete-bot/confirm.html">dialogs/delete-bot/confirm</a> (control center 'Delete bot' .link.red trigger)</li>
+        <li><a href="../../mocks/notifications/today-feedback/task-added.html">notifications/today-feedback/task-added</a> (inverse toast action link 'Open Today')</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Mocks styled <code>.q .link</code> in muted grey without an underline at rest, relying solely on hover; inline <code>.link</code> now keeps a <code>1px</code> underline at rest (thickening to <code>2px</code> on hover) while <code>.link--standalone</code> handles card-header action links.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

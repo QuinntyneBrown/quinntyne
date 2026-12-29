@@ -22,17 +22,16 @@ The inventory follows the 39 app routes in Magic Patterns project `uwT8UHtBcehYd
 
 - The snapshot defines the populated views, tabs, actions, overlays and copy. Loading, failure, permission, long-content and recovery examples extend these views for review. Confirm which actions should remain available offline and which records require owner approval.
 - Each file represents one moment. Navigation can return to seeded values. The mock bar includes alternate outcomes, including examples that normally require saved data. Form validation, queue progress, pagination and toast timing are illustrated with static states. Toasts stay visible for review and can be dismissed. No background service runs.
-- The working files are static HTML and shared assets. Font files are DM Sans and DM Serif Display. The supplied brand paths and Lucide icons are inline. The 18 local photographs use the exact Unsplash IDs in the snapshot. Each source is `https://images.unsplash.com/photo-` followed by the image filename without its extension. Font and icon licenses are in `assets/`.
+- The working files are static HTML wired directly to the [Quinntyne Life OS design system](../design-system/README.md) (`../design-system/tokens/tokens.css` and `../design-system/assets/components.css`) plus the `.q` workspace bridge in `assets/ui.css`. Font files are DM Sans and DM Serif Display. The supplied brand paths and Lucide icons are inline. The 18 local photographs use the exact Unsplash IDs in the snapshot. Each source is `https://images.unsplash.com/photo-` followed by the image filename without its extension. Font and icon licenses are in `assets/`.
 
 ## Verification
 
-Run from the repository root with Python. The first command rebuilds the gallery and matrix. The second checks coverage and links without rewriting anything. The screenshot test uses Playwright and creates an untracked contact sheet for both themes at 360 × 800, 768 × 1024 and 1280 × 800.
+Run from the repository root with Python. The first command checks coverage and links without rewriting anything. The second verifies WCAG 2.2 AA contrast on the design-system tokens linked by all 1,066 mocks. The screenshot test uses Playwright and creates an untracked contact sheet for both themes at 360 × 800, 768 × 1024 and 1280 × 800.
 
 ```text
-python .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks --write
-python .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks
-python .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/mocks/assets/tokens.css --pairs .agents/skills/extracting-design-systems/assets/contrast-pairs.json
-python .agents/skills/writing-html-mocks/scripts/screenshot_mocks.py docs/mocks
+python3 .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks
+python3 .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/design-system/tokens/tokens.css
+python3 .agents/skills/writing-html-mocks/scripts/screenshot_mocks.py docs/mocks
 ```
 
 ## Coverage

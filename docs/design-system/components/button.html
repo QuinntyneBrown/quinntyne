@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — Quinntyne design system</title>
+<meta name="description" content="Buttons trigger workspace mutations, dialog confirmations and inline toggles across six variants, three sizes and seven states.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Actions</p>
+      <h1>Button</h1>
+      <p class="ds-lead">Buttons execute an action in Quinntyne Life OS: saving a draft, opening an add-task sheet, starring a repository or confirming a bot deletion.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Native <code>&lt;button&gt;</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a button whenever activating the control mutates state, submits a form, opens a modal sheet or toggles a setting in place. Use a <a href="link.html">link</a> when activation only navigates to another workspace route. Use a <a href="menu.html">menu</a> when one trigger reveals multiple secondary commands, and a <a href="button-group.html">button group</a> when adjacent buttons switch views or share a toolbar.</p>
+      <ul>
+        <li><b>Primary (<code>.btn--primary</code>)</b> uses brand vermilion for high-priority system calls to action. Limit to one primary action per surface.</li>
+        <li><b>Ink (<code>.btn--ink</code>)</b> is Quinntyne Life OS's signature editorial charcoal/off-white CTA (extracted from <code>.q .bt</code>) used for routine workspace creation such as <em>Add task</em> or <em>Add repository</em>.</li>
+        <li><b>Secondary (<code>.btn</code>)</b> is the default bordered button for safe alternatives such as <em>Cancel</em>, <em>Back to editor</em> or <em>Show original</em>.</li>
+        <li><b>Ghost (<code>.btn--ghost</code>)</b> removes chrome inside dense headers, table rows and toolbars.</li>
+        <li><b>Link button (<code>.btn--link</code>)</b> renders underlined link typography on a native <code>&lt;button&gt;</code> for low-emphasis actions inside prose.</li>
+        <li><b>Danger (<code>.btn--danger</code>)</b> is reserved for irreversible confirmations inside destructive dialogs such as <em>Delete bot</em>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <button class="btn btn--primary btn--lg" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add repository</button>
+          <span class="ds-callout" style="left: 28%; top: 22%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 56%; top: 22%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 76%; top: 74%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Leading or trailing icon (optional)</b><small>1.25em square SVG inheriting <code>currentColor</code> with <code>aria-hidden="true"</code>.</small></div></li>
+          <li><div><b>Verb label</b><small>Sentence-case verb phrase naming what happens next; never truncates.</small></div></li>
+          <li><div><b>Interactive container</b><small>Min-height from <code>--control-height-*</code>, <code>--radius-md</code> corners, 1px border, horizontal padding from <code>--space-*</code>.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Choose the variant by visual weight and intent, never by aesthetics alone. Pair a single primary or ink action with bordered secondary or ghost siblings.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <button class="btn btn--primary" type="button">Save changes</button><button class="btn btn--ink" type="button">Add task</button><button class="btn" type="button">Cancel</button><button class="btn btn--ghost" type="button">Edit shoot</button><button class="btn btn--link" type="button">Reset layout</button><button class="btn btn--danger" type="button">Delete bot</button>
+        </div>
+        <div class="ds-example__caption"><span>Six emphasis tiers: primary vermilion, signature workspace ink, bordered secondary, borderless ghost, inline link-styled button, and destructive danger.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot;&gt;Save changes&lt;/button&gt;
+&lt;button class=&quot;btn btn--ink&quot; type=&quot;button&quot;&gt;Add task&lt;/button&gt;
+&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+&lt;button class=&quot;btn btn--ghost&quot; type=&quot;button&quot;&gt;Edit shoot&lt;/button&gt;
+&lt;button class=&quot;btn btn--link&quot; type=&quot;button&quot;&gt;Reset layout&lt;/button&gt;
+&lt;button class=&quot;btn btn--danger&quot; type=&quot;button&quot;&gt;Delete bot&lt;/button&gt;</code></pre></details>
+      </div>
+      <h3>Icons, icon-only, star toggle and block layout</h3>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <button class="btn btn--ink" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add photos</button><button class="btn" type="button">Review release<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button class="btn btn--icon" type="button" aria-label="Edit description"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="More actions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button><button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar tutti"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><button class="btn btn--primary btn--block" type="button" style="max-width: 16rem;">Confirm booking</button>
+        </div>
+        <div class="ds-example__caption"><span>Leading/trailing icons, square icon-only controls, tokenised .star-toggle for repository/photo picks, and full-width .btn--block.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button class=&quot;btn btn--ink&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;Add photos&lt;/button&gt;
+&lt;button class=&quot;btn btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Edit description&quot;&gt;&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;star-toggle&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Unstar tutti&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;btn btn--primary btn--block&quot; type=&quot;button&quot;&gt;Confirm booking&lt;/button&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>Medium (<code>40px</code>) is the workspace default. Small (<code>32px</code>) fits dense list rows, filter bars and segmented toolbars; large (<code>48px</code>) anchors primary mobile sheets and standalone launch actions.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <button class="btn btn--primary btn--sm" type="button">Small · 32px</button><button class="btn btn--primary" type="button">Medium · 40px</button><button class="btn btn--primary btn--lg" type="button">Large · 48px</button><button class="btn btn--icon btn--sm" type="button" aria-label="Add item small"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="btn btn--icon" type="button" aria-label="Add item medium"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="btn btn--icon btn--lg" type="button" aria-label="Add item large"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="ds-example__caption"><span>Heights map to --control-height-sm/md/lg (32/40/48px); horizontal padding maps to --space-3/4/6.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Every button variant implements default, hover, focus-visible, active, disabled and loading states, plus <code>aria-pressed</code> for toggle buttons and <code>aria-expanded</code> for disclosure/menu triggers.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Active</th><th scope="col">Disabled</th><th scope="col">Loading</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Primary</th><td><button class="btn btn--primary" type="button">Save</button></td><td><button class="btn btn--primary" type="button" data-state="hover">Save</button></td><td><button class="btn btn--primary" type="button" data-state="focus">Save</button></td><td><button class="btn btn--primary" type="button" data-state="active">Save</button></td><td><button class="btn btn--primary" type="button" disabled>Save</button></td><td><button class="btn btn--primary" type="button" aria-busy="true">Save</button></td></tr>
+          <tr><th scope="row">Ink</th><td><button class="btn btn--ink" type="button">Add task</button></td><td><button class="btn btn--ink" type="button" data-state="hover">Add task</button></td><td><button class="btn btn--ink" type="button" data-state="focus">Add task</button></td><td><button class="btn btn--ink" type="button" data-state="active">Add task</button></td><td><button class="btn btn--ink" type="button" disabled>Add task</button></td><td><button class="btn btn--ink" type="button" aria-busy="true">Add task</button></td></tr>
+          <tr><th scope="row">Secondary</th><td><button class="btn" type="button">Cancel</button></td><td><button class="btn" type="button" data-state="hover">Cancel</button></td><td><button class="btn" type="button" data-state="focus">Cancel</button></td><td><button class="btn" type="button" data-state="active">Cancel</button></td><td><button class="btn" type="button" disabled>Cancel</button></td><td><button class="btn" type="button" aria-busy="true">Cancel</button></td></tr>
+          <tr><th scope="row">Ghost</th><td><button class="btn btn--ghost" type="button">Edit</button></td><td><button class="btn btn--ghost" type="button" data-state="hover">Edit</button></td><td><button class="btn btn--ghost" type="button" data-state="focus">Edit</button></td><td><button class="btn btn--ghost" type="button" data-state="active">Edit</button></td><td><button class="btn btn--ghost" type="button" disabled>Edit</button></td><td><button class="btn btn--ghost" type="button" aria-busy="true">Edit</button></td></tr>
+          <tr><th scope="row">Link</th><td><button class="btn btn--link" type="button">Restore</button></td><td><button class="btn btn--link" type="button" data-state="hover">Restore</button></td><td><button class="btn btn--link" type="button" data-state="focus">Restore</button></td><td><button class="btn btn--link" type="button" data-state="active">Restore</button></td><td><button class="btn btn--link" type="button" disabled>Restore</button></td><td><button class="btn btn--link" type="button" aria-busy="true">Restore</button></td></tr>
+          <tr><th scope="row">Danger</th><td><button class="btn btn--danger" type="button">Delete</button></td><td><button class="btn btn--danger" type="button" data-state="hover">Delete</button></td><td><button class="btn btn--danger" type="button" data-state="focus">Delete</button></td><td><button class="btn btn--danger" type="button" data-state="active">Delete</button></td><td><button class="btn btn--danger" type="button" disabled>Delete</button></td><td><button class="btn btn--danger" type="button" aria-busy="true">Delete</button></td></tr>
+          <tr><th scope="row">Toggle / Disclosure</th><td><button class="btn" type="button" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>Pick</button></td><td><button class="btn" type="button" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>Picked</button></td><td><button class="btn" type="button" aria-expanded="false">Actions<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></td><td><button class="btn" type="button" aria-expanded="true" data-state="active">Actions<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></td><td><button class="btn" type="button" aria-pressed="true" disabled>Picked</button></td><td><button class="btn" type="button" aria-busy="true">Picked</button></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="cluster"><button class="btn btn--primary" type="button">Save changes</button><button class="btn btn--ink" type="button">Add task</button><button class="btn" type="button">Cancel</button><button class="btn btn--ghost" type="button">Edit</button><button class="btn btn--danger" type="button">Delete bot</button></div></div>
+        <div data-theme="dark"><div class="cluster"><button class="btn btn--primary" type="button">Save changes</button><button class="btn btn--ink" type="button">Add task</button><button class="btn" type="button">Cancel</button><button class="btn btn--ghost" type="button">Edit</button><button class="btn btn--danger" type="button">Delete bot</button></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Below <code>--layout-breakpoint-sm</code> (<code>40rem</code> / <code>640px</code>), primary dialog and form actions expand to full width via <code>.btn--block</code> while secondary actions stack cleanly underneath.</li>
+        <li>In <code>.page-header__actions</code>, button clusters wrap onto a second line below <code>--layout-breakpoint-md</code> (<code>48rem</code> / <code>768px</code>) without truncating or clipping labels.</li>
+        <li>Small buttons (<code>32px</code>) always maintain at least <code>--space-2</code> (<code>8px</code>) gap from neighbouring controls so combined hit-area plus spacing exceeds WCAG 2.5.8 target spacing rules.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>All button variants map semantic colour tokens into component custom properties (<code>--btn-bg</code>, <code>--btn-fg</code>, <code>--btn-border</code>, <code>--btn-bg-hover</code>, <code>--btn-bg-active</code>). In dark theme, <code>--color-accent</code> shifts from vermilion-600 to vermilion-300 with dark stone ink (<code>--color-fg-on-accent</code>), and <code>.btn--ink</code> inverts from warm charcoal to warm off-white paper so high-emphasis workspace CTAs remain unmistakable on dark cards.</p>
+      <pre><code>/* Scoped workspace override without touching base rules */
+.studio-toolbar .btn--primary {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-fg-on-accent);
+}</code></pre>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Always render a native <code>&lt;button type="button"&gt;</code> (or <code>type="submit"</code> inside forms). Toggle buttons add <code>aria-pressed="true|false"</code>; menu triggers add <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>. Never attach click handlers to <code>&lt;div&gt;</code> or use <code>&lt;a&gt;</code> without a real destination URL.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves focus onto and away from the button in DOM order.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Activates the button immediately on keydown.</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Activates the button on keyup, allowing pointer/key cancellation.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Shows the shared <code>2px</code> <code>--color-focus-ring</code> with a <code>2px</code> surface-coloured offset on <code>:focus-visible</code> only, maintaining ≥ 3:1 contrast against both the button fill and surrounding canvas.</p>
+      <h3>Labelling</h3>
+      <p>Visible text provides the accessible name. Icon-only buttons (<code>.btn--icon</code>, <code>.star-toggle</code>) MUST supply a specific verb+object <code>aria-label</code> (e.g., <code>aria-label="Unstar tutti"</code>) and pair with a <a href="tooltip.html">tooltip</a>. Loading buttons set <code>aria-busy="true"</code> while keeping their accessible label intact.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Primary label on vermilion (<code>--color-fg-on-accent</code> on <code>--color-accent</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Ink CTA label on inverse (<code>--color-fg-inverse</code> on <code>--color-bg-inverse</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Danger label on crimson (<code>--color-fg-on-danger</code> on <code>--color-danger-solid</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Secondary border on surface (<code>--color-border-strong</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div>
+        <div class="ds-pair"><span>Focus ring on surface (<code>--color-focus-ring</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-focus-ring|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Background, border, shadow and the <code>1px</code> active press offset transition over <code>--duration-fast</code> (<code>120ms</code>) and zero automatically under <code>prefers-reduced-motion: reduce</code>. The loading spinner indicates live status rather than decoration.</p>
+      <h3>Touch</h3>
+      <p>Medium (<code>40px</code>) and large (<code>48px</code>) buttons exceed the <code>24px</code> WCAG 2.2 AA minimum; primary mobile sheet buttons use <code>44–48px</code> comfortable targets.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Write concise sentence-case verb phrases naming the result: <em>Add task</em>, <em>Confirm booking</em>, <em>Revise estimate</em>, <em>Keep copy</em>.</li>
+        <li>Destructive confirmation buttons repeat the exact loss: <em>Delete bot</em> or <em>Revoke permission</em>, never vague labels like <em>Confirm</em> or <em>Yes</em>.</li>
+        <li>Keep labels to 1–3 words so they never wrap on <code>360px</code> phones. Do not append trailing ellipses (<code>Add task …</code>) during loading; <code>aria-busy="true"</code> handles the busy affordance cleanly.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><button class="btn" type="button">Cancel</button><button class="btn btn--ink" type="button">Add repository</button></div><figcaption>Pair one clear primary or ink action with a quiet bordered secondary Cancel action.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><button class="btn btn--primary" type="button">Save draft</button><button class="btn btn--primary" type="button">Publish release</button></div><figcaption>Place two competing primary buttons side by side in the same header or dialog footer.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><button class="star-toggle" type="button" aria-pressed="true" aria-label="Unstar tutti"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></div><figcaption>Use .star-toggle with semantic tokens and a specific object aria-label ('Unstar tutti').</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><button class="btn btn--icon" type="button" aria-label="Star button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></div><figcaption>Hardcode raw hex strokes on inline SVGs or use generic labels like 'Star button' across repeated list rows.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Primary fill</td><td><code>--btn-bg</code> → <code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+          <tr><td>Primary hover fill</td><td><code>--btn-bg-hover</code> → <code>--color-accent-hover</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td></tr>
+          <tr><td>Primary label</td><td><code>--btn-fg</code> → <code>--color-fg-on-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td></tr>
+          <tr><td>Ink CTA fill</td><td><code>--btn-bg</code> → <code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr>
+          <tr><td>Ink CTA label</td><td><code>--btn-fg</code> → <code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr>
+          <tr><td>Secondary fill</td><td><code>--btn-bg</code> → <code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Secondary border</td><td><code>--btn-border</code> → <code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr>
+          <tr><td>Danger fill</td><td><code>--btn-bg</code> → <code>--color-danger-solid</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td></tr>
+          <tr><td>Starred fill / stroke</td><td><code>--color-star-stroke</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-star-stroke" data-swatch></i><span data-token="--color-star-stroke"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-star-stroke" data-swatch></i><span data-token="--color-star-stroke"></span></span></td></tr>
+          <tr><td>Heights (sm / md / lg)</td><td><code>--btn-height</code> → <code>--control-height-sm</code>, <code>--control-height-md</code>, <code>--control-height-lg</code></td><td colspan="2"><span data-token="--control-height-sm"></span> / <span data-token="--control-height-md"></span> / <span data-token="--control-height-lg"></span></td></tr>
+          <tr><td>Horizontal padding (sm / md / lg)</td><td><code>--btn-px</code> → <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code></td><td colspan="2"><span data-token="--space-3"></span> / <span data-token="--space-4"></span> / <span data-token="--space-6"></span></td></tr>
+          <tr><td>Corner radius</td><td><code>--btn-radius</code> → <code>--radius-md</code></td><td colspan="2"><span data-token="--radius-md"></span></td></tr>
+          <tr><td>Transition</td><td><code>--duration-fast</code>, <code>--ease-standard</code></td><td colspan="2"><span data-token="--duration-fast"></span> / <span data-token="--ease-standard"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;button class=&quot;btn btn--ink&quot; type=&quot;button&quot;&gt;
+  &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M5 12h14&quot;/&gt;&lt;/svg&gt;
+  Add task
+&lt;/button&gt;
+&lt;button class=&quot;btn btn--danger&quot; type=&quot;submit&quot; aria-busy=&quot;true&quot;&gt;Delete bot&lt;/button&gt;
+&lt;button class=&quot;btn btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Edit shoot&quot;&gt;…&lt;/button&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.btn</code></td><td>Base medium button with bordered secondary appearance.</td></tr>
+        <tr><td><code>.btn--primary / .btn--ink / .btn--ghost / .btn--link / .btn--danger</code></td><td>Emphasis or destructive intent modifier.</td></tr>
+        <tr><td><code>.btn--sm / .btn--lg</code></td><td>32px compact or 48px prominent size modifier.</td></tr>
+        <tr><td><code>.btn--icon</code></td><td>Square icon-only button; requires explicit aria-label.</td></tr>
+        <tr><td><code>.btn--block</code></td><td>Full-width flex button for mobile footers and narrow cards.</td></tr>
+        <tr><td><code>.star-toggle</code></td><td>Token-driven star/pick toggle replacing hardcoded SVG hexes.</td></tr>
+        <tr><td><code>aria-busy=&quot;true&quot;</code></td><td>Locks width, hides label text and centres an animated token spinner.</td></tr>
+        <tr><td><code>aria-pressed=&quot;true|false&quot;</code></td><td>Marks toggle button active state (Picked, Starred).</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/today/default.html">pages/today/default</a> (header 'Add task' .bt CTA)</li>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> ('All issues' .bt.line, 'Add repository' .bt, and repository star toggles)</li>
+        <li><a href="../../mocks/dialogs/delete-bot/confirm.html">dialogs/delete-bot/confirm</a> (destructive 'Delete bot' .bt.hot confirmation)</li>
+        <li><a href="../../mocks/dialogs/add-a-task/busy.html">dialogs/add-a-task/busy</a> (busy submit button state)</li>
+        <li><a href="../../mocks/pages/photograph/tab-compare.html">pages/photograph/tab-compare</a> ('Picked' toggle button with aria-pressed='true')</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Snapped off-grid <code>38px</code> mock button height and <code>7px/9px</code> radii to <code>--control-height-md</code> (<code>40px</code>) and <code>--radius-md</code> (<code>8px</code>).</li>
+        <li>Upgraded <code>.bt[aria-busy]</code> from a mere <code>opacity: 0.75</code> fade with literal <code>Add task …</code> text to a width-preserving token spinner.</li>
+        <li>Replaced <code>528</code> hardcoded SVG hex fills/strokes (<code>#f1a86e</code>, <code>#a0501a</code>, <code>#858a83</code>, <code>#d7522d</code>) with <code>.star-toggle</code> and <code>--color-star-*</code> tokens.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

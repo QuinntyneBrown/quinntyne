@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text field — Quinntyne design system</title>
+<meta name="description" content="Single-line text inputs capture tasks, repository paths, search queries, e-mail addresses, numbers, URLs and confirmation strings.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html">Quinntyne DS</a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/button-group.html">Button group</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/combobox.html">Combobox</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/date-picker.html">Date picker</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/command-palette.html">Command palette</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/accordion.html">Accordion</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/timeline.html">Timeline rail</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+      <li><a href="../components/hero-card.html">Hero media card</a></li>
+      <li><a href="../components/day-strip.html">Calendar day strip</a></li>
+      <li><a href="../components/photo-viewer.html">Photo grid &amp; viewer</a></li>
+      <li><a href="../components/photo-compare.html">Image compare</a></li>
+      <li><a href="../components/device-preview.html">Device preview</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Inputs</p>
+      <h1>Text field</h1>
+      <p class="ds-lead">Text fields collect single-line text, search filters, numbers, URLs and credentials with ≥ 3:1 border contrast in both themes.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Native <code>&lt;input&gt;</code></span><span class="ds-pill">Core ★</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use a text field when people enter a short single-line value: a task summary, a local folder path, a client e-mail, an invoice amount or a search filter. Pair every input with a <a href="form-field.html">form field</a> wrapper for label, help and error text. Use <a href="textarea.html">textarea</a> for multi-line prose, <a href="combobox.html">combobox</a> when typing filters a popup list of suggestions, and <a href="date-picker.html">date picker</a> for calendar dates.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="field" style="width: min(22rem, 100%);"><label class="field__label" for="anat-repo-ana">Local folder</label><input class="input" id="anat-repo-ana" type="text" value="C:/projects/field-journal" aria-describedby="anat-repo-help-ana"><span class="field__help" id="anat-repo-help-ana">Existing folder on this device.</span></div>
+          <span class="ds-callout" style="left: 18%; top: 16%;" aria-hidden="true">1</span>
+          <span class="ds-callout" style="left: 52%; top: 50%;" aria-hidden="true">2</span>
+          <span class="ds-callout" style="left: 88%; top: 50%;" aria-hidden="true">3</span>
+          <span class="ds-callout" style="left: 34%; top: 86%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Visible label</b><small><code>.field__label</code> explicitly bound via <code>for</code> / <code>id</code>.</small></div></li>
+          <li><div><b>Input text & value</b><small>16px body font (<code>--text-body</code>) preventing automatic mobile browser zoom on focus.</small></div></li>
+          <li><div><b>Control box</b><small><code>40px</code> height, <code>1px</code> <code>--color-border-strong</code> edge (≥ 3:1 contrast), <code>--radius-md</code> corners.</small></div></li>
+          <li><div><b>Assistive help / error</b><small><code>.field__help</code> or <code>.field__error</code> linked via <code>aria-describedby</code>.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>Use the semantic HTML <code>type</code> and <code>inputmode</code> that match the data so mobile keyboards, password managers and autofill work out of the box.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="grid grid--2" style="width: 100%;"><div class="field"><label class="field__label" for="tf-task">Task</label><input class="input" id="tf-task" type="text" placeholder="What needs doing?" value="Confirm the studio booking"></div><div class="field"><label class="field__label" for="tf-email">Client e-mail</label><input class="input" id="tf-email" type="email" autocomplete="email" value="sofia@oak.example"></div><div class="field"><label class="field__label" for="tf-num">Photography fee</label><div class="input-group"><span class="addon">CAD $</span><input class="input tabular-nums" id="tf-num" type="number" value="1200"></div></div><div class="field"><label class="field__label" for="tf-pw">Provider API token</label><div class="input-group"><input class="input" id="tf-pw" type="password" value="sk-local-quinntyne"><button class="btn" type="button" aria-label="Show provider API token">Show</button></div></div><div class="field"><label class="field__label" for="tf-search">Find a repository</label><div class="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input class="input" id="tf-search" type="search" placeholder="Find a repository" value="tutti"></div></div><div class="field"><div class="field__meta"><label class="field__label" for="tf-cnt">Image title</label><span class="field__counter" id="tf-cnt-meta">14 / 60</span></div><input class="input" id="tf-cnt" type="text" value="Northern light" aria-describedby="tf-cnt-meta"></div></div>
+        </div>
+        <div class="ds-example__caption"><span>Text, e-mail, numeric currency with prefix .addon, password with Show toggle button, search with leading icon, and character counter.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;tf-search&quot;&gt;Find a repository&lt;/label&gt;
+  &lt;div class=&quot;search&quot;&gt;
+    &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;
+    &lt;input class=&quot;input&quot; id=&quot;tf-search&quot; type=&quot;search&quot; placeholder=&quot;Find a repository&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>Medium (<code>40px</code>) is used across all dialogs and settings forms. Small (<code>32px</code>) fits dense filter toolbars; large (<code>48px</code>) suits prominent search headers.</p>
+      <div class="ds-example">
+        <div class="ds-example__canvas">
+          <div class="stack" style="width: min(22rem, 100%);"><input class="input input--sm" type="text" aria-label="Small text field" value="Small · 32px"><input class="input" type="text" aria-label="Medium text field" value="Medium · 40px"><input class="input input--lg" type="text" aria-label="Large text field" value="Large · 48px"></div>
+        </div>
+        <div class="ds-example__caption"><span>Input heights match --control-height-sm/md/lg so inline form rows align cleanly with buttons.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Invalid inputs pair a crimson <code>2px</code> inset border with an explicit <code>⚠</code> error message; read-only inputs sink onto <code>--color-bg-surface-sunken</code> while remaining focusable and copyable.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">State</th><th scope="col">Specimen</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Default</th><td><input class="input" type="text" aria-label="Default task" placeholder="What needs doing?"></td><td>1px <code>--color-border-strong</code> (≥ 3:1).</td></tr>
+          <tr><th scope="row">Hover</th><td><input class="input" type="text" aria-label="Hovered task" data-state="hover" value="Confirm the studio booking"></td><td>Border darkens to <code>--color-fg-muted</code>.</td></tr>
+          <tr><th scope="row">Focus</th><td><input class="input" type="text" aria-label="Focused task" data-state="focus" value="Confirm the studio booking"></td><td>2px <code>--color-focus-ring</code> outline.</td></tr>
+          <tr><th scope="row">Invalid</th><td><input class="input" type="text" aria-label="Invalid task" aria-invalid="true" value=""></td><td><code>aria-invalid="true"</code> + 2px crimson ring.</td></tr>
+          <tr><th scope="row">Read-only</th><td><input class="input" type="text" aria-label="Read-only workspace path" readonly value="C:/projects/tutti"></td><td>Focusable &amp; copyable; sunken fill.</td></tr>
+          <tr><th scope="row">Disabled</th><td><input class="input" type="text" aria-label="Disabled task during save" disabled value="Confirm the lighting rental"></td><td>Locked while <code>busy</code> request runs.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="stack" style="max-width: 20rem;"><div class="field"><label class="field__label" for="lt-tf-1-lt">Repository name</label><input class="input" id="lt-tf-1-lt" type="text" value="field-journal"></div><div class="field"><label class="field__label" for="lt-tf-2-lt">Task</label><input class="input" id="lt-tf-2-lt" type="text" aria-invalid="true" aria-describedby="lt-tf-2-err-lt" value=""><span class="field__error" id="lt-tf-2-err-lt">Enter a value for task.</span></div></div></div>
+        <div data-theme="dark"><div class="stack" style="max-width: 20rem;"><div class="field"><label class="field__label" for="dk-tf-1-dk">Repository name</label><input class="input" id="dk-tf-1-dk" type="text" value="field-journal"></div><div class="field"><label class="field__label" for="dk-tf-2-dk">Task</label><input class="input" id="dk-tf-2-dk" type="text" aria-invalid="true" aria-describedby="dk-tf-2-err-dk" value=""><span class="field__error" id="dk-tf-2-err-dk">Enter a value for task.</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul>
+        <li>Base font size stays <code>1rem</code> (<code>16px</code>) on medium and large inputs so iOS Safari never triggers disorienting viewport zoom on tap.</li>
+        <li>Search bars in <code>.topbar</code> or list headers flex down to <code>min-width: 0</code> so they compress gracefully to <code>360px</code> alongside filter selects.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Inputs expose <code>--field-bg</code>, <code>--field-fg</code>, <code>--field-border</code>, <code>--field-border-hover</code> and <code>--field-border-focus</code>. Dark mode maps <code>--color-border-strong</code> to stone-450 (<code>#8a9489</code>), maintaining <code>4.81:1</code> non-text contrast against the dark card surface.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Native <code>&lt;input&gt;</code> with semantic <code>type</code> (<code>text</code>, <code>email</code>, <code>url</code>, <code>search</code>, <code>number</code>, <code>password</code>) and <code>autocomplete</code> tokens where personal/contact fields appear (WCAG 1.3.5).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves focus into and out of the input (and to any trailing Show/Clear button).</td></tr>
+        <tr><td>Standard text keys</td><td>Edits text, moves caret, selects and copies content natively.</td></tr>
+        <tr><td><kbd>Esc</kbd> (<code>type="search"</code>)</td><td>Clears search query where browser or search handler supports it.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focus draws a <code>2px</code> solid <code>--color-focus-ring</code> directly around the field border radius with zero offset.</p>
+      <h3>Labelling</h3>
+      <p>Every input MUST have a visible <code>&lt;label for="…"&gt;</code> (only global toolbar search bars may use <code>aria-label</code> when paired with a search icon). Link help and error messages via <code>aria-describedby</code>, and mark invalid inputs with <code>aria-invalid="true"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Input value on surface (<code>--color-fg-default</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Placeholder on surface (<code>--color-fg-subtle</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-fg-subtle|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Control border on surface (1.4.11) (<code>--color-border-strong</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div>
+        <div class="ds-pair"><span>Invalid border on surface (1.4.11) (<code>--color-danger-solid</code> on <code>--color-bg-surface</code>)</span><span class="ds-pair__ratio" data-contrast="--color-danger-solid|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Border and box-shadow transition over <code>--duration-fast</code> (<code>120ms</code>) and snap immediately when reduced motion is active.</p>
+      <h3>Touch</h3>
+      <p>Default <code>40px</code> height and <code>12px</code> horizontal padding provide an ample tap target; trailing password toggles use full <code>40px</code> buttons.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Labels are nouns in sentence case without colons: <em>Repository name</em>, <em>Local folder</em>, <em>GitHub URL</em>, <em>Type Shutter to confirm</em>.</li>
+        <li>Placeholders show a concrete example (<code>C:/projects/my-project</code>), never instructions that disappear when typing starts.</li>
+        <li>Error messages follow the workspace formula: state what failed and how to fix it (<em>Enter a value for task.</em>).</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="field" style="width: 100%;"><label class="field__label" for="do-url">GitHub URL</label><input class="input" id="do-url" type="url" placeholder="https://github.com/owner/repo"></div></div><figcaption>Pair a persistent visible label with an example placeholder.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><input class="input" type="url" aria-label="Placeholder-only anti-pattern" placeholder="Enter your required GitHub repository URL"></div><figcaption>Rely on a placeholder alone as the field's label; context vanishes as soon as typing begins.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="field" style="width: 100%;"><label class="field__label" for="do-err">Task</label><input class="input" id="do-err" type="text" aria-invalid="true" aria-describedby="do-err-msg"><span class="field__error" id="do-err-msg">Enter a value for task.</span></div></div><figcaption>Combine aria-invalid, crimson border, warning glyph and specific fix text.</figcaption></figure>
+        <figure class="ds-dont"><div class="ds-example__canvas"><div class="field" style="width: 100%;"><label class="field__label" for="dont-err">Task</label><input class="input" id="dont-err" type="text" aria-invalid="true"></div></div><figcaption>Indicate an invalid field by border colour alone without descriptive error text.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Field background</td><td><code>--field-bg</code> → <code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+          <tr><td>Read-only background</td><td><code>--color-bg-surface-sunken</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td></tr>
+          <tr><td>Value text</td><td><code>--field-fg</code> → <code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+          <tr><td>Placeholder text</td><td><code>--color-fg-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-subtle" data-swatch></i><span data-token="--color-fg-subtle"></span></span></td></tr>
+          <tr><td>Resting border</td><td><code>--field-border</code> → <code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr>
+          <tr><td>Focus ring / border</td><td><code>--field-border-focus</code> → <code>--color-focus-ring</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td></tr>
+          <tr><td>Invalid border</td><td><code>--color-danger-solid</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td></tr>
+          <tr><td>Heights (sm / md / lg)</td><td><code>--field-height</code> → <code>--control-height-sm</code>, <code>--control-height-md</code>, <code>--control-height-lg</code></td><td colspan="2"><span data-token="--control-height-sm"></span> / <span data-token="--control-height-md"></span> / <span data-token="--control-height-lg"></span></td></tr>
+          <tr><td>Radius</td><td><code>--field-radius</code> → <code>--radius-md</code></td><td colspan="2"><span data-token="--radius-md"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;repo-name&quot;&gt;Repository name&lt;/label&gt;
+  &lt;input class=&quot;input&quot; id=&quot;repo-name&quot; type=&quot;text&quot; placeholder=&quot;my-project&quot; required&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody>
+        <tr><td><code>.input</code></td><td>Base 40px full-width single-line input.</td></tr>
+        <tr><td><code>.input--sm / .input--lg</code></td><td>32px compact or 48px large height modifiers.</td></tr>
+        <tr><td><code>.search</code></td><td>Relative wrapper positioning a leading 20px .icon inside the input.</td></tr>
+        <tr><td><code>.input-group + .addon</code></td><td>Attaches prefix/suffix unit labels or trailing action buttons.</td></tr>
+        <tr><td><code>aria-invalid=&quot;true&quot;</code></td><td>Applies crimson invalid border and announces error state.</td></tr>
+        <tr><td><code>readonly / disabled</code></td><td>Sunken copyable read-only state or locked disabled state.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these Quinntyne Life OS workspace mocks:</p>
+      <ul>
+        <li><a href="../../mocks/dialogs/add-a-task/default.html">dialogs/add-a-task/default</a> (Task text input)</li>
+        <li><a href="../../mocks/dialogs/add-a-task/invalid.html">dialogs/add-a-task/invalid</a> (invalid Task input with aria-invalid and aria-describedby)</li>
+        <li><a href="../../mocks/dialogs/add-repository/linked.html">dialogs/add-repository/linked</a> (Repository name, Local folder and type='url' GitHub URL inputs)</li>
+        <li><a href="../../mocks/dialogs/new-enquiry/default.html">dialogs/new-enquiry/default</a> (type='email' client enquiry input)</li>
+        <li><a href="../../mocks/dialogs/new-estimate/default.html">dialogs/new-estimate/default</a> (type='number' estimate amount input)</li>
+        <li><a href="../../mocks/pages/repositories/default.html">pages/repositories/default</a> ('Find a repository' leading-icon search input)</li>
+      </ul>
+      <h3>Drift fixed during extraction</h3>
+      <ul>
+        <li>Mocks duplicated <code>aria-label="Task"</code> inside wrapping <code>&lt;label&gt;Task&lt;input …&gt;&lt;/label&gt;</code>; normalized to explicit <code>&lt;label class="field__label" for="…"&gt;</code> without redundant <code>aria-label</code>.</li>
+        <li>Raised input border contrast to <code>--color-border-strong</code> (<code>5.37:1</code> light / <code>4.81:1</code> dark) to satisfy WCAG 1.4.11.</li>
+      </ul>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Quinntyne Life OS design system · extracted from <a href="../../mocks/index.html">docs/mocks</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>
