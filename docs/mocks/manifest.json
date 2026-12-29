@@ -1,0 +1,2814 @@
+{
+  "project": "Quinntyne Life OS",
+  "screens": [
+    {
+      "id": "today",
+      "title": "Today",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sfRFouruLXRFqXPJZNrUL3"
+      ],
+      "route": "/today"
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar",
+      "kind": "page",
+      "states": [
+        "default",
+        "view-5-0",
+        "view-5-1",
+        "view-5-2",
+        "view-5-3",
+        "view-5-4",
+        "view-5-5",
+        "view-5-6",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "kETijZcrndAQUp57uGTAyq"
+      ],
+      "route": "/calendar"
+    },
+    {
+      "id": "family",
+      "title": "Family",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "h8NiVfXjq64VHYzEqJLW3S"
+      ],
+      "route": "/family"
+    },
+    {
+      "id": "member",
+      "title": "Member",
+      "kind": "page",
+      "states": [
+        "default",
+        "jordan",
+        "sam",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "s418d43eTctcZGiaAudEzR"
+      ],
+      "route": "/member"
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "xer45AHtUU8oZ2wFFUsPPA"
+      ],
+      "route": "/business"
+    },
+    {
+      "id": "life-records",
+      "title": "Life records",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-nutrition",
+        "tab-health",
+        "tab-shopping",
+        "tab-finance",
+        "tab-outings",
+        "tab-consulting",
+        "tab-people",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "route": "/life-records"
+    },
+    {
+      "id": "documents",
+      "title": "Documents",
+      "kind": "page",
+      "states": [
+        "default",
+        "view-5-consulting-proposal",
+        "view-5-studio-session-checklist",
+        "view-5-january-household-plan",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pZYvtTRJyxoSWxkd7PVuqj"
+      ],
+      "route": "/documents"
+    },
+    {
+      "id": "videos",
+      "title": "Videos",
+      "kind": "page",
+      "states": [
+        "default",
+        "view-5-architecture-review",
+        "view-5-studio-lighting-walkthrough",
+        "view-5-location-scouting",
+        "chapter",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sR141bPnTByMkpsua7V5eM"
+      ],
+      "route": "/videos"
+    },
+    {
+      "id": "repositories",
+      "title": "Repositories",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-starred",
+        "tab-all",
+        "tab-public",
+        "tab-private",
+        "tab-local-only",
+        "alphabetical",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i4Gp43SqYNji3LVGz6yNfY"
+      ],
+      "route": "/repositories"
+    },
+    {
+      "id": "project",
+      "title": "Project",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-pull-requests",
+        "tab-overview",
+        "tutti-protocol",
+        "gattsby",
+        "studio-tools",
+        "field-notes",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "route": "/project"
+    },
+    {
+      "id": "issues",
+      "title": "Issues",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-github",
+        "tab-all-sources",
+        "tab-docs-issues",
+        "tutti-protocol",
+        "gattsby",
+        "studio-tools",
+        "field-notes",
+        "tutti",
+        "closed",
+        "any-status",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "route": "/issues"
+    },
+    {
+      "id": "photography",
+      "title": "Photography",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-picks",
+        "tab-all-photos",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long",
+        "selected"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "odEeXunMx18wZV8xBBri1A"
+      ],
+      "route": "/photography"
+    },
+    {
+      "id": "collection",
+      "title": "Collection",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-picks",
+        "tab-all",
+        "set-1",
+        "set-2",
+        "all-picked",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long",
+        "selected"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "gRDtBKNMgRfmKukkgLgP8L"
+      ],
+      "route": "/collection"
+    },
+    {
+      "id": "photograph",
+      "title": "Photograph",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-compare",
+        "tab-original",
+        "tab-edited-copy",
+        "view-5-true",
+        "view-5-false",
+        "frame-1",
+        "frame-2",
+        "frame-3",
+        "frame-4",
+        "frame-5",
+        "frame-6",
+        "frame-7",
+        "frame-8",
+        "frame-9",
+        "frame-10",
+        "frame-11",
+        "frame-12",
+        "frame-13",
+        "frame-14",
+        "frame-15",
+        "frame-16",
+        "frame-17",
+        "unpicked",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fSYHg8PtzXTHGpS76reF3c"
+      ],
+      "route": "/photograph"
+    },
+    {
+      "id": "studio",
+      "title": "Studio",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-enquiry",
+        "tab-all-work",
+        "tab-estimate",
+        "tab-booked",
+        "tab-proofing",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "oLr5tSPueWc4xTwavfntKU"
+      ],
+      "route": "/studio"
+    },
+    {
+      "id": "shoot",
+      "title": "Shoot",
+      "kind": "page",
+      "states": [
+        "default",
+        "pine",
+        "vale",
+        "mira",
+        "ready",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "u7BeHtQjpaztDGZTZFCGeB"
+      ],
+      "route": "/shoot"
+    },
+    {
+      "id": "clients",
+      "title": "Clients",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-outbox",
+        "tab-contacts",
+        "pine",
+        "vale",
+        "mira",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mDxiBTb6ahEXMWkjfWoHzQ"
+      ],
+      "route": "/clients"
+    },
+    {
+      "id": "estimates",
+      "title": "Estimates",
+      "kind": "page",
+      "states": [
+        "default",
+        "pine",
+        "vale",
+        "mira",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "route": "/estimates"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-selected",
+        "tab-all-proofs",
+        "pine",
+        "vale",
+        "mira",
+        "ready",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "selected"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "route": "/delivery"
+    },
+    {
+      "id": "rights",
+      "title": "Rights",
+      "kind": "page",
+      "states": [
+        "default",
+        "pine",
+        "vale",
+        "mira",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "vR7nzUViLUAaff2GYwQQno"
+      ],
+      "route": "/rights"
+    },
+    {
+      "id": "chat",
+      "title": "Chat",
+      "kind": "page",
+      "states": [
+        "default",
+        "quinntyne",
+        "attached",
+        "paused",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cBj6s7AJ98wrWRWbHg6d61"
+      ],
+      "route": "/chat"
+    },
+    {
+      "id": "bots",
+      "title": "Bots",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pnR46vWBcHp7KHe5amHcQz"
+      ],
+      "route": "/bots"
+    },
+    {
+      "id": "bot-profile",
+      "title": "Bot profile",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-goals",
+        "tab-purpose",
+        "tab-limits",
+        "tab-memories",
+        "tab-watchlist",
+        "tab-capabilities",
+        "quinntyne",
+        "paused",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "route": "/bot-profile"
+    },
+    {
+      "id": "new-bot",
+      "title": "New bot",
+      "kind": "page",
+      "states": [
+        "default",
+        "duplicate",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {
+        "empty": "Configuration forms always open with their controls."
+      },
+      "requirements": [
+        "ieEc8TNcdRUVVhgqjWYD41"
+      ],
+      "route": "/new-bot"
+    },
+    {
+      "id": "meetings",
+      "title": "Meetings",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "xgFc7Z7DEUrQrMF7QU8q6n"
+      ],
+      "route": "/meetings"
+    },
+    {
+      "id": "schedule",
+      "title": "Schedule",
+      "kind": "page",
+      "states": [
+        "default",
+        "duplicate",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {
+        "empty": "Configuration forms always open with their controls."
+      },
+      "requirements": [
+        "hV7VLSvbFPVN29nSBeeA6H"
+      ],
+      "route": "/schedule"
+    },
+    {
+      "id": "meeting-room",
+      "title": "Meeting room",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-discussion",
+        "tab-agenda",
+        "tab-minutes",
+        "live",
+        "minutes",
+        "not-enough-participants",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "tiSJShB6GpPo3Lg9bF1et5"
+      ],
+      "route": "/meeting-room"
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "kind": "page",
+      "states": [
+        "default",
+        "review-six-landscape-selects",
+        "confirm-quote-for-oak-studio",
+        "decided",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long",
+        "read",
+        "unread"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "surRVT5ZqVZBUrioFaHCPw"
+      ],
+      "route": "/review"
+    },
+    {
+      "id": "work-queue",
+      "title": "Work queue",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-sync-tracked-issues",
+        "tab-prepare-northern-light-proofs",
+        "tab-generate-portfolio-preview",
+        "cancelled",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pY63oXLYKwAoEWwbJ1ykpb"
+      ],
+      "route": "/work-queue"
+    },
+    {
+      "id": "activity",
+      "title": "Activity",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "no-results",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "qWxiujfYTBWBGPpxM9SmcC"
+      ],
+      "route": "/activity"
+    },
+    {
+      "id": "automations",
+      "title": "Automations",
+      "kind": "page",
+      "states": [
+        "default",
+        "paused",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mnUEAFEhmb3dtzyN1QzpAV"
+      ],
+      "route": "/automations"
+    },
+    {
+      "id": "sites",
+      "title": "Sites",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "w45rQPrv2KGsfU9BimJKy2"
+      ],
+      "route": "/sites"
+    },
+    {
+      "id": "page-editor",
+      "title": "Page editor",
+      "kind": "page",
+      "states": [
+        "default",
+        "www-quinton-com",
+        "page-selected-work",
+        "page-collections",
+        "page-gallery",
+        "page-about",
+        "page-inquiry",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "invalid",
+        "submitting",
+        "success",
+        "selected",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "gbPX1mdLsDpGYm2mmAUKzd"
+      ],
+      "route": "/page-editor"
+    },
+    {
+      "id": "preview",
+      "title": "Preview",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-mobile",
+        "tab-desktop",
+        "page-selected-work",
+        "page-collections",
+        "page-gallery",
+        "page-about",
+        "page-inquiry",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "r7CurnT63wAKBuRuJ6z5P7"
+      ],
+      "route": "/preview"
+    },
+    {
+      "id": "release",
+      "title": "Release",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "b16bhUvYdbtk1xvQsDvzgJ"
+      ],
+      "route": "/release"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "kind": "page",
+      "states": [
+        "default",
+        "www-quinton-com",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "long"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "vPZUBM359MsCK9ngRaQTLL"
+      ],
+      "route": "/history"
+    },
+    {
+      "id": "new-site",
+      "title": "New site",
+      "kind": "page",
+      "states": [
+        "default",
+        "view-6-portfolio",
+        "view-6-catalog",
+        "view-6-personal",
+        "duplicate",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "invalid",
+        "submitting",
+        "success",
+        "read-only"
+      ],
+      "not_applicable": {
+        "empty": "Configuration forms always open with their controls."
+      },
+      "requirements": [
+        "jFMFBFyNufCWLef96Ubzqd"
+      ],
+      "route": "/new-site"
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "kind": "page",
+      "states": [
+        "default",
+        "tab-policy",
+        "tab-workspace",
+        "tab-providers",
+        "tab-channels",
+        "tab-storage",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "partial",
+        "read-only"
+      ],
+      "not_applicable": {
+        "empty": "Configuration forms always open with their controls."
+      },
+      "requirements": [
+        "nA8F5SxWWXG7JkRbdYbE1j"
+      ],
+      "route": "/settings"
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "kind": "page",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "offline",
+        "forbidden",
+        "edge",
+        "empty",
+        "partial"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "hs3FSDjEt6VrGSK8NzM8Uz"
+      ],
+      "route": "/health"
+    },
+    {
+      "id": "add-a-task",
+      "title": "Add a task",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sfRFouruLXRFqXPJZNrUL3"
+      ],
+      "opens_from": "today"
+    },
+    {
+      "id": "search-workspace",
+      "title": "Search workspace",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "no-results",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sfRFouruLXRFqXPJZNrUL3"
+      ],
+      "opens_from": "today"
+    },
+    {
+      "id": "new-event",
+      "title": "New event",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "kETijZcrndAQUp57uGTAyq"
+      ],
+      "opens_from": "calendar"
+    },
+    {
+      "id": "new-family-member",
+      "title": "New family member",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "h8NiVfXjq64VHYzEqJLW3S"
+      ],
+      "opens_from": "family"
+    },
+    {
+      "id": "new-routine",
+      "title": "New routine",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "s418d43eTctcZGiaAudEzR"
+      ],
+      "opens_from": "member"
+    },
+    {
+      "id": "new-engagement",
+      "title": "New engagement",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "xer45AHtUU8oZ2wFFUsPPA"
+      ],
+      "opens_from": "business"
+    },
+    {
+      "id": "add-to-health",
+      "title": "Add to Health",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "edit-record",
+      "title": "Edit record",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-nutrition",
+      "title": "Add to Nutrition",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-shopping",
+      "title": "Add to Shopping",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-finance",
+      "title": "Add to Finance",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-outings",
+      "title": "Add to Outings",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-consulting",
+      "title": "Add to Consulting",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-to-people",
+      "title": "Add to People",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "add-document",
+      "title": "Add document",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pZYvtTRJyxoSWxkd7PVuqj"
+      ],
+      "opens_from": "documents"
+    },
+    {
+      "id": "add-video",
+      "title": "Add video",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sR141bPnTByMkpsua7V5eM"
+      ],
+      "opens_from": "videos"
+    },
+    {
+      "id": "add-repository",
+      "title": "Add repository",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i4Gp43SqYNji3LVGz6yNfY"
+      ],
+      "opens_from": "repositories"
+    },
+    {
+      "id": "local-folder",
+      "title": "Local folder",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "opens_from": "project"
+    },
+    {
+      "id": "pull-request-247",
+      "title": "Pull request #247",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "opens_from": "project"
+    },
+    {
+      "id": "pull-request-244",
+      "title": "Pull request #244",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "opens_from": "project"
+    },
+    {
+      "id": "pull-request-019",
+      "title": "Pull request #019",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "opens_from": "project"
+    },
+    {
+      "id": "tutti-242",
+      "title": "tutti · #242",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "tutti-235",
+      "title": "tutti · #235",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "gattsby-031",
+      "title": "gattsby · #031",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "tutti-238",
+      "title": "tutti · #238",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "tutti-protocol-017",
+      "title": "tutti-protocol · #017",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "studio-tools-006",
+      "title": "studio-tools · #006",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "field-notes-001",
+      "title": "field-notes · #001",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "tutti-231",
+      "title": "tutti · #231",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "add-photos",
+      "title": "Add photos",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "odEeXunMx18wZV8xBBri1A"
+      ],
+      "opens_from": "photography"
+    },
+    {
+      "id": "prepare-a-gallery-draft",
+      "title": "Prepare a gallery draft",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "gRDtBKNMgRfmKukkgLgP8L"
+      ],
+      "opens_from": "collection"
+    },
+    {
+      "id": "edit-description",
+      "title": "Edit description",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fSYHg8PtzXTHGpS76reF3c"
+      ],
+      "opens_from": "photograph"
+    },
+    {
+      "id": "new-enquiry",
+      "title": "New enquiry",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "oLr5tSPueWc4xTwavfntKU"
+      ],
+      "opens_from": "studio"
+    },
+    {
+      "id": "edit-call-sheet",
+      "title": "Edit call sheet",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "u7BeHtQjpaztDGZTZFCGeB"
+      ],
+      "opens_from": "shoot"
+    },
+    {
+      "id": "add-task",
+      "title": "Add task",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "u7BeHtQjpaztDGZTZFCGeB"
+      ],
+      "opens_from": "shoot"
+    },
+    {
+      "id": "confirm-booking",
+      "title": "Confirm booking",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "u7BeHtQjpaztDGZTZFCGeB"
+      ],
+      "opens_from": "shoot"
+    },
+    {
+      "id": "draft-email",
+      "title": "Draft email",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mDxiBTb6ahEXMWkjfWoHzQ"
+      ],
+      "opens_from": "clients"
+    },
+    {
+      "id": "edit-contact",
+      "title": "Edit contact",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mDxiBTb6ahEXMWkjfWoHzQ"
+      ],
+      "opens_from": "clients"
+    },
+    {
+      "id": "revise-estimate",
+      "title": "Revise estimate",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "versions",
+      "title": "Versions",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "record-acceptance",
+      "title": "Record acceptance",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "new-estimate",
+      "title": "New estimate",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "record-payment",
+      "title": "Record payment",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "choose-a-collection",
+      "title": "Choose a collection",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "opens_from": "delivery"
+    },
+    {
+      "id": "proof-preview",
+      "title": "Proof preview",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "opens_from": "delivery"
+    },
+    {
+      "id": "review-package",
+      "title": "Review package",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "opens_from": "delivery"
+    },
+    {
+      "id": "record-handoff",
+      "title": "Record handoff",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "opens_from": "delivery"
+    },
+    {
+      "id": "revoke-permission",
+      "title": "Revoke permission",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed",
+        "confirm"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "vR7nzUViLUAaff2GYwQQno"
+      ],
+      "opens_from": "rights"
+    },
+    {
+      "id": "record-permission",
+      "title": "Record permission",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "vR7nzUViLUAaff2GYwQQno"
+      ],
+      "opens_from": "rights"
+    },
+    {
+      "id": "new-message",
+      "title": "New message",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cBj6s7AJ98wrWRWbHg6d61"
+      ],
+      "opens_from": "chat"
+    },
+    {
+      "id": "attachments",
+      "title": "Attachments",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "cBj6s7AJ98wrWRWbHg6d61"
+      ],
+      "opens_from": "chat"
+    },
+    {
+      "id": "edit-purpose",
+      "title": "Edit Purpose",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "delete-bot",
+      "title": "Delete bot",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "confirm"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "edit-goals",
+      "title": "Edit Goals",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "edit-limits",
+      "title": "Edit Limits",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "edit-memories",
+      "title": "Edit Memories",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "edit-watchlist",
+      "title": "Edit Watchlist",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "edit-capabilities",
+      "title": "Edit Capabilities",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "approve-this-change",
+      "title": "Approve this change?",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "surRVT5ZqVZBUrioFaHCPw"
+      ],
+      "opens_from": "review"
+    },
+    {
+      "id": "event-details",
+      "title": "Event details",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "qWxiujfYTBWBGPpxM9SmcC"
+      ],
+      "opens_from": "activity"
+    },
+    {
+      "id": "new-schedule",
+      "title": "New schedule",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed",
+        "scroll"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mnUEAFEhmb3dtzyN1QzpAV"
+      ],
+      "opens_from": "automations"
+    },
+    {
+      "id": "restore-an-earlier-draft",
+      "title": "Restore an earlier draft?",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "failed",
+        "confirm"
+      ],
+      "not_applicable": {
+        "invalid": "No editable fields in this decision or detail view."
+      },
+      "requirements": [
+        "vPZUBM359MsCK9ngRaQTLL"
+      ],
+      "opens_from": "history"
+    },
+    {
+      "id": "add-a-trusted-folder",
+      "title": "Add a trusted folder",
+      "kind": "dialog",
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "failed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "nA8F5SxWWXG7JkRbdYbE1j"
+      ],
+      "opens_from": "settings"
+    },
+    {
+      "id": "today-feedback",
+      "title": "Today feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "task-added"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sfRFouruLXRFqXPJZNrUL3"
+      ],
+      "opens_from": "today"
+    },
+    {
+      "id": "calendar-feedback",
+      "title": "Calendar feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "event-saved"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "kETijZcrndAQUp57uGTAyq"
+      ],
+      "opens_from": "calendar"
+    },
+    {
+      "id": "family-feedback",
+      "title": "Family feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "h8NiVfXjq64VHYzEqJLW3S"
+      ],
+      "opens_from": "family"
+    },
+    {
+      "id": "member-feedback",
+      "title": "Member feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "routine-added"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "s418d43eTctcZGiaAudEzR"
+      ],
+      "opens_from": "member"
+    },
+    {
+      "id": "business-feedback",
+      "title": "Business feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "xer45AHtUU8oZ2wFFUsPPA"
+      ],
+      "opens_from": "business"
+    },
+    {
+      "id": "life-records-feedback",
+      "title": "Life records feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "entry-saved"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "d2VXGdvTroZV1t5UshrCUc"
+      ],
+      "opens_from": "life-records"
+    },
+    {
+      "id": "documents-feedback",
+      "title": "Documents feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "added-to-library"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pZYvtTRJyxoSWxkd7PVuqj"
+      ],
+      "opens_from": "documents"
+    },
+    {
+      "id": "videos-feedback",
+      "title": "Videos feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "added-to-library"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "sR141bPnTByMkpsua7V5eM"
+      ],
+      "opens_from": "videos"
+    },
+    {
+      "id": "repositories-feedback",
+      "title": "Repositories feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "repository-added"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i4Gp43SqYNji3LVGz6yNfY"
+      ],
+      "opens_from": "repositories"
+    },
+    {
+      "id": "project-feedback",
+      "title": "Project feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "folder-updated"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cNpfBScvsoHaENLADmFpv7"
+      ],
+      "opens_from": "project"
+    },
+    {
+      "id": "issues-feedback",
+      "title": "Issues feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "added-to-my-tasks"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "oDxsqxzUAJR7gQdxv8xyUG"
+      ],
+      "opens_from": "issues"
+    },
+    {
+      "id": "photography-feedback",
+      "title": "Photography feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "added-six-photographs-to-northern-light"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "odEeXunMx18wZV8xBBri1A"
+      ],
+      "opens_from": "photography"
+    },
+    {
+      "id": "collection-feedback",
+      "title": "Collection feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "gRDtBKNMgRfmKukkgLgP8L"
+      ],
+      "opens_from": "collection"
+    },
+    {
+      "id": "photograph-feedback",
+      "title": "Photograph feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "saved-an-edited-copy-for-review",
+        "description-saved"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fSYHg8PtzXTHGpS76reF3c"
+      ],
+      "opens_from": "photograph"
+    },
+    {
+      "id": "studio-feedback",
+      "title": "Studio feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "oLr5tSPueWc4xTwavfntKU"
+      ],
+      "opens_from": "studio"
+    },
+    {
+      "id": "shoot-feedback",
+      "title": "Shoot feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "call-sheet-saved",
+        "task-added",
+        "shoot-moved-to-proofing",
+        "booking-confirmed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "u7BeHtQjpaztDGZTZFCGeB"
+      ],
+      "opens_from": "shoot"
+    },
+    {
+      "id": "clients-feedback",
+      "title": "Clients feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "draft-saved-locally",
+        "queued-for-review-nothing-sent",
+        "contact-updated"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mDxiBTb6ahEXMWkjfWoHzQ"
+      ],
+      "opens_from": "clients"
+    },
+    {
+      "id": "estimates-feedback",
+      "title": "Estimates feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "estimate-saved",
+        "acceptance-recorded",
+        "payment-recorded"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cLRD28Mgzn91jLky4Ectud"
+      ],
+      "opens_from": "estimates"
+    },
+    {
+      "id": "delivery-feedback",
+      "title": "Delivery feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "collection-linked-verify-rights-again",
+        "proof-removed",
+        "package-prepared-locally",
+        "client-handoff-recorded"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "i7csC7Djj7Jf4QuoTTdeQZ"
+      ],
+      "opens_from": "delivery"
+    },
+    {
+      "id": "rights-feedback",
+      "title": "Rights feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "permission-revoked",
+        "permission-recorded"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "vR7nzUViLUAaff2GYwQQno"
+      ],
+      "opens_from": "rights"
+    },
+    {
+      "id": "chat-feedback",
+      "title": "Chat feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "cBj6s7AJ98wrWRWbHg6d61"
+      ],
+      "opens_from": "chat"
+    },
+    {
+      "id": "bots-feedback",
+      "title": "Bots feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pnR46vWBcHp7KHe5amHcQz"
+      ],
+      "opens_from": "bots"
+    },
+    {
+      "id": "bot-profile-feedback",
+      "title": "Bot profile feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "bot-paused",
+        "purpose-updated",
+        "goals-updated",
+        "memory-removed",
+        "limits-updated",
+        "memories-updated",
+        "watchlist-updated",
+        "capabilities-updated",
+        "bot-resumed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "fuySvGigqg2BFqedci2fRE"
+      ],
+      "opens_from": "bot-profile"
+    },
+    {
+      "id": "new-bot-feedback",
+      "title": "New bot feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "ieEc8TNcdRUVVhgqjWYD41"
+      ],
+      "opens_from": "new-bot"
+    },
+    {
+      "id": "meetings-feedback",
+      "title": "Meetings feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "xgFc7Z7DEUrQrMF7QU8q6n"
+      ],
+      "opens_from": "meetings"
+    },
+    {
+      "id": "schedule-feedback",
+      "title": "Schedule feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "hV7VLSvbFPVN29nSBeeA6H"
+      ],
+      "opens_from": "schedule"
+    },
+    {
+      "id": "meeting-room-feedback",
+      "title": "Meeting room feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "schedule-updated",
+        "minutes-saved",
+        "note-recorded",
+        "added-to-personal"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "tiSJShB6GpPo3Lg9bF1et5"
+      ],
+      "opens_from": "meeting-room"
+    },
+    {
+      "id": "review-feedback",
+      "title": "Review feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "declined-review-six-landscape-selects",
+        "approved-review-six-landscape-selects",
+        "declined-confirm-quote-for-oak-studio"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "surRVT5ZqVZBUrioFaHCPw"
+      ],
+      "opens_from": "review"
+    },
+    {
+      "id": "work-queue-feedback",
+      "title": "Work queue feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "cancelled-prepare-northern-light-proofs",
+        "queued-sync-tracked-issues",
+        "queued-generate-portfolio-preview",
+        "queued-prepare-northern-light-proofs"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "pY63oXLYKwAoEWwbJ1ykpb"
+      ],
+      "opens_from": "work-queue"
+    },
+    {
+      "id": "activity-feedback",
+      "title": "Activity feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "qWxiujfYTBWBGPpxM9SmcC"
+      ],
+      "opens_from": "activity"
+    },
+    {
+      "id": "automations-feedback",
+      "title": "Automations feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "schedule-updated",
+        "schedule-saved"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "mnUEAFEhmb3dtzyN1QzpAV"
+      ],
+      "opens_from": "automations"
+    },
+    {
+      "id": "sites-feedback",
+      "title": "Sites feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "w45rQPrv2KGsfU9BimJKy2"
+      ],
+      "opens_from": "sites"
+    },
+    {
+      "id": "page-editor-feedback",
+      "title": "Page editor feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "draft-saved-on-this-device"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "gbPX1mdLsDpGYm2mmAUKzd"
+      ],
+      "opens_from": "page-editor"
+    },
+    {
+      "id": "preview-feedback",
+      "title": "Preview feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "r7CurnT63wAKBuRuJ6z5P7"
+      ],
+      "opens_from": "preview"
+    },
+    {
+      "id": "release-feedback",
+      "title": "Release feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "built-photography-quinton-com-r001"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "b16bhUvYdbtk1xvQsDvzgJ"
+      ],
+      "opens_from": "release"
+    },
+    {
+      "id": "history-feedback",
+      "title": "History feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "static-folder-prepared-nothing-uploaded",
+        "draft-restored"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "vPZUBM359MsCK9ngRaQTLL"
+      ],
+      "opens_from": "history"
+    },
+    {
+      "id": "new-site-feedback",
+      "title": "New site feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "jFMFBFyNufCWLef96Ubzqd"
+      ],
+      "opens_from": "new-site"
+    },
+    {
+      "id": "settings-feedback",
+      "title": "Settings feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "folder-staged-for-validation"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "nA8F5SxWWXG7JkRbdYbE1j"
+      ],
+      "opens_from": "settings"
+    },
+    {
+      "id": "health-feedback",
+      "title": "Health feedback",
+      "kind": "notification",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "stacked",
+        "persistent",
+        "service-status-refreshed"
+      ],
+      "not_applicable": {},
+      "requirements": [
+        "hs3FSDjEt6VrGSK8NzM8Uz"
+      ],
+      "opens_from": "health"
+    }
+  ]
+}
