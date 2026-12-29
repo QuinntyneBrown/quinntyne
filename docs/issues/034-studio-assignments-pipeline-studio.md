@@ -1,6 +1,6 @@
 # 034 — Studio assignments pipeline (`/studio`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J31 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J31 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Capture enquiries and follow assignments through the studio pipeline. Apply the 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](111-studio-clients-shoots-and-estimates.md) · [Completion rules](../definition-of-done.md)
+
+tests/studio.test.js verifies required fields, invalid email, capture, workflow links and filter recovery.

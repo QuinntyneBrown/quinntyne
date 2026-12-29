@@ -31,6 +31,7 @@ export function editor(title,fields,save){
     form.append(field)
   }
   const error=element('div')
+  error.id='form-error'
   error.setAttribute('role','alert')
   const submit=element('button','Save','btn btn--primary')
   submit.type='submit'
@@ -50,6 +51,7 @@ export function editor(title,fields,save){
       values[key]=values[key].trim()
       if(!values[key]){
         error.textContent='Enter a value for '+label.toLowerCase()+'.'
+        form.elements.namedItem(key).setAttribute('aria-describedby',error.id)
         form.elements.namedItem(key).focus()
         return
       }

@@ -66,7 +66,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 ## [111 — Studio, clients, shoots and estimates](111-studio-clients-shoots-and-estimates.md) · Open
 
-- Open · [034 — Studio assignments pipeline (`/studio`)](034-studio-assignments-pipeline-studio.md)
+- Completed · [034 — Studio assignments pipeline (`/studio`)](034-studio-assignments-pipeline-studio.md)
 - Open · [035 — Shoot call sheet, prep tasks and booking confirmation (`/shoot`)](035-shoot-call-sheet-prep-tasks-and-booking-confirmation-sh.md)
 - Open · [036 — Client contacts and local email outbox (`/clients`)](036-client-contacts-and-local-email-outbox-clients.md)
 - Open · [037 — Client estimates, versions, acceptance and payment ledger (`/estimates`)](037-client-estimates-versions-acceptance-and-payment-ledger.md)

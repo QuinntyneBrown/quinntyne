@@ -86,3 +86,7 @@ Inside `Local Workspace API`, `StudioController` dispatches stage queries, next-
 `NewEnquiryDialog` blocks duplicate clicks while `busy`, validates required fields and email format against `L2-030`, preserves typed values on local persistence failure, and records a new `Enquiry` assignment on success.
 
 ![Sequence diagram for capturing a new client enquiry](diagrams/sequence-create-enquiry.png)
+
+## Assignment persistence (034)
+
+Store each assignment as an authenticated, encrypted SQLite document with a generated ID and revision counter. Read the latest document on each command. The service validates client fields and controls stage changes. Filter by stage in the browser and pass the assignment ID in workflow links.

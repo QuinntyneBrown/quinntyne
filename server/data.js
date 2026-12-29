@@ -1,8 +1,10 @@
 import { DatabaseSync } from 'node:sqlite'
 import { protect,reveal } from './private.js'
+import { studio } from './studio.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS assignments (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL DEFAULT 0, body BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS life (id INTEGER PRIMARY KEY, area TEXT NOT NULL, entry BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS routines (id INTEGER PRIMARY KEY, member INTEGER NOT NULL REFERENCES members(id), title TEXT NOT NULL, completed TEXT)')
@@ -28,6 +30,7 @@ async function read(req) {
 }
 export async function api(req,res,db,path){
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
+  if(path.startsWith('/api/studio')) return studio(db,req.method,path,req.method==='POST'?await read(req):null,send,res)
   if(path==='/api/tasks' && req.method==='GET')
     return send(db.prepare('SELECT * FROM tasks ORDER BY id DESC').all())
   if(path==='/api/events' && req.method==='GET')
