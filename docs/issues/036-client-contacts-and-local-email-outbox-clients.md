@@ -1,6 +1,6 @@
 # 036 — Client contacts and local email outbox (`/clients`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J33 J34 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J33 J34 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Find a client and update their contact information. Draft client emails and queu
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](111-studio-clients-shoots-and-estimates.md) · [Completion rules](../definition-of-done.md)
+
+tests/clients.test.js verifies contact filtering, edits, draft persistence and queueing without transmission.

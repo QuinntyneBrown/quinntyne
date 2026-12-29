@@ -87,3 +87,7 @@ Inside `Local Workspace API`, `ClientsController` dispatches contact search, con
 `DraftEmailDialog` validates `To`, `Subject`, and `Message`, persists `LocalDraft` (`draft-saved-locally`) or transitions to `QueuedForReview` (`queued-for-review-nothing-sent`), and executes zero outbound email requests.
 
 ![Sequence diagram for drafting and queuing local email without sending](diagrams/sequence-draft-and-queue-email.png)
+
+## Local correspondence (036)
+
+Each studio assignment owns its contact and correspondence. Validate the recipient and required content before saving an encrypted draft. Queueing changes local status only. No outbound transport is configured.

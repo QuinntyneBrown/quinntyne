@@ -15,7 +15,7 @@ export function button(name,action){
   b.onclick=action
   return b
 }
-export function editor(title,fields,save){
+export function editor(title,fields,save,caption='Save',secondary){
   const dialog=element('dialog')
   dialog.setAttribute('aria-label',title)
   const form=element('form','','stack')
@@ -33,11 +33,13 @@ export function editor(title,fields,save){
   const error=element('div')
   error.id='form-error'
   error.setAttribute('role','alert')
-  const submit=element('button','Save','btn btn--primary')
+  const submit=element('button',caption,'btn btn--primary')
   submit.type='submit'
   const actions=element('div','','actions')
   const cancel=button('Cancel',()=>dialog.close())
   actions.append(cancel,submit)
+  const other=element('button',secondary,'btn')
+  if(secondary) actions.append(other)
   form.append(error,actions)
   dialog.append(form)
   document.body.append(dialog)
@@ -56,13 +58,13 @@ export function editor(title,fields,save){
         return
       }
     }
-    submit.disabled=cancel.disabled=true
+    submit.disabled=cancel.disabled=other.disabled=true
     error.textContent=''
-    try { await save(values); dialog.close() }
+    try { await save(values,e.submitter===other); dialog.close() }
     catch {
       error.textContent='Could not save. Check your input and try again.'
       submit.textContent='Try again'
-    } finally { submit.disabled=cancel.disabled=false }
+    } finally { submit.disabled=cancel.disabled=other.disabled=false }
   }
   dialog.showModal()
   form.elements[0].focus()

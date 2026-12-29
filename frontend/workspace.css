@@ -34,3 +34,4 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .stack { grid-template-columns:minmax(0,1fr) }
 .actions [aria-pressed=true] { background:var(--color-bg-inverse); color:var(--color-fg-inverse) }
 article p { white-space:pre-wrap; min-width:0 }
+[hidden] { display:none !important }

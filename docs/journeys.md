@@ -32,8 +32,8 @@
 | J30 | Deliver client proofs | Select permitted photographs, prepare a private package and record delivery. | 0% | 8 |
 | J31 | Track studio assignments | Capture enquiries and follow assignments through the studio pipeline. | 100% | 0 |
 | J32 | Book a shoot | Update the call sheet, check preparations and confirm the booking. | 100% | 0 |
-| J33 | Maintain client contacts | Find a client and update their contact information. | 0% | 2 |
-| J34 | Prepare client correspondence | Draft client emails and queue them locally for review. | 0% | 3 |
+| J33 | Maintain client contacts | Find a client and update their contact information. | 100% | 0 |
+| J34 | Prepare client correspondence | Draft client emails and queue them locally for review. | 100% | 0 |
 | J35 | Prepare an estimate | Create a quote, compare revisions and record client acceptance. | 100% | 0 |
 | J36 | Record a payment | Log a manual payment against a client estimate. | 100% | 0 |
 | J37 | Create a website | Browse local sites and create one from a template. | 0% | 3 |

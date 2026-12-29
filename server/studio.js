@@ -11,6 +11,23 @@ function cents(value){
   return Number(whole)*100+Number(fraction.padEnd(2,'0'))
 }
 const commands={
+  contact(row,data){
+    const value=fields(data,['client','contact','email','notes'])
+    if(!value||!email(value.email)) return false
+    Object.assign(row,value)
+    return true
+  },
+  draft(row,data){
+    const draft=fields(data,['to','subject','message'])
+    if(!draft||!email(draft.to)) return false
+    row.messages.push({...draft,queued:data.queue===true})
+    return true
+  },
+  queue(row,data){
+    if(!Number.isInteger(data.index)||!row.messages[data.index]||row.messages[data.index].queued) return false
+    row.messages[data.index].queued=true
+    return true
+  },
   sheet(row,data){
     const values=fields(data,['assignment','date','time','location','brief'])
     if(!values || row.stage==='Proofing' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(values.time)) return false

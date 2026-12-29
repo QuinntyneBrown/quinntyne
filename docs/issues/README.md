@@ -64,11 +64,11 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [032 — Usage rights and consent history (`/rights`)](032-usage-rights-and-consent-history-rights.md)
 - Open · [033 — Private client delivery packages (`/delivery`)](033-private-client-delivery-packages-delivery.md)
 
-## [111 — Studio, clients, shoots and estimates](111-studio-clients-shoots-and-estimates.md) · Open
+## [111 — Studio, clients, shoots and estimates](111-studio-clients-shoots-and-estimates.md) · Completed
 
 - Completed · [034 — Studio assignments pipeline (`/studio`)](034-studio-assignments-pipeline-studio.md)
 - Completed · [035 — Shoot call sheet, prep tasks and booking confirmation (`/shoot`)](035-shoot-call-sheet-prep-tasks-and-booking-confirmation-sh.md)
-- Open · [036 — Client contacts and local email outbox (`/clients`)](036-client-contacts-and-local-email-outbox-clients.md)
+- Completed · [036 — Client contacts and local email outbox (`/clients`)](036-client-contacts-and-local-email-outbox-clients.md)
 - Completed · [037 — Client estimates, versions, acceptance and payment ledger (`/estimates`)](037-client-estimates-versions-acceptance-and-payment-ledger.md)
 
 ## [112 — Website creation, editing and publishing](112-website-creation-editing-and-publishing.md) · Open

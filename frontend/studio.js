@@ -54,6 +54,46 @@ export function studio(content,page){
     function form(label,fields,command,message){
       return button(label,()=>editor(label,fields,data=>apply(command,data,message)))
     }
+    if(page==='clients'){
+      const filter=element('input','','input')
+      filter.type='search'
+      filter.setAttribute('aria-label','Find client')
+      filter.placeholder='Find client'
+      const results=element('div','','actions')
+      const details=element('div','','stack')
+      card.replaceChildren(filter,results,details)
+      function search(){
+        const matches=rows.filter(r=>(r.client+' '+r.contact+' '+r.email).toLowerCase().includes(filter.value.toLowerCase()))
+        results.replaceChildren(...matches.map(r=>link(r.client,'/clients?id='+r.id)))
+        details.hidden=!matches.includes(row)
+        if(!matches.length) results.append(element('span','No matches'),button('Clear filter',()=>{filter.value='';search()}))
+      }
+      filter.oninput=search
+      search()
+      const queued='Queued for review · Nothing sent'
+      const body=element('div','','stack')
+      function messages(outbox){
+        body.replaceChildren()
+        if(!outbox) body.append(element('p',row.contact+' · '+row.email),element('p',row.notes||''),
+          form('Edit contact',[['contact','Contact name',row.contact],['client','Client or studio',row.client],
+            ['email','Email',row.email,'email'],['notes','Notes',row.notes,'textarea']],'contact','Contact updated'),
+          button('Draft email',()=>editor('Draft email',[['to','To',row.email,'email'],['subject','Subject'],['message','Message','','textarea']],
+            (data,queue)=>apply('draft',{...data,queue},queue?queued:'Draft saved locally'),'Save draft','Queue for review')))
+        row.messages.forEach((m,index)=>{
+          if(m.queued!==outbox) return
+          const item=element('article','','card')
+          item.append(element('strong',m.subject),element('p',m.to),element('p',m.message))
+          if(outbox) item.append('Pending review · Nothing sent')
+          else item.append(button('Queue for review',()=>apply('queue',{index},queued)
+            .catch(()=>notify('Queue unavailable. Reload and try again.','danger'))))
+          body.append(item)
+        })
+        if(!body.childElementCount) body.append('No queued messages.')
+      }
+      actions.prepend(button('Contacts',()=>messages(false)),button('Outbox',()=>messages(true)))
+      details.append(element('h2',row.client),actions,body)
+      messages(false)
+    }
     if(page==='shoot'){
       const {readOnly}=await request('access')
       const locked=readOnly||row.stage==='Proofing'
