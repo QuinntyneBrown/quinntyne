@@ -1,0 +1,41 @@
+import { createServer } from 'node:http'
+import { once } from 'node:events'
+import { route } from './routes.js'
+
+export async function start(port = 4280, dispatch = route) {
+  const servers = []
+  const close = () => Promise.all(servers.map(server =>
+    new Promise(resolve => server.close(resolve))))
+  try {
+    for (const address of ['127.0.0.1', '::1']) {
+      const server = createServer(async (req, res) => {
+        const authority = req.headers.host
+        const allowed = ['127.0.0.1', '[::1]', 'localhost'].map(name => name + ':' + port)
+        const origin = req.headers.origin
+        const read = ['GET','HEAD'].includes(req.method)
+        res.setHeader('Cache-Control','no-store')
+        res.setHeader('X-Content-Type-Options','nosniff')
+        res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'")
+        if (!allowed.includes(authority) ||
+            ((!read || origin !== undefined) && origin !== 'http://' + authority) ||
+            req.headers['sec-fetch-site'] === 'cross-site') {
+          return res.writeHead(403).end()
+        }
+        try {
+          await dispatch(req,res)
+        } catch {
+          if (!res.headersSent) res.writeHead(500)
+          res.end()
+        }
+      })
+      servers.push(server)
+      server.listen(port,address)
+      await once(server,'listening')
+      port = server.address().port
+    }
+    return { port, close }
+  } catch (error) {
+    await close()
+    throw error
+  }
+}

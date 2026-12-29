@@ -1,0 +1,12 @@
+# 101 — Workspace navigation and daily dashboard
+
+**Status:** Open · **Type:** Epic · **Journey:** J01 J02 J03 J04 J05 J47 · **Effort:** 17 days
+
+[Capability L1-001](../specs/L1.md#l1-001)
+
+- [ ] [002 — Navigate the workspace](002-navigate-the-workspace.md)
+- [ ] [003 — Search the workspace](003-search-the-workspace.md)
+- [ ] [004 — Review workspace notifications](004-review-workspace-notifications.md)
+- [ ] [005 — Capture a task](005-capture-a-task.md)
+- [ ] [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
+- [ ] [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)

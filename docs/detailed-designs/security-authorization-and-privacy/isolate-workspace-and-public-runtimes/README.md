@@ -79,3 +79,7 @@ In default local mode, the workspace binds solely to `127.0.0.1` and `::1`, serv
 When remote/LAN mode is explicitly enabled under `[Proposed production policy]`, unauthenticated requests receive HTTP `401`, valid WebAuthn or Argon2id plus TOTP credentials establish an `HttpOnly; Secure; SameSite=Strict` session bounded by `30 min` idle and `12 hr` absolute timeouts, and `5` failed login attempts within `15 min` trigger a `15 min` HTTP `429` lockout (`L2-058` AC3).
 
 ![Sequence diagram for opt-in remote MFA authentication and failed-login lockout](diagrams/sequence-remote-mfa-auth-and-lockout.png)
+
+## Local host implementation (001)
+
+Node HTTP listeners share one port on the two loopback addresses. Check the exact authority and browser origin before dispatch, require an origin for writes, and refuse cross-site requests. Only explicitly registered assets and routes are served. Close both listeners if startup fails.

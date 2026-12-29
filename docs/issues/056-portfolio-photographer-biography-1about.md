@@ -1,0 +1,30 @@
+# 056 — Portfolio Photographer Biography (`1About`)
+
+**Status:** Open · **Type:** Slice · **Journey:** J58 · **Effort:** 3 days
+
+## Goal
+
+Read the photographer’s biography and follow the enquiry link. Apply the linked criteria within this scope.
+
+## Requirements
+
+[L1-014](../specs/L1.md#l1-014) · [L2-052 acceptance criteria](../specs/L2.md#l2-052)
+
+## Design
+
+[Detailed design](../detailed-designs/photography-portfolio/read-photographer-biography/README.md)
+
+## Definition of done
+
+- [ ] Requirements and acceptance criteria
+- [ ] Journey baseline
+- [ ] Magic Patterns states
+- [ ] Responsive HTML mocks
+- [ ] Design system
+- [ ] Detailed design
+- [ ] Failing acceptance tests, implementation and green npm test
+- [ ] Evidence and status updates
+
+## Notes
+
+Dependencies — none. [Parent epic](114-photography-portfolio-and-inquiries.md) · [Completion rules](../definition-of-done.md)

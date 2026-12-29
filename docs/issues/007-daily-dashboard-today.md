@@ -1,0 +1,30 @@
+# 007 — Daily dashboard (`/today`)
+
+**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 3 days
+
+## Goal
+
+Review the daily agenda, collection, approvals and health. Verify criteria 1 and 3. Apply the linked criteria within this scope.
+
+## Requirements
+
+[L1-001](../specs/L1.md#l1-001) · [L2-003 acceptance criteria](../specs/L2.md#l2-003)
+
+## Design
+
+[Detailed design](../detailed-designs/workspace-navigation/view-daily-dashboard/README.md)
+
+## Definition of done
+
+- [ ] Requirements and acceptance criteria
+- [ ] Journey baseline
+- [ ] Magic Patterns states
+- [ ] Responsive HTML mocks
+- [ ] Design system
+- [ ] Detailed design
+- [ ] Failing acceptance tests, implementation and green npm test
+- [ ] Evidence and status updates
+
+## Notes
+
+Dependencies — 005, 008, 023, 030, 072. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
