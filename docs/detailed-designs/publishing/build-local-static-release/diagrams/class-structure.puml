@@ -1,0 +1,92 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Build local static release (Proposed types)
+
+enum ReleaseBuildStatus {
+  PendingChecks
+  ChecksComplete
+  BuildingLocally
+  BuiltLocally
+  BuildFailed
+}
+
+class OwnerReviewChecklist {
+  +bool CopyAndLinksReviewed
+  +bool PublicDisplayRightsConfirmed
+  +bool ContactAndHostnameVerified
+  +IsComplete(): bool
+  +MissingChecks(): List<string>
+}
+
+class ReleaseManifest {
+  +Guid SiteId
+  +string Hostname
+  +string NextReleaseCode
+  +string OutputRelativePath
+  +List<string> IncludedPages
+  +List<string> ExcludedCategories
+  +List<Guid> UnverifiedAssetIds
+}
+
+class LocalStaticRelease {
+  +Guid ReleaseId
+  +Guid SiteId
+  +string ReleaseCode
+  +string OutputPath
+  +ReleaseBuildStatus Status
+  +string ContentHashSha256
+  +DateTime BuiltAtUtc
+  +MarkBuilt(outputPath: string, hash: string): void
+  +MarkFailed(): void
+}
+
+class BuildLocalReleaseCommand {
+  +Guid SiteId
+  +OwnerReviewChecklist Checklist
+}
+
+class StaticReleaseBuilder {
+  +BuildDeterministicBundle(manifest: ReleaseManifest, stripExifByDefault: bool): Result<StagedRelease>
+}
+
+interface ISiteReleaseRepository {
+  +LoadReleaseManifest(siteId: Guid): Task<ReleaseManifest>
+  +VerifyActivePublicRights(assetIds: List<Guid>): Task<List<Guid>>
+  +SavePrivateReleaseManifest(release: LocalStaticRelease): Task<void>
+}
+
+interface ILocalReleaseFileSystem {
+  +CommitStagedReleaseAtomically(stagingPath: string, targetPath: string): Task<void>
+  +CleanupStaging(stagingPath: string): Task<void>
+}
+
+class GetReleaseManifestQueryHandler {
+  +Handle(siteId: Guid): Task<ReleaseManifest>
+}
+
+class BuildLocalReleaseCommandHandler {
+  +Handle(command: BuildLocalReleaseCommand): Task<Result<LocalStaticRelease>>
+}
+
+BuildLocalReleaseCommand *-- "1" OwnerReviewChecklist : carries
+LocalStaticRelease --> ReleaseBuildStatus : has
+GetReleaseManifestQueryHandler --> ISiteReleaseRepository : reads
+GetReleaseManifestQueryHandler ..> ReleaseManifest : returns
+BuildLocalReleaseCommandHandler ..> BuildLocalReleaseCommand : handles
+BuildLocalReleaseCommandHandler --> ISiteReleaseRepository : checks rights & saves
+BuildLocalReleaseCommandHandler --> StaticReleaseBuilder : builds via
+BuildLocalReleaseCommandHandler --> ILocalReleaseFileSystem : commits atomically via
+BuildLocalReleaseCommandHandler --> LocalStaticRelease : creates
+StaticReleaseBuilder ..> ReleaseManifest : compiles
+@enduml

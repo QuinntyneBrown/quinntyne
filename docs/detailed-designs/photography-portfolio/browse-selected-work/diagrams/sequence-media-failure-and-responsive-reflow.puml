@@ -1,0 +1,50 @@
+@startuml
+title UML sequence behaviour — Media failure, empty catalog, and responsive reflow on 1SelectedWork
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "SelectedWorkPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "StaticPortfolioManifestLoader" as loader
+  participant "SelectedWorkCarousel" as carousel
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+visitor -> page : Load 1SelectedWork at XS (< 576 px) through XL (>= 1200 px)
+page -> loader : LoadSelectedWork()
+loader -> bundle : GET selected-work.json
+alt Empty or unavailable static manifest
+  bundle --> loader : Empty list or 404
+  loader --> page : []
+  page -> carousel : Load([]) -> EmptyCatalog [L2-048]
+  carousel --> page : EmptyCatalog state
+  page --> visitor : Render static empty notice and link to 1Collections with zero overflow [L2-054]
+else Manifest loaded, one derivative image fails to decode
+  bundle --> loader : SelectedSlide[]
+  loader --> page : Validated slides
+  page -> carousel : Load(slides) -> Ready
+  carousel --> page : SlidePairWindow(slotA, slotB)
+  page -> bundle : GET derivativeSrc for slot B
+  bundle --> page : Decode error / 404
+  page -> page : OnMediaDecodeError(slotB, altText) -> MediaError on slot B only [L2-048, L2-054]
+  page --> visitor : Keep reserved aspect ratio (CLS = 0), display altText fallback, keep slot A and gallery link operable [L2-048, L2-054]
+end
+@enduml

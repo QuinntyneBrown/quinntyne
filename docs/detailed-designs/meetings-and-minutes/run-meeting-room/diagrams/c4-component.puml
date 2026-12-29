@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Run a structured meeting room
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "MeetingRoomController", "Local API controller", "Exposes start, note, end-and-save, promote-action, and pause-schedule endpoints")
+  Component(svc, "MeetingSessionApplicationService", "Application service", "Coordinates room commands, readiness checks, and cross-domain handoffs")
+  Component(agg, "MeetingSession", "Domain aggregate", "Enforces >= 2 ready bots invariant and Scheduled/Live/MinutesSaved transitions")
+  Component(repo, "MeetingSessionRepository", "Persistence gateway", "Loads and persists sessions, notes, minutes, and schedule pause state")
+  Component(tasks, "PersonalTaskHandoffPort", "Cross-domain port", "Creates personal follow-up tasks for /today")
+  Component(review, "ApprovalInboxPort", "Cross-domain port", "Queues external-effect actions into /review for explicit owner approval")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Persists meeting sessions, personal tasks, and pending approvals")
+}
+
+Rel(ctrl, svc, "Dispatches room commands")
+Rel(svc, agg, "Invokes Start, RecordNote, SaveMinutes, and PromoteAction")
+Rel(svc, repo, "Loads and saves MeetingSession")
+Rel(svc, tasks, "Promotes local action items")
+Rel(svc, review, "Routes external-effect actions")
+Rel(repo, db, "Commits session and minutes records")
+Rel(tasks, db, "Writes personal task record")
+Rel(review, db, "Writes pending review item")
+@enduml

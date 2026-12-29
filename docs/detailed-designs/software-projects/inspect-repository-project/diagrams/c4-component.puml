@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Inspect a repository project
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "ProjectPage, LocalFolderDialog, PullRequestDetailDialog, ProjectApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ProjectController", "API controller (proposed)", "Exposes project overview, PR detail, and local-folder endpoints")
+  Component(overviewHandler, "GetProjectOverviewQueryHandler", "Query handler (proposed)", "Loads local project metadata and isolates remote PR failures into partial state")
+  Component(prHandler, "GetPullRequestDetailQueryHandler", "Query handler (proposed)", "Returns read-only PullRequestSnapshot details")
+  Component(folderHandler, "UpdateLocalFolderCommandHandler", "Command handler (proposed)", "Validates approved path and updates working directory without moving files")
+  Component(entity, "ProjectRecord", "Domain entity (proposed)", "Owns tracked repository details and UpdateLocalFolder invariant")
+  Component(folderVal, "TrustedFolderValidator", "Infrastructure service (proposed)", "Canonicalizes and confines paths to approved local roots")
+  Component(prReader, "RemotePullRequestReader", "Infrastructure adapter (proposed)", "Reads GitHub pull request metadata in read-only mode")
+  Component(storePort, "ProjectStore", "Persistence port (proposed)", "Reads and updates ProjectRecord and cached PR metadata")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores repository records and cached snapshots")
+System_Ext(github, "GitHub API", "External read-only pull request metadata")
+
+Rel(app, ctrl, "Calls GET/PUT /api/projects/{slug}/*", "JSON / Loopback HTTP")
+Rel(ctrl, overviewHandler, "Dispatches GetProjectOverviewQuery")
+Rel(ctrl, prHandler, "Dispatches GetPullRequestDetailQuery")
+Rel(ctrl, folderHandler, "Dispatches UpdateLocalFolderCommand")
+Rel(overviewHandler, storePort, "Loads local ProjectRecord")
+Rel(overviewHandler, prReader, "Fetches remote PR metadata")
+Rel(prHandler, storePort, "Loads cached PR snapshot")
+Rel(prHandler, prReader, "Refreshes read-only PR details")
+Rel(folderHandler, folderVal, "Validates WorkingDirectory")
+Rel(folderHandler, entity, "Calls UpdateLocalFolder(...)")
+Rel(folderHandler, storePort, "Persists updated LocalFolderPath")
+Rel(prReader, github, "Queries PR metadata (read-only)", "HTTPS")
+Rel(storePort, db, "Reads and writes records", "Parameterized SQL")
+@enduml

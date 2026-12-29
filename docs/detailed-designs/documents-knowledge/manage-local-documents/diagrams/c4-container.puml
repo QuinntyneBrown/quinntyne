@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage the local documents library
+
+Person(owner, "Workspace owner", "Manages local reference documents")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders DocumentsLibraryPage (/documents), InlineDocumentEditor, AddDocumentDialog, and added-to-library toast")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves document reads, inline content updates, document creation, and read-only permission enforcement")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores document catalog metadata, recently opened timestamps, and document content")
+}
+
+Rel(owner, ui, "Selects documents, edits inline notes, adds titles, and opens /chat in", "Browser")
+Rel(ui, api, "Calls /api/library/documents endpoints over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries and persists local document records in", "Local driver")
+@enduml

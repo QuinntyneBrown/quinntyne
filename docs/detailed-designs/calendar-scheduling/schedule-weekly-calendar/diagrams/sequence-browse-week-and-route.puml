@@ -1,0 +1,76 @@
+@startuml
+title UML sequence behaviour — Browse weekly days and route to linked domains
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WeeklyCalendarPage" as page
+  participant "WeeklyTasksPanel" as tasks
+  participant "CalendarApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "CalendarController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetWeeklyCalendarQueryHandler" as handler
+  participant "CalendarEvent" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "CalendarEventRepository" as eventRepo
+  participant "WeeklyTaskReadRepository" as taskRepo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /calendar
+page -> client : Send GetWeeklyCalendarQuery(weekStart)
+client -> controller : GET /api/calendar/week
+controller -> handler : Dispatch GetWeeklyCalendarQuery (L2-004)
+handler -> eventRepo : ListByWeek(weekStart)
+eventRepo -> store : Query 7-day Toronto schedule rows
+store --> eventRepo : Event rows
+eventRepo --> handler : CalendarEvent[]
+handler -> entity : ResolveTargetRoute() for meeting and shoot cards
+entity --> handler : Linked routes (/meeting-room, /shoot)
+handler -> taskRepo : ListForWeek(weekStart)
+taskRepo -> store : Query tasks from /today, /issues, and /meeting-room
+alt Tasks feed available
+  store --> taskRepo : Cross-domain task rows
+  taskRepo --> handler : CrossDomainTaskSummary[]
+  handler --> controller : WeeklyCalendarSnapshot (TasksAvailable = true)
+else Tasks feed unavailable (Std8 partial)
+  store --> taskRepo : Worker read error
+  taskRepo --> handler : Unavailable status
+  handler --> controller : WeeklyCalendarSnapshot (TasksAvailable = false)
+end
+controller --> client : 200 OK snapshot
+client --> page : Seven DayScheduleBuckets + task status
+page -> tasks : Render weekly tasks or "This week's tasks unavailable" with Retry
+page --> owner : Display 7-day strip and active day schedule
+
+owner -> page : Select day index d in 0..6 (view-5-0..view-5-6) (L2-004)
+page -> page : Filter DayScheduleBucket[d] locally
+page --> owner : Render day d events (or empty-day notice)
+
+alt Activate meeting card (L2-004)
+  owner -> page : Click scheduled meeting card ("09:00 Weekly planning")
+  page -> page : Read LinkedRoute (/meeting-room) from event snapshot
+  page --> owner : Navigate directly to /meeting-room
+else Activate shoot card (L2-004)
+  owner -> page : Click scheduled shoot card ("11:30 Studio walkthrough")
+  page -> page : Read LinkedRoute (/shoot) from event snapshot
+  page --> owner : Navigate directly to /shoot
+end
+@enduml

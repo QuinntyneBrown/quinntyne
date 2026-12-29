@@ -1,0 +1,77 @@
+@startuml
+title UML sequence behaviour — Delete a bot with exact typed confirmation
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BotProfilePage" as page
+  participant "DeleteBotDialog" as dialog
+  participant "BotProfileApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotProfileController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "DeleteBotCommandHandler" as handler
+  participant "BotProfile" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ScheduleCoordinator" as sched
+  database "BotProfileStore" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+owner -> page : Activate Delete bot on Shutter profile
+page -> dialog : Open delete-bot modal ("Type Shutter to confirm")
+owner -> dialog : Type confirmation string and advance
+
+alt Typed input does not match "Shutter" exactly (invalid)
+  dialog -> dialog : Validate exact case-sensitive match
+  dialog --> owner : Render invalid state ("Type Shutter exactly to confirm deletion.") and block deletion (L2-016)
+else Typed input matches "Shutter" exactly
+  dialog --> owner : Display explicit confirm step warning of saved workspace change (L2-016)
+  owner -> dialog : Confirm deletion in confirm step
+  dialog -> dialog : Enter busy state (prevent duplicate delete calls)
+  dialog -> client : Send DeleteBotCommand (TypedConfirmationName="Shutter", Confirmed=true)
+  client -> controller : DELETE /api/bots/{botId}
+  controller -> controller : Verify loopback Host/Origin and owner write permission
+  controller -> handler : Dispatch DeleteBotCommand (L2-016)
+  handler -> db : GetByIdAsync(botId)
+  db --> handler : BotProfile (Shutter)
+  handler -> entity : Delete("Shutter", confirmed=true) (L2-016)
+  entity --> handler : Valid transition to Deleted
+  handler -> sched : HaltBotExecutionAsync(botId) and CancelAllSchedulesAsync(botId) (L2-016)
+  sched --> handler : Bot stopped and scheduled work cancelled
+  handler -> db : RevokeAllPermissionsAsync(botId) and SaveAsync(profile) (retain chat message authors) (L2-016)
+  alt Persistence succeeds
+    db --> handler : Commit result (historical messages retain original author)
+    handler -> audit : AppendEventAsync("bot", "Deleted bot Shutter", metadata)
+    audit --> handler : Audit recorded
+    handler --> controller : Deletion succeeded
+    controller --> client : 204 No Content
+    client --> dialog : Success result
+    dialog -> page : Close modal and navigate to /bots
+    page --> owner : Confirm bot stopped, permissions removed, and schedules cancelled (L2-016)
+  else Local store fails (failed)
+    db --> handler : StorageException
+    handler --> controller : Failure result
+    controller --> client : 503 Service Unavailable
+    client --> dialog : Deletion failed
+    dialog --> owner : Render failed state with Try again; zero partial state exposed
+  end
+end
+@enduml

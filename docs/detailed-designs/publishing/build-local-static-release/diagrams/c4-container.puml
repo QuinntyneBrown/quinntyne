@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Build local static release
+
+Person(owner, "Workspace owner", "Completes Owner review checklist and approves local static build")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /release manifest, private exclusions, Owner review checkboxes, and build feedback")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Validates checklist, checks rights policy, strips EXIF/GPS, and builds static output locally")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores site drafts, usage-rights records, and private release manifests")
+  ContainerDb(fs, "Local Filesystem (Releases)", "Validated Local Directory", "Holds versioned static output folders (releases/<hostname>/<releaseCode>/public)")
+}
+
+Rel(owner, spa, "Uses /release", "Loopback")
+Rel(spa, api, "Fetches manifest and triggers local build", "JSON/Loopback")
+Rel(api, store, "Reads drafts/rights and records private release manifest", "Local I/O")
+Rel(api, fs, "Stages and atomically swaps static HTML and scrubbed assets", "Local filesystem")
+@enduml

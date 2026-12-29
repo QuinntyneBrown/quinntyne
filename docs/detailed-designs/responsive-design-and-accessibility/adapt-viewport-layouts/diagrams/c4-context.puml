@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Adapt viewport layouts
+
+Person(owner, "Workspace owner", "Operates 39 Life OS routes across XS to XL viewports on local devices")
+Person_Ext(visitor, "Public visitor", "Browses personal website and photography portfolio on mobile and desktop")
+
+System(workspace, "Quinntyne Life OS Workspace", "Local-first single-owner workspace app with responsive shell, 63 dialogs, and 39 notification groups")
+System(personalSite, "Personal Public Website", "Static 7-screen public site (0Home to 0Contact) with responsive client-only layout")
+System(portfolioSite, "Photography Portfolio", "Static 6-screen public portfolio (1SelectedWork to 1Inquiry) with responsive client-only layout")
+System(identityBoard, "Brand Identity Board", "Static 2Identity reference screen displaying responsive light and dark specimens")
+
+Rel(owner, workspace, "Navigates routes, dialogs, and notifications across XS-XL viewports", "Loopback HTTP / DOM")
+Rel(owner, identityBoard, "Reviews brand clear-space specimens across XS-XL viewports", "Local static view")
+Rel(visitor, personalSite, "Reads pages and showcases across XS-XL viewports", "HTTPS static delivery")
+Rel(visitor, portfolioSite, "Browses collections, gallery, lightbox, and inquiry across XS-XL viewports", "HTTPS static delivery")
+@enduml

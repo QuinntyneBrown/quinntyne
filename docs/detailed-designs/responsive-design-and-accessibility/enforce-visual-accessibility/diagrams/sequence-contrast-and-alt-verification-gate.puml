@@ -1,0 +1,61 @@
+@startuml
+title UML sequence behaviour — Build-time contrast and image alternative-text verification gate
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReleaseReviewPage (/release)" as releaseUi
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ReleaseBuildApi" as api
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "StaticReleaseVerificationService" as verifier
+  participant "ContrastAuditGate" as contrastGate
+  participant "ImageAltPolicyGuard" as altGuard
+end box
+box "Backend — Local Build Infrastructure" #FFF4E5
+  participant "check_contrast.py" as script
+  database "Local Workspace Store & tokens.css" as store
+end box
+
+owner -> releaseUi : Activate Approve & build locally on /release
+releaseUi -> api : POST /api/sites/release/verify-and-build (loopback)
+api -> verifier : VerifyVisualAccessibility(siteId)
+
+verifier -> contrastGate : RunContrastVerification() (L2-067 AC1)
+contrastGate -> script : Execute check_contrast.py on tokens.css and contrast-pairs.json
+script -> store : Read light and dark token blocks
+store --> script : Token definitions
+script --> contrastGate : ContrastAuditReport (ratios vs 4.5:1 normal / 3.0:1 large & UI)
+contrastGate --> verifier : AuditOutcome (Passed or FailedContrast / UnresolvedToken)
+
+verifier -> altGuard : AuditPublishedImages(siteId) (L2-067 AC2)
+altGuard -> store : Load ImageAltMetadata for /photography..1Lightbox assets
+store --> altGuard : Asset alt records and icon attributes
+altGuard --> verifier : AuditOutcome (Passed or MissingAltText)
+
+alt All contrast pairs pass (100%) and all meaningful images have descriptive alt text
+  verifier --> api : VerificationPassed (AuditOutcome=Passed)
+  api --> releaseUi : 200 OK local static bundle exported
+  releaseUi --> owner : Display local build confirmation (zero remote upload)
+else Any token pair fails contrast or any photograph has empty/filename-only alt
+  verifier --> api : VerificationBlocked (FailedContrast or MissingAltText)
+  api --> releaseUi : 422 ProblemDetails listing failing pairs or missing-alt assets
+  releaseUi --> owner : Block release export and link directly to /photograph edit-description
+end
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse local websites
+
+Person(owner, "Workspace owner", "Lists local website drafts and selects target workflows")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /sites directory cards, empty CTA, partial retry, and route links")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Serves local website summaries and status metadata on loopback only")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores local website configurations, draft metadata, and release summaries")
+}
+
+Rel(owner, spa, "Uses /sites", "Loopback")
+Rel(spa, api, "Fetches website directory and status details", "JSON/Loopback")
+Rel(api, store, "Reads local website records", "Local I/O")
+@enduml

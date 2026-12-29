@@ -1,0 +1,69 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse series gallery (1Gallery)
+
+enum GalleryViewState <<proposed>> {
+  LoadingSeries
+  Rendered
+  EmptySeries
+  SeriesNotFound
+}
+
+class GalleryFrame <<proposed>> {
+  +string FrameId
+  +int Position
+  +string Label
+  +string ThumbnailSrc
+  +string DisplaySrc
+  +int Width
+  +int Height
+  +string AspectRatio
+  +string AltText
+}
+
+class GallerySeries <<proposed>> {
+  +string SeriesSlug
+  +string Title
+  +string GalleryNote
+  +int OrderIndex
+  +GalleryFrame[] Frames
+}
+
+class GalleryNavigator <<proposed>> {
+  +GalleryViewState State
+  +GallerySeries[] OrderedSeries
+  +LoadSeries(seriesSlug: string): GallerySeries
+  +GetNextSeriesSlug(currentSlug: string): string
+}
+
+class PortfolioNavigationService <<proposed>> {
+  +OpenLightbox(seriesSlug: string, position: int): void
+  +OpenGallery(seriesSlug: string): void
+  +OpenCollections(): void
+}
+
+class GalleryPage <<proposed>> {
+  +Mount(root: HTMLElement, seriesSlug: string): void
+  +RenderGallery(series: GallerySeries): void
+  +RenderNotFound(): void
+  +OnFrameActivate(position: int): void
+  +OnNextActivate(): void
+}
+
+GalleryPage --> GalleryNavigator : resolves series
+GalleryPage --> PortfolioNavigationService : navigates
+GalleryNavigator --> GalleryViewState : tracks
+GalleryNavigator "1" *-- "0..*" GallerySeries : indexes
+GallerySeries "1" *-- "0..*" GalleryFrame : contains
+@enduml

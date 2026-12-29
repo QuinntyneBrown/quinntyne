@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse configured bots
+
+Person(owner, "Workspace owner", "Reviews configured local bots and opens messaging, profile, creation, or scheduling views")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+
+Rel(owner, lifeos, "Browses /bots and navigates to /bot-profile, /chat, /new-bot, and /schedule")
+@enduml

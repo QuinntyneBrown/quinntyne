@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Configure workspace settings
+
+Person(owner, "Workspace owner", "Configures workspace preferences and stages trusted folders")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(ui, "Life OS Workspace App", "Web SPA (DM Sans)", "Renders /settings tabs, theme toggle, add-a-trusted-folder dialog, and settings-feedback toasts")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service", "Authorizes owner writes, validates settings inputs, stages folders, and coordinates preference backups")
+  ContainerDb(db, "Local Workspace Store", "SQLite / SQLCipher", "Persists non-secret workspace preferences, policy flags, and staged folder records")
+}
+System_Ext(osvault, "OS Secure Credential Store", "Holds Providers and Channels secrets outside plaintext files")
+System_Ext(hostfs, "Local Device Filesystem", "Candidate folder paths and preference backup files")
+
+Rel(owner, ui, "Switches Workspace, Policy, Providers, Channels, Storage tabs and presses T in", "HTTPS / Loopback")
+Rel(ui, api, "Submits preference updates, credential refs, and staged roots to", "JSON / Loopback")
+Rel(api, db, "Reads and persists validated settings and staged folders in", "Parameterized SQL")
+Rel(api, osvault, "Writes and resolves provider and channel credentials in", "OS Keychain API")
+Rel(api, hostfs, "Exports and restores preference backup archives on", "Confined File I/O")
+@enduml

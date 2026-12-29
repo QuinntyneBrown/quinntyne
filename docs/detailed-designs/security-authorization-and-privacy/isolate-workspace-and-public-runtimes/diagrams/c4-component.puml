@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Isolate workspace and public runtimes
+
+Container(wsui, "Life OS Workspace App", "Web SPA", "Loads /today on loopback or presents remote MFA challenge")
+Container_Boundary(wsapi, "Local Workspace API") {
+  Component(bootstrap, "ListenerBindingBootstrap", "Host Startup", "Binds exclusively to 127.0.0.1 and ::1 by default; requires TLS 1.3+ and MFA config for remote opt-in")
+  Component(hostGuard, "LoopbackHostOriginGuardMiddleware", "HTTP Middleware", "Rejects non-loopback Host headers and cross-origin mutating Origin headers with HTTP 403")
+  Component(sessGuard, "SessionPolicyGuardMiddleware", "HTTP Middleware", "Bypasses login on loopback; enforces 30 min idle and 12 hr absolute MFA sessions on remote mode")
+  Component(authCtrl, "RemoteOwnerAuthController", "HTTP Controller", "Handles WebAuthn passkey or Argon2id password + TOTP authentication in remote mode")
+  Component(authHandler, "AuthenticateOwnerCommandHandler", "Application Handler", "Verifies MFA credentials and issues HttpOnly, Secure, SameSite=Strict session cookies")
+  Component(lockout, "LoginAttemptLockoutTracker", "Domain Service", "Enforces 15 min HTTP 429 lockout after 5 consecutive failed attempts within 15 min")
+  Component(verifier, "StaticBundleIsolationVerifier", "Build Verification Service", "Rejects static builds containing workspace API URLs, private IDs, cookies, auth endpoints, or 2Identity")
+}
+ContainerDb(wsdb, "Encrypted Workspace Store", "SQLCipher", "Stores OwnerSession and LoginLockoutWindow state")
+Container(staticOut, "Local Release Output Folder", "Static File Tree", "Verified static HTML/CSS/JS bundle for public CDN hosting")
+
+Rel(bootstrap, hostGuard, "Configures listener pipeline for")
+Rel(wsui, hostGuard, "Sends workspace HTTP requests through", "Loopback / TLS 1.3")
+Rel(hostGuard, sessGuard, "Forwards validated same-origin requests to")
+Rel(hostGuard, authCtrl, "Routes remote login requests to")
+Rel(authCtrl, lockout, "Checks active 15 min lockout window in")
+Rel(authCtrl, authHandler, "Dispatches AuthenticateOwnerCommand to")
+Rel(authHandler, lockout, "Records success reset or failure count in")
+Rel(authHandler, wsdb, "Persists OwnerSession in")
+Rel(sessGuard, wsdb, "Validates active OwnerSession timeouts in")
+Rel(verifier, staticOut, "Scans generated HTML/JS/CSS files in", "Local File Read")
+@enduml

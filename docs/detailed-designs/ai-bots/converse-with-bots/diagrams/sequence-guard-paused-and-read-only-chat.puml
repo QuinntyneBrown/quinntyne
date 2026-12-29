@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Enforce chat validation, paused-bot, and read-only guards
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ChatPage" as page
+  participant "ChatApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ChatController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "SendChatMessageCommandHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "BotStatusReader" as botReader
+end box
+
+alt Empty message submitted (invalid)
+  caller -> page : Submit blank message text
+  page -> page : Validate non-empty message locally
+  page --> caller : Render invalid state ("Enter a value for message.") without sending (L2-014)
+else Target bot is Paused (paused)
+  caller -> page : Open thread for paused bot (e.g., Shutter)
+  page --> caller : Render Paused header badge and link to /bot-profile; block send (L2-014)
+  opt Direct API write attempted while bot is paused
+    client -> controller : POST /api/chat/threads/{botId}/messages
+    controller -> handler : Dispatch SendChatMessageCommand
+    handler -> botReader : GetStatusAsync(botId)
+    botReader --> handler : BotExecutionStatus.Paused
+    handler --> controller : BotPausedConflict (resume on /bot-profile)
+    controller --> client : 409 Conflict
+    client --> page : Paused-bot error
+    page --> caller : Retain message text and direct caller to resume on /bot-profile (L2-014)
+  end
+else Read-only access active (read-only)
+  caller -> page : Open /chat with read-only permissions
+  page --> caller : Display Read only banner and disable composer controls (L2-014)
+  opt Direct API write attempted under read-only session
+    client -> controller : POST /api/chat/threads/{botId}/messages
+    controller -> controller : Reject write due to read-only authorization
+    controller --> client : 403 Forbidden
+    client --> page : Permission denied
+    page --> caller : Keep read-only banner with Check access action (L2-014)
+  end
+else Local service unavailable (error / offline)
+  caller -> page : Submit message while local service fails
+  page -> client : Post SendChatMessageCommand
+  client --> page : Connection failure
+  page --> caller : Preserve typed message and present Try again or Reconnect
+end
+@enduml

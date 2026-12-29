@@ -1,0 +1,75 @@
+@startuml
+title UML sequence behaviour — Stage a trusted folder, block denylisted roots, and validate /project paths
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "TrustedFolderStageDialog" as stageUi
+  participant "ProjectLocalFolderDialog" as projUi
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "TrustedFolderAndProjectController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "StageTrustedFolderHandler" as stageH
+  participant "SensitivePathDenylist" as deny
+  participant "TrustedRootValidator" as rootVal
+  participant "UpdateProjectWorkingDirectoryHandler" as projH
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ConfinedFilesystemGateway" as gw
+  database "Encrypted Workspace Store" as db
+end box
+
+alt Owner attempts to stage "/" or "~/.ssh" in add-a-trusted-folder (L2-062 AC3 [Proposed policy])
+  owner -> stageUi : Submit Local root = "/" or "~/.ssh"
+  stageUi -> ctrl : POST /api/settings/trusted-folders { localRoot: "~/.ssh" }
+  ctrl -> stageH : Handle("~/.ssh")
+  stageH -> deny : IsRestrictedPath("~/.ssh")
+  deny --> stageH : true (restricted OS credential path)
+  stageH --> ctrl : Invalid("Restricted system or credential directory cannot be staged.")
+  ctrl --> stageUi : 400 Bad Request (invalid, zero staged record)
+  stageUi --> owner : Display invalid state without staging path
+else Owner stages a valid non-restricted directory (L2-062 AC1)
+  owner -> stageUi : Submit Local root = "C:/projects"
+  stageUi -> ctrl : POST /api/settings/trusted-folders { localRoot: "C:/projects" }
+  ctrl -> stageH : Handle("C:/projects")
+  stageH -> deny : IsRestrictedPath("C:/projects")
+  deny --> stageH : false
+  stageH -> db : Insert TrustedFolderRoot(status=StagedForValidation) — unreadable by bots/indexers
+  db --> stageH : Staged RootId
+  stageH --> ctrl : StageOutcome("folder-staged-for-validation")
+  ctrl --> stageUi : 201 Created
+  stageUi --> owner : Display notification folder-staged-for-validation
+  rootVal -> gw : Canonicalize and verify directory existence for RootId
+  gw --> rootVal : CanonicalRealPath = "C:/projects"
+  rootVal -> db : Promote RootId to ValidatedActive
+end
+
+owner -> projUi : Update Working directory = "C:/projects/tutti" in local-folder on /project (L2-062)
+projUi -> ctrl : PUT /api/projects/tutti/local-folder { workingDirectory: "C:/projects/tutti" }
+ctrl -> projH : Handle("tutti", "C:/projects/tutti")
+projH -> gw : VerifyDirectoryConfined("C:/projects/tutti")
+gw -> db : Load ValidatedActive roots
+db --> gw : ["C:/projects"]
+gw --> projH : ConfinementResult(IsConfined=true, CanonicalPath="C:/projects/tutti")
+projH -> db : Update repository path metadata only (zero files moved or deleted)
+db --> projH : Updated
+projH --> ctrl : UpdatePathOutcome("folder-updated")
+ctrl --> projUi : 200 OK
+projUi --> owner : Display notification folder-updated
+@enduml

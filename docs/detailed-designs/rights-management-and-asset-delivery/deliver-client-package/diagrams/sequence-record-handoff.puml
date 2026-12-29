@@ -1,0 +1,68 @@
+@startuml
+title UML sequence behaviour — Record protected client handoff on /delivery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ClientDeliveryPage" as page
+  participant "RecordHandoffDialog" as dialog
+  participant "DeliveryApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ClientDeliveryController" as controller
+end box
+box "Backend — Delivery Application and Domain" #ECFDF3
+  participant "ClientDeliveryService" as svc
+  participant "ClientDeliveryPackage" as pkg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ClientDeliveryRepository" as repo
+end box
+
+owner -> page : Activate Record handoff in ready state on /delivery (L2-029)
+page -> dialog : Open record-handoff dialog (default)
+dialog --> owner : Show Oak Studio · 4 proofs and Protected transfer or handoff reference input
+owner -> dialog : Submit Protected transfer or handoff reference
+dialog -> dialog : Enter busy state and disable duplicate submit
+dialog -> client : POST /api/delivery/assignments/oak-studio/handoff
+client -> controller : Forward RecordHandoffCommand
+controller -> svc : RecordHandoff("oak-studio", reference)
+svc -> repo : LoadByAssignment("oak-studio")
+repo --> svc : ClientDeliveryPackage (PreparedLocally)
+svc -> pkg : RecordHandoff(reference) (L2-029)
+
+alt Nonblank handoff reference (e.g. OAK-2026-12) (L2-029)
+  pkg --> svc : Status = HandedOff + HandoffRecord created
+  svc -> repo : Save HandedOff package in one unit of work
+  repo --> svc : Commit succeeded
+  svc --> controller : HandoffResult (Recorded)
+  controller --> client : HTTP 200 OK
+  client --> dialog : Close dialog
+  dialog -> page : Emit client-handoff-recorded notification
+  page --> owner : Display "Client handoff recorded" toast (L2-029)
+else Blank or whitespace-only handoff reference (invalid) (L2-029)
+  pkg --> svc : ValidationError ("Enter a value for protected transfer or handoff .")
+  svc --> controller : Validation failure
+  controller --> client : HTTP 400 ProblemDetails
+  client --> dialog : Enter invalid state (zero state mutation)
+  dialog --> owner : Display inline validation error without recording handoff (L2-029)
+else Local service unavailable (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state preserving entered reference ("OAK-2026-12")
+  dialog --> owner : Show "Your input is preserved." with Try again
+end
+@enduml

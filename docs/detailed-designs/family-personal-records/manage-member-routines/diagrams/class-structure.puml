@@ -1,0 +1,88 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage individual member routines
+
+enum RoutineStatus {
+  Pending
+  Done
+}
+
+class MemberRoutine {
+  +Guid Id
+  +Guid MemberId
+  +string Title
+  +RoutineStatus Status
+  +bool ExplicitlySharedWithBots
+  +ToggleCompletion(): void
+}
+
+class UpcomingSharedEvent {
+  +Guid EventId
+  +string DayAndTimeLabel
+  +string Title
+  +string CalendarRoute
+}
+
+class MemberProfileSnapshot {
+  +Guid MemberId
+  +string Slug
+  +string DisplayName
+  +MemberRoutine[] Routines
+  +UpcomingSharedEvent NextEvent
+}
+
+class GetMemberProfileQuery {
+  +string MemberSlug
+}
+
+class GetMemberProfileQueryHandler {
+  +Handle(query: GetMemberProfileQuery): Task<MemberProfileSnapshot>
+}
+
+class CreateMemberRoutineCommand {
+  +string MemberSlug
+  +string RoutineTitle
+}
+
+class CreateMemberRoutineCommandHandler {
+  +Handle(command: CreateMemberRoutineCommand): Task<MemberRoutine>
+}
+
+class ToggleRoutineCompletionCommand {
+  +Guid RoutineId
+}
+
+class ToggleRoutineCompletionCommandHandler {
+  +Handle(command: ToggleRoutineCompletionCommand): Task<MemberRoutine>
+}
+
+class MemberRoutineRepository {
+  +GetProfileBySlug(slug: string): Task<MemberProfileSnapshot>
+  +FindRoutineById(id: Guid): Task<MemberRoutine>
+  +SaveRoutine(routine: MemberRoutine): Task<void>
+}
+
+MemberRoutine --> RoutineStatus : has
+MemberProfileSnapshot "1" *-- "*" MemberRoutine : contains
+MemberProfileSnapshot "1" --> "0..1" UpcomingSharedEvent : displays
+GetMemberProfileQueryHandler ..> GetMemberProfileQuery : handles
+GetMemberProfileQueryHandler --> MemberRoutineRepository : loads profile from
+GetMemberProfileQueryHandler ..> MemberProfileSnapshot : returns
+CreateMemberRoutineCommandHandler ..> CreateMemberRoutineCommand : handles
+CreateMemberRoutineCommandHandler --> MemberRoutine : constructs
+CreateMemberRoutineCommandHandler --> MemberRoutineRepository : persists via
+ToggleRoutineCompletionCommandHandler ..> ToggleRoutineCompletionCommand : handles
+ToggleRoutineCompletionCommandHandler --> MemberRoutine : toggles
+ToggleRoutineCompletionCommandHandler --> MemberRoutineRepository : loads / saves
+@enduml

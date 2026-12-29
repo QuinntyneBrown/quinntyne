@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage categorized personal life records
+
+Person(owner, "Workspace owner", "Browses and edits private life records")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders LifeRecordsPage (/life-records), 7 area tabs, add-to-<area> and edit-record dialogs, and entry-saved toast")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves area-filtered record queries and validated create/edit mutations")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>; AES-256-GCM proposed policy)", "Persists private categorized life records locally")
+}
+
+Rel(owner, ui, "Selects area tabs, creates area entries, and edits records in", "Browser")
+Rel(ui, api, "Calls /api/life-records endpoints over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries and commits area-scoped LifeRecord rows in", "Local driver")
+@enduml

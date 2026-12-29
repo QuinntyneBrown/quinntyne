@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Prepare and hand off private client delivery package
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ClientDeliveryController", "Local API controller", "Exposes collection link, proof removal, local prepare, and handoff endpoints")
+  Component(svc, "ClientDeliveryService", "Application service", "Orchestrates collection relinking, rights verification, package preparation, and handoff")
+  Component(agg, "ClientDeliveryPackage", "Domain aggregate", "Owns DeliveryPackageStatus transitions, proof selections, and HandoffRecord")
+  Component(policy, "RightsVerificationPolicy", "Domain policy [Proposed production policy]", "Blocks delivery export or public build when any asset lacks active verified rights")
+  Component(rightsPort, "UsageRightsReadPort", "Read port", "Queries active PrivateProofs / PublicPortfolio grants from /rights")
+  Component(assembler, "LocalPackageAssembler", "Local export adapter", "Generates watermarked metadata-stripped proofs locally with zero remote transfer")
+  Component(repo, "ClientDeliveryRepository", "Persistence gateway", "Loads and persists delivery package state and handoff records")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Stores delivery packages, rights grants, and handoff logs")
+}
+
+Rel(ctrl, svc, "Dispatches delivery commands")
+Rel(svc, agg, "Applies LinkCollection, RemoveProof, MarkPrepared, and RecordHandoff")
+Rel(svc, policy, "Verifies active usage permissions before local export")
+Rel(policy, rightsPort, "Checks active non-revoked grants")
+Rel(svc, assembler, "Builds local watermarked metadata-stripped bundle")
+Rel(svc, repo, "Loads and saves ClientDeliveryPackage")
+Rel(rightsPort, db, "Queries usage rights records")
+Rel(repo, db, "Reads and writes delivery package tables")
+@enduml

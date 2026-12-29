@@ -1,0 +1,62 @@
+@startuml
+title UML sequence behaviour — Filter and sort software repositories
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "RepositoriesPage" as page
+  participant "RepositoriesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "RepositoriesController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "ListRepositoriesQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "RepositoryStore" as db
+end box
+
+owner -> page : Select visibility tab (Starred/All/Public/Private/Local only) or alphabetical sort
+page -> page : Enter loading state
+page -> client : Request filtered list (tab, sortOrder)
+client -> controller : GET /api/repositories?tab=...&sort=...
+controller -> controller : Verify loopback Host/Origin and owner access
+
+alt Authorized and local service available
+  controller -> handler : Dispatch ListRepositoriesQuery (L2-011)
+  handler -> db : Query TrackedRepository rows by tab and sort order
+  db --> handler : Matching rows and TotalTrackedCount
+  handler --> controller : ListRepositoriesResult
+  controller --> client : 200 OK (repositories payload)
+  client --> page : Typed ListRepositoriesResult
+  alt Matches found
+    page --> owner : Render filtered/sorted rows (selecting row navigates to /project)
+  else TotalTrackedCount > 0 and zero matches (no-results)
+    page --> owner : Render no-results with Clear filters recovery action (L2-011)
+  else TotalTrackedCount == 0 (empty)
+    page --> owner : Render empty state with Add repository action
+  end
+else Unauthorized caller (forbidden)
+  controller --> client : 403 Forbidden (zero payload)
+  client --> page : Forbidden error
+  page --> owner : Render Access required with View settings link
+else Local service unreachable (error / offline)
+  client --> page : Network or loopback timeout failure
+  page --> owner : Render error with Try again or Offline · Saved copy with Reconnect
+end
+@enduml

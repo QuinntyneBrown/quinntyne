@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Adapt viewport layouts
+
+Person(owner, "Workspace owner", "Uses Life OS across 360px to 1440px viewports")
+Person_Ext(visitor, "Public visitor", "Uses public sites across 360px to 1440px viewports")
+
+System_Boundary(workspaceSys, "Quinntyne Life OS Local Workspace (Loopback Only)") {
+  Container(workspaceSpa, "Life OS Workspace App", "HTML/CSS/TypeScript (proposed)", "39 responsive routes, mobile drawer, 63 dialogs, and 39 notification groups")
+  Container(loopbackApi, "Loopback Workspace Host", "Local HTTP/IPC service (proposed)", "Serves route payloads and local shell preferences on 127.0.0.1 / ::1")
+  ContainerDb(localStore, "Local Workspace Store", "Encrypted local DB (proposed)", "Persists workspace records and user shell preferences")
+}
+
+System_Boundary(publicSys, "Public Static Properties (Zero Workspace Backend)") {
+  Container(personalBundle, "Personal Website Bundle", "Static HTML/CSS/JS", "7 responsive public screens (0Home to 0Contact)")
+  Container(portfolioBundle, "Photography Portfolio Bundle", "Static HTML/CSS/JS", "6 responsive public screens (1SelectedWork to 1Inquiry)")
+  Container(staticHost, "Static Asset Host / CDN", "Read-only static HTTP", "Delivers prebuilt HTML, CSS tokens, and media assets")
+}
+
+Rel(owner, workspaceSpa, "Interacts across XS-XL viewports", "Browser DOM")
+Rel(workspaceSpa, loopbackApi, "Loads route data and shell preferences", "JSON / Loopback HTTP")
+Rel(loopbackApi, localStore, "Reads and saves preferences", "Local storage driver")
+
+Rel(visitor, personalBundle, "Views responsive personal pages", "Browser DOM")
+Rel(visitor, portfolioBundle, "Views responsive portfolio and lightbox", "Browser DOM")
+Rel(personalBundle, staticHost, "Loads static CSS and assets", "HTTPS GET")
+Rel(portfolioBundle, staticHost, "Loads static CSS and assets", "HTTPS GET")
+@enduml

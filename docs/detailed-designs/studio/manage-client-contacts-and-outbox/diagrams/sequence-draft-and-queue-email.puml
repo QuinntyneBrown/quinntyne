@@ -1,0 +1,90 @@
+@startuml
+title UML sequence behaviour — Draft and queue local email without automatic sending
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ClientsPage" as page
+  participant "DraftEmailDialog" as dialog
+  participant "ClientsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ClientsController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SaveEmailDraft / QueueEmailDraft Handler" as handler
+  participant "EmailDraft" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate Draft email for selected client
+page -> dialog : Open draft-email prefilled with recipient address
+owner -> dialog : Enter To, Subject, Message and choose Save draft or Queue for review
+dialog -> dialog : Enter busy state and block duplicate submits
+alt Owner selects Save draft (L2-032)
+  dialog -> client : Send SaveEmailDraftCommand
+  client -> ctrl : POST /api/clients/outbox/drafts
+  ctrl -> handler : Dispatch SaveEmailDraftCommand (L2-032)
+  handler -> entity : EmailDraft.CreateLocalDraft(clientId, to, subject, body)
+  alt Missing To, Subject, or Message
+    entity --> handler : Field validation errors
+    handler --> ctrl : 400 Invalid draft
+    ctrl --> client : Validation errors
+    client --> dialog : Invalid state
+    dialog --> owner : Block save and show field-linked validation errors
+  else Valid draft
+    entity --> handler : EmailDraft (Status = LocalDraft)
+    handler -> store : Save LocalDraft locally (zero outbound email calls)
+    store --> handler : Persisted locally
+    handler --> ctrl : Saved draft DTO
+    ctrl --> client : 201 Created
+    client --> dialog : Draft saved
+    dialog --> page : Close dialog
+    page --> owner : Emit draft-saved-locally notification (L2-032)
+  end
+else Owner selects Queue for review (L2-032)
+  dialog -> client : Send QueueEmailDraftCommand
+  client -> ctrl : POST /api/clients/outbox/queue
+  ctrl -> handler : Dispatch QueueEmailDraftCommand (L2-032)
+  handler -> entity : EmailDraft.CreateLocalDraft(...) and QueueForReview()
+  alt Missing To, Subject, or Message
+    entity --> handler : Field validation errors
+    handler --> ctrl : 400 Invalid draft
+    ctrl --> client : Validation errors
+    client --> dialog : Invalid state
+    dialog --> owner : Block queueing and preserve entered text
+  else Valid draft for review queue
+    entity --> handler : EmailDraft (Status = QueuedForReview)
+    handler -> store : Persist draft in local Outbox (zero SMTP or HTTP transmission)
+    alt Local persistence error
+      store --> handler : Write failure
+      handler --> ctrl : 500 Local write failed
+      ctrl --> client : Failure response
+      client --> dialog : Failed status
+      dialog --> owner : Keep draft fields intact and show Try again
+    else Queued locally
+      store --> handler : Outbox commit confirmed
+      handler --> ctrl : Queued draft DTO (sent = false)
+      ctrl --> client : 201 Created
+      client --> dialog : Queued locally
+      dialog --> page : Update Outbox tab
+      page --> owner : Emit queued-for-review-nothing-sent confirming zero emails sent (L2-032)
+    end
+  end
+end
+@enduml

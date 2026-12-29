@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage individual member routines
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "MemberProfilePage, DailyRoutinesChecklist, NewRoutineDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "MemberController", "Proposed HTTP controller", "Exposes GET /api/family/members/{slug}, POST routines, and PATCH completion")
+  Component(getHandler, "GetMemberProfileQueryHandler", "Proposed query handler", "Loads selected member profile (Alex default, jordan, sam), routines, and next event")
+  Component(createHandler, "CreateMemberRoutineCommandHandler", "Proposed command handler", "Validates nonblank Routine and persists MemberRoutine")
+  Component(toggleHandler, "ToggleRoutineCompletionCommandHandler", "Proposed command handler", "Toggles MemberRoutine between Pending and Done")
+  Component(entity, "MemberRoutine", "Proposed domain entity", "Enforces nonblank routine title, private default, and completion toggle")
+  Component(repo, "MemberRoutineRepository", "Proposed repository", "Reads member profile/events and reads/writes MemberRoutine rows")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists private household routines")
+}
+
+Rel(ui, ctrl, "Calls member profile and routine endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetMemberProfileQuery to")
+Rel(ctrl, createHandler, "Dispatches CreateMemberRoutineCommand to")
+Rel(ctrl, toggleHandler, "Dispatches ToggleRoutineCompletionCommand to")
+Rel(getHandler, repo, "Reads member profile, routines, and next event from")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, repo, "Persists new routine via")
+Rel(toggleHandler, repo, "Loads and saves routine via")
+Rel(toggleHandler, entity, "Applies ToggleCompletion() on")
+Rel(repo, store, "Queries and commits member routine rows in")
+@enduml

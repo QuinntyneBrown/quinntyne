@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Schedule a meeting
+
+enum MeetingRecurrence {
+  Once
+  Daily
+  Weekly
+  EveryTwoWeeks
+  Monthly
+}
+
+enum SeriesStatus {
+  Active
+  Paused
+}
+
+class ScheduleMeetingCommand {
+  +string Name
+  +string Purpose
+  +string Agenda
+  +string StartDate
+  +string StartTimeToronto
+  +MeetingRecurrence Recurrence
+  +List<string> ParticipantBotIds
+}
+
+class BotParticipantRef {
+  +string BotId
+  +string DisplayName
+  +bool IsActive
+}
+
+class MeetingSeries {
+  +string SeriesId
+  +string Name
+  +string NormalizedName
+  +string Purpose
+  +string Agenda
+  +string StartDate
+  +string StartTimeToronto
+  +string TimeZoneId
+  +MeetingRecurrence Recurrence
+  +SeriesStatus Status
+  +List<BotParticipantRef> Participants
+  +Create(cmd: ScheduleMeetingCommand, bots: List<BotParticipantRef>): MeetingSeries
+}
+
+class MeetingScheduleValidator {
+  +Validate(cmd: ScheduleMeetingCommand, bots: List<BotParticipantRef>, nameExists: bool): ValidationResult
+}
+
+interface BotDirectoryReadStore {
+  +GetBotsByIds(botIds: List<string>): List<BotParticipantRef>
+}
+
+interface MeetingRepository {
+  +ExistsByNormalizedName(normalizedName: string): bool
+  +Save(series: MeetingSeries): void
+}
+
+class ScheduleMeetingCommandHandler {
+  +Handle(cmd: ScheduleMeetingCommand): ScheduleMeetingResult
+}
+
+ScheduleMeetingCommandHandler ..> ScheduleMeetingCommand : handles
+ScheduleMeetingCommandHandler --> MeetingScheduleValidator : validates with
+ScheduleMeetingCommandHandler --> BotDirectoryReadStore : queries
+ScheduleMeetingCommandHandler --> MeetingRepository : checks and saves
+ScheduleMeetingCommandHandler ..> MeetingSeries : creates
+MeetingSeries "1" *-- "2..*" BotParticipantRef : includes
+MeetingSeries --> MeetingRecurrence : repeats by
+MeetingSeries --> SeriesStatus : has
+@enduml

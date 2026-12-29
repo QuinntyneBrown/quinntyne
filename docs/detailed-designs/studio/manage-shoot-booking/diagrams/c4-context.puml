@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage shoot booking
+
+Person(owner, "Workspace owner", "Edits call sheets, tracks prep tasks, confirms bookings, and advances shoots to proofing")
+System(lifeos, "Quinntyne Life OS", "Local-first studio workspace running on loopback")
+
+Rel(owner, lifeos, "Manages shoot schedule and booking lifecycle on /shoot", "Loopback UI")
+@enduml

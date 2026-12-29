@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Stage a trusted folder and handle degraded states
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SettingsPageComponent" as page
+  participant "TrustedFolderDialogComponent" as dialog
+  participant "SettingsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SettingsController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "StageTrustedFolderCommandHandler" as stageH
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "SqliteSettingsRepository" as repo
+end box
+
+opt Local operation feed fails while settings store succeeds (L2-057 AC3 partial)
+  page -> client : Load /settings + local worker summary
+  client -> ctrl : GET /api/settings?includeWorkerSummary=true
+  ctrl -> repo : Read persisted settings
+  repo --> ctrl : SettingsDto (worker summary unavailable)
+  ctrl --> client : 200 OK partial payload
+  client --> page : Keep 5 tabs interactive; show Local operation unavailable + Retry
+end
+
+owner -> page : Select Storage tab and click Choose folder (L2-057 AC2)
+page -> dialog : Open add-a-trusted-folder modal (focus Local root)
+owner -> dialog : Submit Local root and activate Stage folder
+dialog -> dialog : Enter busy state (Stage folder …) and block duplicate clicks
+dialog -> client : POST /api/settings/trusted-folders { localRoot }
+client -> ctrl : POST /api/settings/trusted-folders
+
+alt Blank Local root submitted (L2-057 AC2 invalid)
+  ctrl -> stageH : StageTrustedFolderCommand("")
+  stageH --> ctrl : ValidationFailure("Enter a value for local root.")
+  ctrl --> client : 400 ProblemDetails (localRoot)
+  client --> dialog : Render invalid summary + aria-invalid="true"
+  dialog --> owner : Show "Enter a value for local root." without staging
+else Local service unreachable (failed state)
+  client --> dialog : Connection error (failed)
+  dialog --> owner : Preserve typed Local root ("Pictures/Portfolio") and offer Try again
+else Valid nonblank Local root submitted (L2-057 AC2)
+  ctrl -> stageH : StageTrustedFolderCommand("Pictures/Portfolio")
+  stageH -> repo : Insert StagedTrustedFolder(status=StagedForValidation, accessGranted=false)
+  repo --> stageH : Staged record persisted
+  stageH --> ctrl : StageFolderResult(folder-staged-for-validation)
+  ctrl --> client : 201 Created (access withheld pending validation)
+  client --> dialog : Close modal and restore focus to Choose folder
+  dialog -> page : Emit folder-staged-for-validation notification
+  page --> owner : Display "Folder staged for validation" toast
+end
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Scale long views and background workers
+
+Container_Boundary(spa, "Life OS Workspace App") {
+  Component(vlist, "VirtualizedListViewport", "UI Virtualizer", "Windows DOM nodes for > 100 items across 19 long-capable routes (<= 16.7 ms, <= 512 MB)")
+  Component(qview, "WorkQueuePageView", "UI View", "Displays queued, running, paused, complete, and cancelled jobs with Cancel job action")
+}
+
+Container_Boundary(api, "Local Workspace API & Worker Runtime") {
+  Component(colctrl, "CollectionQueryController", "Loopback Controller", "Exposes cursor-paginated list endpoints for /activity, /photography, and sibling long views")
+  Component(wqctrl, "WorkQueueController", "Loopback Controller", "Exposes POST /api/work-queue and POST /api/work-queue/{runId}/cancel")
+  Component(cancelh, "CancelJobCommandHandler", "Application Handler", "Signals active worker abort within <= 2 s and invokes staging cleanup")
+  Component(pool, "BoundedWorkerPool", "Concurrency Scheduler", "Enforces <= max(1, floor(CPU_cores / 2)) workers, <= 1 GB RAM, and >= 100 queued jobs")
+  Component(pipeline, "MediaDerivativePipeline", "Off-Thread Worker", "Decodes RAW/ARW masters off the UI thread into <= 400 px and <= 2400 px derivatives")
+  Component(staging, "JobStagingDirectoryManager", "Filesystem Guard", "Allocates per-run temp directories and deletes all temp files on abort or completion")
+}
+
+ContainerDb(db, "Local Workspace Store", "Embedded Store", "Indexed lists and persistent job queue")
+ContainerDb(derivs, "Local Media Derivative Cache", "Local Disk", "Pre-generated thumbnails, previews, and staging folders")
+
+Rel(vlist, colctrl, "Requests next cursor page", "JSON / Loopback")
+Rel(colctrl, db, "Reads bounded cursor slice")
+Rel(qview, wqctrl, "Enqueues or cancels job", "JSON / Loopback")
+Rel(wqctrl, cancelh, "Dispatches CancelJobCommand")
+Rel(wqctrl, pool, "Submits queued job")
+Rel(cancelh, pool, "Aborts running worker handle")
+Rel(cancelh, staging, "Reclaims temporary run files")
+Rel(pool, pipeline, "Executes derivative or proof rendering job")
+Rel(pipeline, derivs, "Writes <= 400 px and <= 2400 px derivatives")
+Rel(staging, derivs, "Removes aborted staging directories")
+@enduml

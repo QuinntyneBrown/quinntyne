@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Build local static release
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SiteReleasesController", "Loopback Controller (Proposed)", "Exposes manifest and local build endpoints and enforces owner write policy")
+  Component(manifestHandler, "GetReleaseManifestQueryHandler", "Query Handler (Proposed)", "Assembles included HTML pages and private exclusion list")
+  Component(buildHandler, "BuildLocalReleaseCommandHandler", "Command Handler (Proposed)", "Enforces Owner review checklist and rights gate before build")
+  Component(builder, "StaticReleaseBuilder", "Domain Service (Proposed)", "Compiles deterministic static HTML and strips EXIF/GPS [Proposed policy]")
+  Component(entity, "LocalStaticRelease", "Domain Aggregate (Proposed)", "Tracks ReleaseBuildStatus, checksum, and output path")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores drafts, rights, and private release manifests")
+  ComponentDb(fs, "Local Filesystem (Releases)", "Validated Local Directory", "Stores atomic static release folders with zero workspace API")
+}
+
+Rel(ctrl, manifestHandler, "Dispatches GetReleaseManifestQuery")
+Rel(ctrl, buildHandler, "Dispatches BuildLocalReleaseCommand")
+Rel(manifestHandler, store, "Reads drafts and rights status")
+Rel(buildHandler, store, "Verifies drafts and active usage rights")
+Rel(buildHandler, builder, "Compiles deterministic static files into staging")
+Rel(builder, fs, "Stages and atomically swaps public output folder")
+Rel(buildHandler, entity, "Records BuiltLocally aggregate")
+Rel(buildHandler, store, "Persists private release manifest locally")
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse configured bots
+
+Person(owner, "Workspace owner", "Browses local bots directory at /bots")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /bots directory cards, empty state CTA, and route navigation")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Authorizes requests and serves configured local bot summaries")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores configured local bot profiles and availability statuses")
+}
+
+Rel(owner, app, "Opens /bots and selects bot cards or action links", "Browser / Local UI")
+Rel(app, api, "Queries configured bots", "JSON / Loopback HTTP")
+Rel(api, store, "Reads non-deleted bot summaries", "Parameterized local queries")
+@enduml

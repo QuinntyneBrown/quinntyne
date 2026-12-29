@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — View the daily dashboard
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "TodayDashboardPage, AddTaskDialog, TodayEmptyRecoveryPanel")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "TodayController", "Proposed HTTP controller", "Exposes GET /api/today, POST /api/tasks, and PATCH /api/tasks/{id}/completion")
+  Component(getHandler, "GetTodayDashboardQueryHandler", "Proposed query handler", "Aggregates schedule, tasks, featured collection, approvals, and service health")
+  Component(addHandler, "CreatePersonalTaskCommandHandler", "Proposed command handler", "Validates nonblank task title and persists PersonalTask")
+  Component(toggleHandler, "ToggleTaskCompletionCommandHandler", "Proposed command handler", "Toggles PersonalTask between Open and Completed")
+  Component(entity, "PersonalTask", "Proposed domain entity", "Enforces nonblank title and completion state transition")
+  Component(summaryRepo, "TodaySummaryReadRepository", "Proposed repository", "Reads daily calendar, featured collection, approvals, and health status")
+  Component(taskRepo, "PersonalTaskRepository", "Proposed repository", "Reads and writes PersonalTask records")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Stores personal workspace records")
+}
+
+Rel(ui, ctrl, "Calls daily dashboard and task endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetTodayDashboardQuery to")
+Rel(ctrl, addHandler, "Dispatches CreatePersonalTaskCommand to")
+Rel(ctrl, toggleHandler, "Dispatches ToggleTaskCompletionCommand to")
+Rel(getHandler, summaryRepo, "Reads aggregated panels from")
+Rel(getHandler, taskRepo, "Reads My tasks list from")
+Rel(addHandler, entity, "Constructs validated")
+Rel(addHandler, taskRepo, "Persists new task via")
+Rel(toggleHandler, taskRepo, "Loads and saves updated task via")
+Rel(toggleHandler, entity, "Applies completion toggle on")
+Rel(summaryRepo, store, "Queries read projections from")
+Rel(taskRepo, store, "Reads and writes task rows in")
+@enduml

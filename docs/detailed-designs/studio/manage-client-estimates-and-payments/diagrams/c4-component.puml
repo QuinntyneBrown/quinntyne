@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage client estimates and payments
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "EstimatesController", "Loopback Controller (Proposed)", "Exposes /api/estimates endpoints with zero external payment integrations")
+  Component(saveHandler, "SaveEstimateCommandHandler", "Command Handler (Proposed)", "Validates CAD fees and terms and creates versioned snapshots")
+  Component(versionsHandler, "ListEstimateVersionsQueryHandler", "Query Handler (Proposed)", "Returns immutable estimate versions for read-only inspection")
+  Component(acceptHandler, "RecordAcceptanceCommandHandler", "Command Handler (Proposed)", "Records signed acceptance and unlocks shoot booking confirmation")
+  Component(payHandler, "RecordPaymentCommandHandler", "Command Handler (Proposed)", "Logs manual CAD receipts and updates outstanding balance")
+  Component(entity, "ClientEstimate", "Domain Aggregate (Proposed)", "Owns EstimateStatus, version list, and payment ledger invariants")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores estimates, versions, payment entries, and linked shoots")
+}
+
+Rel(ctrl, saveHandler, "Dispatches SaveEstimateCommand")
+Rel(ctrl, versionsHandler, "Dispatches ListEstimateVersionsQuery")
+Rel(ctrl, acceptHandler, "Dispatches RecordAcceptanceCommand")
+Rel(ctrl, payHandler, "Dispatches RecordPaymentCommand")
+Rel(saveHandler, entity, "Applies create or revise")
+Rel(saveHandler, store, "Persists estimate and version")
+Rel(versionsHandler, store, "Reads historical versions")
+Rel(acceptHandler, entity, "Applies RecordAcceptance")
+Rel(acceptHandler, store, "Persists Accepted estimate and shoot ready flag")
+Rel(payHandler, entity, "Applies RecordPayment")
+Rel(payHandler, store, "Persists PaymentLedgerEntry")
+@enduml

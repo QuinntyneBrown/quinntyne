@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Track software repositories
+
+Person(owner, "Workspace owner", "Browses, filters, sorts, and registers tracked software repositories")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(fs, "Local filesystem", "Approved local project folders on the owner's device")
+System_Ext(github, "GitHub", "External remote host referenced by URL only; never mutated during registration")
+
+Rel(owner, lifeos, "Lists, filters, sorts, and registers repositories via /repositories")
+Rel(lifeos, fs, "Verifies approved local folder existence (read-only)", "OS filesystem API")
+Rel(lifeos, github, "Stores reference URL only; zero push or permission writes", "Reference link")
+@enduml

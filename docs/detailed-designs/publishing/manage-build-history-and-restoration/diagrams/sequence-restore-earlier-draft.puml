@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Confirmation-gated restoration of an earlier draft
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "HistoryPage" as page
+  participant "RestoreEarlierDraftDialog" as dialog
+  participant "HistoryApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SiteHistoryController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "RestoreEarlierDraftCommandHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate Restore as draft on an earlier build
+page -> dialog : Open restore-an-earlier-draft (State = Selected) (L2-039)
+dialog --> owner : Show initial warning that any public copy stays unchanged
+owner -> dialog : Proceed to confirmation step
+dialog -> dialog : Transition to confirm state (AwaitingConfirmation) (L2-039)
+dialog --> owner : Display explicit confirm step noting workspace draft changes while public copy stays unchanged
+alt Owner cancels or presses Escape
+  owner -> dialog : Dismiss dialog
+  dialog --> page : Close without mutating drafts (State = Cancelled)
+  page --> owner : Keep current workspace draft unchanged
+else Owner confirms Restore as draft (L2-039)
+  owner -> dialog : Confirm restoration
+  dialog -> dialog : Enter busy state and block duplicate submits
+  dialog -> client : Submit RestoreEarlierDraftCommand (Confirmed = true)
+  client -> ctrl : POST /api/sites/{siteId}/releases/{releaseId}/restore-draft
+  ctrl -> ctrl : Verify owner write permission and Confirmed == true
+  ctrl -> handler : Dispatch RestoreEarlierDraftCommand (L2-039)
+  handler -> store : Restore historical page snapshot into local drafts in one transaction
+  alt Local store failure
+    store --> handler : Transaction failure
+    handler --> ctrl : 500 Restoration failed
+    ctrl --> client : Failure response
+    client --> dialog : Failed state
+    dialog --> owner : Keep existing draft intact and show Try again
+  else Restoration committed locally
+    store --> handler : Draft snapshot restored (exported public copy untouched)
+    handler --> ctrl : Restored draft DTO
+    ctrl --> client : 200 OK
+    client --> dialog : Restored
+    dialog --> page : Close dialog
+    page --> owner : Emit draft-restored notification (L2-039)
+  end
+end
+@enduml

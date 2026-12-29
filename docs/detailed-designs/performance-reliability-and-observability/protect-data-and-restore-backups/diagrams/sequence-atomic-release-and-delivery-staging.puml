@@ -1,0 +1,54 @@
+@startuml
+title UML sequence behaviour — Atomic release and delivery staging with crash protection
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReleaseOrDeliveryView" as view
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BackupAndReleaseController" as ctrl
+end box
+box "Backend — Staging Domain" #ECFDF3
+  participant "AtomicStagingManager" as staging
+  participant "StartupRecoveryCoordinator" as recovery
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Release & Delivery Output Store" as fs
+end box
+
+owner -> view : Trigger /release static build, /delivery proof package, or /history export (prior r001 exists)
+view -> ctrl : POST /api/release/build (local only, zero upload)
+ctrl -> staging : PrepareStaging(buildId="r002", targetPath) -> StagingState.Prepared
+staging -> fs : Create isolated staging directory outside active r001 folder (L2-072)
+fs --> staging : Isolated staging path ready
+
+alt Build completes and checksum verification passes
+  staging -> fs : Write all static HTML/assets/proofs into staging (StagingState.Writing)
+  staging -> staging : Compute and verify SHA-256 digests (StagingState.Verifying) (L2-072)
+  staging -> fs : fsync staged files and atomically swap staging into target folder (StagingState.Swapped) (L2-072)
+  fs --> staging : Atomic swap complete
+  staging --> ctrl : Build r002 published locally
+  ctrl --> view : 200 OK local build confirmation
+  view --> owner : Confirm local-only output without external upload
+else Process crashes midway during r002 build
+  staging -> fs : Partial files written only inside isolated r002 staging folder
+  note over fs : Prior release r001 remains untouched and byte-for-byte intact (L2-072)
+  recovery -> staging : CleanOrphanedStaging() on next runtime startup (L2-072)
+  staging -> fs : Delete incomplete r002 staging directory (StagingState.CleanedUp)
+  fs --> staging : Orphan staging cleaned; r001 intact
+end
+@enduml

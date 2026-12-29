@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Edit website pages
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SitePagesController", "Loopback Controller (Proposed)", "Exposes GET/PUT /api/sites/{siteId}/pages/{pageKey} and enforces owner write policy")
+  Component(getHandler, "GetWebsitePageDraftQueryHandler", "Query Handler (Proposed)", "Loads page copy, selected web copies, and rights reminders")
+  Component(saveHandler, "SaveWebsitePageDraftCommandHandler", "Command Handler (Proposed)", "Validates Public title and web-copy-only image selection")
+  Component(entity, "WebsitePageDraft", "Domain Entity (Proposed)", "Owns page copy fields, web-copy image IDs, and draft state")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists page drafts and derived web-copy metadata")
+}
+
+Rel(ctrl, getHandler, "Dispatches GetWebsitePageDraftQuery")
+Rel(ctrl, saveHandler, "Dispatches SaveWebsitePageDraftCommand")
+Rel(getHandler, store, "Reads page draft and web-copy assets")
+Rel(saveHandler, entity, "Applies ApplyEdits")
+Rel(saveHandler, store, "Persists page draft strictly locally")
+@enduml

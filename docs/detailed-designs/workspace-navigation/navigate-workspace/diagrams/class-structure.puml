@@ -1,0 +1,141 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Navigate and search the workspace
+
+enum ViewportBreakpoint {
+  XS
+  SM
+  MD
+  LG
+  XL
+}
+
+enum DrawerState {
+  Collapsed
+  Expanded
+}
+
+enum ThemeMode {
+  Light
+  Dark
+}
+
+enum SearchDialogState {
+  Closed
+  Default
+  Busy
+  Invalid
+  NoResults
+  Scroll
+}
+
+enum NotificationVariant {
+  Info
+  Success
+  Warning
+  Danger
+  WithAction
+  Stacked
+  Persistent
+}
+
+class WorkspaceShellComponent {
+  +ViewportBreakpoint Breakpoint
+  +DrawerState MobileDrawer
+  +string ActiveRoute
+  +SkipToContent(): void
+  +ToggleMobileDrawer(open: bool): void
+}
+
+class KeyboardShortcutService {
+  +bool IsEditableTarget(element: object): bool
+  +HandleKeyDown(key: string, ctrlOrMeta: bool): void
+}
+
+class SearchWorkspaceDialog {
+  +SearchDialogState State
+  +string Query
+  +string ValidationError
+  +SearchResultItem[] Results
+  +Open(triggerId: string): void
+  +SubmitSearch(query: string): void
+  +ClearSearch(): void
+  +CloseAndRestoreFocus(): void
+}
+
+class NotificationItem {
+  +Guid Id
+  +string GroupKey
+  +NotificationVariant Variant
+  +string Message
+  +string ActionLabel
+  +bool Dismissible
+}
+
+class NotificationCenterComponent {
+  +NotificationItem[] ActiveItems
+  +Publish(item: NotificationItem): void
+  +Dismiss(id: Guid): void
+}
+
+class SearchWorkspaceQuery {
+  +string Query
+  +int Limit
+}
+
+class SearchResultItem {
+  +string Id
+  +string Label
+  +string Category
+  +string RoutePath
+}
+
+class SearchWorkspaceQueryHandler {
+  +Handle(query: SearchWorkspaceQuery): Task<SearchResultItem[]>
+}
+
+class WorkspaceSearchIndex {
+  +Search(term: string, limit: int): Task<SearchResultItem[]>
+}
+
+class UpdateThemePreferenceCommand {
+  +ThemeMode Theme
+}
+
+class UpdateThemePreferenceCommandHandler {
+  +Handle(command: UpdateThemePreferenceCommand): Task<ThemeMode>
+}
+
+class PreferenceRepository {
+  +GetTheme(): Task<ThemeMode>
+  +SaveTheme(theme: ThemeMode): Task<void>
+}
+
+WorkspaceShellComponent --> ViewportBreakpoint : tracks
+WorkspaceShellComponent --> DrawerState : manages
+WorkspaceShellComponent *-- SearchWorkspaceDialog : hosts
+WorkspaceShellComponent *-- NotificationCenterComponent : hosts
+KeyboardShortcutService ..> SearchWorkspaceDialog : opens on Ctrl/Cmd+K
+KeyboardShortcutService ..> WorkspaceShellComponent : closes drawer on Escape
+NotificationCenterComponent "1" o-- "*" NotificationItem : renders
+NotificationItem --> NotificationVariant : styled as
+SearchWorkspaceDialog --> SearchDialogState : transitions
+SearchWorkspaceDialog "1" --> "*" SearchResultItem : displays
+SearchWorkspaceQueryHandler ..> SearchWorkspaceQuery : handles
+SearchWorkspaceQueryHandler --> WorkspaceSearchIndex : queries
+SearchWorkspaceQueryHandler ..> SearchResultItem : returns
+UpdateThemePreferenceCommandHandler ..> UpdateThemePreferenceCommand : handles
+UpdateThemePreferenceCommand --> ThemeMode : carries
+UpdateThemePreferenceCommandHandler --> PreferenceRepository : persists via
+@enduml

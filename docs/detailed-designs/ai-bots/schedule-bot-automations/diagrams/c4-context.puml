@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Schedule bot automations
+
+Person(owner, "Workspace owner", "Creates, pauses, resumes, and manually runs recurring single-bot automations in Toronto time")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+
+Rel(owner, lifeos, "Manages schedules on /automations and inspects queued runs on /work-queue and /activity")
+@enduml

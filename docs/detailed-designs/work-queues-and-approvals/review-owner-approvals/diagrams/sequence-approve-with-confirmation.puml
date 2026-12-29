@@ -1,0 +1,68 @@
+@startuml
+title UML sequence behaviour — Confirm owner approval via modal gate and handle failure
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReviewInboxPage" as page
+  participant "ApproveChangeDialog" as dialog
+  participant "ReviewApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ApprovalsController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "ApproveRequestCommandHandler" as handler
+  participant "ApprovalRequest" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ApprovalStore" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+owner -> page : Click Approve once on pending item (e.g., Review six landscape selects)
+page -> dialog : Open approve-this-change confirmation dialog without recording approval (L2-019)
+dialog --> owner : Show exact change summary and local-only notice
+owner -> dialog : Click Confirm approval
+dialog -> dialog : Enter busy state (block duplicate approvals)
+dialog -> client : Post ApproveRequestCommand (Confirmed = true)
+client -> controller : POST /api/approvals/{approvalId}/approve
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch ApproveRequestCommand (L2-019)
+handler -> db : GetByIdAsync(approvalId)
+db --> handler : Pending ApprovalRequest
+handler -> entity : ApproveOnce(confirmed = true) (L2-019)
+entity --> handler : Transitioned to ApprovalDecisionState.Approved (decided)
+handler -> db : SaveAsync(request) (local decision only; zero external email sent) (L2-019)
+
+alt Local persistence succeeds
+  db --> handler : Commit result
+  handler -> audit : AppendEventAsync("approval", "Approved Review six landscape selects", metadata)
+  audit --> handler : Audit recorded
+  handler --> controller : Approved ApprovalRequest
+  controller --> client : 200 OK
+  client --> dialog : Approval succeeded
+  dialog -> page : Close modal and transition item to decided state
+  page --> owner : Emit approved-review-six-landscape-selects notification without external email (L2-019)
+else Local service or store fails (failed)
+  db --> handler : StorageException (transaction rolled back; zero approval recorded)
+  handler --> controller : Failure result
+  controller --> client : 503 Service Unavailable
+  client --> dialog : Approval failed
+  dialog --> owner : Record zero approval and display failed state with Try again (L2-019)
+end
+@enduml

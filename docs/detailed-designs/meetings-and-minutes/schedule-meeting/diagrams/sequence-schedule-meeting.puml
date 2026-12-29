@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Schedule a valid meeting series
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ScheduleMeetingPage" as page
+  participant "MeetingsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingsController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "ScheduleMeetingCommandHandler" as handler
+  participant "MeetingScheduleValidator" as validator
+  participant "MeetingSeries" as series
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "BotDirectoryReadStore" as bots
+  database "MeetingRepository" as repo
+end box
+
+owner -> page : Open /schedule and enter series details (L2-023)
+page -> client : Request available active bots and write mode
+client -> controller : GET /api/meetings/schedule-context
+controller -> bots : Load configured workspace bots
+bots --> controller : Quinntyne (active), Shutter (active)
+controller --> client : HTTP 200 schedule context
+client --> page : Render enabled StdForm controls
+owner -> page : Select Weekly, 09:00 America/Toronto, Quinntyne + Shutter, click Save meeting
+page -> page : Enter submitting state and disable duplicate submit
+page -> client : Send ScheduleMeetingCommand
+client -> controller : POST /api/meetings/series
+controller -> controller : Verify loopback origin and owner write permission
+controller -> handler : Dispatch ScheduleMeetingCommand
+handler -> bots : Verify selected bot IDs are active (L2-023)
+bots --> handler : 2 active bots confirmed
+handler -> repo : Check ExistsByNormalizedName (L2-023)
+repo --> handler : False (unique series name)
+handler -> validator : Validate fields, America/Toronto time, recurrence, >= 2 active bots (L2-023)
+validator --> handler : Valid
+handler -> series : Create MeetingSeries aggregate
+series --> handler : Active MeetingSeries
+handler -> repo : Save MeetingSeries in one unit of work
+repo --> handler : Commit succeeded
+handler --> controller : ScheduleMeetingResult (Created)
+controller --> client : HTTP 201 Created
+client --> page : Success state
+page --> owner : Display Meeting saved and link back to /meetings (L2-023)
+@enduml

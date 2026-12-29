@@ -1,0 +1,112 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Scale long views and background workers
+
+enum JobStatus {
+  Queued
+  Running
+  Paused
+  Complete
+  Failed
+  Cancelled
+}
+
+enum DerivativeTier {
+  Thumbnail400px
+  DisplayPreview2400px
+}
+
+class CursorPageResult {
+  +Items: List<object>
+  +NextCursor: string
+  +TotalCount: int
+  +HasMore: bool
+}
+
+class VirtualizedListViewport {
+  +VirtualizationThreshold: int
+  +OverscanCount: int
+  +MountedNodeCount: int
+  +RenderWindow(scrollOffsetPx: int): void
+  +FetchNextPage(cursor: string): Task<CursorPageResult>
+}
+
+class DerivativeAsset {
+  +MasterPhotoId: string
+  +Tier: DerivativeTier
+  +WidthPx: int
+  +HeightPx: int
+  +RelativePath: string
+}
+
+class MediaDerivativePipeline {
+  +GenerateThumbnail(masterPath: string): DerivativeAsset
+  +GenerateDisplayPreview(masterPath: string): DerivativeAsset
+}
+
+class WorkerResourcePolicy {
+  +CpuCores: int
+  +MaxConcurrentWorkers: int
+  +MaxWorkerMemoryBytes: long
+  +MinQueueCapacity: int
+  +MaxCancelAbortMs: int
+  +ComputeWorkerCap(cores: int): int
+}
+
+class JobStagingDirectory {
+  +RunId: string
+  +StagingPath: string
+  +Allocate(): string
+  +ReclaimAllTempFiles(): void
+}
+
+class BackgroundJob {
+  +RunId: string
+  +Title: string
+  +JobType: string
+  +Status: JobStatus
+  +QueuedAtUtc: DateTime
+  +TransitionToRunning(): void
+  +Cancel(): void
+  +Fail(reason: string): void
+}
+
+class BoundedWorkerPool {
+  -activeWorkers: int
+  -queuedJobs: Queue<BackgroundJob>
+  +Enqueue(job: BackgroundJob): bool
+  +CancelAsync(runId: string): Task<JobStatus>
+  +EnforceMemoryLimit(runId: string, rssBytes: long): void
+}
+
+class CancelJobCommand {
+  +RunId: string
+  +RequestedAtUtc: DateTime
+}
+
+class CancelJobCommandHandler {
+  +Handle(command: CancelJobCommand): Task<JobStatus>
+}
+
+VirtualizedListViewport ..> CursorPageResult : paginates
+MediaDerivativePipeline ..> DerivativeAsset : creates
+DerivativeAsset --> DerivativeTier : classified by
+BoundedWorkerPool --> WorkerResourcePolicy : enforces
+BoundedWorkerPool "1" o-- "*" BackgroundJob : schedules
+BackgroundJob --> JobStatus : transitions
+BackgroundJob "1" *-- "0..1" JobStagingDirectory : isolates temp files in
+CancelJobCommandHandler ..> CancelJobCommand : handles
+CancelJobCommandHandler --> BoundedWorkerPool : aborts worker in
+CancelJobCommandHandler --> JobStagingDirectory : reclaims
+@enduml

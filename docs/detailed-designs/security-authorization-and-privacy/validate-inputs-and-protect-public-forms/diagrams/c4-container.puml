@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Validate inputs and protect public forms
+
+Person_Ext(visitor, "Public website visitor", "Interacts with 0Contact and 1Inquiry in browser")
+System_Boundary(pubsites, "Public Static Properties (Zero Workspace Backend)") {
+  Container(cdn, "Static Asset Delivery", "Static Host / CDN", "Serves static HTML/CSS/JS with CSP, X-Content-Type-Options: nosniff, and Referrer-Policy: no-referrer")
+  Container(pubjs, "Public Client Form & Contact Runtime", "Browser JavaScript (Volatile Memory)", "Validates 1Inquiry fields, percent-encodes mailto: URIs, and handles 0Contact clipboard/selection fallback")
+}
+System_Ext(mailapp, "Visitor Local Email Application", "Receives encoded mailto: draft")
+
+Person(owner, "Workspace owner", "Submits dialogs and forms across 39 routes")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(wsui, "Life OS Workspace App", "Web SPA", "Validates 63 dialogs and StdForm pages; renders escaped text and aria-invalid error states")
+  Container(wsapi, "Local Workspace API", "Loopback HTTP Service", "Enforces conditional/duplicate rules, HTML/URL output encoding, and CSP/nosniff/no-referrer headers")
+  ContainerDb(wsdb, "Encrypted Workspace Store", "SQLCipher", "Executes strictly parameterized SQL queries")
+}
+
+Rel(cdn, pubjs, "Delivers static scripts with CSP headers to", "HTTPS GET")
+Rel(visitor, pubjs, "Enters inquiry fields or clicks Copy / mailto: topics in", "DOM Events")
+Rel(pubjs, mailapp, "Opens percent-encoded mailto: URI in (zero HTTP POST, zero browser storage)", "mailto:")
+Rel(owner, wsui, "Submits add-repository, /new-bot, /schedule, /new-site, and search inputs in", "Loopback HTTP")
+Rel(wsui, wsapi, "Sends JSON payloads and receives CSP-protected responses from", "JSON / Loopback")
+Rel(wsapi, wsdb, "Executes bound parameterized queries against", "Parameterized SQL")
+@enduml

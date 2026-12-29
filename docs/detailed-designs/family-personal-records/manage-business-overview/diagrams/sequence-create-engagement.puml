@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Create a consulting engagement
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BusinessOverviewPage" as page
+  participant "NewEngagementDialog" as dialog
+  participant "BusinessApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BusinessController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateConsultingEngagementCommandHandler" as handler
+  participant "ConsultingEngagement" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ConsultingEngagementRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Add engagement" on /business
+page -> dialog : Open new-engagement in Default state
+owner -> dialog : Submit Name field
+
+alt Name is blank (L2-008)
+  dialog -> dialog : Block saving and enter Invalid state
+  dialog --> owner : Show "Enter a value for name." linked to Name field
+else Name is valid (L2-008)
+  dialog -> dialog : Enter Busy state and lock duplicate submit
+  dialog -> client : Send CreateConsultingEngagementCommand(name)
+  client -> controller : POST /api/business/engagements
+  alt Local service commits engagement (L2-008)
+    controller -> handler : Dispatch CreateConsultingEngagementCommand (L2-008)
+    handler -> entity : Construct ConsultingEngagement(name, Discovery)
+    entity --> handler : Valid ConsultingEngagement
+    handler -> repo : Save(engagement)
+    repo -> store : Insert engagement row locally
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created ConsultingEngagement
+    controller --> client : 201 Created
+    client --> dialog : Return created engagement
+    dialog -> page : Append engagement to consulting pipeline and close dialog
+    page --> owner : Display newly recorded engagement locally
+  else Local service disconnected
+    client --> dialog : Connection failure
+    dialog -> dialog : Transition to Failed while preserving typed Name
+    dialog --> owner : Show disconnect error with preserved input and "Try again"
+  end
+end
+@enduml

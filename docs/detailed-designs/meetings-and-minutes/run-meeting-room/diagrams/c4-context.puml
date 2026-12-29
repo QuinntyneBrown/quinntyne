@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Run a structured meeting room
+
+Person(owner, "Workspace owner", "Facilitates structured meetings with local AI bots, records notes, and promotes actions")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace running on loopback hosting /meeting-room, personal tasks (/today), and approval inbox (/review)")
+
+Rel(owner, lifeos, "Runs Agenda, Discussion, and Minutes workflows on /meeting-room")
+@enduml

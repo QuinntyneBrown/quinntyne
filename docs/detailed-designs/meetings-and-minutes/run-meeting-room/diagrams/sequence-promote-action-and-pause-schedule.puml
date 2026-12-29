@@ -1,0 +1,81 @@
+@startuml
+title UML sequence behaviour — Promote follow-up actions and pause meeting schedule
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MeetingRoomPage" as page
+  participant "MeetingRoomApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingRoomController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "MeetingSessionApplicationService" as svc
+  participant "MeetingSession" as session
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "MeetingSessionRepository" as repo
+  participant "PersonalTaskHandoffPort" as tasks
+  participant "ApprovalInboxPort" as review
+end box
+
+alt Owner promotes a local follow-up task (L2-024)
+  owner -> page : Activate Create follow-up task on Minutes tab
+  page -> client : POST /api/meetings/{id}/actions/promote
+  client -> controller : Forward actionId
+  controller -> svc : PromoteAction(sessionId, actionId)
+  svc -> repo : Load MeetingSession
+  repo --> svc : Session with LocalPersonalTask action
+  svc -> tasks : CreatePersonalTask(description, sessionId) (L2-024)
+  tasks --> svc : Task created for /today
+  svc -> repo : Mark action item promoted
+  repo --> svc : Commit succeeded
+  svc --> controller : HandoffResult (PersonalTaskCreated)
+  controller --> client : HTTP 201 Created
+  client --> page : Emit added-to-personal notification
+  page --> owner : Display Added to Personal toast (L2-024)
+else Action has side effects leaving the workspace (L2-024)
+  owner -> page : Activate follow-up action classified as ExternalEffect
+  page -> client : POST /api/meetings/{id}/actions/promote
+  client -> controller : Forward external actionId
+  controller -> svc : PromoteAction(sessionId, actionId)
+  svc -> repo : Load MeetingSession
+  repo --> svc : Session with ExternalEffect action
+  svc -> review : QueueForOwnerReview(action, sessionId) (L2-024)
+  review --> svc : Pending approval item queued for /review
+  svc --> controller : HandoffResult (QueuedForApproval)
+  controller --> client : HTTP 202 Accepted (no external side effect executed)
+  client --> page : Inform owner that separate approval on /review is required
+  page --> owner : Link pending decision to /review (L2-024)
+else Owner pauses or resumes recurring schedule (L2-024)
+  owner -> page : Activate Pause schedule
+  page -> client : POST /api/meetings/{id}/schedule/toggle-pause
+  client -> controller : Toggle schedule pause state
+  controller -> svc : ToggleSchedulePause(sessionId)
+  svc -> repo : Load MeetingSession
+  repo --> svc : Current session
+  svc -> session : ToggleSchedulePause()
+  session --> svc : SchedulePaused updated
+  svc -> repo : Save updated series pause state
+  repo --> svc : Commit succeeded
+  svc --> controller : PauseResult
+  controller --> client : HTTP 200 Schedule updated
+  client --> page : Emit schedule-updated notification
+  page --> owner : Show Schedule updated toast (L2-024)
+end
+@enduml

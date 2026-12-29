@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Build photography inquiry (1Inquiry)
+
+Person(visitor, "Portfolio visitor", "Validates an inquiry in the browser and sends it using their own email client")
+System(portfolio, "Photography Portfolio", "Static public website (photography.quinton.com) providing client-only inquiry validation and mailto draft creation; zero workspace backend and zero server storage")
+System_Ext(cdn, "Static File Host / CDN", "Serves prebuilt static HTML, CSS, and client JS read-only over HTTPS")
+System_Ext(mailclient, "Visitor Mail Client", "Local email application invoked by browser mailto: URI; visitor reviews and sends manually")
+
+Rel(visitor, portfolio, "Enters inquiry fields and selects Open email draft", "HTTPS")
+Rel(portfolio, cdn, "Loads static 1Inquiry page and client script from", "HTTPS GET")
+Rel(portfolio, mailclient, "Opens encoded mailto: URI locally via browser handler", "mailto:")
+Rel(visitor, mailclient, "Reviews and sends email manually using")
+@enduml

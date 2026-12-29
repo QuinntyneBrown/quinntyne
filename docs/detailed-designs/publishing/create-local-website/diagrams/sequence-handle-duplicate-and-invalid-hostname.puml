@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Reject duplicate or invalid hostname and enforce read-only guard
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "NewSitePage" as page
+  participant "SitesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateLocalWebsiteCommandHandler" as handler
+  participant "BareHostname" as hostname
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Workspace is in read-only mode (L2-035)
+  page --> owner : Render Read only banner and disable form inputs and Create site
+else Writable owner session
+  owner -> page : Submit hostname with protocol/path or duplicate hostname (e.g. photography.quinton.com)
+  page -> client : Submit CreateLocalWebsiteCommand
+  client -> ctrl : POST /api/sites
+  ctrl -> ctrl : Verify owner write permission
+  ctrl -> handler : Dispatch CreateLocalWebsiteCommand (L2-035)
+  handler -> hostname : BareHostname.Parse(rawHostname)
+  alt Contains protocol (https://), path (/blog), or invalid label (L2-035)
+    hostname --> handler : Format error
+    handler --> ctrl : 400 Invalid hostname
+    ctrl --> client : Validation problem details
+    client --> page : Invalid state
+    page --> owner : Block creation with "Enter a unique hostname without a protocol or path."
+  else Valid hostname syntax
+    hostname --> handler : Valid BareHostname
+    handler -> store : Check ExistsByHostname(hostname)
+    alt Hostname already exists (duplicate) (L2-035)
+      store --> handler : True (duplicate detected)
+      handler --> ctrl : 409 Duplicate hostname
+      ctrl --> client : Duplicate problem details
+      client --> page : Duplicate state
+      page --> owner : Block creation with "Enter a unique hostname without a protocol or path."
+    else Local persistence failure
+      store --> handler : Write error
+      handler --> ctrl : 500 Local write failed
+      ctrl --> client : Failure response
+      client --> page : Error state
+      page --> owner : Preserve entered fields and offer Try again
+    end
+  end
+end
+@enduml

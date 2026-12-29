@@ -1,0 +1,52 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse configured bots
+
+enum BotDirectoryStatus {
+  Available
+  Paused
+}
+
+class BotSummary {
+  +Guid BotId
+  +string Name
+  +string RoleLabel
+  +string PurposeSummary
+  +BotDirectoryStatus Status
+  +bool HasScheduledWork
+}
+
+class BotDirectoryResult {
+  +IReadOnlyList<BotSummary> Bots
+  +bool IsEmpty
+}
+
+class ListConfiguredBotsQuery {
+  +bool IncludePaused
+}
+
+class ListConfiguredBotsQueryHandler {
+  +Handle(query: ListConfiguredBotsQuery): Task<Result<BotDirectoryResult>>
+}
+
+interface IBotDirectoryStore {
+  +ListActiveAndPausedAsync(): Task<IReadOnlyList<BotSummary>>
+}
+
+ListConfiguredBotsQueryHandler ..> ListConfiguredBotsQuery : handles
+ListConfiguredBotsQueryHandler ..> BotDirectoryResult : returns
+ListConfiguredBotsQueryHandler --> IBotDirectoryStore : queries
+BotDirectoryResult "1" o-- "*" BotSummary : contains
+BotSummary --> BotDirectoryStatus : has
+@enduml

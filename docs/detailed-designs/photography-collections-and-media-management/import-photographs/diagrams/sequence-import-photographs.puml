@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Import local JPEG, PNG, or WebP photographs
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographyLibraryPage" as page
+  participant "AddPhotosDialog" as dialog
+  participant "PhotographyApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographyController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "ImportPhotographsCommandHandler" as handler
+  participant "PhotoImportValidator" as validator
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LocalMediaFileStore" as media
+  database "PhotographyRepository" as repo
+end box
+
+owner -> page : Activate Add photos on /photography (L2-025)
+page -> dialog : Open add-photos dialog (default)
+dialog --> owner : Show Collection selector and JPEG/PNG/WebP picker
+owner -> dialog : Select Northern light and local files, click Add photos
+dialog -> dialog : Enter busy state and block duplicate submission
+dialog -> client : Submit ImportPhotographsCommand
+client -> controller : POST /api/photography/collections/northern-light/import
+controller -> handler : Dispatch ImportPhotographsCommand
+handler -> validator : Validate non-empty selection and JPEG/PNG/WebP types (L2-025)
+
+alt Valid local JPEG, PNG, or WebP files (L2-025)
+  validator --> handler : Valid media batch
+  handler -> media : CopyImmutableMaster read-only (zero upload, source untouched) (L2-025)
+  note over media : [Proposed production policy] Verify trusted folder confinement and compute SHA-256 checksum
+  media --> handler : StoredMasterRef + local preview thumbnails
+  handler -> repo : AddAssets to Northern light in one unit of work
+  repo --> handler : Commit succeeded (6 assets added)
+  handler --> controller : ImportResult (ImportedCount = 6)
+  controller --> client : HTTP 201 Created
+  client --> dialog : Close dialog and refresh library
+  dialog -> page : Emit added-six-photographs-to-northern-light notification
+  page --> owner : Display notification and updated Northern light count (L2-025)
+else Empty selection or unsupported file type (invalid) (L2-025)
+  validator --> handler : ValidationFailure ("Choose a JPEG, PNG or WebP image.")
+  handler --> controller : Invalid import batch
+  controller --> client : HTTP 400 ProblemDetails
+  client --> dialog : Enter invalid state (zero writes)
+  dialog --> owner : Display inline error "Choose a JPEG, PNG or WebP image." (L2-025)
+else Local service unavailable (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state preserving selected collection and files
+  dialog --> owner : Show "Could not finish this action" with Try again
+end
+@enduml

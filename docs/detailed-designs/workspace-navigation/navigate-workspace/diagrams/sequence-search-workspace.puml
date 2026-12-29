@@ -1,0 +1,62 @@
+@startuml
+title UML sequence behaviour — Global workspace search
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "KeyboardShortcutService" as keys
+  participant "SearchWorkspaceDialog" as dialog
+  participant "WorkspaceShellApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceSearchController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SearchWorkspaceQueryHandler" as handler
+  participant "WorkspaceSearchIndex" as index
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> keys : Press Ctrl+K or Cmd+K on any route
+keys -> dialog : Open search-workspace and trap focus (L2-001)
+dialog --> owner : Focus search input in Default state
+owner -> dialog : Type query "Northern" and submit
+dialog -> dialog : Transition state to Busy
+dialog -> client : Build SearchWorkspaceQuery request
+client -> controller : GET /api/workspace/search?q=Northern
+controller -> controller : Verify loopback host policy
+controller -> handler : Dispatch SearchWorkspaceQuery (L2-001)
+handler -> index : Match routes, bots, and local records
+index -> store : Read indexed entries
+store --> index : Matching workspace rows
+index --> handler : Ranked SearchResultItem[]
+handler --> controller : Search results payload
+controller --> client : 200 OK with SearchResultItem[]
+client --> dialog : Return matched items
+dialog -> dialog : Transition state to Scroll with results
+dialog --> owner : Display scrollable results list
+alt Owner selects a result
+  owner -> dialog : Activate target route item
+  dialog -> dialog : Close dialog and navigate to target route
+  dialog --> owner : Render target route with focus in <main>
+else Owner presses Escape
+  owner -> dialog : Press Escape (L2-001)
+  dialog -> dialog : Close dialog and restore trigger focus
+  dialog --> owner : Return focus to originating control
+end
+@enduml

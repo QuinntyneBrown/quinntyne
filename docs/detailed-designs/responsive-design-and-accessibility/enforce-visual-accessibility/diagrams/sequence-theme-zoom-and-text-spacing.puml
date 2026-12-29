@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Runtime theme selection, 200% zoom, and WCAG 1.4.12 text spacing
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Owner / Public visitor" as user
+box "Frontend — Life OS Workspace App or Public Static Site (Zero Backend on Public)" #E0F2FE
+  participant "ThemeTokenApplicator" as theme
+  participant "TypographyScalePolicy" as typo
+  participant "Browser Layout & Font Engine" as browser
+end box
+
+user -> theme : Load screen in light or dark theme (data-theme or prefers-color-scheme)
+theme -> browser : Activate pre-verified WCAG AA colour tokens (L2-067 AC1)
+browser --> user : Render >= 4.5:1 normal text and >= 3.0:1 UI/focus contrast
+
+user -> browser : Set 200% browser zoom at 1280px desktop and apply WCAG 1.4.12 text spacing (L2-067 AC3)
+browser -> typo : Evaluate rem font scale, line-height >= 1.5x, letter/word spacing, min-height boxes
+typo -> browser : Reflow DM Sans (workspace) or DM Serif Display + Instrument Serif (public)
+
+alt Webfonts load normally
+  browser --> user : Render brand typography unclipped with scrollWidth <= innerWidth (L2-067 AC3)
+else Webfont load fails or stalls
+  browser -> typo : Trigger font-display: swap fallback stack
+  typo --> user : Render system fallback fonts immediately without invisible text or clipped controls
+end
+@enduml

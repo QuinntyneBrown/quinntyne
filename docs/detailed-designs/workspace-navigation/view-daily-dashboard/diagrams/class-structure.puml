@@ -1,0 +1,129 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — View the daily dashboard
+
+enum PersonalTaskStatus {
+  Open
+  Completed
+}
+
+enum TaskOrigin {
+  Today
+  Issues
+  MeetingRoom
+}
+
+enum SectionAvailability {
+  Available
+  Unavailable
+}
+
+class PersonalTask {
+  +Guid Id
+  +string Title
+  +PersonalTaskStatus Status
+  +TaskOrigin Source
+  +DateTime CreatedAt
+  +ToggleCompletion(): void
+}
+
+class DashboardCalendarSummary {
+  +Guid EventId
+  +string TimeLabel
+  +string Title
+  +string Category
+  +string TargetRoute
+}
+
+class FeaturedCollectionSummary {
+  +Guid CollectionId
+  +string Title
+  +int ReviewCount
+  +string TargetRoute
+}
+
+class PendingApprovalSummary {
+  +Guid ApprovalId
+  +string Title
+  +string RequestedBy
+  +string TargetRoute
+}
+
+class TodayDashboardSnapshot {
+  +string Greeting
+  +string DateLabel
+  +DashboardCalendarSummary[] CalendarItems
+  +PersonalTask[] Tasks
+  +FeaturedCollectionSummary FeaturedCollection
+  +PendingApprovalSummary[] PendingApprovals
+  +string HealthSummary
+  +Map<string, SectionAvailability> SectionStates
+  +IsEmpty(): bool
+}
+
+class GetTodayDashboardQuery {
+  +DateOnly LocalDate
+}
+
+class GetTodayDashboardQueryHandler {
+  +Handle(query: GetTodayDashboardQuery): Task<TodayDashboardSnapshot>
+}
+
+class CreatePersonalTaskCommand {
+  +string Title
+}
+
+class CreatePersonalTaskCommandHandler {
+  +Handle(command: CreatePersonalTaskCommand): Task<PersonalTask>
+}
+
+class ToggleTaskCompletionCommand {
+  +Guid TaskId
+}
+
+class ToggleTaskCompletionCommandHandler {
+  +Handle(command: ToggleTaskCompletionCommand): Task<PersonalTask>
+}
+
+class PersonalTaskRepository {
+  +ListForToday(): Task<PersonalTask[]>
+  +FindById(id: Guid): Task<PersonalTask>
+  +Save(task: PersonalTask): Task<void>
+}
+
+class TodaySummaryReadRepository {
+  +GetCalendarItems(date: DateOnly): Task<DashboardCalendarSummary[]>
+  +GetFeaturedCollection(): Task<FeaturedCollectionSummary>
+  +GetPendingApprovals(): Task<PendingApprovalSummary[]>
+  +GetServiceHealthSummary(): Task<string>
+}
+
+PersonalTask --> PersonalTaskStatus : has
+PersonalTask --> TaskOrigin : originates from
+TodayDashboardSnapshot "1" *-- "*" DashboardCalendarSummary : lists
+TodayDashboardSnapshot "1" *-- "*" PersonalTask : contains
+TodayDashboardSnapshot "1" --> "0..1" FeaturedCollectionSummary : highlights
+TodayDashboardSnapshot "1" *-- "*" PendingApprovalSummary : summarizes
+TodayDashboardSnapshot --> SectionAvailability : tracks per panel
+GetTodayDashboardQueryHandler ..> GetTodayDashboardQuery : handles
+GetTodayDashboardQueryHandler --> TodaySummaryReadRepository : aggregates from
+GetTodayDashboardQueryHandler --> PersonalTaskRepository : loads tasks from
+GetTodayDashboardQueryHandler ..> TodayDashboardSnapshot : builds
+CreatePersonalTaskCommandHandler ..> CreatePersonalTaskCommand : handles
+CreatePersonalTaskCommandHandler --> PersonalTask : constructs
+CreatePersonalTaskCommandHandler --> PersonalTaskRepository : persists via
+ToggleTaskCompletionCommandHandler ..> ToggleTaskCompletionCommand : handles
+ToggleTaskCompletionCommandHandler --> PersonalTask : toggles
+ToggleTaskCompletionCommandHandler --> PersonalTaskRepository : loads / saves
+@enduml

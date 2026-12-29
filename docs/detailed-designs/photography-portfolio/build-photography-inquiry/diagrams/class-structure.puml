@@ -1,0 +1,84 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Build photography inquiry (1Inquiry)
+
+enum SessionType <<proposed>> {
+  Portrait
+  Wedding
+  Event
+  SomethingElse
+}
+
+enum InquiryFormState <<proposed>> {
+  Pristine
+  Editing
+  Invalid
+  DraftReady
+  MailClientInvoked
+}
+
+class InquiryConfig <<proposed>> {
+  +string FallbackEmail
+}
+
+class InquiryDraft <<proposed>> {
+  +string Name
+  +string Email
+  +SessionType SessionType
+  +string DateInput
+  +string Notes
+}
+
+class InquiryValidationResult <<proposed>> {
+  +bool IsValid
+  +Map<string, string> FieldErrors
+}
+
+class InquiryValidator <<proposed>> {
+  +int MaxNameLength = 70
+  +int MaxEmailLength = 120
+  +int MaxNotesLength = 380
+  +Validate(draft: InquiryDraft): InquiryValidationResult
+  +HasCrLf(value: string): bool
+  +IsValidEmailSyntax(value: string): bool
+}
+
+class MailtoDraftBuilder <<proposed>> {
+  +NormalizeDate(dateInput: string): string
+  +BuildUri(config: InquiryConfig, draft: InquiryDraft): string
+}
+
+class MailClientLauncher <<proposed>> {
+  +OpenMailto(uri: string): void
+}
+
+class InquiryPage <<proposed>> {
+  +InquiryFormState State
+  +InquiryConfig Config
+  +Mount(root: HTMLElement): void
+  +OnSubmit(): void
+  +RenderFieldErrors(errors: Map<string, string>): void
+}
+
+InquiryPage --> InquiryFormState : tracks
+InquiryPage --> InquiryConfig : reads fallback email
+InquiryPage --> InquiryValidator : validates with
+InquiryPage --> MailtoDraftBuilder : builds draft via
+InquiryPage --> MailClientLauncher : launches via
+InquiryValidator ..> InquiryDraft : checks
+InquiryValidator ..> InquiryValidationResult : returns
+InquiryDraft --> SessionType : selects
+MailtoDraftBuilder ..> InquiryDraft : encodes
+MailtoDraftBuilder ..> InquiryConfig : addresses
+@enduml

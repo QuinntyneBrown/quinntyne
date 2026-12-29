@@ -1,0 +1,106 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage client contacts and outbox (Proposed types)
+
+enum OutboxDraftStatus {
+  LocalDraft
+  QueuedForReview
+}
+
+class ClientContact {
+  +Guid ClientId
+  +string ContactName
+  +string OrganizationName
+  +string Email
+  +string Notes
+  +string ActiveStage
+  +UpdateDetails(contact: string, org: string, email: string, notes: string): Result
+}
+
+class EmailDraft {
+  +Guid DraftId
+  +Guid ClientId
+  +string ToAddress
+  +string Subject
+  +string MessageBody
+  +OutboxDraftStatus Status
+  +DateTime UpdatedAtUtc
+  +CreateLocalDraft(clientId: Guid, to: string, subject: string, body: string): Result<EmailDraft>
+  +QueueForReview(): Result
+}
+
+class SearchClientsQuery {
+  +string SearchText
+}
+
+class UpdateClientContactCommand {
+  +Guid ClientId
+  +string ContactName
+  +string ClientOrStudio
+  +string Email
+  +string Notes
+}
+
+class SaveEmailDraftCommand {
+  +Guid ClientId
+  +string To
+  +string Subject
+  +string Message
+}
+
+class QueueEmailDraftCommand {
+  +Guid ClientId
+  +string To
+  +string Subject
+  +string Message
+}
+
+interface IClientRepository {
+  +SearchContacts(query: string): Task<ClientSearchResult>
+  +GetContact(clientId: Guid): Task<ClientContact?>
+  +SaveContact(contact: ClientContact): Task<void>
+  +ListOutbox(): Task<List<EmailDraft>>
+  +SaveDraft(draft: EmailDraft): Task<void>
+}
+
+class SearchClientsQueryHandler {
+  +Handle(query: SearchClientsQuery): Task<ClientSearchResult>
+}
+
+class UpdateClientContactCommandHandler {
+  +Handle(command: UpdateClientContactCommand): Task<Result>
+}
+
+class SaveEmailDraftCommandHandler {
+  +Handle(command: SaveEmailDraftCommand): Task<Result<EmailDraft>>
+}
+
+class QueueEmailDraftCommandHandler {
+  +Handle(command: QueueEmailDraftCommand): Task<Result<EmailDraft>>
+}
+
+ClientContact "1" o-- "*" EmailDraft : corresponds via
+EmailDraft --> OutboxDraftStatus : has
+SearchClientsQueryHandler ..> SearchClientsQuery : handles
+SearchClientsQueryHandler --> IClientRepository : reads
+UpdateClientContactCommandHandler ..> UpdateClientContactCommand : handles
+UpdateClientContactCommandHandler --> IClientRepository : uses
+UpdateClientContactCommandHandler --> ClientContact : mutates
+SaveEmailDraftCommandHandler ..> SaveEmailDraftCommand : handles
+SaveEmailDraftCommandHandler --> IClientRepository : uses
+SaveEmailDraftCommandHandler --> EmailDraft : creates
+QueueEmailDraftCommandHandler ..> QueueEmailDraftCommand : handles
+QueueEmailDraftCommandHandler --> IClientRepository : uses
+QueueEmailDraftCommandHandler --> EmailDraft : transitions
+@enduml

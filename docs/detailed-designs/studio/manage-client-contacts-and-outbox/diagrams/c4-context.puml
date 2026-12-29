@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage client contacts and outbox
+
+Person(owner, "Workspace owner", "Maintains studio contacts and drafts correspondence locally")
+System(lifeos, "Quinntyne Life OS", "Local-first studio workspace running on loopback with zero automatic email sending")
+
+Rel(owner, lifeos, "Manages Contacts and local Outbox drafts on /clients", "Loopback UI")
+@enduml

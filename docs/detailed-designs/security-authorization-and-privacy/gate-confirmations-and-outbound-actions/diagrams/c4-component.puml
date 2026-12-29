@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Gate confirmations and outbound actions
+
+Container(ui, "Life OS Workspace App", "Web SPA", "ConfirmationDialogController, OutboxDraftDialogComponent, ReleaseReviewPageComponent")
+Container_Boundary(api, "Local Workspace API") {
+  Component(gateSvc, "ConfirmationGateService", "Application Security Service", "Issues ConfirmationChallenge tokens and blocks unconfirmed revoke, delete-bot, restore-draft, and approve-once mutations")
+  Component(mutHandlers, "DestructiveMutationHandlers", "Command Handlers", "Executes confirmed revoke-permission, typed delete-bot, restore-an-earlier-draft, and approve-this-change transitions")
+  Component(outboxSvc, "LocalOutboxService", "Application Service", "Saves /clients draft-email locally and queues for review with zero SMTP/HTTP egress")
+  Component(relinkHandler, "DeliveryCollectionLinkHandler", "Command Handler", "Relinks collection on /delivery, clears prior readiness, and emits collection-linked-verify-rights-again")
+  Component(rightsGate, "AssetRightsVerificationGate", "Domain Policy Gate", "Hard-blocks /release builds and /delivery exports when any asset lacks an active, non-revoked /rights permission")
+  Component(exporter, "LocalStaticBuildExporter", "Infrastructure Adapter", "Writes /release builds and /history static exports strictly to local folders without upload")
+}
+ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Stores UsagePermissionRecord, DeliveryPackage, OutboxDraft, and ConfirmationChallenge")
+System_Ext(hostfs, "Local Device Filesystem", "Local static output directories")
+
+Rel(ui, gateSvc, "Requests challenge and submits confirmed token to", "JSON / Loopback")
+Rel(gateSvc, mutHandlers, "Authorizes confirmed destructive and approval commands for")
+Rel(mutHandlers, db, "Commits atomic domain state changes in")
+Rel(ui, outboxSvc, "Submits draft-email save or queue-for-review to")
+Rel(outboxSvc, db, "Persists OutboxDraft locally in")
+Rel(ui, relinkHandler, "Submits choose-a-collection relink to")
+Rel(relinkHandler, db, "Resets DeliveryPackage readiness in")
+Rel(ui, rightsGate, "Requests /release local build or /delivery package export through")
+Rel(rightsGate, db, "Queries active non-revoked UsagePermissionRecord entries in")
+Rel(rightsGate, exporter, "Permits local build or export when all assets pass rights verification via")
+Rel(exporter, hostfs, "Writes static files to local folder on", "Local File I/O")
+@enduml

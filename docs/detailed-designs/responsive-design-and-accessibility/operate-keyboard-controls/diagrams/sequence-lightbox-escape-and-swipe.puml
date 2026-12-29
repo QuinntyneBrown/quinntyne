@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Public lightbox two-stage Escape, zoom reset, and swipe threshold
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Public visitor" as visitor
+box "Frontend — Photography Portfolio Static Site (Zero Workspace Backend)" #E0F2FE
+  participant "LightboxInteractionController" as lightbox
+  participant "SwipeGestureRecognizer" as swipe
+  participant "StaticGalleryView" as gallery
+end box
+
+visitor -> lightbox : Open slide N in 1Lightbox and toggle zoom
+lightbox -> lightbox : Transition Closed -> OpenUnzoomed -> OpenZoomed
+
+alt Visitor selects ArrowRight or thumbnail while zoomed (L2-065 AC4)
+  visitor -> lightbox : Press ArrowRight on slide N
+  lightbox -> lightbox : Reset OpenZoomed -> OpenUnzoomed and wrap N -> 1
+  lightbox --> visitor : Render slide 1 unzoomed within 100ms (zero backend calls)
+else Visitor presses Escape twice from OpenZoomed (L2-065 AC4)
+  visitor -> lightbox : Press Escape (stage 1)
+  lightbox -> lightbox : Transition OpenZoomed -> OpenUnzoomed (stay in 1Lightbox)
+  lightbox --> visitor : Render unzoomed active slide
+  visitor -> lightbox : Press Escape (stage 2)
+  lightbox -> lightbox : Transition OpenUnzoomed -> Closed
+  lightbox -> gallery : ReturnToGalleryAndRestoreFocus()
+  gallery --> visitor : Display 1Gallery with focus on triggering image
+end
+
+visitor -> swipe : Perform horizontal touch swipe on active image (L2-065 AC4)
+alt State is OpenUnzoomed and |deltaX| > 48px (e.g., 49px)
+  swipe -> lightbox : Emit AdvanceNext or RetreatPrevious
+  lightbox -> lightbox : StepCyclic(+1 or -1)
+  lightbox --> visitor : Render adjacent slide cyclically
+else State is OpenUnzoomed and |deltaX| <= 48px (e.g., 48px)
+  swipe --> visitor : Return IgnoredBelowThreshold (active slide unchanged)
+else State is OpenZoomed (any distance, e.g., 120px)
+  swipe --> visitor : Return IgnoredWhileZoomed (active slide unchanged)
+end
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Preview website viewports
+
+Person(owner, "Workspace owner", "Inspects local website drafts in Desktop and Mobile frames before release review")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace rendering isolated static website previews with zero workspace backend on public pages")
+
+Rel(owner, lifeos, "Previews site pages across Desktop and Mobile viewports on /preview", "Loopback UI")
+@enduml

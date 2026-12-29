@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Create a local bot
+
+Person(owner, "Workspace owner", "Submits the /new-bot creation form")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /new-bot form, least-privilege summary, duplicate/invalid feedback, and read-only guard")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Validates fields, checks duplicate names, applies least-privilege defaults, and persists bots")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores bot definitions, normalized name index, and activity audit entries")
+}
+
+Rel(owner, app, "Enters bot name, purpose, and read scopes on /new-bot", "Browser / Local UI")
+Rel(app, api, "Submits POST /api/bots", "JSON / Loopback HTTP")
+Rel(api, store, "Checks name uniqueness, persists BotDefinition, and appends audit event", "Parameterized local queries")
+@enduml

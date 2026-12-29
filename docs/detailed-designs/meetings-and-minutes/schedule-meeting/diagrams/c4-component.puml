@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Schedule a meeting
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "MeetingsController", "Local API controller", "Exposes schedule context and POST /api/meetings/series with owner write checks")
+  Component(handler, "ScheduleMeetingCommandHandler", "Command handler", "Orchestrates validation, uniqueness checks, and series persistence")
+  Component(validator, "MeetingScheduleValidator", "Domain service", "Validates fields, America/Toronto time, recurrence, and >= 2 active bots")
+  Component(aggregate, "MeetingSeries", "Domain aggregate", "Encapsulates series identity, cadence, and participant list")
+  Component(bots, "BotDirectoryReadStore", "Read port", "Reads configured bots and active or paused status")
+  Component(repo, "MeetingRepository", "Persistence gateway", "Verifies unique series name and persists MeetingSeries")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Stores meeting series and bot directory records")
+}
+
+Rel(ctrl, handler, "Dispatches ScheduleMeetingCommand")
+Rel(handler, validator, "Validates command and active bots")
+Rel(handler, bots, "Loads active bot statuses")
+Rel(handler, repo, "Checks duplicate series name and saves")
+Rel(handler, aggregate, "Creates validated MeetingSeries")
+Rel(bots, db, "Queries bot states")
+Rel(repo, db, "Reads and writes meeting series")
+@enduml

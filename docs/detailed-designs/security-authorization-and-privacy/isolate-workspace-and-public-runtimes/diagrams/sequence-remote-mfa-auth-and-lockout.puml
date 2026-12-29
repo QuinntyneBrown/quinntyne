@@ -1,0 +1,75 @@
+@startuml
+title UML sequence behaviour — Opt-in remote TLS 1.3+ MFA authentication, session timeouts, and lockout
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Remote client / Owner" as clientActor
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceShellClient" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SessionPolicyGuardMiddleware" as sessGuard
+  participant "RemoteOwnerAuthController" as authCtrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "AuthenticateOwnerCommandHandler" as authH
+  participant "LoginAttemptLockoutTracker" as lockout
+  participant "OwnerSession" as session
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Encrypted Workspace Store" as db
+end box
+
+clientActor -> ui : Request any of 39 app routes over TLS 1.3+ without session (L2-058 AC3)
+ui -> sessGuard : GET /api/today (no session cookie)
+sessGuard --> ui : 401 Unauthorized (owner authentication required)
+ui --> clientActor : Render owner MFA login challenge
+
+alt 5 consecutive failed login attempts within 15 min (L2-058 AC3 [Proposed policy])
+  clientActor -> ui : Submit invalid password/TOTP (5th failure)
+  ui -> authCtrl : POST /api/auth/login
+  authCtrl -> lockout : Check IsLockedOut(nowUtc)
+  lockout --> authCtrl : false (4 prior failures)
+  authCtrl -> authH : AuthenticateOwnerCommand
+  authH -> lockout : RecordFailure(nowUtc) -> reaches 5 failures, sets LockedUntil = now + 15 min
+  authH -> db : Persist lockout window
+  db --> authH : Saved
+  authH --> authCtrl : AuthFailed
+  authCtrl --> ui : 401 Unauthorized
+  clientActor -> ui : Subsequent login attempt within 15 min
+  ui -> authCtrl : POST /api/auth/login
+  authCtrl -> lockout : Check IsLockedOut(nowUtc)
+  lockout --> authCtrl : true (locked for 15 min)
+  authCtrl --> ui : 429 Too Many Requests (Retry-After: 900)
+  ui --> clientActor : Display temporary 15 min lockout notice
+else Valid WebAuthn passkey or Argon2id + TOTP MFA (L2-058 AC3 [Proposed policy])
+  clientActor -> ui : Submit valid passkey or Argon2id + TOTP
+  ui -> authCtrl : POST /api/auth/login
+  authCtrl -> authH : AuthenticateOwnerCommand
+  authH -> lockout : Reset() failure counter
+  authH -> session : Issue OwnerSession(idle<=30 min, absolute<=12 hr)
+  session --> authH : Active session
+  authH -> db : Persist OwnerSession
+  db --> authH : Saved
+  authH --> authCtrl : Set-Cookie (HttpOnly; Secure; SameSite=Strict)
+  authCtrl --> ui : 200 OK Authenticated
+  ui -> sessGuard : GET /api/today (with session cookie)
+  sessGuard -> db : Load OwnerSession and verify idle <= 30 min & age <= 12 hr
+  db --> sessGuard : Valid OwnerSession
+  sessGuard --> ui : 200 OK /today payload
+  ui --> clientActor : Render authenticated workspace
+end
+@enduml

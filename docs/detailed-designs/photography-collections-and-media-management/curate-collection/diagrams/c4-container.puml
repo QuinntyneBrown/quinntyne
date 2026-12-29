@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Curate collection and prepare gallery draft
+
+Person(owner, "Workspace owner", "Filters picks, selects frames, and opens gallery draft dialog")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /collection, prepare-a-gallery-draft dialog, /photograph, /page-editor, and /rights")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service serving collection views, pick mutations, and local draft staging")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting collections, pick flags, and local website page drafts")
+}
+
+Rel(owner, app, "Filters sets, selects thumbnails, and confirms draft", "HTTP/Loopback")
+Rel(app, api, "Loads frames, toggles picks, and stages draft", "JSON/HTTP Loopback")
+Rel(api, db, "Reads frames and commits picks or local gallery draft", "Local transaction")
+@enduml

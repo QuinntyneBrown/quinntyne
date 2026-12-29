@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage individual member routines
+
+Person(owner, "Workspace owner", "Manages daily routines for Alex, Jordan, and Sam")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders MemberProfilePage (/member), DailyRoutinesChecklist, NewRoutineDialog (new-routine), and routine-added toast")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves member-scoped profile queries, routine creation, and routine check toggles")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores family member profiles, private routines, and shared calendar events")
+}
+
+Rel(owner, ui, "Switches members, toggles routines, and creates routines in", "Browser")
+Rel(ui, api, "Calls /api/family/members/{slug} and routine endpoints over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Reads and writes member routines and shared events in", "Local driver")
+@enduml

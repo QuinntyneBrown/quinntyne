@@ -1,0 +1,58 @@
+@startuml
+title UML sequence behaviour — Loopback accountless startup, Host/Origin guard, and static bundle verification
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceShellClient" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ListenerBindingBootstrap" as boot
+  participant "LoopbackHostOriginGuardMiddleware" as guard
+  participant "TodayRouteController" as today
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "StaticBundleIsolationVerifier" as verifier
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Release Output Folder" as bundle
+end box
+
+boot -> boot : Bind listeners strictly to 127.0.0.1 and ::1 (L2-058 AC1)
+owner -> ui : Open http://127.0.0.1/today
+ui -> guard : GET /today (Host: 127.0.0.1)
+guard -> guard : Verify loopback Host header in accountless mode (L2-058 AC1)
+guard -> today : Forward accountless owner request
+today --> guard : 200 OK /today dashboard payload (no login required)
+guard --> ui : 200 OK
+ui --> owner : Render /today dashboard
+
+alt DNS-rebinding Host or cross-origin mutating Origin arrives (L2-058 AC2 [Proposed policy])
+  ui -> guard : POST /api/tasks (Host: evil.example or Origin: https://attacker.example)
+  guard -> guard : Detect non-loopback Host or cross-origin Origin (L2-058 AC2)
+  guard --> ui : 403 Forbidden (zero state mutation)
+end
+
+owner -> ui : Build static public site bundle on /release (L2-058 AC4)
+ui -> guard : POST /api/releases/verify (Host: 127.0.0.1, Origin: http://127.0.0.1)
+guard -> verifier : VerifyReleaseDirectory("releases/photography.quinton.com/r001/public")
+verifier -> bundle : Scan HTML, JS, CSS for workspace API URLs, private IDs, cookies, auth routes, 2Identity
+bundle --> verifier : File contents
+verifier --> guard : IsolationReport(IsClean=true, Violations=[]) (L2-058 AC4)
+guard --> ui : 200 OK isolated static bundle verified (zero workspace backend dependencies)
+ui --> owner : Confirm clean static folder ready for separate static hosting
+@enduml

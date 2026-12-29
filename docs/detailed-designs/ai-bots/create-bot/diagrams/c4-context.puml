@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Create a local bot
+
+Person(owner, "Workspace owner", "Defines a new narrow-purpose local bot with scoped read permissions")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+
+Rel(owner, lifeos, "Creates a least-privilege local bot via /new-bot and returns to /bots")
+@enduml

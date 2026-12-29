@@ -1,0 +1,119 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Schedule bot automations
+
+enum RepeatCadence {
+  Weekly
+  Daily
+  Monthly
+}
+
+enum ScheduleStatus {
+  Active
+  Paused
+}
+
+class AutomationSchedule {
+  +Guid ScheduleId
+  +string PurposeAndInstructions
+  +Guid BotId
+  +string BotName
+  +RepeatCadence Cadence
+  +string TorontoLocalTime
+  +string TimeZoneId
+  +ScheduleStatus Status
+  +DateTimeOffset? NextRunAt
+  +Create(purpose: string, botId: Guid, botName: string, cadence: RepeatCadence, torontoTime: string): Result<AutomationSchedule>
+  +Pause(): Result<void>
+  +Resume(): Result<void>
+  +CreateManualRunRequest(): Result<QueuedJobRequest>
+}
+
+class QueuedJobRequest {
+  +Guid ScheduleId
+  +Guid BotId
+  +string JobTitle
+  +string TriggerReason
+  +DateTimeOffset RequestedAt
+}
+
+class CreateAutomationScheduleCommand {
+  +string PurposeAndInstructions
+  +Guid BotId
+  +RepeatCadence Cadence
+  +string TorontoLocalTime
+}
+
+class CreateAutomationScheduleCommandHandler {
+  +Handle(command: CreateAutomationScheduleCommand): Task<Result<AutomationSchedule>>
+}
+
+class ToggleAutomationPauseCommand {
+  +Guid ScheduleId
+  +bool PauseRequested
+}
+
+class ToggleAutomationPauseCommandHandler {
+  +Handle(command: ToggleAutomationPauseCommand): Task<Result<ScheduleStatus>>
+}
+
+class RunAutomationOnceCommand {
+  +Guid ScheduleId
+}
+
+class RunAutomationOnceCommandHandler {
+  +Handle(command: RunAutomationOnceCommand): Task<Result<Guid>>
+}
+
+interface IAutomationScheduleStore {
+  +ListAsync(): Task<IReadOnlyList<AutomationSchedule>>
+  +GetByIdAsync(scheduleId: Guid): Task<AutomationSchedule?>
+  +AddAsync(schedule: AutomationSchedule): Task<void>
+  +SaveAsync(schedule: AutomationSchedule): Task<void>
+}
+
+interface IBotStatusReader {
+  +IsActiveAsync(botId: Guid): Task<bool>
+  +GetBotNameAsync(botId: Guid): Task<string?>
+}
+
+interface IWorkQueueEnqueuer {
+  +EnqueueSingleRunAsync(request: QueuedJobRequest): Task<Guid>
+}
+
+interface IActivityAuditWriter {
+  +AppendEventAsync(category: string, summary: string, metadata: string): Task<void>
+}
+
+CreateAutomationScheduleCommandHandler ..> CreateAutomationScheduleCommand : handles
+CreateAutomationScheduleCommandHandler --> IBotStatusReader : validates bot
+CreateAutomationScheduleCommandHandler --> AutomationSchedule : creates
+CreateAutomationScheduleCommandHandler --> IAutomationScheduleStore : persists
+CreateAutomationScheduleCommandHandler --> IActivityAuditWriter : logs creation
+
+ToggleAutomationPauseCommandHandler ..> ToggleAutomationPauseCommand : handles
+ToggleAutomationPauseCommandHandler --> AutomationSchedule : toggles status
+ToggleAutomationPauseCommandHandler --> IAutomationScheduleStore : saves
+ToggleAutomationPauseCommandHandler --> IActivityAuditWriter : logs toggle
+
+RunAutomationOnceCommandHandler ..> RunAutomationOnceCommand : handles
+RunAutomationOnceCommandHandler --> IBotStatusReader : checks bot active
+RunAutomationOnceCommandHandler --> AutomationSchedule : builds run request
+RunAutomationOnceCommandHandler --> IWorkQueueEnqueuer : queues on /work-queue
+RunAutomationOnceCommandHandler --> IActivityAuditWriter : logs run trigger
+
+AutomationSchedule --> RepeatCadence : repeats on
+AutomationSchedule --> ScheduleStatus : has
+AutomationSchedule ..> QueuedJobRequest : produces
+@enduml

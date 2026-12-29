@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — List photographic series and open 1Gallery
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "CollectionsPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "SeriesCatalogService" as catalog
+  participant "PortfolioNavigationService" as nav
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+visitor -> page : Open 1Collections
+page -> catalog : LoadSeries() -> LoadingManifest
+catalog -> bundle : GET collections.json (static read-only manifest)
+bundle --> catalog : RawSeriesManifestEntry[]
+catalog -> catalog : ReconcileCount(entry) = entry.FrameIds.length [L2-049]
+catalog --> page : SeriesSummary[] (State = Populated)
+page --> visitor : Render series titles, exact integer photo counts, and cover alt text in light/dark theme [L2-049, L2-054]
+
+visitor -> page : Activate series card via pointer or keyboard Enter
+page -> nav : OpenGallery(seriesSlug) [L2-049]
+nav --> visitor : Render 1Gallery for selected series locally (<= 100 ms) [L2-049, L2-054]
+@enduml

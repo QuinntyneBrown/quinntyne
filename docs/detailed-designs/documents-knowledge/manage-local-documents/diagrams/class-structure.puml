@@ -1,0 +1,92 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage the local documents library
+
+enum DocumentEditorState {
+  Viewing
+  Editing
+  Invalid
+  Submitting
+  Success
+  ReadOnly
+}
+
+class LibraryDocument {
+  +Guid Id
+  +string Slug
+  +string Title
+  +string BodyText
+  +DateTime LastOpenedAt
+  +DateTime UpdatedAt
+  +UpdateBody(bodyText: string): void
+}
+
+class ChatDocumentReference {
+  +Guid DocumentId
+  +string Slug
+  +string Title
+  +string TargetRoute
+}
+
+class DocumentsLibrarySnapshot {
+  +LibraryDocument[] RecentlyOpened
+  +LibraryDocument SelectedDocument
+  +bool IsReadOnly
+}
+
+class GetDocumentsLibraryQuery {
+  +string SelectedSlug
+}
+
+class GetDocumentsLibraryQueryHandler {
+  +Handle(query: GetDocumentsLibraryQuery): Task<DocumentsLibrarySnapshot>
+}
+
+class UpdateDocumentContentCommand {
+  +Guid DocumentId
+  +string BodyText
+}
+
+class UpdateDocumentContentCommandHandler {
+  +Handle(command: UpdateDocumentContentCommand): Task<LibraryDocument>
+}
+
+class CreateDocumentCommand {
+  +string Title
+}
+
+class CreateDocumentCommandHandler {
+  +Handle(command: CreateDocumentCommand): Task<LibraryDocument>
+}
+
+class DocumentLibraryRepository {
+  +ListRecentlyOpened(): Task<LibraryDocument[]>
+  +FindBySlug(slug: string): Task<LibraryDocument>
+  +FindById(id: Guid): Task<LibraryDocument>
+  +Save(document: LibraryDocument): Task<void>
+}
+
+DocumentsLibrarySnapshot "1" *-- "*" LibraryDocument : lists
+DocumentsLibrarySnapshot "1" --> "0..1" LibraryDocument : selects
+LibraryDocument ..> ChatDocumentReference : builds handoff
+GetDocumentsLibraryQueryHandler ..> GetDocumentsLibraryQuery : handles
+GetDocumentsLibraryQueryHandler --> DocumentLibraryRepository : queries
+GetDocumentsLibraryQueryHandler ..> DocumentsLibrarySnapshot : returns
+UpdateDocumentContentCommandHandler ..> UpdateDocumentContentCommand : handles
+UpdateDocumentContentCommandHandler --> LibraryDocument : mutates
+UpdateDocumentContentCommandHandler --> DocumentLibraryRepository : loads / saves
+CreateDocumentCommandHandler ..> CreateDocumentCommand : handles
+CreateDocumentCommandHandler --> LibraryDocument : constructs
+CreateDocumentCommandHandler --> DocumentLibraryRepository : persists via
+@enduml

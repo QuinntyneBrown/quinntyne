@@ -1,0 +1,91 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Validate inputs and protect public forms
+
+enum InquirySessionType <<proposed>> {
+  Portrait
+  Wedding
+  Event
+  SomethingElse
+}
+
+enum RepositoryVisibility <<proposed>> {
+  LocalOnly
+  Private
+  Public
+}
+
+class InquiryFormInput <<proposed>> {
+  +string Name
+  +string Email
+  +string SessionType
+  +string Date
+  +string Notes
+}
+
+class PublicInquiryFormValidator <<proposed>> {
+  +Validate(input: InquiryFormInput): FieldValidationMap
+  +NormalizePreferredDate(rawDate: string): string
+}
+
+class MailtoDraftEncoder <<proposed>> {
+  +BuildInquiryMailto(recipient: string, input: InquiryFormInput): string
+  +BuildTopicMailto(recipient: string, topicSubject: string): string
+}
+
+class PublicContactController <<proposed>> {
+  +int ResetDelayMs
+  +CopyOrSelectEmail(emailText: string): CopyBadgeState
+}
+
+class AddRepositoryInput <<proposed>> {
+  +string RepositoryName
+  +string LocalFolder
+  +RepositoryVisibility Visibility
+  +string GitHubUrl
+}
+
+class WorkspaceInputValidator <<proposed>> {
+  +ValidateRepository(input: AddRepositoryInput): FieldValidationMap
+}
+
+class UniquenessPolicyChecker <<proposed>> {
+  +EnsureUniqueName(domain: string, candidateName: string): bool
+}
+
+class ContextOutputEncoder <<proposed>> {
+  +EncodeHtmlText(raw: string): string
+  +EncodeHtmlAttribute(raw: string): string
+  +EncodeUriComponentStrict(raw: string): string
+}
+
+class ParameterizedSqliteGateway <<proposed>> {
+  +ExecuteBound(sqlTemplate: string, parameters: object[]): QueryResult
+}
+
+class SecurityHeadersPolicy <<proposed>> {
+  +string ContentSecurityPolicy
+  +string XContentTypeOptions
+  +string ReferrerPolicy
+  +ApplyHeaders(responseHeaders: Map<string, string>): void
+}
+
+PublicInquiryFormValidator ..> InquiryFormInput : validates
+PublicInquiryFormValidator ..> InquirySessionType : enforces
+MailtoDraftEncoder ..> InquiryFormInput : percent-encodes
+PublicContactController --> MailtoDraftEncoder : builds topic links with
+WorkspaceInputValidator ..> AddRepositoryInput : validates
+AddRepositoryInput --> RepositoryVisibility : declares
+WorkspaceInputValidator --> UniquenessPolicyChecker : checks duplicates via
+WorkspaceInputValidator --> ContextOutputEncoder : escapes output via
+WorkspaceInputValidator --> ParameterizedSqliteGateway : persists via
+@enduml

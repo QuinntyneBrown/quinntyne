@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Present brand marks (2Identity)
+
+Person(owner, "Workspace owner / designer", "Reviews brand mark specimens, clear-space rules, and visual consistency across properties")
+System(identity, "Brand Identity Board (2Identity — Internal Spec Only)", "Internal reference board (w4PxVUez94HjZe4iigq2xa) defining Q lockup, standalone Q symbol, Quinntyne wordmark, and >= 16 px / 0.25x clear-space rules; not a public route")
+System(workspace, "Quinntyne Life OS Workspace", "Local single-owner workspace app consuming shared brand marks")
+System(publicsites, "Public Static Websites", "Static personal site (www.quinton.com) and photography portfolio (photography.quinton.com) embedding compiled static brand marks; zero workspace backend")
+
+Rel(owner, identity, "Inspects light/dark brand specimens and clear-space guides on")
+Rel(identity, workspace, "Supplies canonical brand mark SVGs and clear-space rules to", "Build-time assets")
+Rel(identity, publicsites, "Supplies compiled static brand mark SVGs and clear-space rules to", "Offline static build")
+@enduml

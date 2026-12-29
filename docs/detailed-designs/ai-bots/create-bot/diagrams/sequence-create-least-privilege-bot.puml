@@ -1,0 +1,60 @@
+@startuml
+title UML sequence behaviour — Create a least-privilege local bot
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "NewBotPage" as page
+  participant "NewBotApiClient" as client
+  participant "WorkspaceRouter" as router
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotsCreationController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "CreateBotCommandHandler" as handler
+  participant "BotDefinition" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "BotUniquenessChecker" as uniq
+  database "BotRepository" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+owner -> page : Enter unique Name (e.g., Scout), Purpose, and selected ReadScopes on /new-bot
+owner -> page : Activate Create bot
+page -> page : Enter submitting state (block duplicate submissions)
+page -> client : Post CreateBotCommand
+client -> controller : POST /api/bots
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch CreateBotCommand (L2-017)
+handler -> uniq : ExistsByNormalizedNameAsync("scout") (L2-017)
+uniq --> handler : false (name available)
+handler -> entity : BotDefinition.CreateLeastPrivilege(name, purpose, scopes) (L2-017)
+entity --> handler : BotDefinition (zero other-bot memory/private access; external review required)
+handler -> db : AddAsync(bot)
+db --> handler : Saved BotDefinition
+handler -> audit : AppendEventAsync("bot", "Created local bot Scout", metadata)
+audit --> handler : Audit recorded
+handler --> controller : Created BotDefinition
+controller --> client : 201 Created
+client --> page : Success result
+page --> owner : Render success state with Open Bots link (L2-017)
+owner -> page : Activate Open Bots
+page -> router : Navigate to /bots
+router --> owner : Display /bots directory including newly created bot
+@enduml

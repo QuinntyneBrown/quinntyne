@@ -1,0 +1,88 @@
+@startuml
+title UML sequence behaviour — Inspect a read-only issue and promote to personal tasks
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "IssuesPage" as page
+  participant "IssueDetailDialog" as dialog
+  participant "IssuesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "IssuesController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "GetIssueDetailQueryHandler" as detailHandler
+  participant "PromoteIssueToTaskCommandHandler" as promoteHandler
+  participant "UnifiedIssue" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "IssueIndexStore" as issueStore
+  database "PersonalTaskStore" as taskStore
+end box
+
+owner -> page : Activate listed issue row (e.g., tutti #242)
+page -> dialog : Open read-only issue dialog (busy state)
+dialog -> client : Fetch issue detail (issueId)
+client -> controller : GET /api/issues/{issueId}
+controller -> detailHandler : Dispatch GetIssueDetailQuery (L2-013)
+detailHandler -> issueStore : GetByIdAsync(issueId)
+
+alt Detail loads successfully
+  issueStore --> detailHandler : UnifiedIssue (IsReadOnly = true)
+  detailHandler --> controller : UnifiedIssue
+  controller --> client : 200 OK
+  client --> dialog : Read-only issue payload
+  dialog --> owner : Display read-only dialog with zero editable fields (L2-013)
+  alt Owner promotes open issue to personal tasks
+    owner -> dialog : Click Add to my tasks
+    dialog -> dialog : Enter busy state (prevent duplicate promotion)
+    dialog -> client : Post PromoteIssueToTaskCommand
+    client -> controller : POST /api/issues/{issueId}/promote-task
+    controller -> controller : Verify owner write permission
+    controller -> promoteHandler : Dispatch PromoteIssueToTaskCommand (L2-013)
+    promoteHandler -> issueStore : GetByIdAsync(issueId)
+    issueStore --> promoteHandler : Open UnifiedIssue
+    promoteHandler -> entity : PromoteToTask() (L2-013)
+    entity --> promoteHandler : PersonalTaskRecord
+    promoteHandler -> taskStore : AddTaskAsync(task) for /today
+    alt Task save succeeds
+      taskStore --> promoteHandler : Saved task
+      promoteHandler --> controller : PersonalTaskRecord
+      controller --> client : 201 Created
+      client --> dialog : Promotion succeeded
+      dialog -> page : Close modal and restore focus
+      page --> owner : Emit added-to-my-tasks notification (L2-013)
+    else Task save fails (failed)
+      taskStore --> promoteHandler : StorageException
+      promoteHandler --> controller : Failure result
+      controller --> client : 503 Service Unavailable
+      client --> dialog : Promotion failed
+      dialog --> owner : Render failed state with Try again
+    end
+  else Owner dismisses dialog
+    owner -> dialog : Press Escape
+    dialog --> owner : Close dialog and return focus to /issues (L2-013)
+  end
+else Issue detail fetch fails (failed)
+  issueStore --> detailHandler : ReadFailure
+  detailHandler --> controller : Failure result
+  controller --> client : 503 Service Unavailable
+  client --> dialog : Detail load failed
+  dialog --> owner : Render failed dialog state with Try again (L2-013)
+end
+@enduml

@@ -1,0 +1,77 @@
+@startuml
+title UML sequence behaviour — Record usage permission on /rights
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "UsageRightsPage" as page
+  participant "RecordPermissionDialog" as dialog
+  participant "RightsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "UsageRightsController" as controller
+end box
+box "Backend — Rights Application and Domain" #ECFDF3
+  participant "UsageRightsService" as svc
+  participant "AssignmentRightsRecord" as agg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "UsageRightsRepository" as repo
+end box
+
+alt Owner records valid consent evidence (L2-028)
+  caller -> page : Select Oak Studio and click Record consent on Public portfolio
+  page -> dialog : Open record-permission dialog (default)
+  dialog --> caller : Show Agreement reference and date input and Save evidence
+  caller -> dialog : Enter "Portfolio licence · Dec 29" and submit
+  dialog -> dialog : Enter busy state and disable duplicate submit
+  dialog -> client : POST /api/rights/assignments/oak-studio/permissions
+  client -> controller : Forward RecordPermissionCommand
+  controller -> controller : Verify owner write permission
+  controller -> svc : RecordPermission(cmd)
+  svc -> repo : Load AssignmentRightsRecord("oak-studio")
+  repo --> svc : Current assignment rights (PublicPortfolio = NoEvidence)
+  svc -> agg : RecordPermission(PublicPortfolio, "Portfolio licence · Dec 29") (L2-028)
+  agg --> svc : Status = Allowed + ConsentHistoryEntry appended
+  svc -> repo : Save updated grants and history in one unit of work
+  repo --> svc : Commit succeeded
+  svc --> controller : RightsMutationResult (Allowed)
+  controller --> client : HTTP 200 OK
+  client --> dialog : Close dialog
+  dialog -> page : Refresh rights and emit permission-recorded
+  page --> caller : Display Allowed badge and permission-recorded toast (L2-028)
+else Blank Agreement reference and date submitted (invalid) (L2-028)
+  caller -> dialog : Submit blank Agreement reference and date
+  dialog -> client : POST /api/rights/assignments/oak-studio/permissions
+  client -> controller : Forward command
+  controller -> svc : RecordPermission(cmd)
+  svc -> agg : RecordPermission(PublicPortfolio, "")
+  agg --> svc : ValidationError ("Enter a value for agreement reference and date.")
+  svc --> controller : Validation failure
+  controller --> client : HTTP 400 ProblemDetails
+  client --> dialog : Enter invalid state (zero mutations)
+  dialog --> caller : Display "Enter a value for agreement reference and date." (L2-028)
+else Local service unavailable (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state preserving typed agreement reference
+  dialog --> caller : Show "Your input is preserved." with Try again
+else Caller has read-only access (L2-028)
+  caller -> page : Open /rights in read-only state
+  page --> caller : Display Read only banner and disable Record consent and Revoke (L2-028)
+  note over controller : [Proposed production policy] Direct POST write returns HTTP 403 Forbidden
+end
+@enduml

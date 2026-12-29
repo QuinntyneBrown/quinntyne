@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage usage rights and consent history
+
+Person(owner, "Workspace owner", "Manages usage rights for Oak Studio, Pine & Press, Mira James, and Vale Editions")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /rights, record-permission and revoke-permission dialogs, and /delivery links")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service enforcing owner write permissions, consent validation, and confirmation-gated revocation")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting assignment rights grants and append-only consent history")
+}
+
+Rel(owner, app, "Switches assignments, records evidence, and confirms revocations", "HTTP/Loopback")
+Rel(app, api, "Queries rights and posts record/revoke commands", "JSON/HTTP Loopback")
+Rel(api, db, "Reads and commits PermittedUseGrant and ConsentHistoryEntry records", "Local transaction")
+@enduml

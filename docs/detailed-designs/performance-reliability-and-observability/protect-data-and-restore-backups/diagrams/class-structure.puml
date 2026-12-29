@@ -1,0 +1,111 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Protect data and restore backups
+
+enum StagingState {
+  Prepared
+  Writing
+  Verifying
+  Swapped
+  Orphaned
+  CleanedUp
+}
+
+enum ReconciledJobStatus {
+  Running
+  Failed
+  Queued
+}
+
+enum RestoreOutcome {
+  VerifiedAndRestored
+  AbortedChecksumMismatch
+  AbortedDecryptionError
+}
+
+class DurableWorkspaceStore {
+  +WalModeEnabled: bool
+  +SynchronousMode: string
+  +CommitTransaction(unitOfWork: object): void
+  +AtomicWriteFile(targetPath: string, bytes: byte[]): void
+}
+
+class StagingDirectory {
+  +BuildId: string
+  +StagingPath: string
+  +TargetPath: string
+  +State: StagingState
+  +ExpectedDigests: Map<string, string>
+}
+
+class AtomicStagingManager {
+  +PrepareStaging(buildId: string, targetPath: string): StagingDirectory
+  +VerifyChecksums(dir: StagingDirectory): bool
+  +AtomicSwap(dir: StagingDirectory): void
+  +CleanOrphanedStaging(): int
+}
+
+class ActivityAuditEntry {
+  +TimestampUtc: DateTime
+  +EventType: string
+  +JobRunId: string
+  +PreviousStatus: ReconciledJobStatus
+  +ReconciledStatus: ReconciledJobStatus
+}
+
+class StartupRecoveryCoordinator {
+  +ReconcileInterruptedJobs(): List<ActivityAuditEntry>
+  +CleanupOrphanedStagingFolders(): int
+}
+
+class BackupManifest {
+  +ArchiveId: string
+  +CreatedAtUtc: DateTime
+  +TotalUncompressedBytes: long
+  +FileSha256Map: Map<string, string>
+  +ManifestSha256: string
+}
+
+class EncryptedBackupArchive {
+  +ArchivePath: string
+  +KeyReferenceId: string
+  +Manifest: BackupManifest
+}
+
+class ArchiveIntegrityVerifier {
+  +VerifyArchive(archive: EncryptedBackupArchive): bool
+}
+
+class CreateBackupCommandHandler {
+  +Handle(destinationFolder: string): Task<EncryptedBackupArchive>
+}
+
+class RestoreBackupCommandHandler {
+  +Handle(archivePath: string): Task<RestoreOutcome>
+}
+
+AtomicStagingManager "1" o-- "*" StagingDirectory : manages
+StagingDirectory --> StagingState : tracks
+StartupRecoveryCoordinator --> DurableWorkspaceStore : reconciles jobs in
+StartupRecoveryCoordinator --> AtomicStagingManager : sweeps orphans via
+StartupRecoveryCoordinator ..> ActivityAuditEntry : appends
+ActivityAuditEntry --> ReconciledJobStatus : records
+CreateBackupCommandHandler --> DurableWorkspaceStore : snapshots
+CreateBackupCommandHandler ..> EncryptedBackupArchive : produces
+EncryptedBackupArchive "1" *-- "1" BackupManifest : includes
+RestoreBackupCommandHandler --> ArchiveIntegrityVerifier : verifies via
+RestoreBackupCommandHandler --> DurableWorkspaceStore : swaps verified state into
+RestoreBackupCommandHandler ..> RestoreOutcome : returns
+ArchiveIntegrityVerifier ..> EncryptedBackupArchive : validates
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+title UML sequence behaviour — Load business overview, partial retry, and domain links
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BusinessOverviewPage" as page
+  participant "BusinessFeedFallbackPanel" as fallback
+  participant "BusinessApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BusinessController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetBusinessOverviewQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ConsultingEngagementRepository" as engRepo
+  participant "StudioBusinessSummaryReadRepository" as studioRepo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /business
+page -> client : Send GetBusinessOverviewQuery
+client -> controller : GET /api/business/overview
+controller -> handler : Dispatch GetBusinessOverviewQuery (L2-008)
+handler -> engRepo : ListAll()
+engRepo -> store : Query consulting engagements
+store --> engRepo : Consulting engagement rows
+engRepo --> handler : ConsultingEngagement[]
+handler -> studioRepo : GetSummary()
+studioRepo -> store : Query studio pipeline and estimate counts
+
+alt Both consulting and photography feeds available (L2-008)
+  store --> studioRepo : Studio summary rows
+  studioRepo --> handler : PhotographyBusinessSummary
+  handler --> controller : BusinessOverviewSnapshot (both feeds Available)
+  controller --> client : 200 OK full overview
+  client --> page : Consulting pipeline, Photography business, Weekly planning
+  page --> owner : Display complete /business overview
+else Photography business feed unavailable (L2-008 partial)
+  store --> studioRepo : Feed timeout / worker miss
+  studioRepo --> handler : Unavailable error
+  handler --> controller : BusinessOverviewSnapshot (PhotographyFeedState = Unavailable)
+  controller --> client : 200 OK partial overview
+  client --> page : Healthy consulting + degraded photography panel
+  page -> fallback : Render "Photography business unavailable" with Retry (L2-008)
+  fallback --> owner : Keep consulting pipeline and weekly planning usable
+  owner -> fallback : Activate Retry
+  fallback -> client : GET /api/business/feeds/photography
+  client -> controller : Retry degraded feed only
+  controller --> client : 200 OK restored PhotographyBusinessSummary
+  client --> fallback : Replace notice with studio links
+end
+
+alt Activate summary navigation links (L2-008)
+  owner -> page : Select "Studio pipeline" or "Quotes and invoices"
+  page --> owner : Navigate directly to /studio or /estimates
+else Activate weekly planning link (L2-008)
+  owner -> page : Select "Meet" on Weekly planning
+  page --> owner : Navigate directly to /meeting-room
+end
+@enduml

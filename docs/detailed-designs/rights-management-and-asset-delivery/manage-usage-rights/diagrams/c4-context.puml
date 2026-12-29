@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage usage rights and consent history
+
+Person(owner, "Workspace owner", "Records signed client consent evidence, reviews consent history, and confirmation-gates revocation")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace running on loopback tracking private-by-default usage permissions on /rights")
+
+Rel(owner, lifeos, "Inspects, records, and revokes client usage permissions on /rights")
+@enduml

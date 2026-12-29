@@ -1,0 +1,56 @@
+@startuml
+title UML sequence behaviour — Enforce forbidden and read-only route and mutation checks
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "RouteAccessStateAdapter" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "AuthorizationGuardMiddleware" as guard
+  participant "WorkspaceRouteControllers" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "RoutePermissionPolicy" as policy
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Encrypted Workspace Store" as db
+end box
+
+alt Route or resource is in forbidden posture across any of 39 routes (L2-059 AC1)
+  caller -> ui : Navigate to protected route or issue direct API call
+  ui -> guard : GET /api/rights (unauthorized caller)
+  guard -> policy : Evaluate("/rights", callerRole, isMutation=false)
+  policy --> guard : AccessPosture.Forbidden
+  guard --> ui : 403 Forbidden (zero restricted payload data)
+  ui --> caller : Render forbidden screen ("Access required" + "View settings" link)
+else Route is in read-only posture across any of 11 read-only routes (L2-059 AC2)
+  caller -> ui : Open /documents, /rights, /bot-profile, /release, or /settings as viewer
+  ui -> guard : GET /api/documents
+  guard -> policy : Evaluate("/documents", callerRole, isMutation=false)
+  policy --> guard : AccessPosture.ViewerReadOnly
+  guard -> ctrl : Forward authorized read query
+  ctrl -> db : Query documents
+  db --> ctrl : Read DTOs
+  ctrl --> ui : 200 OK { data, posture: "ViewerReadOnly" }
+  ui --> caller : Render Read only banner ("Only the workspace owner can change these records.") and disable edit controls
+  caller -> guard : Direct mutating POST /api/documents (bypassing disabled UI)
+  guard -> policy : Evaluate("/documents", callerRole, isMutation=true) (L2-059 AC2 [Proposed policy])
+  policy --> guard : Deny write (ViewerReadOnly)
+  guard --> caller : 403 Forbidden (zero state mutation)
+end
+@enduml

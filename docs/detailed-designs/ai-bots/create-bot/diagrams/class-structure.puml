@@ -1,0 +1,71 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Create a local bot
+
+enum BotReadScope {
+  AssignedTasks
+  SelectedRepositories
+  ApprovedPhotoCollections
+  MeetingNotes
+}
+
+enum NewBotLifecycleStatus {
+  Active
+}
+
+class BotDefinition {
+  +Guid BotId
+  +string Name
+  +string NormalizedName
+  +string Purpose
+  +IReadOnlySet<BotReadScope> ReadScopes
+  +bool CanReadOtherBotMemories
+  +bool CanReadPrivateRecords
+  +bool RequiresOwnerReviewForExternalActions
+  +NewBotLifecycleStatus Status
+  +CreateLeastPrivilege(name: string, purpose: string, scopes: IReadOnlySet<BotReadScope>): Result<BotDefinition>
+}
+
+class CreateBotCommand {
+  +string Name
+  +string Purpose
+  +IReadOnlySet<BotReadScope> ReadScopes
+}
+
+class CreateBotCommandHandler {
+  +Handle(command: CreateBotCommand): Task<Result<BotDefinition>>
+}
+
+interface IBotUniquenessChecker {
+  +ExistsByNormalizedNameAsync(normalizedName: string): Task<bool>
+}
+
+interface IBotRepository {
+  +AddAsync(bot: BotDefinition): Task<void>
+}
+
+interface IActivityAuditWriter {
+  +AppendEventAsync(category: string, summary: string, metadata: string): Task<void>
+}
+
+CreateBotCommandHandler ..> CreateBotCommand : handles
+CreateBotCommandHandler --> IBotUniquenessChecker : checks duplicate name
+CreateBotCommandHandler --> BotDefinition : creates least-privilege
+CreateBotCommandHandler --> IBotRepository : persists
+CreateBotCommandHandler --> IActivityAuditWriter : logs creation
+
+CreateBotCommand --> BotReadScope : selects
+BotDefinition --> BotReadScope : grants read-only
+BotDefinition --> NewBotLifecycleStatus : initializes as
+@enduml

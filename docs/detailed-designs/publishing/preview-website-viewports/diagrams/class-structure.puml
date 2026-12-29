@@ -1,0 +1,71 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Preview website viewports (Proposed types)
+
+enum PreviewViewport {
+  Desktop
+  Mobile
+}
+
+enum PreviewPageKey {
+  SelectedWork
+  Collections
+  Gallery
+  About
+  Inquiry
+}
+
+class PreviewViewState {
+  +Guid SiteId
+  +PreviewPageKey ActivePage
+  +PreviewViewport ActiveViewport
+  +SwitchViewport(viewport: PreviewViewport): PreviewViewState
+  +SwitchPage(page: PreviewPageKey): PreviewViewState
+}
+
+class RenderedPreviewPage {
+  +Guid SiteId
+  +string Hostname
+  +PreviewPageKey PageKey
+  +string HtmlDocument
+  +List<string> IncludedAssetUrls
+  +DateTime RenderedAtUtc
+}
+
+class RenderSitePagePreviewQuery {
+  +Guid SiteId
+  +PreviewPageKey PageKey
+}
+
+interface IWebsitePageRepository {
+  +GetDraftForPreview(siteId: Guid, pageKey: PreviewPageKey): Task<WebsitePageDraft?>
+}
+
+class StaticPreviewRenderer {
+  +RenderStaticHtml(draft: WebsitePageDraft): RenderedPreviewPage
+}
+
+class RenderSitePagePreviewQueryHandler {
+  +Handle(query: RenderSitePagePreviewQuery): Task<Result<RenderedPreviewPage>>
+}
+
+PreviewViewState --> PreviewViewport : tracks
+PreviewViewState --> PreviewPageKey : preserves across toggle
+RenderedPreviewPage --> PreviewPageKey : renders
+RenderSitePagePreviewQuery --> PreviewPageKey : selects
+RenderSitePagePreviewQueryHandler ..> RenderSitePagePreviewQuery : handles
+RenderSitePagePreviewQueryHandler --> IWebsitePageRepository : reads
+RenderSitePagePreviewQueryHandler --> StaticPreviewRenderer : compiles via
+StaticPreviewRenderer ..> RenderedPreviewPage : produces
+@enduml

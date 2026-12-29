@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Validate and confine trusted folders
+
+Person(owner, "Workspace owner", "Stages trusted folders on /settings and updates repository working directories on /project")
+System(lifeos, "Quinntyne Life OS Workspace", "Stages roots pending validation, blocks sensitive OS paths, and confines all file operations via real-path resolution")
+System_Ext(hostfs, "Host Operating System Filesystem", "Approved local directories, symlinks, and restricted OS credential folders (~/.ssh, ~/.aws, ~/.gnupg, /)")
+
+Rel(owner, lifeos, "Stages Local root in add-a-trusted-folder and saves Working directory in local-folder using", "Loopback HTTP")
+Rel(lifeos, hostfs, "Resolves canonical real paths and restricts reads/writes strictly within validated roots on", "OS Realpath & File I/O")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage a bot profile
+
+Person(owner, "Workspace owner", "Edits bot configuration tabs, pauses or resumes execution, and confirms bot deletion")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(external, "External targets (email, web, git remotes)", "Blocked from autonomous bot writes pending /review approval (proposed production policy)")
+
+Rel(owner, lifeos, "Manages /bot-profile settings, pause/resume, and typed deletion confirmation")
+Rel(lifeos, external, "Blocks unapproved external or destructive bot actions (proposed policy)", "Policy gate")
+@enduml

@@ -1,0 +1,83 @@
+@startuml
+title UML sequence behaviour — Browse, filter, and edit client contacts
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ClientsPage" as page
+  participant "EditContactDialog" as dialog
+  participant "ClientsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ClientsController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SearchClients / UpdateContact Handler" as handler
+  participant "ClientContact" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /clients Contacts tab or enter filter text
+page -> client : Request filtered client list
+client -> ctrl : GET /api/clients?q=...
+ctrl -> handler : Dispatch SearchClientsQuery (L2-032)
+handler -> store : Query client contacts
+store --> handler : Contact rows and total count
+handler --> ctrl : ClientSearchResult
+ctrl --> client : 200 OK search payload
+client --> page : Contacts result
+alt Zero contacts exist in workspace (L2-032)
+  page --> owner : Render empty state with Open Studio link to /studio
+else Filter matches zero contacts (L2-032)
+  page --> owner : Render no-results state with clear-filter recovery
+else Matching contacts found
+  page --> owner : Render Contacts list and selected contact panel
+  owner -> dialog : Open Edit contact and submit updated fields
+  dialog -> dialog : Enter busy state and block duplicate submits
+  dialog -> client : Send UpdateClientContactCommand
+  client -> ctrl : PUT /api/clients/{clientId}
+  ctrl -> handler : Dispatch UpdateClientContactCommand (L2-032)
+  handler -> store : Load ClientContact
+  store --> handler : ClientContact record
+  handler -> entity : UpdateDetails(contact, org, email, notes)
+  alt Missing required field or invalid email (L2-032)
+    entity --> handler : Validation error list
+    handler --> ctrl : 400 Invalid contact
+    ctrl --> client : Validation problem details
+    client --> dialog : Field errors
+    dialog --> owner : Block save, highlight invalid fields, keep typed input
+  else Valid contact details
+    entity --> handler : Updated ClientContact
+    handler -> store : Commit contact locally
+    alt Local write error
+      store --> handler : Persistence error
+      handler --> ctrl : 500 Local write failed
+      ctrl --> client : Failure response
+      client --> dialog : Failed status
+      dialog --> owner : Preserve entered fields and show Try again
+    else Commit succeeded
+      store --> handler : Saved confirmation
+      handler --> ctrl : Updated contact DTO
+      ctrl --> client : 200 OK
+      client --> dialog : Contact saved
+      dialog --> page : Close dialog and update contact view
+      page --> owner : Emit contact-updated notification (L2-032)
+    end
+  end
+end
+@enduml

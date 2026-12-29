@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Monitor work queue with partial worker telemetry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkQueuePage" as page
+  participant "WorkQueueApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkQueueController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "GetWorkQueueQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "WorkQueueStore" as db
+  participant "LocalWorkerClient" as worker
+end box
+
+owner -> page : Open /work-queue or select job tab
+page -> page : Enter loading state
+page -> client : Request work queue snapshot (selectedJobKey)
+client -> controller : GET /api/work-queue?job=...
+controller -> controller : Verify loopback Host/Origin and owner access
+
+alt Authorized caller
+  controller -> handler : Dispatch GetWorkQueueQuery (L2-020)
+  handler -> db : ListRunsAsync()
+  db --> handler : Known BackgroundJobRun entries (Sync tracked issues, Prepare Northern light proofs, Generate portfolio preview)
+  handler -> worker : FetchLiveTelemetryAsync()
+  alt Worker telemetry healthy
+    worker --> handler : WorkerTelemetryStatus.Healthy
+    handler --> controller : WorkQueueSnapshot (Healthy)
+    controller --> client : 200 OK
+    client --> page : Full work queue snapshot
+    page --> owner : Display job tabs and live run details (L2-020)
+  else Worker telemetry lags or times out (partial)
+    worker --> handler : TelemetryTimeoutError
+    handler --> controller : WorkQueueSnapshot (TelemetryStatus = Unavailable) (L2-020)
+    controller --> client : 200 OK (partial degradation metadata)
+    client --> page : Known job entries with unavailable live-detail panel
+    page --> owner : Keep known job entries readable and display inline Retry control (L2-020)
+  end
+else Unauthorized caller (forbidden)
+  controller --> client : 403 Forbidden (zero payload)
+  client --> page : Forbidden error
+  page --> owner : Render Access required with View settings link
+else Local service unreachable (error / offline)
+  client --> page : Connection failure
+  page --> owner : Render error with Try again or Offline · Saved copy with Reconnect
+end
+@enduml

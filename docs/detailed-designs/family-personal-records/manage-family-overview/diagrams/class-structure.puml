@@ -1,0 +1,82 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage the household family overview
+
+class FamilyMember {
+  +Guid Id
+  +string Slug
+  +string Name
+  +string Initials
+  +string FocusSummary
+  +DateTime CreatedAt
+  +BuildMemberRoute(): string
+}
+
+class SharedFamilyEvent {
+  +Guid EventId
+  +string TimeLabel
+  +string Title
+  +string Category
+}
+
+class HouseholdSummaryCategory {
+  +string Key
+  +string Label
+  +string TargetRoute
+}
+
+class FamilyOverviewSnapshot {
+  +FamilyMember[] Members
+  +SharedFamilyEvent[] SharedEvents
+  +HouseholdSummaryCategory[] Summaries
+  +bool IsLongList
+}
+
+class GetFamilyOverviewQuery {
+  +int PageLimit
+}
+
+class GetFamilyOverviewQueryHandler {
+  +Handle(query: GetFamilyOverviewQuery): Task<FamilyOverviewSnapshot>
+}
+
+class CreateFamilyMemberCommand {
+  +string Name
+}
+
+class CreateFamilyMemberCommandHandler {
+  +Handle(command: CreateFamilyMemberCommand): Task<FamilyMember>
+}
+
+class FamilyMemberRepository {
+  +ListAll(): Task<FamilyMember[]>
+  +Save(member: FamilyMember): Task<void>
+}
+
+class HouseholdOverviewReadRepository {
+  +ListSharedEvents(): Task<SharedFamilyEvent[]>
+  +ListSummaryCategories(): Task<HouseholdSummaryCategory[]>
+}
+
+FamilyOverviewSnapshot "1" *-- "*" FamilyMember : lists
+FamilyOverviewSnapshot "1" *-- "*" SharedFamilyEvent : includes
+FamilyOverviewSnapshot "1" *-- "*" HouseholdSummaryCategory : summarizes
+GetFamilyOverviewQueryHandler ..> GetFamilyOverviewQuery : handles
+GetFamilyOverviewQueryHandler --> FamilyMemberRepository : loads members from
+GetFamilyOverviewQueryHandler --> HouseholdOverviewReadRepository : loads events and summaries from
+GetFamilyOverviewQueryHandler ..> FamilyOverviewSnapshot : builds
+CreateFamilyMemberCommandHandler ..> CreateFamilyMemberCommand : handles
+CreateFamilyMemberCommandHandler --> FamilyMember : constructs
+CreateFamilyMemberCommandHandler --> FamilyMemberRepository : persists via
+@enduml

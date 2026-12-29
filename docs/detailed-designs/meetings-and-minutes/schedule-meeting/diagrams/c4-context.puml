@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Schedule a meeting
+
+Person(owner, "Workspace owner", "Creates one-off or recurring local bot meeting series")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first personal workspace running on loopback (127.0.0.1 / ::1)")
+
+Rel(owner, lifeos, "Schedules meeting series in America/Toronto time on /schedule")
+@enduml

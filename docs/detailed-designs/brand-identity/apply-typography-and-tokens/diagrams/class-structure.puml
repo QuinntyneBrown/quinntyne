@@ -1,0 +1,80 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Apply typography and tokens (All 53 Screens)
+
+enum PropertyKind <<proposed>> {
+  LifeOsWorkspace
+  PublicPersonalSite
+  PublicPhotographyPortfolio
+  BrandIdentityBoard
+}
+
+enum TokenThemeState <<proposed>> {
+  Light
+  Dark
+  OsPreference
+}
+
+enum FontLoadState <<proposed>> {
+  FallbackActive
+  WebfontSwapped
+  FallbackRetained
+}
+
+enum ContrastAuditState <<proposed>> {
+  Unverified
+  Passed
+  Failed
+}
+
+class PropertyTypographyProfile <<proposed>> {
+  +PropertyKind Property
+  +string UiFontFamily
+  +string DisplayFontFamily
+  +string SerifAccentFontFamily
+  +string FallbackStack
+}
+
+class ContrastPairRule <<implemented-data>> {
+  +string ForegroundToken
+  +string BackgroundToken
+  +float MinRatio
+  +string Note
+}
+
+class DesignTokenThemeController <<proposed>> {
+  +TokenThemeState ThemeState
+  +PropertyTypographyProfile ActiveProfile
+  +ApplyTheme(theme: TokenThemeState): void
+  +ResolveTypography(property: PropertyKind): PropertyTypographyProfile
+}
+
+class WebfontSwapGuard <<proposed>> {
+  +FontLoadState State
+  +string FontDisplayMode = "swap"
+  +ObserveFontLoad(family: string): Promise<FontLoadState>
+}
+
+class TokenContrastAuditor <<proposed>> {
+  +ContrastAuditState State
+  +RunAudit(tokensCssPath: string, pairsJsonPath: string): ContrastAuditState
+}
+
+DesignTokenThemeController --> TokenThemeState : tracks
+DesignTokenThemeController --> PropertyTypographyProfile : resolves
+PropertyTypographyProfile --> PropertyKind : targets
+WebfontSwapGuard --> FontLoadState : tracks
+TokenContrastAuditor --> ContrastAuditState : reports
+TokenContrastAuditor "1" ..> "1..*" ContrastPairRule : evaluates
+@enduml

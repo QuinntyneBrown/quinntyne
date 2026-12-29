@@ -1,0 +1,58 @@
+@startuml
+title UML sequence behaviour — Client-only 1Inquiry validation, mailto: encoding, and 0Contact clipboard fallback
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Public website visitor" as visitor
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "StaticAssetCdn" as cdn
+end box
+box "Frontend — Public Static Site Client (0Contact / 1Inquiry)" #E0F2FE
+  participant "PublicInquiryFormValidator" as validator
+  participant "MailtoDraftEncoder" as encoder
+  participant "PublicContactController" as contact
+end box
+box "Client Environment — Browser Clipboard and Local Mail App" #ECFDF3
+  participant "BrowserClipboardAndDom" as clip
+  participant "VisitorLocalMailApp" as mail
+end box
+
+visitor -> cdn : GET 1Inquiry or 0Contact static HTML/JS (zero workspace backend)
+cdn --> visitor : 200 OK + CSP, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer (L2-061 AC5)
+
+alt Visitor submits 1Inquiry with out-of-range or CR/LF input (L2-061 AC1)
+  visitor -> validator : Submit { name: "" or >70 chars, email: invalid/>120, sessionType: unlisted, notes: "" or >380 }
+  validator --> visitor : Block draft generation; render escaped per-field errors (zero storage, zero HTTP)
+else Visitor submits valid 1Inquiry without optional date (L2-061 AC2, AC5)
+  visitor -> validator : Submit valid { name, email, sessionType: "Portrait", date: "", notes }
+  validator -> validator : Normalize blank date to "Flexible" (L2-061 AC2)
+  validator -> encoder : BuildInquiryMailto(fallbackAddress, normalizedInput)
+  encoder -> encoder : Strictly percent-encode subject & body ("Preferred date: Flexible"); escape DOM text
+  encoder -> mail : Open mailto: URI (zero localStorage/IndexedDB/cookies, zero fetch/XHR/POST) (L2-061 AC2)
+  mail --> visitor : Present editable draft while visible fallback email remains on 1Inquiry
+end
+
+visitor -> contact : Activate Copy on 0Contact (L2-061 AC3)
+contact -> clip : navigator.clipboard.writeText(emailAddress)
+alt Clipboard API succeeds (L2-061 AC3)
+  clip --> contact : Resolved
+  contact --> visitor : Display "Copied", then revert label to "Copy" after 2500 ms
+else Clipboard API rejects (L2-061 AC3 fallback)
+  clip --> contact : Rejected
+  contact -> clip : Select visible email DOM text node
+  contact --> visitor : Display "Selected", then revert label to "Copy" after 2500 ms
+end
+@enduml

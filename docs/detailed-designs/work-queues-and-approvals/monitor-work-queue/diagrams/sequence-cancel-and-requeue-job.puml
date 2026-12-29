@@ -1,0 +1,80 @@
+@startuml
+title UML sequence behaviour — Cancel and re-queue a background job
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkQueuePage" as page
+  participant "WorkQueueApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkQueueController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "CancelJobCommandHandler" as cancelHandler
+  participant "RequeueJobCommandHandler" as requeueHandler
+  participant "BackgroundJobRun" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LocalWorkerClient" as worker
+  database "WorkQueueStore" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+alt Cancel a Queued or Running job (e.g., Prepare Northern light proofs)
+  owner -> page : Click Cancel job on active/queued run
+  page -> client : Post CancelJobCommand
+  client -> controller : POST /api/work-queue/{runId}/cancel
+  controller -> controller : Verify loopback Host/Origin and owner write permission
+  controller -> cancelHandler : Dispatch CancelJobCommand (L2-020)
+  cancelHandler -> db : GetByIdAsync(runId)
+  db --> cancelHandler : BackgroundJobRun (Queued or Running)
+  cancelHandler -> entity : Cancel() (L2-020)
+  entity --> cancelHandler : Status = Cancelled, ExternalEffectsConfirmed = false
+  cancelHandler -> worker : AbortRunAsync(runId) and reclaim temporary staging files
+  worker --> cancelHandler : Run aborted cleanly
+  cancelHandler -> db : SaveAsync(run)
+  db --> cancelHandler : Commit result
+  cancelHandler -> audit : AppendEventAsync("work-queue", "Cancelled Prepare Northern light proofs", metadata)
+  audit --> cancelHandler : Audit recorded
+  cancelHandler --> controller : Cancelled BackgroundJobRun
+  controller --> client : 200 OK
+  client --> page : Cancelled run payload
+  page --> owner : Render "Cancelled · No external effects confirmed" and emit cancelled-prepare-northern-light-proofs (L2-020)
+else Queue again on a Cancelled or Completed job
+  owner -> page : Click Queue again on cancelled or completed run
+  page -> client : Post RequeueJobCommand
+  client -> controller : POST /api/work-queue/{runId}/requeue
+  controller -> requeueHandler : Dispatch RequeueJobCommand (L2-020)
+  requeueHandler -> db : GetByIdAsync(sourceRunId)
+  db --> requeueHandler : Cancelled or Completed BackgroundJobRun
+  requeueHandler -> db : AllocateNextRunNumberAsync()
+  db --> requeueHandler : Next RunNumber
+  requeueHandler -> entity : CreateRequeueRun(nextRunNumber) (L2-020)
+  entity --> requeueHandler : New Queued BackgroundJobRun
+  requeueHandler -> db : AddAsync(newRun)
+  db --> requeueHandler : Saved run
+  requeueHandler -> worker : NotifyQueuedRunAsync(newRun.RunId)
+  worker --> requeueHandler : Worker notified
+  requeueHandler -> audit : AppendEventAsync("work-queue", "Queued job run", metadata)
+  audit --> requeueHandler : Audit recorded
+  requeueHandler --> controller : Created BackgroundJobRun
+  controller --> client : 201 Created
+  client --> page : Re-queued run payload
+  page --> owner : Render newly queued run and emit matching queued-* notification (L2-020)
+end
+@enduml

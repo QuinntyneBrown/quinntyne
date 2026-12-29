@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Prepare and hand off private client delivery package
+
+Person(owner, "Workspace owner", "Links collections, verifies rights, curates proofs, builds local packages, and logs client handoff")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace running on loopback preparing private packages locally with zero remote transfer and no public site backend")
+System_Ext(exportDir, "Owner Local Export Folder", "Validated local destination storing prepared watermarked proof packages for out-of-band protected transfer")
+
+Rel(owner, lifeos, "Curates proofs, prepares local packages, and records handoff on /delivery")
+Rel(lifeos, exportDir, "Writes local watermarked metadata-stripped proof package", "Local file I/O")
+@enduml

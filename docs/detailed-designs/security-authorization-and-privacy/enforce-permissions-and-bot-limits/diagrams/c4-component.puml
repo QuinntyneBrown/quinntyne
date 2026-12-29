@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Enforce permissions and bot limits
+
+Container(ui, "Life OS Workspace App", "Web SPA", "RouteAccessStateAdapter and ChatComposerGuard")
+Container(scheduler, "Local Automation Scheduler", "Background Worker", "Emits scheduled bot triggers")
+Container_Boundary(api, "Local Workspace API") {
+  Component(authz, "AuthorizationGuardMiddleware", "HTTP/IPC Middleware", "Enforces forbidden (39 routes) and read-only write denial (11 routes) with HTTP 403 before handlers run")
+  Component(routeCtrl, "WorkspaceRouteControllers", "HTTP/IPC Controllers", "Serves authorized read DTOs with AccessPosture metadata and dispatches owner write commands")
+  Component(botDisp, "BotExecutionDispatcher", "Application Service", "Halts paused bots on /chat and /automations; mediates active bot tool execution")
+  Component(policyEval, "BotCapabilityPolicyEvaluator", "Domain Policy Engine", "Evaluates requested bot actions against active Capabilities, Limits, and external/destructive classification")
+  Component(escalation, "ApprovalEscalationService", "Application Service", "Creates pending OwnerReviewItem records on /review for external or destructive bot actions")
+  Component(audit, "ActivityAuditWriter", "Audit Service", "Appends immutable refusal and escalation events to /activity")
+}
+ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Persists BotProfile, OwnerReviewItem, and ActivityEntry records")
+
+Rel(ui, authz, "Sends route read/write and /chat requests through", "JSON / HTTP")
+Rel(authz, routeCtrl, "Forwards authorized requests to")
+Rel(routeCtrl, botDisp, "Routes /chat prompts to")
+Rel(scheduler, botDisp, "Routes /automations triggers to")
+Rel(botDisp, policyEval, "Evaluates proposed BotToolAction with")
+Rel(botDisp, audit, "Logs unlisted or out-of-limit action refusals via")
+Rel(botDisp, escalation, "Queues external or destructive actions for owner review via")
+Rel(policyEval, db, "Loads BotProfile Capabilities, Limits, and Paused status from")
+Rel(escalation, db, "Inserts pending /review decision item into")
+Rel(audit, db, "Appends tamper-evident refusal record into")
+@enduml

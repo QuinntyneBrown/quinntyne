@@ -1,0 +1,52 @@
+@startuml
+title UML sequence behaviour — Browse life record areas and bind area dialog
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "LifeRecordsPage" as page
+  participant "LifeRecordsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "LifeRecordsController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ListLifeRecordsByAreaQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LifeRecordRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select area tab (Health, Nutrition, Shopping, Finance, Outings, Consulting, or People) (L2-007)
+page -> page : ResolveAddDialogKey(area) -> add-to-<area> (L2-007)
+page -> client : Send ListLifeRecordsByAreaQuery(area)
+client -> controller : GET /api/life-records?area={area}
+controller -> handler : Dispatch ListLifeRecordsByAreaQuery (L2-007)
+handler -> repo : ListByArea(area, pageLimit)
+repo -> store : Query rows where area = selectedArea
+store --> repo : Area-scoped rows
+repo --> handler : LifeRecord[]
+handler --> controller : LifeRecord[] for selected area only
+controller --> client : 200 OK area records
+client --> page : Filtered records
+
+alt Records exist for selected area (L2-007)
+  page --> owner : Render only selected area entries and bind "Add record" to add-to-<area>
+else Zero records exist for selected area
+  page --> owner : Render Empty state with area-specific add recovery control
+end
+@enduml

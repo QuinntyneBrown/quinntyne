@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Present brand marks (2Identity)
+
+Container_Boundary(board, "Identity Board Web View (Internal Specification Surface)") {
+  Component(view, "IdentityBoardView", "Proposed UI component", "Renders 6 specimen panels (3 mark variants x light/dark), 0.25x scale guides, and XS–XL reflow grid")
+  Component(renderer, "BrandMarkRenderer", "Proposed UI component", "Renders QLockup, StandaloneSymbol, and Wordmark SVGs preserving viewBox ratios and >= 16 px clear space")
+  Component(audit, "BrandMarkAuditService", "Proposed verification domain", "Measures four-side clear space (>= 16 px), aspect ratio distortion, and public-route exclusion")
+}
+
+Container(pkg, "Shared Brand Asset Package", "SVG & CSS tokens", "Supplies Q symbol (viewBox 0 0 64 64), wordmark (viewBox 0 0 224 64), and theme tokens")
+
+Rel(view, renderer, "Renders each variant in light and dark specimens via")
+Rel(renderer, pkg, "Reads SVG path geometry and clear-space tokens from")
+Rel(view, audit, "Requests clear-space and distortion validation from")
+Rel(audit, renderer, "Inspects computed bounding boxes produced by")
+@enduml

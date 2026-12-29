@@ -1,0 +1,60 @@
+@startuml
+title UML sequence behaviour — Preview template and create local website draft
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "NewSitePage" as page
+  participant "TemplatePreviewPresenter" as preview
+  participant "SitesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateLocalWebsiteCommandHandler" as handler
+  participant "SiteTemplateBlueprint" as blueprint
+  participant "WebsiteDraft" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select Portfolio, Catalog, or Personal template
+page -> preview : Resolve template blueprint locally (L2-035)
+preview --> page : Static preview metadata (view-6-portfolio / catalog / personal)
+page --> owner : Update template preview immediately without network call (L2-035)
+
+owner -> page : Enter Site name and bare Hostname, then activate Create site
+page -> page : Enter submitting state and disable duplicate submits
+page -> client : Submit CreateLocalWebsiteCommand
+client -> ctrl : POST /api/sites
+ctrl -> ctrl : Verify owner write permission
+ctrl -> handler : Dispatch CreateLocalWebsiteCommand (L2-035)
+handler -> handler : Parse and validate BareHostname (no protocol or path)
+handler -> store : Check ExistsByHostname(hostname)
+store --> handler : False (unique hostname)
+handler -> blueprint : BuildStarterPages(template)
+blueprint --> handler : Static-only starter pages (zero workspace API)
+handler -> entity : WebsiteDraft.CreateDraft(name, hostname, template, pages)
+entity --> handler : WebsiteDraft (LifecycleState = Draft)
+handler -> store : Persist local draft (zero domain registration or public hosting)
+store --> handler : Commit confirmed
+handler --> ctrl : Created WebsiteDraft DTO
+ctrl --> client : 201 Created
+client --> page : Creation succeeded
+page --> owner : Display success state and route to /sites (L2-035)
+@enduml

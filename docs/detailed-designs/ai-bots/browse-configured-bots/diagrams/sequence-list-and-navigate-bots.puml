@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — List configured bots and navigate workflows
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BotsPage" as page
+  participant "BotsApiClient" as client
+  participant "WorkspaceRouter" as router
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotsController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "ListConfiguredBotsQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "BotDirectoryStore" as db
+end box
+
+owner -> page : Navigate to /bots
+page -> page : Enter loading state
+page -> client : Request configured bot directory
+client -> controller : GET /api/bots
+controller -> controller : Verify loopback Host/Origin and owner access
+controller -> handler : Dispatch ListConfiguredBotsQuery (L2-015)
+handler -> db : ListActiveAndPausedAsync()
+db --> handler : BotSummary list (Quinntyne, Shutter)
+handler --> controller : BotDirectoryResult (IsEmpty = false)
+controller --> client : 200 OK
+client --> page : BotDirectoryResult
+page --> owner : Render bot cards with statuses and quick actions (L2-015)
+
+alt Owner selects a bot card or View profile
+  owner -> page : Activate bot card (e.g., Shutter)
+  page -> router : Navigate to /bot-profile?bot=shutter (L2-015)
+  router --> owner : Open /bot-profile scoped to selected bot
+else Owner selects Message on a bot card
+  owner -> page : Activate Message action
+  page -> router : Navigate to /chat?bot=shutter (L2-015)
+  router --> owner : Open /chat scoped to selected bot
+else Owner activates Create bot
+  owner -> page : Activate Create bot button
+  page -> router : Navigate to /new-bot (L2-015)
+  router --> owner : Open /new-bot creation form
+else Owner activates Plan a meeting
+  owner -> page : Activate Plan a meeting link
+  page -> router : Navigate to /schedule (L2-015)
+  router --> owner : Open /schedule meeting form
+end
+@enduml

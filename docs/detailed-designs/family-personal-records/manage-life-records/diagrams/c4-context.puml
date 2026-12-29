@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage categorized personal life records
+
+Person(owner, "Workspace owner", "Organizes private Health, Nutrition, Shopping, Finance, Outings, Consulting, and People records")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace storing private /life-records entries on the owner device")
+
+Rel(owner, lifeos, "Switches 7 area tabs, creates area-scoped entries, and edits records in", "Local browser UI")
+@enduml

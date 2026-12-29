@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Load family overview and open member profile
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "FamilyOverviewPage" as page
+  participant "HouseholdListContainer" as list
+  participant "FamilyApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "FamilyController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetFamilyOverviewQueryHandler" as handler
+  participant "FamilyMember" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "FamilyMemberRepository" as memberRepo
+  participant "HouseholdOverviewReadRepository" as overviewRepo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /family
+page -> client : Send GetFamilyOverviewQuery
+client -> controller : GET /api/family
+controller -> handler : Dispatch GetFamilyOverviewQuery (L2-005)
+handler -> memberRepo : ListAll()
+memberRepo -> store : Query family members
+store --> memberRepo : Member rows
+memberRepo --> handler : FamilyMember[]
+handler -> entity : BuildMemberRoute() for each household member
+entity --> handler : Scoped /member?member={slug} routes
+handler -> overviewRepo : ListSharedEvents() and ListSummaryCategories()
+overviewRepo -> store : Query shared events and household links
+store --> overviewRepo : Events and summary categories
+overviewRepo --> handler : SharedFamilyEvent[] + HouseholdSummaryCategory[]
+handler --> controller : FamilyOverviewSnapshot
+controller --> client : 200 OK snapshot
+client --> page : Household snapshot
+
+alt Extended household dataset (Long state) (L2-005)
+  page -> list : Render scrollable container without clipping across XS–XL
+  list --> owner : Display scrollable members, shared events, and summaries
+else Standard household dataset (Default) (L2-005)
+  page --> owner : Display Alex, Jordan, Sam, Family skating, and household summaries
+end
+
+owner -> page : Select member card (Alex, Jordan, or Sam) (L2-005)
+page -> page : Read member route (/member?member={slug}) from snapshot
+page --> owner : Navigate to /member scoped to selected member
+@enduml

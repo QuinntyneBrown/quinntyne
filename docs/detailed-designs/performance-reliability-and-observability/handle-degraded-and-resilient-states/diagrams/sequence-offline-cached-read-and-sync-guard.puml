@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Offline cached read mode and sync action guard
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ConnectivityMonitor" as conn
+  participant "ResilientPageContainer" as page
+  database "LocalReadCache" as cache
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceCompositionController" as ctrl
+end box
+box "Backend — External Sync Adapter" #FFF4E5
+  participant "ExternalSyncConnector" as sync
+end box
+
+conn -> conn : Detect loss of external network connectivity -> ConnectivityState.Offline (L2-071)
+conn -> page : Notify PageResilienceState.Offline
+owner -> page : Browse local workspace route (e.g. /today, /issues, /health)
+page -> cache : Read latest local cached snapshot
+cache --> page : Local data snapshot
+page --> owner : Render Offline · Saved copy banner, readable local data, and Reconnect action (L2-071)
+owner -> page : Attempt network-dependent sync action (e.g. Sync tracked issues)
+page -> conn : IsExternalSyncAllowed()
+conn --> page : false (ConnectivityState.Offline)
+page --> owner : Display offline guidance without crashing or mutating local records (L2-071)
+owner -> page : Activate Reconnect once connectivity returns
+page -> conn : AttemptReconnect()
+conn -> ctrl : Probe loopback + external sync reachability
+ctrl -> sync : Check external connectivity
+sync --> ctrl : Reachable
+ctrl --> conn : Online
+conn --> page : ConnectivityState.Online -> PageResilienceState.Default
+page --> owner : Restore interactive view and re-enable sync controls
+@enduml

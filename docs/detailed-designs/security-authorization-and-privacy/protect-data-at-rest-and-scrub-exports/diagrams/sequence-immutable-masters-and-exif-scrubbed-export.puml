@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Preserve immutable SHA-256 photographic masters and scrub EXIF/private notes on export
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographAndReleaseViews" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographyAndReleaseController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ImmutableMasterVault" as vault
+  participant "StaticExportSanitizer" as sanitizer
+  participant "ExifMetadataScrubber" as scrubber
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LocalDeviceFilesystem" as fs
+  database "EncryptedWorkspaceStore" as db
+end box
+
+owner -> ui : Import master QB_4201.ARW and later click Keep copy on /photograph (L2-063 AC1)
+ui -> ctrl : POST /api/photographs/QB_4201/import-and-edit-copy
+ctrl -> vault : ImportAndSealMaster("QB_4201.ARW")
+vault -> fs : Set file read-only and compute baseline SHA-256 digest (L2-063 AC1 [Proposed policy])
+fs --> vault : BaselineSha256
+vault -> db : Persist MasterPhotoRecord(AssetId="QB_4201", BaselineSha256)
+db --> vault : Saved
+ctrl -> vault : SaveEditedCopy("QB_4201", "Soft contrast")
+vault -> fs : Write separate derivative file (original QB_4201.ARW untouched)
+vault -> fs : Recompute SHA-256 of original QB_4201.ARW
+fs --> vault : CurrentSha256 == BaselineSha256 (byte-for-byte identical)
+vault --> ctrl : DerivativePhotoCopy + MasterVerifiedIntact
+ctrl --> ui : 201 Created ("saved-an-edited-copy-for-review")
+ui --> owner : Confirm "The original stays untouched."
+
+owner -> ui : Build static bundle on /release or export static folder on /history (L2-063 AC2)
+ui -> ctrl : POST /api/releases/build-sanitized { siteId: "photography.quinton.com" }
+ctrl -> sanitizer : BuildSanitizedRelease(siteId, allowlistedAssets)
+sanitizer -> db : Load only published page copy (omit unpublished drafts, client outbox, chat, internal notes) (L2-063 AC2)
+db --> sanitizer : Public-only content model
+sanitizer -> scrubber : ScrubImageForExport(derivativeOrMasterPath, exportTargetPath, allowlistedTags=[])
+scrubber -> fs : Write exported image stripped of GPS, private EXIF, and IPTC metadata (L2-063 AC2)
+fs --> scrubber : Scrubbed image written
+sanitizer -> vault : VerifyMasterIntact("QB_4201") after export (L2-063 AC1)
+vault -> fs : Recompute SHA-256 of original QB_4201.ARW
+fs --> vault : CurrentSha256 == BaselineSha256
+vault --> sanitizer : MasterIntegrityVerified
+sanitizer --> ctrl : SanitizedBundleReport(gpsPresent=false, privateNotesPresent=false)
+ctrl --> ui : 200 OK sanitized local static bundle built
+ui --> owner : Confirm GPS, private EXIF, notes, and drafts excluded from static output
+@enduml

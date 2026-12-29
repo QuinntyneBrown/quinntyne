@@ -1,0 +1,120 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Monitor service health
+
+enum HealthStatus {
+  Healthy
+  Degraded
+  Unavailable
+}
+
+enum ServiceReadinessTag {
+  Ready
+  Disconnected
+  Idle
+  Off
+}
+
+enum HealthPageState {
+  Loading
+  Default
+  Partial
+  Empty
+  Error
+  Offline
+  Forbidden
+  Edge
+}
+
+interface ISubsystemProbe {
+  +SubsystemKey: string
+  +DisplayName: string
+  +ProbeAsync(timeoutMs: int): Task<SubsystemCheckResult>
+}
+
+class SubsystemCheckResult {
+  +SubsystemKey: string
+  +DisplayName: string
+  +DetailSummary: string
+  +Status: HealthStatus
+  +ReadinessTag: ServiceReadinessTag
+  +LastCheckedUtc: DateTime
+  +RecoveryRoute: string
+  +RecoveryLabel: string
+}
+
+class ServiceHealthSnapshot {
+  +CheckedAtUtc: DateTime
+  +DurationMs: int
+  +RecoveryPanelAvailable: bool
+  +Checks: List<SubsystemCheckResult>
+  +ResolvePageState(): HealthPageState
+}
+
+class SubsystemHealthRegistry {
+  -probes: List<ISubsystemProbe>
+  +GetAllProbes(): List<ISubsystemProbe>
+}
+
+class RefreshServiceHealthCommand {
+  +CorrelationId: string
+  +DeadlineMs: int
+}
+
+class RefreshServiceHealthHandler {
+  +Handle(command: RefreshServiceHealthCommand): Task<ServiceHealthSnapshot>
+}
+
+class LogEntry {
+  +Timestamp: DateTime
+  +Level: string
+  +Subsystem: string
+  +CorrelationId: string
+  +Event: string
+  +DurationMs: int
+  +Outcome: string
+  +Metadata: Map<string, string>
+}
+
+class RedactionFilter {
+  -forbiddenFieldPatterns: List<string>
+  +Scrub(entry: LogEntry): LogEntry
+}
+
+class LogRotationPolicy {
+  +MaxFileSizeBytes: long
+  +MaxRetainedFiles: int
+  +MaxTotalBytes: long
+  +ShouldRotate(currentSizeBytes: long): bool
+}
+
+class StructuredLogWriter {
+  +Write(entry: LogEntry): void
+  +RotateIfNeeded(): void
+}
+
+RefreshServiceHealthHandler ..> RefreshServiceHealthCommand : handles
+RefreshServiceHealthHandler --> SubsystemHealthRegistry : reads probes
+RefreshServiceHealthHandler ..> ServiceHealthSnapshot : builds
+RefreshServiceHealthHandler --> StructuredLogWriter : logs outcome
+SubsystemHealthRegistry "1" o-- "*" ISubsystemProbe : registers
+ISubsystemProbe ..> SubsystemCheckResult : returns
+ServiceHealthSnapshot "1" *-- "*" SubsystemCheckResult : contains
+ServiceHealthSnapshot ..> HealthPageState : resolves
+SubsystemCheckResult --> HealthStatus : reports
+SubsystemCheckResult --> ServiceReadinessTag : displays
+StructuredLogWriter --> RedactionFilter : scrubs via
+StructuredLogWriter --> LogRotationPolicy : enforces
+StructuredLogWriter ..> LogEntry : persists
+@enduml

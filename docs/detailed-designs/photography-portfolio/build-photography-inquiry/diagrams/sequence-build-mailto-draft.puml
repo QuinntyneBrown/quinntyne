@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Validate inquiry and launch encoded mailto: draft on 1Inquiry
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "InquiryPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "InquiryValidator" as validator
+  participant "MailtoDraftBuilder" as builder
+  participant "MailClientLauncher" as launcher
+end box
+participant "Visitor Mail Client" as mail
+
+visitor -> page : Enter name (1..70), email (<=120), sessionType, optional date, notes (1..380)
+page -> page : Store values in memory only (zero localStorage/sessionStorage/IndexedDB/cookies) [L2-053]
+visitor -> page : Select Open email draft
+page -> validator : Validate(draft) [L2-053]
+validator --> page : InquiryValidationResult(IsValid = true)
+page -> builder : NormalizeDate(dateInput) -> date or "Flexible" [L2-053]
+builder -> builder : BuildUri(config, draft) with strict percent-encoding for subject and body [L2-053]
+builder --> page : Encoded mailto: URI (State = DraftReady)
+page -> launcher : OpenMailto(uri) (zero HTTP fetch/XHR/POST/sendBeacon) [L2-053]
+launcher -> mail : Invoke local mailto: handler with Photography inquiry · {sessionType} [L2-053]
+mail --> visitor : Open prefilled draft in visitor email app for manual review and send [L2-053]
+page --> visitor : Keep visible fallback email address displayed with WCAG AA contrast [L2-053, L2-054]
+@enduml

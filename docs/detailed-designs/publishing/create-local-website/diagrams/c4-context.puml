@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Create local website
+
+Person(owner, "Workspace owner", "Selects a static template and initializes a local website draft")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace and static site generator with zero automatic domain registration or hosting")
+
+Rel(owner, lifeos, "Previews templates and creates local website drafts on /new-site", "Loopback UI")
+@enduml

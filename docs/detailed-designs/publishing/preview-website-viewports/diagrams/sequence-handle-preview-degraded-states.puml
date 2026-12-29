@@ -1,0 +1,62 @@
+@startuml
+title UML sequence behaviour — Handle empty, error, offline, and forbidden states in preview
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PreviewPage" as page
+  participant "PreviewApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitePreviewController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "RenderSitePagePreviewQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Navigate to /preview for selected site
+alt Device is offline
+  page --> owner : Display Offline · Saved copy banner with cached static preview and Reconnect
+else Loopback API reachable
+  page -> client : Request static preview
+  client -> ctrl : GET /api/sites/{siteId}/preview/{pageKey}
+  ctrl -> ctrl : Verify owner access policy
+  alt Unauthorized request (forbidden)
+    ctrl --> client : 403 Forbidden (zero HTML payload)
+    client --> page : Forbidden status
+    page --> owner : Render Access required with View settings link
+  else Authorized owner
+    ctrl -> handler : Dispatch RenderSitePagePreviewQuery (L2-037)
+    handler -> store : Load WebsitePageDraft
+    alt No saved pages exist (empty)
+      store --> handler : Null draft
+      handler --> ctrl : 404 No draft pages
+      ctrl --> client : Empty preview response
+      client --> page : Empty state
+      page --> owner : Render empty preview state with Back to editor action to /page-editor
+    else Renderer or store read error
+      store --> handler : Read failure
+      handler --> ctrl : 500 Preview render failed
+      ctrl --> client : Error response
+      client --> page : Error state
+      page --> owner : Confirm drafts remain on device and provide Try again
+    end
+  end
+end
+@enduml

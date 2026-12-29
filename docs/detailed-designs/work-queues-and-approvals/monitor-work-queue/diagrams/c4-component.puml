@@ -1,0 +1,37 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Monitor the background work queue
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "WorkQueuePage, WorkQueueApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "WorkQueueController", "API controller (proposed)", "Exposes GET /api/work-queue, cancel, and requeue endpoints")
+  Component(queryHandler, "GetWorkQueueQueryHandler", "Query handler (proposed)", "Merges persisted runs with live worker telemetry and flags partial telemetry lag")
+  Component(cancelHandler, "CancelJobCommandHandler", "Command handler (proposed)", "Aborts active/queued run and confirms zero external effects")
+  Component(requeueHandler, "RequeueJobCommandHandler", "Command handler (proposed)", "Creates a fresh Queued run from a Cancelled or Completed job")
+  Component(entity, "BackgroundJobRun", "Domain aggregate (proposed)", "Enforces Queued/Running/Paused/Completed/Cancelled transitions")
+  Component(workerClient, "LocalWorkerClient", "Infrastructure IPC client (proposed)", "Reads live telemetry, aborts running jobs, and dispatches newly queued runs")
+  Component(queueStore, "WorkQueueStore", "Persistence port (proposed)", "Reads and saves BackgroundJobRun records")
+  Component(auditWriter, "ActivityAuditWriter", "Cross-subsystem port (proposed)", "Records job cancellation and re-queue events to /activity")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores background job runs and audit log")
+
+Rel(app, ctrl, "Calls /api/work-queue endpoints", "JSON / Loopback HTTP")
+Rel(ctrl, queryHandler, "Dispatches GetWorkQueueQuery")
+Rel(ctrl, cancelHandler, "Dispatches CancelJobCommand")
+Rel(ctrl, requeueHandler, "Dispatches RequeueJobCommand")
+Rel(queryHandler, queueStore, "Loads known BackgroundJobRun entries")
+Rel(queryHandler, workerClient, "Queries live worker telemetry")
+Rel(cancelHandler, entity, "Calls Cancel()")
+Rel(cancelHandler, workerClient, "Signals run abort and staging cleanup")
+Rel(cancelHandler, queueStore, "Persists Cancelled status")
+Rel(cancelHandler, auditWriter, "Logs job cancellation")
+Rel(requeueHandler, entity, "Calls CreateRequeueRun()")
+Rel(requeueHandler, queueStore, "Persists new Queued run")
+Rel(requeueHandler, workerClient, "Signals new queued run")
+Rel(requeueHandler, auditWriter, "Logs job re-queue")
+Rel(queueStore, db, "Reads and writes job runs", "Parameterized SQL")
+Rel(auditWriter, db, "Appends audit entry", "Parameterized SQL")
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Inspect the chronological activity audit log
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "ActivityLogPage, EventDetailsDialog, ActivityApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ActivityController", "API controller (proposed)", "Exposes read-only GET /api/activity and GET /api/activity/{id}; zero edit/delete routes")
+  Component(listHandler, "QueryActivityLogQueryHandler", "Query handler (proposed)", "Filters chronological events and distinguishes empty from no-results")
+  Component(detailHandler, "GetActivityEventDetailQueryHandler", "Query handler (proposed)", "Loads read-only ActivityEvent metadata")
+  Component(appendSvc, "AppendAuditEntryService", "Domain/application service (proposed policy)", "Computes SHA-256 hash chain and appends immutable entries on state changes")
+  Component(entity, "ActivityEvent", "Immutable domain entity (proposed)", "Holds chronological event metadata, PreviousHash, and EntryHash")
+  Component(reader, "ActivityLogReader", "Read-only persistence port (proposed)", "Queries ordered ActivityEvent records")
+  Component(appendStore, "AppendOnlyAuditStore", "Insert-only persistence port (proposed policy)", "Appends new hash-chained records; rejects updates and deletes")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Append-only activity ledger")
+
+Rel(app, ctrl, "Calls read-only GET /api/activity/*", "JSON / Loopback HTTP")
+Rel(ctrl, listHandler, "Dispatches QueryActivityLogQuery")
+Rel(ctrl, detailHandler, "Dispatches GetActivityEventDetailQuery")
+Rel(listHandler, reader, "Queries filtered chronological events")
+Rel(detailHandler, reader, "Loads single ActivityEvent")
+Rel(appendSvc, appendStore, "Reads latest hash and appends new ActivityEvent")
+Rel(appendSvc, entity, "Constructs hash-chained ActivityEvent")
+Rel(reader, db, "Reads ordered audit rows", "Parameterized SQL")
+Rel(appendStore, db, "Inserts append-only audit row", "Parameterized SQL")
+@enduml

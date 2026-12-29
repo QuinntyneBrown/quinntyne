@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage focus and announcements
+
+Person(owner, "Workspace owner", "Operates workspace modals, forms, and notifications")
+Person_Ext(visitor, "Public visitor", "Operates public modals and 1Inquiry form")
+
+System_Boundary(workspaceSys, "Quinntyne Life OS Local Workspace (Loopback Only)") {
+  Container(workspaceSpa, "Life OS Workspace App", "HTML/CSS/TypeScript (proposed)", "Enforces WCAG 2.2 AA dialog focus traps, polite/assertive live regions, and form ARIA bindings (proposed policy)")
+  Container(loopbackApi, "Loopback Workspace Host", "Local HTTP/IPC service (proposed)", "Executes workspace mutations and returns success, duplicate, or failure outcomes")
+  ContainerDb(localStore, "Local Workspace Store", "Encrypted local DB (proposed)", "Persists tasks, bots, permissions, and records")
+}
+
+System_Boundary(publicSys, "Public Static Properties (Zero Workspace Backend)") {
+  Container(personalBundle, "Personal Website Bundle", "Static HTML/CSS/JS", "Manages 0Photography modal role, focus trap, and trigger focus restoration")
+  Container(portfolioBundle, "Photography Portfolio Bundle", "Static HTML/CSS/JS", "Manages 1Lightbox focus trap and client-only 1Inquiry aria-invalid/aria-describedby")
+  Container(staticHost, "Static Asset Host / CDN", "Read-only static HTTP", "Serves prebuilt static documents only")
+}
+
+Rel(owner, workspaceSpa, "Navigates dialogs and notifications", "Keyboard / Accessibility Tree")
+Rel(workspaceSpa, loopbackApi, "Submits workspace mutations and receives outcomes", "JSON / Loopback HTTP")
+Rel(loopbackApi, localStore, "Validates uniqueness and saves records", "Local storage driver")
+
+Rel(visitor, personalBundle, "Interacts with 0Photography modal", "Keyboard / Accessibility Tree")
+Rel(visitor, portfolioBundle, "Interacts with 1Lightbox and 1Inquiry", "Keyboard / Accessibility Tree")
+Rel(personalBundle, staticHost, "Loads static bundle", "HTTPS GET")
+Rel(portfolioBundle, staticHost, "Loads static bundle", "HTTPS GET")
+@enduml

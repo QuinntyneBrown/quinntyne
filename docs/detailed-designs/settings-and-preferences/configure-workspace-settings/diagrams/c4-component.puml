@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Configure workspace settings
+
+Container(ui, "Life OS Workspace App", "Web SPA", "SettingsPageComponent, ThemePreferenceController, TrustedFolderDialogComponent, SettingsApiClient")
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SettingsController", "HTTP/IPC Controller", "Exposes /api/settings, /credentials, /trusted-folders, and /backups; enforces owner write posture")
+  Component(prefHandler, "UpdateWorkspaceSettingsCommandHandler", "Command Handler", "Validates Workspace, Policy, and Storage toggles and preserves locked policy invariants")
+  Component(credHandler, "UpdateConnectionCredentialCommandHandler", "Command Handler", "Validates Providers and Channels inputs and routes secrets exclusively to OS vault")
+  Component(folderHandler, "StageTrustedFolderCommandHandler", "Command Handler", "Validates nonblank Local root and creates StagedForValidation record without immediate access")
+  Component(backupSvc, "PreferenceBackupService", "Application Service", "Exports and restores schema-validated non-secret workspace preferences")
+  Component(agg, "WorkspaceSettingsAggregate", "Domain Aggregate", "Owns 5 settings sections, theme state, and locked policy rules")
+  Component(repo, "SqliteSettingsRepository", "Repository Adapter", "Reads and writes non-secret settings and staged folder entries")
+  Component(vault, "OsCredentialVaultAdapter", "Infrastructure Adapter", "Reads and writes secrets in OS secure credential storage")
+}
+ContainerDb(db, "Local Workspace Store", "SQLite / SQLCipher", "Stores settings and staged folder metadata")
+System_Ext(osvault, "OS Secure Credential Store", "Operating system keychain")
+System_Ext(hostfs, "Local Device Filesystem", "Preference backup archive storage")
+
+Rel(ui, ctrl, "Calls settings, credential, folder-staging, and backup endpoints on", "JSON / Loopback")
+Rel(ctrl, prefHandler, "Dispatches UpdateWorkspaceSettingsCommand to")
+Rel(ctrl, credHandler, "Dispatches UpdateConnectionCredentialCommand to")
+Rel(ctrl, folderHandler, "Dispatches StageTrustedFolderCommand to")
+Rel(ctrl, backupSvc, "Invokes ExportPreferences / RestorePreferences on")
+Rel(prefHandler, agg, "Validates and mutates")
+Rel(prefHandler, repo, "Persists updated aggregate via")
+Rel(credHandler, vault, "Stores secret material via")
+Rel(credHandler, repo, "Stores opaque credential metadata via")
+Rel(folderHandler, repo, "Persists StagedTrustedFolder record via")
+Rel(backupSvc, repo, "Reads and restores preferences via")
+Rel(backupSvc, hostfs, "Writes and reads preference archive on", "Local File I/O")
+Rel(repo, db, "Executes parameterized queries against", "SQL")
+Rel(vault, osvault, "Invokes native secret APIs on", "OS Keychain API")
+@enduml

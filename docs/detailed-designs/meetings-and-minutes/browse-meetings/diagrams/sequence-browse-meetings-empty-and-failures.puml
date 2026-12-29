@@ -1,0 +1,62 @@
+@startuml
+title UML sequence behaviour — Empty directory and failure recovery on /meetings
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MeetingsPage" as page
+  participant "MeetingsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingsController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "ListMeetingsQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "MeetingReadStore" as store
+end box
+
+owner -> page : Navigate to /meetings (L2-022)
+page -> client : Request meetings directory
+
+alt Zero scheduled meetings exist
+  client -> controller : GET /api/meetings
+  controller -> handler : Dispatch ListMeetingsQuery
+  handler -> store : Query scheduled meetings
+  store --> handler : Empty list (0 records)
+  handler --> controller : MeetingDirectoryResult (Empty)
+  controller --> client : HTTP 200 empty directory
+  client --> page : Empty state
+  page --> owner : Display No meetings scheduled with Open Schedule recovery (L2-022)
+else Local service unavailable (error)
+  client -> controller : GET /api/meetings
+  controller --> client : Connection failure or HTTP 503
+  client --> page : Error state
+  page --> owner : Confirm saved work stays on device and offer Try again
+else Workspace disconnected (offline)
+  client -> client : Detect offline state and load cached snapshot
+  client --> page : OfflineCached directory snapshot
+  page --> owner : Show Offline · Saved copy banner with Reconnect action
+else Caller lacks workspace access (forbidden — proposed production policy)
+  client -> controller : GET /api/meetings
+  controller -> controller : Reject unauthorized caller
+  controller --> client : HTTP 403 Forbidden (empty payload)
+  client --> page : Forbidden state
+  page --> owner : Hide meetings and render Access required with View settings link
+end
+@enduml

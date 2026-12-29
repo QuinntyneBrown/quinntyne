@@ -1,0 +1,58 @@
+@startuml
+title UML sequence behaviour — Cyclic navigation and automatic zoom reset in 1Lightbox
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "LightboxOverlay" as overlay
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "LightboxStateMachine" as fsm
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+visitor -> overlay : Open 1Lightbox on image k of N
+overlay -> fsm : Open(slides, k) -> OpenUnzoomed(k) [L2-051]
+fsm --> overlay : LightboxSlide(k)
+overlay -> bundle : GET displaySrc and thumbnailSrc (static derivatives)
+bundle --> overlay : Image bytes
+overlay --> visitor : Display image k, alt text, position k/N, arrows, thumbnails, zoom toggle [L2-051, L2-054]
+
+visitor -> overlay : Activate zoom toggle
+overlay -> fsm : ToggleZoom() -> OpenZoomed(k) [L2-051]
+fsm --> overlay : OpenZoomed
+overlay --> visitor : Render zoomed frame (<= 100 ms, CLS = 0) [L2-051, L2-054]
+
+alt Next arrow or ArrowRight on image N
+  visitor -> overlay : Click Next or press ArrowRight
+  overlay -> fsm : Next() wraps N -> 1 and resets OpenZoomed -> OpenUnzoomed [L2-051]
+  fsm --> overlay : LightboxSlide(1), State = OpenUnzoomed
+  overlay --> visitor : Render image 1 unzoomed with counter 1/N and alt text (<= 100 ms) [L2-051, L2-054]
+else Previous arrow or ArrowLeft on image 1
+  visitor -> overlay : Click Previous or press ArrowLeft
+  overlay -> fsm : Previous() wraps 1 -> N and resets OpenZoomed -> OpenUnzoomed [L2-051]
+  fsm --> overlay : LightboxSlide(N), State = OpenUnzoomed
+  overlay --> visitor : Render image N unzoomed with counter N/N and alt text (<= 100 ms) [L2-051, L2-054]
+else Select different thumbnail j
+  visitor -> overlay : Activate thumbnail j
+  overlay -> fsm : SelectPosition(j) and reset OpenZoomed -> OpenUnzoomed [L2-051]
+  fsm --> overlay : LightboxSlide(j), State = OpenUnzoomed
+  overlay --> visitor : Render image j unzoomed with counter j/N and alt text (<= 100 ms) [L2-051, L2-054]
+end
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Switch site or page tab, curate web copies, and save local draft
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PageEditorPage" as page
+  participant "PublicImageSelector" as selector
+  participant "PageEditorApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitePagesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetPageDraft / SavePageDraft Handler" as handler
+  participant "WebsitePageDraft" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select site (photography.quinton.com / www.quinton.com) and page tab (Selected work..Inquiry)
+page -> client : Load page draft and available web copies
+client -> ctrl : GET /api/sites/{siteId}/pages/{pageKey}
+ctrl -> handler : Dispatch GetWebsitePageDraftQuery (L2-036)
+handler -> store : Read WebsitePageDraft and derived web-copy list (originals excluded)
+store --> handler : Page draft and web-copy descriptors
+handler --> ctrl : Page draft DTO
+ctrl --> client : 200 OK
+client --> page : Populated draft and curated images
+page -> selector : Render selected web copies with Originals excluded and usage-rights reminder (L2-036)
+selector --> owner : Display editable copy and selectable web copies
+
+owner -> selector : Toggle public web copies and edit Public title, Introduction, Search description
+owner -> page : Activate Save draft
+page -> page : Enter submitting state and disable duplicate submit
+page -> client : Submit SaveWebsitePageDraftCommand
+client -> ctrl : PUT /api/sites/{siteId}/pages/{pageKey}
+ctrl -> ctrl : Verify owner write permission
+ctrl -> handler : Dispatch SaveWebsitePageDraftCommand (L2-036)
+handler -> store : Resolve selected asset IDs as web copies (reject original masters)
+store --> handler : Verified PublicImageAssetRef list
+handler -> entity : ApplyEdits(title, intro, searchDesc, webCopies)
+entity --> handler : Valid WebsitePageDraft (Status = SavedLocally)
+handler -> store : Persist draft strictly on this device (zero remote upload)
+store --> handler : Commit confirmed
+handler --> ctrl : Saved draft DTO
+ctrl --> client : 200 OK
+client --> page : Transition submitting to success
+page --> owner : Emit draft-saved-on-this-device notification and expose Preview site link (L2-036)
+@enduml

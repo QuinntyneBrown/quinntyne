@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Curate collection and prepare gallery draft
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "CollectionsController", "Local API controller", "Exposes collection frame queries, pick updates, and gallery-draft staging")
+  Component(queryHandler, "GetCollectionFramesQueryHandler", "Query handler", "Loads collection sets (Northern light, set-1, set-2) and computes All/Picks counts")
+  Component(draftHandler, "PrepareGalleryDraftHandler", "Command handler", "Stages device-local gallery draft from selected picks while keeping originals private")
+  Component(agg, "PhotoCollection", "Domain aggregate", "Maintains frame order, pick flags, and Pick all / Clear picks transitions")
+  Component(repo, "CollectionRepository", "Persistence gateway", "Loads and persists collection frames and pick states")
+  Component(sitePort, "SiteDraftHandoffPort", "Cross-domain port", "Writes local site gallery draft for /page-editor without remote publishing")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Stores photography collections and local site drafts")
+}
+
+Rel(ctrl, queryHandler, "Dispatches GetCollectionFramesQuery")
+Rel(ctrl, draftHandler, "Dispatches PrepareGalleryDraftCommand")
+Rel(queryHandler, repo, "Loads filtered collection frames")
+Rel(draftHandler, repo, "Loads PhotoCollection")
+Rel(draftHandler, agg, "Extracts picked frame references")
+Rel(draftHandler, sitePort, "Stages local gallery draft")
+Rel(repo, db, "Reads and updates collection records")
+Rel(sitePort, db, "Persists local draft for /page-editor")
+@enduml

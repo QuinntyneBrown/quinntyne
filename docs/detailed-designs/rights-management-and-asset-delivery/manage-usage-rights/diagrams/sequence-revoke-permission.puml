@@ -1,0 +1,72 @@
+@startuml
+title UML sequence behaviour — Confirmation-gated permission revocation on /rights
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "UsageRightsPage" as page
+  participant "RevokePermissionDialog" as dialog
+  participant "RightsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "UsageRightsController" as controller
+end box
+box "Backend — Rights Application and Domain" #ECFDF3
+  participant "UsageRightsService" as svc
+  participant "AssignmentRightsRecord" as agg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "UsageRightsRepository" as repo
+end box
+
+owner -> page : Activate Revoke on Oak Studio Private proofs (L2-028)
+page -> dialog : Open revoke-permission step 1 (default)
+dialog --> owner : Show Oak Studio · Private proofs impact note (zero mutation yet)
+owner -> dialog : Advance to confirmation step
+dialog -> dialog : Enter confirm state (L2-028)
+dialog --> owner : Warn "Block future packages. Previously delivered copies remain with the client."
+
+alt Owner confirms revocation in confirm step (L2-028)
+  owner -> dialog : Click Revoke permission (confirmed = true)
+  dialog -> dialog : Enter busy state and disable duplicate submit
+  dialog -> client : POST /api/rights/assignments/oak-studio/permissions/private-proofs/revoke
+  client -> controller : Forward RevokePermissionCommand (confirmed = true)
+  controller -> controller : Verify owner write permission
+  controller -> svc : RevokePermission(cmd)
+  svc -> repo : Load AssignmentRightsRecord("oak-studio")
+  repo --> svc : Current assignment rights (PrivateProofs = Allowed)
+  svc -> agg : RevokePermission(PrivateProofs, confirmed = true) (L2-028)
+  agg --> svc : Status = Revoked + ConsentHistoryEntry appended
+  svc -> repo : Commit revocation and consent history
+  repo --> svc : Commit succeeded
+  svc --> controller : RightsMutationResult (Revoked)
+  controller --> client : HTTP 200 OK
+  client --> dialog : Close dialog
+  dialog -> page : Refresh rights and emit permission-revoked
+  page --> owner : Show Blocked until verified and permission-revoked toast (L2-028)
+else Owner cancels or presses Escape before confirmation (L2-028)
+  owner -> dialog : Press Escape or cancel
+  dialog --> page : Close dialog leaving Private proofs Allowed (zero mutation)
+else Local service unavailable during revocation (failed)
+  owner -> dialog : Confirm Revoke permission
+  dialog -> client : POST revoke command
+  client -> controller : Forward command
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state (permission remains Allowed)
+  dialog --> owner : Show "Could not finish this action" with Try again
+end
+@enduml

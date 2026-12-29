@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Local-only outbox queuing, collection relink reset, and rights-gated local builds
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceActionViews" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "OutboxAndReleaseController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "LocalOutboxService" as outbox
+  participant "DeliveryCollectionLinkHandler" as relink
+  participant "AssetRightsVerificationGate" as rightsGate
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Encrypted Workspace Store" as db
+  participant "LocalStaticBuildExporter" as exporter
+end box
+
+owner -> ui : Submit draft-email "Queue for review" on /clients (L2-060 AC1)
+ui -> ctrl : POST /api/clients/outbox/queue
+ctrl -> outbox : QueueForOwnerReview(draft)
+outbox -> db : Save OutboxEmailDraft(status=QueuedForReview) — zero SMTP/HTTP send
+db --> outbox : Saved locally
+outbox --> ctrl : QueuedResult("queued-for-review-nothing-sent")
+ctrl --> ui : 201 Created (nothing sent externally)
+ui --> owner : Display notification queued-for-review-nothing-sent
+
+owner -> ui : Relink collection via choose-a-collection on /delivery (L2-060 AC4)
+ui -> ctrl : PUT /api/delivery/oak/collection { collectionId: "northern-light" }
+ctrl -> relink : RelinkCollection("oak", "northern-light")
+relink -> db : Update collection link and reset readiness to PendingRightsVerification
+db --> relink : Updated
+relink --> ctrl : RelinkResult("collection-linked-verify-rights-again")
+ctrl --> ui : 200 OK (prior delivery readiness cleared)
+ui --> owner : Display warning collection-linked-verify-rights-again
+
+owner -> ui : Execute Approve & build locally (/release), Export static folder (/history), or /delivery export (L2-060 AC2, AC5)
+ui -> ctrl : POST /api/releases/build-local { siteId, assetIds }
+ctrl -> rightsGate : VerifyAssetsPermitted(assetIds) (L2-060 AC5 [Proposed policy])
+rightsGate -> db : Query active non-revoked UsagePermissionRecord for each assetId
+db --> rightsGate : Permission statuses
+
+alt One or more photographs lack active permission or are revoked (L2-060 AC5 [Proposed policy])
+  rightsGate --> ctrl : RightsGateResult(AllPermitted=false, UnverifiedAssetIds=["QB-011"])
+  ctrl --> ui : 409 Conflict { unverifiedAssets: ["QB-011"] } (build/export blocked)
+  ui --> owner : Identify unverified asset QB-011 and link to /rights
+else All photographs hold active usage permissions (L2-060 AC2)
+  rightsGate --> ctrl : RightsGateResult(AllPermitted=true)
+  ctrl -> exporter : WriteLocalBundle("releases/photography.quinton.com/r001/public") — zero remote upload
+  exporter --> ctrl : LocalFolderPrepared
+  ctrl --> ui : 200 OK ("built-photography-quinton-com-r001" / "static-folder-prepared-nothing-uploaded")
+  ui --> owner : Confirm local-only static output with zero network upload
+end
+@enduml

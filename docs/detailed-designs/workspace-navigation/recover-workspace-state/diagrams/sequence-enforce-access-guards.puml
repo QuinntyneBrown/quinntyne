@@ -1,0 +1,72 @@
+@startuml
+title UML sequence behaviour — Forbidden and read-only access guards
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PageResilienceBoundary" as page
+  participant "WorkspaceHealthApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceAccessMiddleware" as mw
+  participant "WorkspaceResilienceController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "EvaluateAccessQueryHandler" as handler
+  participant "WorkspacePolicyEvaluator" as policy
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+caller -> page : Navigate to workspace route
+page -> client : Request route access and data
+client -> mw : HTTP request for route
+mw -> handler : Dispatch EvaluateAccessQuery (L2-002)
+handler -> policy : Evaluate(routeKey)
+policy -> store : Read owner access policy
+store --> policy : Policy record
+policy --> handler : AccessDecision
+handler --> mw : AccessDecision
+
+alt AccessLevel is Forbidden on any of 39 routes (L2-002)
+  mw --> client : 403 Forbidden (zero protected payload; proposed policy)
+  client --> page : Access denied
+  page -> page : Transition to Forbidden and hide protected content
+  page --> caller : Render "Access required" with "View settings" link
+else AccessLevel is ReadOnly on one of 11 read-only-capable routes (L2-002)
+  mw -> controller : Allow read-only payload fetch
+  controller --> client : 200 OK with AccessLevel = ReadOnly
+  client --> page : Read-only route payload
+  page -> page : Transition to ReadOnly and disable all mutating controls
+  page --> caller : Show "Read only" banner and "Check access" action
+  opt Caller clicks Check access
+    caller -> page : Activate "Check access"
+    page -> client : GET /api/workspace/access?route=routeKey
+    client -> mw : Re-evaluate caller access
+    mw -> handler : Dispatch EvaluateAccessQuery
+    handler --> mw : Updated AccessDecision
+    mw --> client : Current AccessLevel
+    client --> page : Update permission banner and controls
+  end
+  opt Direct mutating API call attempted while ReadOnly (proposed policy)
+    caller -> client : Attempt write mutation
+    client -> mw : POST/PUT mutation request
+    mw --> client : 403 Forbidden (L2-002)
+    client --> page : Reject write without modifying local store
+  end
+end
+@enduml

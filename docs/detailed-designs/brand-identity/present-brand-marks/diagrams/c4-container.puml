@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Present brand marks (2Identity)
+
+Person(owner, "Workspace owner / designer", "Inspects 2Identity specimens and runs clear-space audits")
+
+System_Boundary(brand, "Brand Identity Specification (Internal Only — Excluded from Public Routes)") {
+  Container(board, "Identity Board Web View", "Static HTML, CSS, Client JS", "Renders 2Identity light and dark specimens for Q lockup, standalone Q symbol, wordmark, and 0.25x clear-space guide")
+  Container(pkg, "Shared Brand Asset Package", "Inline SVG definitions, CSS tokens", "Canonical Q symbol (64x64) and Quinntyne wordmark (224x64) paths plus >= 16 px clear-space tokens")
+  Container(auditor, "Brand Audit Runner", "Build / Verification CLI", "Checks >= 16 px clear space, aspect-ratio integrity, and absence of 2Identity from public static builds")
+}
+
+Rel(owner, board, "Views light/dark mark specimens across XS–XL viewports", "Local browser")
+Rel(board, pkg, "Reads canonical SVG paths and colour tokens from", "Static bundle")
+Rel(owner, auditor, "Runs clear-space and public-route exclusion checks via", "CLI")
+Rel(auditor, pkg, "Validates mark definitions and rules in")
+@enduml

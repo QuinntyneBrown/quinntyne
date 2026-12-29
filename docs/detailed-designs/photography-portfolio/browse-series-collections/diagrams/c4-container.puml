@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse series collections (1Collections)
+
+Person(visitor, "Portfolio visitor", "Scans series titles and photo counts, then opens 1Gallery")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Renders 1Collections grid, verifies exact photo counts, and routes into 1Gallery")
+  Container(assets, "Prebuilt Static Bundle", "HTML, JSON manifests, WebP/JPEG derivatives, WOFF2", "Read-only static site files exported offline without workspace APIs")
+}
+
+Rel(visitor, webapp, "Browses series cards and activates a series link", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Reads collections.json and cover thumbnails from", "Static HTTP GET")
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — Boundary validation failure, XSS escaping, and fallback email on 1Inquiry
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "InquiryPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "InquiryValidator" as validator
+  participant "MailtoDraftBuilder" as builder
+end box
+
+alt Any field violates boundaries (name 0/71, email malformed/CRLF/121, invalid sessionType, notes 0/381)
+  visitor -> page : Submit invalid inquiry fields
+  page -> validator : Validate(draft) [L2-053]
+  validator --> page : InquiryValidationResult(IsValid = false, FieldErrors)
+  page -> page : Transition to Invalid; block mailto: generation; retain in-memory input [L2-053]
+  page -> page : Apply [Proposed production policy] aria-invalid="true" and aria-describedby [L2-054]
+  page --> visitor : Display per-field errors with WCAG AA contrast and zero overflow XS–XL [L2-053, L2-054]
+else Valid input contains &, ?, %, =, quotes, newlines, or HTML script tags
+  visitor -> page : Submit valid fields with URL-reserved and HTML-special characters
+  page -> validator : Validate(draft) -> IsValid = true [L2-053]
+  validator --> page : InquiryValidationResult(IsValid = true)
+  page -> builder : Percent-encode all query parameters blocking cc/bcc/subject/body injection [L2-053]
+  builder --> page : Safe encoded mailto: URI
+  page -> page : Render all DOM text via textContent escaping preventing XSS [L2-053]
+  page --> visitor : Open safe draft while keeping visible fallback email available [L2-053, L2-054]
+end
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse the chaptered videos library
+
+Person(owner, "Workspace owner", "Watches chaptered reference videos and adds library items")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders VideosLibraryPage (/videos), ChapteredVideoPlayer, AddVideoDialog, and added-to-library toast")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves video catalog queries, chapter progress updates, and validated video creation")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores video catalog records, chapter markers, and current playback chapter index")
+}
+
+Rel(owner, ui, "Switches videos, clicks Next chapter, adds videos, and triggers Discuss in Chat in", "Browser")
+Rel(ui, api, "Calls /api/library/videos endpoints over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries and persists video records and chapter positions in", "Local driver")
+@enduml

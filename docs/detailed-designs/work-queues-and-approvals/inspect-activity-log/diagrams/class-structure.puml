@@ -1,0 +1,92 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Inspect the chronological activity audit log
+
+enum ActivityCategory {
+  Workspace
+  Bot
+  Approval
+  Rights
+  Release
+}
+
+class ActivityEvent {
+  +Guid EventId
+  +long SequenceNumber
+  +DateTimeOffset OccurredAt
+  +ActivityCategory Category
+  +string ActorName
+  +string Summary
+  +string MetadataJson
+  +string PreviousHash
+  +string EntryHash
+  +bool IsReadOnly
+  +CreateChained(seq: long, category: ActivityCategory, actor: string, summary: string, metadataJson: string, prevHash: string, entryHash: string): ActivityEvent
+}
+
+class QueryActivityLogQuery {
+  +string? SearchText
+  +ActivityCategory? CategoryFilter
+  +int PageSize
+  +string? Cursor
+}
+
+class ActivityLogPageResult {
+  +IReadOnlyList<ActivityEvent> Events
+  +int TotalEventCount
+  +bool IsFilterEmpty
+  +string? NextCursor
+}
+
+class QueryActivityLogQueryHandler {
+  +Handle(query: QueryActivityLogQuery): Task<Result<ActivityLogPageResult>>
+}
+
+class GetActivityEventDetailQuery {
+  +Guid EventId
+}
+
+class GetActivityEventDetailQueryHandler {
+  +Handle(query: GetActivityEventDetailQuery): Task<Result<ActivityEvent>>
+}
+
+class AppendAuditEntryService {
+  +AppendStateChangeAsync(category: ActivityCategory, actor: string, summary: string, metadataJson: string): Task<ActivityEvent>
+  +VerifyChainIntegrityAsync(): Task<bool>
+}
+
+interface IActivityLogReader {
+  +QueryChronologicalAsync(searchText: string?, category: ActivityCategory?, pageSize: int, cursor: string?): Task<ActivityLogPageResult>
+  +GetByIdAsync(eventId: Guid): Task<ActivityEvent?>
+}
+
+interface IAppendOnlyAuditStore {
+  +GetLatestEntryAsync(): Task<ActivityEvent?>
+  +AppendAsync(entry: ActivityEvent): Task<void>
+}
+
+QueryActivityLogQueryHandler ..> QueryActivityLogQuery : handles
+QueryActivityLogQueryHandler ..> ActivityLogPageResult : returns
+QueryActivityLogQueryHandler --> IActivityLogReader : queries
+QueryActivityLogQuery --> ActivityCategory : filters by
+
+GetActivityEventDetailQueryHandler ..> GetActivityEventDetailQuery : handles
+GetActivityEventDetailQueryHandler --> IActivityLogReader : reads single event
+
+AppendAuditEntryService --> IAppendOnlyAuditStore : appends insert-only
+AppendAuditEntryService --> ActivityEvent : constructs hash-chained
+
+ActivityLogPageResult "1" o-- "*" ActivityEvent : contains
+ActivityEvent --> ActivityCategory : categorized as
+@enduml

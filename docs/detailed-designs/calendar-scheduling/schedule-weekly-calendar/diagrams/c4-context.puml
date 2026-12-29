@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Schedule events on the weekly calendar
+
+Person(owner, "Workspace owner", "Browses seven-day Toronto schedules, adds local events, and opens linked meetings or shoots")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace managing /calendar events and cross-domain task handoffs from /today, /issues, and /meeting-room")
+
+Rel(owner, lifeos, "Selects days (view-5-0..view-5-6), creates events, and opens /meeting-room or /shoot cards in", "Local browser UI")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Gate confirmations and outbound actions
+
+Person(owner, "Workspace owner", "Initiates and confirms high-impact or outbound-adjacent workspace actions")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(ui, "Life OS Workspace App", "Web SPA", "Presents confirm / approve-this-change modals, /clients draft-email, /release review checkboxes, /history exports, and /delivery relink warnings")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service", "Requires confirmed challenge tokens before destructive/approval writes, blocks unpermitted assets, and suppresses silent network egress")
+  ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Persists confirmation tokens, usage rights, local email outbox queue, bot records, and delivery readiness")
+}
+System_Ext(hostfs, "Local Device Filesystem", "Holds local static builds (releases/<site>/<rev>/public) and local proof folders")
+
+Rel(owner, ui, "Triggers gated actions and submits explicit confirmations in", "Loopback HTTP")
+Rel(ui, api, "Requests confirmation challenges, submits confirmed mutations, and triggers local builds via", "JSON / Loopback")
+Rel(api, db, "Verifies active /rights records and commits confirmed state changes in", "Parameterized SQL")
+Rel(api, hostfs, "Writes local static site builds and exported folders to (zero remote upload)", "Confined File I/O")
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Filter unified issues
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "IssuesPage" as page
+  participant "IssuesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "IssuesController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "QueryUnifiedIssuesQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "IssueIndexStore" as store
+  participant "LocalDocsIssuesReader" as mdReader
+end box
+
+owner -> page : Select source tab (All sources/GitHub/docs/issues), repository, or status (Open/Closed/Any status)
+page -> page : Enter loading state
+page -> client : Query unified issues (source, repo, status)
+client -> controller : GET /api/issues?source=...&repo=...&status=...
+controller -> controller : Verify loopback Host/Origin and owner access
+
+alt Authorized and local service available
+  controller -> handler : Dispatch QueryUnifiedIssuesQuery (L2-013)
+  handler -> store : QueryGitHubIssuesAsync(repo, status)
+  store --> handler : Cached GitHub UnifiedIssue records
+  handler -> mdReader : ReadMarkdownIssuesAsync(repo, status)
+  mdReader --> handler : Parsed docs/issues UnifiedIssue records
+  handler -> handler : Merge, sort by UpdatedAt, and apply source filter (L2-013)
+  handler --> controller : UnifiedIssuesResult
+  controller --> client : 200 OK
+  client --> page : UnifiedIssuesResult
+  alt Matching issues found
+    page --> owner : Display unified issue rows with source badges (L2-013)
+  else TotalIssueCount > 0 and zero matches (no-results)
+    page --> owner : Render no-results with Show all open issues clear-filter action (L2-013)
+  else TotalIssueCount == 0 (empty)
+    page --> owner : Render empty state linking to /repositories
+  end
+else Unauthorized caller (forbidden)
+  controller --> client : 403 Forbidden (zero payload)
+  client --> page : Forbidden error
+  page --> owner : Render Access required with View settings link
+else Local service failure (error / offline)
+  client --> page : Service error or offline notice
+  page --> owner : Render error with Try again or Offline · Saved copy with Reconnect
+end
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Isolate workspace and public runtimes
+
+enum HostExposureMode <<proposed>> {
+  LoopbackAccountless
+  RemoteTlsMfaOptIn
+}
+
+class HostRuntimeConfig <<proposed>> {
+  +HostExposureMode Mode
+  +string[] AllowedBindAddresses
+  +string[] AllowedHostLiterals
+  +bool RequireTls13ForRemote
+  +ValidateStartupInvariants(): bool
+}
+
+class LoopbackHostOriginGuardMiddleware <<proposed>> {
+  +EvaluateRequest(hostHeader: string, originHeader: string, method: string): GuardOutcome
+}
+
+class OwnerSession <<proposed>> {
+  +Guid SessionId
+  +DateTimeOffset IssuedAtUtc
+  +DateTimeOffset LastActivityAtUtc
+  +TimeSpan MaxIdleTimeout
+  +TimeSpan MaxAbsoluteTimeout
+  +IsExpired(nowUtc: DateTimeOffset): bool
+  +Touch(nowUtc: DateTimeOffset): void
+}
+
+class LoginAttemptLockoutTracker <<proposed>> {
+  +int ConsecutiveFailures
+  +DateTimeOffset WindowStartedAtUtc
+  +DateTimeOffset? LockedUntilUtc
+  +IsLockedOut(nowUtc: DateTimeOffset): bool
+  +RecordFailure(nowUtc: DateTimeOffset): int
+  +Reset(): void
+}
+
+class AuthenticateOwnerCommand <<proposed>> {
+  +string AuthMethod
+  +string PrimaryCredentialPayload
+  +string TotpCode
+}
+
+class AuthenticateOwnerCommandHandler <<proposed>> {
+  +Handle(cmd: AuthenticateOwnerCommand, nowUtc: DateTimeOffset): AuthResult
+}
+
+class StaticBundleIsolationVerifier <<proposed>> {
+  +string[] ForbiddenPatterns
+  +VerifyReleaseDirectory(bundleRoot: string): IsolationReport
+}
+
+class IsolationReport <<proposed>> {
+  +bool IsClean
+  +string[] Violations
+}
+
+LoopbackHostOriginGuardMiddleware --> HostRuntimeConfig : enforces
+HostRuntimeConfig --> HostExposureMode : selects
+AuthenticateOwnerCommandHandler ..> AuthenticateOwnerCommand : handles
+AuthenticateOwnerCommandHandler --> LoginAttemptLockoutTracker : checks / updates
+AuthenticateOwnerCommandHandler --> OwnerSession : creates
+StaticBundleIsolationVerifier ..> IsolationReport : produces
+@enduml

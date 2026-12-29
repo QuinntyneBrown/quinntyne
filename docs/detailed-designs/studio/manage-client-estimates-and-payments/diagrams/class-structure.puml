@@ -1,0 +1,113 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage client estimates and payments (Proposed types)
+
+enum EstimateStatus {
+  Draft
+  AwaitingAcceptance
+  Accepted
+  Invoiced
+  Paid
+}
+
+class EstimateVersion {
+  +int VersionNumber
+  +decimal PhotographyFeeCad
+  +decimal EditingLicenceFeeCad
+  +decimal TotalCad
+  +string Terms
+  +DateTime CreatedAtUtc
+}
+
+class PaymentLedgerEntry {
+  +Guid PaymentId
+  +decimal AmountCad
+  +string ReceiptReference
+  +DateTime RecordedAtUtc
+}
+
+class ClientEstimate {
+  +Guid EstimateId
+  +Guid ClientId
+  +string DocumentNumber
+  +EstimateStatus Status
+  +int CurrentVersionNumber
+  +decimal PhotographyFeeCad
+  +decimal EditingLicenceFeeCad
+  +decimal TotalCad
+  +decimal BalanceDueCad
+  +string Terms
+  +string? AcceptanceReference
+  +Revise(photoFeeCad: decimal, licenceFeeCad: decimal, terms: string): Result<EstimateVersion>
+  +RecordAcceptance(reference: string): Result
+  +RecordPayment(amountCad: decimal, receiptReference: string): Result<PaymentLedgerEntry>
+}
+
+class SaveEstimateCommand {
+  +Guid ClientId
+  +Guid? EstimateId
+  +decimal PhotographyFeeCad
+  +decimal EditingLicenceFeeCad
+  +string Terms
+}
+
+class RecordAcceptanceCommand {
+  +Guid EstimateId
+  +string ConfirmationReference
+}
+
+class RecordPaymentCommand {
+  +Guid EstimateId
+  +decimal AmountReceivedCad
+  +string ReceiptReference
+}
+
+interface IEstimateRepository {
+  +GetByClient(clientId: Guid): Task<ClientEstimate?>
+  +GetById(estimateId: Guid): Task<ClientEstimate?>
+  +ListVersions(estimateId: Guid): Task<List<EstimateVersion>>
+  +Save(estimate: ClientEstimate): Task<void>
+  +MarkShootQuoteAccepted(clientId: Guid): Task<void>
+}
+
+class SaveEstimateCommandHandler {
+  +Handle(command: SaveEstimateCommand): Task<Result<ClientEstimate>>
+}
+
+class ListEstimateVersionsQueryHandler {
+  +Handle(estimateId: Guid): Task<List<EstimateVersion>>
+}
+
+class RecordAcceptanceCommandHandler {
+  +Handle(command: RecordAcceptanceCommand): Task<Result>
+}
+
+class RecordPaymentCommandHandler {
+  +Handle(command: RecordPaymentCommand): Task<Result<PaymentLedgerEntry>>
+}
+
+ClientEstimate --> EstimateStatus : has
+ClientEstimate *-- "1..*" EstimateVersion : archives
+ClientEstimate *-- "*" PaymentLedgerEntry : records
+SaveEstimateCommandHandler ..> SaveEstimateCommand : handles
+SaveEstimateCommandHandler --> IEstimateRepository : uses
+SaveEstimateCommandHandler --> ClientEstimate : creates / revises
+ListEstimateVersionsQueryHandler --> IEstimateRepository : reads
+RecordAcceptanceCommandHandler ..> RecordAcceptanceCommand : handles
+RecordAcceptanceCommandHandler --> IEstimateRepository : updates estimate & shoot
+RecordAcceptanceCommandHandler --> ClientEstimate : mutates
+RecordPaymentCommandHandler ..> RecordPaymentCommand : handles
+RecordPaymentCommandHandler --> IEstimateRepository : uses
+RecordPaymentCommandHandler --> ClientEstimate : mutates
+@enduml

@@ -1,0 +1,83 @@
+@startuml
+title UML sequence behaviour — Encrypted backup creation and checksum-verified restore
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BackupSettingsView" as view
+  participant "BackupApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BackupAndReleaseController" as ctrl
+end box
+box "Backend — Backup & Restore Domain" #ECFDF3
+  participant "CreateBackupCommandHandler" as createh
+  participant "RestoreBackupCommandHandler" as restoreh
+  participant "ArchiveIntegrityVerifier" as verifier
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "OS Secure Keychain" as keychain
+  database "DurableWorkspaceStore" as db
+  database "Encrypted Backup Archive Store" as archives
+end box
+
+alt Create encrypted SHA-256 backup archive
+  owner -> view : Trigger local backup via Backup settings (/health -> /settings Storage)
+  view -> client : Request backup creation
+  client -> ctrl : POST /api/backups (loopback)
+  ctrl -> createh : Handle(destinationFolder)
+  createh -> db : Take consistent snapshot of workspace metadata
+  db --> createh : Snapshot bytes
+  createh -> keychain : Fetch encryption key reference
+  keychain --> createh : Key material
+  createh -> archives : Write encrypted archive and SHA-256 BackupManifest via fsync+rename (L2-072)
+  archives --> createh : EncryptedBackupArchive saved
+  createh --> ctrl : Archive metadata and SHA-256 manifest digest
+  ctrl --> client : 201 Created
+  client --> view : Confirm verified backup archive created
+  view --> owner : Display backup completion and reminder to test in a separate folder
+else Restore valid encrypted archive (<= 1 GB within <= 5 min)
+  owner -> view : Select encrypted backup archive in Backup settings to restore
+  view -> client : Request archive restore
+  client -> ctrl : POST /api/backups/restore (loopback)
+  ctrl -> restoreh : Handle(archivePath)
+  restoreh -> verifier : VerifyArchive(archive) before touching live data (L2-072)
+  verifier -> archives : Read archive and recompute SHA-256 digests against BackupManifest
+  archives --> verifier : All SHA-256 checksums match
+  verifier --> restoreh : Integrity verified (true)
+  restoreh -> keychain : Fetch decryption key
+  keychain --> restoreh : Key material
+  restoreh -> db : Atomically swap decrypted verified snapshot into live workspace store (<= 5 min RTO) (L2-072)
+  db --> restoreh : Live workspace restored
+  restoreh --> ctrl : RestoreOutcome.VerifiedAndRestored
+  ctrl --> client : 200 OK
+  client --> view : Display verified restore completion
+  view --> owner : Workspace state recovered with matching SHA-256 manifest (L2-072)
+else Restore corrupted or tampered archive (modified byte)
+  owner -> view : Select corrupted archive for restore
+  view -> client : Request archive restore
+  client -> ctrl : POST /api/backups/restore (loopback)
+  ctrl -> restoreh : Handle(corruptedArchivePath)
+  restoreh -> verifier : VerifyArchive(corruptedArchive) before touching live data (L2-072)
+  verifier -> archives : Recompute SHA-256 checksums
+  archives --> verifier : Checksum mismatch detected on modified byte
+  verifier --> restoreh : Integrity failed (false)
+  restoreh --> ctrl : RestoreOutcome.AbortedChecksumMismatch (zero live data mutated) (L2-072)
+  ctrl --> client : 422 Unprocessable Entity (checksum error)
+  client --> view : Display checksum verification error
+  view --> owner : Report checksum error and confirm live workspace data remains untouched (L2-072)
+end
+@enduml

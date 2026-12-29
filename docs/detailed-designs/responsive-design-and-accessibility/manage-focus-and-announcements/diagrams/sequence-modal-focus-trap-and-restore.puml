@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Modal focus trap, alertdialog semantics, and focus restoration
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Owner / Visitor" as user
+box "Frontend — Life OS Workspace App or Public Static Site" #E0F2FE
+  participant "ModalFocusManager" as focusMgr
+  participant "ModalSemanticsAdapter" as sem
+  participant "FocusTrapSession" as trap
+end box
+box "Frontend — Browser Accessibility Tree" #E0F2FE
+  participant "DOM Focus & Assistive API" as dom
+end box
+
+user -> focusMgr : Activate modal trigger (e.g., Delete bot or 0Photography image) (L2-066 AC1)
+focusMgr -> trap : Create FocusTrapSession (State=Opening, capture triggerElementId)
+focusMgr -> sem : ApplyModalAttributes(role=alertdialog or dialog, aria-modal=true, aria-labelledby)
+sem -> dom : Set modal ARIA attributes and background inert=true (proposed policy)
+focusMgr -> dom : Move initial focus to first invalid field, first input, or close control
+dom --> user : Announce modal role, title, and focused control (State=Open)
+
+user -> focusMgr : Press Tab on last focusable control inside modal (L2-066 AC1)
+focusMgr -> trap : ComputeNextFocusId(lastId, shiftKey=false)
+trap --> focusMgr : firstFocusableId
+focusMgr -> dom : Prevent default and focus firstFocusableId (focus wrapped)
+dom --> user : Focus stays trapped inside modal
+
+user -> focusMgr : Press Escape or activate Close button (L2-066 AC1)
+focusMgr -> sem : SetBackgroundInert(false)
+sem -> dom : Clear background inert (State=Closing)
+
+alt Original triggerElement is connected and visible
+  focusMgr -> dom : Restore focus to triggerElement (State=Restored -> Closed)
+  dom --> user : Focus returns to original trigger button
+else Original triggerElement was detached or hidden (e.g., bot deleted)
+  focusMgr -> dom : Focus fallback container heading or <main tabindex="-1">
+  dom --> user : Focus lands predictably without dropping to <body>
+end
+@enduml

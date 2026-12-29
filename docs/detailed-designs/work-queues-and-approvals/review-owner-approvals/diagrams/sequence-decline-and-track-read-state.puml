@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Decline an approval request and track read/unread state
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReviewInboxPage" as page
+  participant "ReviewApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ApprovalsController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "DeclineRequestCommandHandler" as declineHandler
+  participant "UpdateApprovalReadStateCommandHandler" as readHandler
+  participant "ApprovalRequest" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ApprovalStore" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+alt Owner declines a pending request
+  owner -> page : Click Decline on pending item (e.g., Confirm quote for Oak Studio)
+  page -> client : Post DeclineRequestCommand
+  client -> controller : POST /api/approvals/{approvalId}/decline
+  controller -> controller : Verify loopback Host/Origin and owner write permission
+  controller -> declineHandler : Dispatch DeclineRequestCommand (L2-019)
+  declineHandler -> db : GetByIdAsync(approvalId)
+  db --> declineHandler : Pending ApprovalRequest
+  declineHandler -> entity : Decline() (L2-019)
+  entity --> declineHandler : Transitioned to ApprovalDecisionState.Declined (decided)
+  declineHandler -> db : SaveAsync(request)
+  db --> declineHandler : Commit result
+  declineHandler -> audit : AppendEventAsync("approval", "Declined Confirm quote for Oak Studio", metadata)
+  audit --> declineHandler : Audit recorded
+  declineHandler --> controller : Declined ApprovalRequest
+  controller --> client : 200 OK
+  client --> page : Decline succeeded
+  page --> owner : Transition item to decided and emit declined-confirm-quote-for-oak-studio (L2-019)
+else Owner toggles read or unread inbox state
+  owner -> page : Click Mark all as read (or Mark all as unread)
+  page -> client : Post UpdateApprovalReadStateCommand
+  client -> controller : POST /api/approvals/read-state
+  controller -> readHandler : Dispatch UpdateApprovalReadStateCommand (L2-019)
+  readHandler -> db : ListPendingAndRecentAsync()
+  db --> readHandler : Pending ApprovalRequest items
+  readHandler -> entity : MarkRead() (or MarkUnread()) preserving Pending decision state
+  entity --> readHandler : Updated ReadState
+  readHandler -> db : SaveBatchAsync(requests)
+  db --> readHandler : Commit result
+  readHandler --> controller : Updated count
+  controller --> client : 200 OK
+  client --> page : Updated read/unread banner state
+  page --> owner : Render read ("All requests seen") or unread ("2 unread requests") banner (L2-019)
+end
+@enduml

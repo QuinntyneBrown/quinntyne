@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Mutation busy threshold, timeout abort, and input-preserving failure recovery
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "FormResilienceController" as form
+  participant "FormDraftBuffer" as draft
+  participant "MutationGuard" as guard
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceCompositionController" as ctrl
+end box
+box "Backend — Resilience Application and Domain" #ECFDF3
+  participant "ResilienceErrorMapper" as errmap
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Database" as db
+end box
+
+owner -> form : Submit dialog (e.g. add-a-task) or StdForm route with entered fields
+form -> draft : Snapshot 100% of user-entered FieldValues (L2-071)
+form -> form : Validate fields (DialogSubmissionState.Validating)
+
+alt Client validation fails (invalid)
+  form -> form : Transition to DialogSubmissionState.Invalid
+  form --> owner : Block submit, link field error, and keep 100% entered values intact (L2-071)
+else Client validation succeeds
+  form -> guard : ExecuteAsync(budgetMs <= 30000) and lock InFlight=true
+  guard -> ctrl : POST /api/tasks (loopback)
+  opt Request exceeds 200 ms without response
+    guard -> form : Enter DialogSubmissionState.Busy and disable duplicate submit triggers (L2-071)
+    form --> owner : Display busy/submitting indicator; ignore duplicate clicks
+  end
+  alt Backend write fails (failed)
+    ctrl -> db : Attempt write
+    db --> ctrl : Storage write failure
+    ctrl -> errmap : Build structured failure ProblemDetails
+    errmap --> ctrl : ProblemDetails (retryable=true)
+    ctrl --> guard : 503 Service Unavailable
+    guard --> form : Release InFlight lock; transition to DialogSubmissionState.Failed
+    form -> draft : RestoreAll() -> 100% preserved field values (L2-071)
+    form --> owner : Render Could not finish this action, retain all inputs, offer Try again and edit path (L2-071)
+  else Hung operation exceeds 30 s (or declared job budget)
+    guard -> guard : AbortOnTimeout() at 30 s ceiling (L2-071)
+    guard --> form : Release InFlight lock; transition to DialogSubmissionState.Failed
+    form -> draft : RestoreAll() -> 100% preserved field values (L2-071)
+    form --> owner : Abort spinner cleanly into recoverable failed state with Try again (L2-071)
+  end
+end
+@enduml

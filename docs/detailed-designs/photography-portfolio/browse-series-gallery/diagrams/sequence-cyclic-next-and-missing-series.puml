@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Cyclic Next navigation and missing series fallback on 1Gallery
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "GalleryPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "GalleryNavigator" as navigator
+  participant "PortfolioNavigationService" as nav
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+alt Visitor activates Next on final gallery in ordered list
+  visitor -> page : Activate Next control
+  page -> navigator : GetNextSeriesSlug(lastSlug) wraps (N-1 + 1) mod N -> 0 [L2-050]
+  navigator --> page : firstSeriesSlug
+  page -> nav : OpenGallery(firstSeriesSlug) [L2-050]
+  nav --> visitor : Render first series gallery locally (<= 100 ms, zero layout shift) [L2-050, L2-054]
+else Visitor navigates to an unrecognized seriesSlug
+  visitor -> page : Open 1Gallery with unknown seriesSlug
+  page -> navigator : LoadSeries(unknownSlug)
+  navigator -> bundle : GET galleries.json
+  bundle --> navigator : Ordered GallerySeries[]
+  navigator --> page : null (State = SeriesNotFound)
+  page -> page : RenderNotFound()
+  page --> visitor : Show static not-found message and keyboard-focusable link to 1Collections (zero overflow XS–XL) [L2-054]
+end
+@enduml

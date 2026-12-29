@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Validate inputs and protect public forms
+
+Person_Ext(visitor, "Public website visitor", "Uses 0Contact and 1Inquiry in a browser with zero site storage and zero server transmission")
+System_Ext(statichost, "Public Static Site Host / CDN", "Delivers static HTML/CSS/JS with CSP, nosniff, and no-referrer headers (no workspace backend)")
+System_Ext(mailapp, "Visitor Local Email Application", "Opens visitor-reviewed mailto: draft locally on visitor device")
+
+Person(owner, "Workspace owner", "Submits workspace forms and search queries across 39 routes and 63 dialogs")
+System(lifeos, "Quinntyne Life OS Workspace", "Enforces conditional/duplicate validation, XSS output encoding, parameterized SQL, and security headers on loopback")
+
+Rel(visitor, statichost, "Loads static 0Contact and 1Inquiry pages from (zero form POST, zero storage)", "HTTPS GET")
+Rel(visitor, mailapp, "Reviews and optionally sends client-encoded mailto: draft in", "mailto: URI")
+Rel(owner, lifeos, "Submits validated workspace dialogs and search queries in", "Loopback HTTP")
+@enduml

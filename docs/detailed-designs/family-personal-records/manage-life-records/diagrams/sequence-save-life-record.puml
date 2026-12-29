@@ -1,0 +1,88 @@
+@startuml
+title UML sequence behaviour — Create or edit a life record with failure preservation
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "LifeRecordsPage" as page
+  participant "LifeRecordEntryDialog" as dialog
+  participant "LifeRecordsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "LifeRecordsController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateLifeRecordCommandHandler" as createHandler
+  participant "UpdateLifeRecordCommandHandler" as updateHandler
+  participant "LifeRecord" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LifeRecordRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open add-to-<area> or edit-record dialog
+page -> dialog : Open dialog in Default state (pre-filled for edit-record)
+owner -> dialog : Submit Entry text
+
+alt Entry text is blank (L2-007)
+  dialog -> dialog : Block submission and enter Invalid state
+  dialog --> owner : Show "Enter a value for entry." linked to Entry input
+else Entry text is nonblank (L2-007)
+  dialog -> dialog : Preserve typed Entry, enter Busy state, and lock duplicate submit
+  alt Creating new entry via add-to-<area>
+    dialog -> client : Send CreateLifeRecordCommand(area, entryText)
+    client -> controller : POST /api/life-records
+  else Updating existing entry via edit-record
+    dialog -> client : Send UpdateLifeRecordCommand(recordId, entryText)
+    client -> controller : PUT /api/life-records/{id}
+  end
+
+  alt Local service commits record (L2-007)
+    alt Create path
+      controller -> createHandler : Dispatch CreateLifeRecordCommand (L2-007)
+      createHandler -> entity : Construct LifeRecord(area, entryText, PrivateOwnerOnly)
+      entity --> createHandler : Valid LifeRecord
+      createHandler -> repo : Save(record)
+      repo -> store : Commit new record locally
+      store --> repo : Committed
+      repo --> createHandler : Saved
+      createHandler --> controller : Persisted LifeRecord
+    else Update path
+      controller -> updateHandler : Dispatch UpdateLifeRecordCommand (L2-007)
+      updateHandler -> repo : FindById(recordId)
+      repo -> store : Read existing row
+      store --> repo : Existing LifeRecord
+      repo --> updateHandler : Existing LifeRecord
+      updateHandler -> entity : UpdateEntry(entryText)
+      entity --> updateHandler : Updated LifeRecord
+      updateHandler -> repo : Save(record)
+      repo -> store : Commit updated record locally
+      store --> repo : Committed
+      repo --> updateHandler : Saved
+      updateHandler --> controller : Persisted LifeRecord
+    end
+    controller --> client : 200 OK / 201 Created
+    client --> dialog : Return saved record
+    dialog -> page : Refresh area list, close dialog, and emit entry-saved (L2-007)
+    page --> owner : Display updated entry and entry-saved notification
+  else Local service fails during save (L2-007)
+    client --> dialog : Local service failure
+    dialog -> dialog : Transition to Failed while preserving typed Entry
+    dialog --> owner : Display failure notice with preserved entry and "Try again"
+  end
+end
+@enduml

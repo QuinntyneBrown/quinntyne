@@ -1,0 +1,76 @@
+@startuml
+title UML sequence behaviour — Filter activity log and inspect read-only event details
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ActivityLogPage" as page
+  participant "EventDetailsDialog" as dialog
+  participant "ActivityApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ActivityController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "QueryActivityLogQueryHandler" as listHandler
+  participant "GetActivityEventDetailQueryHandler" as detailHandler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ActivityLogReader" as db
+end box
+
+owner -> page : Enter filter criteria on /activity
+page -> page : Enter loading state
+page -> client : Query chronological events (searchText, category)
+client -> controller : GET /api/activity?q=...&category=...
+controller -> controller : Verify loopback Host/Origin and owner access
+controller -> listHandler : Dispatch QueryActivityLogQuery (L2-021)
+listHandler -> db : QueryChronologicalAsync(searchText, category, pageSize, cursor)
+db --> listHandler : ActivityLogPageResult
+listHandler --> controller : ActivityLogPageResult
+controller --> client : 200 OK
+client --> page : ActivityLogPageResult
+
+alt Matching events returned
+  page --> owner : Render chronological read-only event entries (L2-021)
+  owner -> page : Select an event entry (e.g., Built local preview · photography.quinton.com)
+  page -> dialog : Open read-only event-details modal (busy state)
+  dialog -> client : Request event metadata (eventId)
+  client -> controller : GET /api/activity/{eventId}
+  controller -> detailHandler : Dispatch GetActivityEventDetailQuery (L2-021)
+  detailHandler -> db : GetByIdAsync(eventId)
+  alt Event detail loads
+    db --> detailHandler : Immutable ActivityEvent (IsReadOnly = true)
+    detailHandler --> controller : ActivityEvent
+    controller --> client : 200 OK
+    client --> dialog : Read-only event metadata
+    dialog --> owner : Display read-only event metadata with zero editable controls (L2-021)
+    owner -> dialog : Press Escape
+    dialog --> owner : Dismiss modal and return focus to /activity (L2-021)
+  else Event detail fetch fails (failed)
+    db --> detailHandler : ReadFailure
+    detailHandler --> controller : Failure result
+    controller --> client : 503 Service Unavailable
+    client --> dialog : Detail load failed
+    dialog --> owner : Render failed dialog state with Try again
+  end
+else TotalEventCount > 0 and zero matches (no-results)
+  page --> owner : Render "No actions match this filter." with Clear filter recovery control (L2-021)
+else TotalEventCount == 0 (empty)
+  page --> owner : Render empty audit log state
+end
+@enduml

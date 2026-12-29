@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Two-step confirmation gates for revocation, bot deletion, draft restore, and approval
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ConfirmationDialogController" as modal
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "GatedActionController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ConfirmationGateService" as gate
+  participant "DestructiveMutationHandlers" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Encrypted Workspace Store" as db
+end box
+
+owner -> modal : Trigger revoke-permission (/rights), delete-bot (/bot-profile), restore-an-earlier-draft (/history), or Approve once (/review)
+modal -> ctrl : POST /api/confirmations/challenge { actionKind, targetId }
+ctrl -> gate : OpenChallenge(actionKind, targetId) (L2-060 AC3)
+gate --> ctrl : ConfirmationChallenge (zero domain mutation)
+ctrl --> modal : 200 OK challenge token
+modal --> owner : Present confirm / approve-this-change step
+
+alt delete-bot typed name does not match "Shutter" exactly (L2-060 AC3 invalid)
+  owner -> modal : Submit mismatched confirmation text
+  modal -> ctrl : POST /api/bots/shutter/delete { challengeId, typedName: "shutter" }
+  ctrl -> gate : RequireConfirmed(challengeId, "shutter")
+  gate --> ctrl : ValidationError("Type Shutter exactly to confirm deletion.")
+  ctrl --> modal : 400 Bad Request (zero state mutation)
+  modal --> owner : Render invalid field error
+else Local service fails during approve-this-change (failed state)
+  owner -> modal : Click Confirm approval
+  modal -> ctrl : POST /api/review/items/1/approve { challengeId }
+  ctrl --> modal : 503 Service Unavailable (zero approval recorded)
+  modal --> owner : Show "Could not finish this action" + Try again
+else Explicit confirmation step completed (L2-060 AC3)
+  owner -> modal : Complete confirm / Confirm approval
+  modal -> ctrl : POST /api/gated-actions/commit { challengeId, typedName }
+  ctrl -> gate : RequireConfirmed(challengeId, typedName)
+  gate --> ctrl : Confirmed
+  ctrl -> handler : Execute confirmed transition
+  handler -> db : Commit revocation, bot deletion, draft restore, or decided approval (zero outbound email)
+  db --> handler : Committed
+  handler --> ctrl : MutationResult + local notification slug
+  ctrl --> modal : 200 OK (permission-revoked / approved-* / draft restored)
+  modal --> owner : Close modal and display local confirmation toast
+end
+@enduml

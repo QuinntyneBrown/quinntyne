@@ -1,0 +1,100 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Track software repositories
+
+enum RepositoryVisibility {
+  LocalOnly
+  Private
+  Public
+}
+
+enum RepositorySortOrder {
+  RecentActivity
+  Alphabetical
+}
+
+enum RepositoryFilterTab {
+  Starred
+  All
+  Public
+  Private
+  LocalOnly
+}
+
+class TrackedRepository {
+  +Guid Id
+  +string Name
+  +string Summary
+  +string PrimaryLanguage
+  +RepositoryVisibility Visibility
+  +bool Starred
+  +string LocalFolderPath
+  +string? GitHubUrl
+  +int OpenIssueCount
+  +int PullRequestCount
+  +DateTimeOffset LastActivityAt
+  +Register(name: string, folder: string, visibility: RepositoryVisibility, githubUrl: string?): Result<TrackedRepository>
+  +RequiresGitHubUrl(): bool
+}
+
+class ListRepositoriesQuery {
+  +RepositoryFilterTab Tab
+  +RepositorySortOrder SortOrder
+}
+
+class ListRepositoriesResult {
+  +IReadOnlyList<TrackedRepository> Items
+  +int TotalTrackedCount
+  +bool IsFilterEmpty
+}
+
+class ListRepositoriesQueryHandler {
+  +Handle(query: ListRepositoriesQuery): Task<Result<ListRepositoriesResult>>
+}
+
+class RegisterRepositoryCommand {
+  +string Name
+  +string LocalFolderPath
+  +RepositoryVisibility Visibility
+  +string? GitHubUrl
+}
+
+class RegisterRepositoryCommandHandler {
+  +Handle(command: RegisterRepositoryCommand): Task<Result<TrackedRepository>>
+}
+
+interface IRepositoryStore {
+  +QueryAsync(tab: RepositoryFilterTab, sort: RepositorySortOrder): Task<ListRepositoriesResult>
+  +ExistsByNameAsync(name: string): Task<bool>
+  +AddAsync(repository: TrackedRepository): Task<void>
+}
+
+interface ITrustedFolderValidator {
+  +ValidateApprovedFolderAsync(path: string): Task<ValidationResult>
+}
+
+ListRepositoriesQueryHandler ..> ListRepositoriesQuery : handles
+ListRepositoriesQueryHandler ..> ListRepositoriesResult : returns
+ListRepositoriesQueryHandler --> IRepositoryStore : queries
+ListRepositoriesQuery --> RepositoryFilterTab : filters by
+ListRepositoriesQuery --> RepositorySortOrder : orders by
+
+RegisterRepositoryCommandHandler ..> RegisterRepositoryCommand : handles
+RegisterRepositoryCommandHandler --> ITrustedFolderValidator : validates path
+RegisterRepositoryCommandHandler --> TrackedRepository : creates
+RegisterRepositoryCommandHandler --> IRepositoryStore : persists
+
+TrackedRepository --> RepositoryVisibility : has
+ListRepositoriesResult "1" o-- "*" TrackedRepository : contains
+@enduml

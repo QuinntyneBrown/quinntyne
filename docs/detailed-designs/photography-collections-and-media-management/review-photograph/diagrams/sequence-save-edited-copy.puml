@@ -1,0 +1,74 @@
+@startuml
+title UML sequence behaviour — Save non-destructive edited copy with master immutability
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographReviewPage" as page
+  participant "PhotographApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographsController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "PhotographReviewService" as svc
+  participant "PhotographFrame" as frame
+  participant "MasterIntegrityGuard" as guard
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ImmutableMasterStore" as vault
+  database "PhotographRepository" as repo
+end box
+
+owner -> page : Preview Soft contrast and activate Keep copy on /photograph (L2-027)
+page -> client : POST /api/photography/frames/{frameId}/edited-copies
+client -> controller : Forward SaveEditedCopyCommand ("Soft contrast")
+controller -> svc : SaveEditedCopy(frameId, "Soft contrast")
+svc -> repo : LoadFrame(frameId)
+repo --> svc : PhotographFrame (QB_4201.ARW, OriginalMasterRef)
+svc -> guard : VerifyUnchanged(Master) [Proposed production policy] (L2-027)
+guard -> vault : ComputeSha256(MasterPath) (read-only)
+vault --> guard : Pre-edit SHA-256 digest
+
+alt Original master verified intact (L2-027)
+  guard --> svc : IntegrityResult (Verified)
+  svc -> vault : WriteSeparateEditedCopy(Master, "Soft contrast") (master read-only) (L2-027)
+  vault --> svc : New derivative output path (original untouched)
+  svc -> guard : VerifyUnchanged(Master) post-write check [Proposed production policy] (L2-027)
+  guard -> vault : ComputeSha256(MasterPath)
+  vault --> guard : Identical SHA-256 digest
+  guard --> svc : IntegrityResult (Byte-for-byte identical)
+  svc -> frame : AddEditedCopy(EditedCopyVariant)
+  frame --> svc : Variant recorded
+  svc -> repo : Save PhotographFrame metadata
+  repo --> svc : Commit succeeded
+  svc --> controller : EditedCopyResult
+  controller --> client : HTTP 201 Created
+  client --> page : Emit saved-an-edited-copy-for-review notification
+  page --> owner : Display "Saved an edited copy for review" with original untouched (L2-027)
+else Master checksum mismatch detected [Proposed production policy] (L2-027)
+  guard --> svc : IntegrityMismatchError
+  svc --> controller : HTTP 409 Integrity check failed (abort write)
+  controller --> client : ProblemDetails
+  client --> page : Surface danger alert without modifying original master
+  page --> owner : Alert owner of master integrity verification failure
+else Local service unavailable (error)
+  controller --> client : Connection failure or HTTP 503
+  client --> page : Preserve view state and offer Try again
+  page --> owner : Display local service error with Try again
+end
+@enduml

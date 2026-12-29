@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Review owner approvals
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "ReviewInboxPage, ApproveChangeDialog, ReviewApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ApprovalsController", "API controller (proposed)", "Exposes GET /api/approvals, approve, decline, and read-state endpoints")
+  Component(approveHandler, "ApproveRequestCommandHandler", "Command handler (proposed)", "Verifies explicit confirmation and commits local Approved decision without sending email")
+  Component(declineHandler, "DeclineRequestCommandHandler", "Command handler (proposed)", "Commits terminal Declined decision")
+  Component(readHandler, "UpdateApprovalReadStateCommandHandler", "Command handler (proposed)", "Toggles Unread and Read states without altering decision state")
+  Component(entity, "ApprovalRequest", "Domain aggregate (proposed)", "Owns Pending to Approved or Declined state machine and Read/Unread tracking")
+  Component(storePort, "ApprovalStore", "Persistence port (proposed)", "Loads and saves ApprovalRequest records in one unit of work")
+  Component(auditWriter, "ActivityAuditWriter", "Cross-subsystem port (proposed)", "Records approval and decline events onto /activity")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores approval requests and audit log")
+
+Rel(app, ctrl, "Calls /api/approvals endpoints", "JSON / Loopback HTTP")
+Rel(ctrl, approveHandler, "Dispatches ApproveRequestCommand")
+Rel(ctrl, declineHandler, "Dispatches DeclineRequestCommand")
+Rel(ctrl, readHandler, "Dispatches UpdateApprovalReadStateCommand")
+Rel(approveHandler, entity, "Calls ApproveOnce(confirmed=true)")
+Rel(approveHandler, storePort, "Persists Approved state")
+Rel(approveHandler, auditWriter, "Appends approval event")
+Rel(declineHandler, entity, "Calls Decline()")
+Rel(declineHandler, storePort, "Persists Declined state")
+Rel(declineHandler, auditWriter, "Appends decline event")
+Rel(readHandler, entity, "Calls MarkRead() or MarkUnread()")
+Rel(readHandler, storePort, "Persists read state")
+Rel(storePort, db, "Reads and writes approvals", "Parameterized SQL")
+Rel(auditWriter, db, "Appends audit entry", "Parameterized SQL")
+@enduml

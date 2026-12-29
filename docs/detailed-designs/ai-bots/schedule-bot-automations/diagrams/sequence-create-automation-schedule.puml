@@ -1,0 +1,77 @@
+@startuml
+title UML sequence behaviour — Create a validated automation schedule
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "AutomationsPage" as page
+  participant "NewScheduleDialog" as dialog
+  participant "AutomationsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "AutomationsController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "CreateAutomationScheduleCommandHandler" as handler
+  participant "AutomationSchedule" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "BotStatusReader" as botReader
+  database "AutomationScheduleStore" as db
+  database "ActivityAuditWriter" as audit
+end box
+
+owner -> page : Activate New schedule on /automations
+page -> dialog : Open new-schedule modal (supports internal scroll)
+owner -> dialog : Fill Purpose and instructions, Bot (Quinntyne/Shutter), Repeat (Weekly/Daily/Monthly), Toronto time
+owner -> dialog : Activate Save schedule
+dialog -> dialog : Enter busy state (prevent duplicate submissions)
+dialog -> client : Post CreateAutomationScheduleCommand
+client -> controller : POST /api/automations
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch CreateAutomationScheduleCommand (L2-018)
+handler -> botReader : GetBotNameAsync(botId)
+botReader --> handler : Bot name or null
+handler -> entity : AutomationSchedule.Create(purpose, botId, botName, cadence, torontoTime) (L2-018)
+
+alt Required fields missing or invalid Toronto time (invalid)
+  entity --> handler : ValidationFailure (linked field errors)
+  handler --> controller : ValidationError result
+  controller --> client : 400 Bad Request (ProblemDetails)
+  client --> dialog : Validation errors
+  dialog --> owner : Render invalid state with linked field errors, preserving input (L2-018)
+else All required fields valid
+  entity --> handler : Valid AutomationSchedule (TimeZoneId = America/Toronto)
+  handler -> db : AddAsync(schedule)
+  alt Persistence succeeds
+    db --> handler : Commit result
+    handler -> audit : AppendEventAsync("automation", "Created schedule", metadata)
+    audit --> handler : Audit recorded
+    handler --> controller : Created AutomationSchedule
+    controller --> client : 201 Created
+    client --> dialog : Success result
+    dialog -> page : Close modal and refresh schedules list
+    page --> owner : Emit schedule-saved notification (L2-018)
+  else Local store fails (failed)
+    db --> handler : StorageException
+    handler --> controller : Failure result
+    controller --> client : 503 Service Unavailable
+    client --> dialog : Save failed
+    dialog --> owner : Render failed state with Try again, preserving entered values
+  end
+end
+@enduml

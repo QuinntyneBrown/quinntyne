@@ -1,0 +1,55 @@
+@startuml
+title UML sequence behaviour — Partial panel degradation and scoped retry
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ResilientPageContainer" as page
+  participant "HealthyPanelBoundary" as okpanel
+  participant "DegradedPanelBoundary" as badpanel
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceCompositionController" as ctrl
+end box
+box "Backend — Panel Providers" #ECFDF3
+  participant "PrimaryDataProvider" as p1
+  participant "SecondaryDataProvider" as p2
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Database" as db
+end box
+
+owner -> page : Open partial-capable route (e.g. /today, /business, /project, /health)
+page -> ctrl : GET /api/pages/{route}/panels (loopback)
+ctrl -> p1 : Fetch primary panel data
+p1 -> db : Query local records
+db --> p1 : Records
+p1 --> ctrl : PanelFetchResult (PanelHealthState.Ready)
+ctrl -> p2 : Fetch secondary panel data
+p2 --> ctrl : Provider failure or timeout -> PanelFetchResult (PanelHealthState.Degraded)
+ctrl --> page : 200 OK with mixed panel results (L2-071)
+page -> page : EvaluatePageState() -> PageResilienceState.Partial
+page -> okpanel : ApplyResult(Ready)
+page -> badpanel : ApplyResult(Degraded)
+okpanel --> owner : Render healthy panel interactively (L2-071)
+badpanel --> owner : Render scoped unavailable notice with Retry button only on failed panel (L2-071)
+owner -> badpanel : Activate Retry on degraded panel
+badpanel -> ctrl : GET /api/pages/{route}/panels/{panelKey}
+ctrl -> p2 : Re-fetch single panel
+p2 --> ctrl : PanelFetchResult (PanelHealthState.Ready)
+ctrl --> badpanel : 200 OK recovered panel payload
+badpanel --> owner : Replace degraded notice with recovered panel while healthy panels stay uninterrupted
+@enduml

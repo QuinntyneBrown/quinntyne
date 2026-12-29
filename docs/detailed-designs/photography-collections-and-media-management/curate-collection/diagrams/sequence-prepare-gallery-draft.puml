@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Prepare a local gallery draft from /collection
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "CollectionCurationPage" as page
+  participant "PrepareGalleryDraftDialog" as dialog
+  participant "CollectionApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "CollectionsController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "PrepareGalleryDraftHandler" as handler
+  participant "PhotoCollection" as agg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "CollectionRepository" as repo
+  participant "SiteDraftHandoffPort" as sitePort
+end box
+
+owner -> page : Activate Prepare gallery on /collection (L2-026)
+page -> dialog : Open prepare-a-gallery-draft decision dialog (default)
+dialog --> owner : Show 3 selected photos · Photography website, privacy note, Open page editor, Review usage rights (L2-026)
+
+alt Owner dismisses with Escape (L2-026)
+  owner -> dialog : Press Escape
+  dialog --> page : Close dialog and restore focus (zero mutations)
+else Owner proceeds with Open page editor (L2-026)
+  owner -> dialog : Activate Open page editor
+  dialog -> dialog : Enter busy state and disable duplicate triggers
+  dialog -> client : POST /api/photography/collections/{id}/gallery-draft
+  client -> controller : Forward PrepareGalleryDraftCommand
+  controller -> handler : Dispatch command
+  handler -> repo : Load PhotoCollection
+  repo --> handler : Northern light with 3 picks
+  handler -> agg : BuildGalleryDraft("photography.quinton.com")
+  agg --> handler : GalleryDraftReference (OriginalsRemainPrivate = true, RequiresRightsReview = true)
+  handler -> sitePort : StageLocalGalleryDraft (device-local only, no public backend) (L2-026)
+  sitePort --> handler : Local draft staged
+  handler --> controller : GalleryDraftResult (draftId)
+  controller --> client : HTTP 201 Created
+  client --> dialog : Close dialog
+  dialog --> owner : Navigate to /page-editor with staged gallery draft
+else Owner selects Review usage rights
+  owner -> dialog : Activate Review usage rights
+  dialog --> owner : Close dialog and navigate to /rights
+else Local service unavailable during draft staging (failed) (L2-026)
+  owner -> dialog : Activate Open page editor
+  dialog -> client : POST /api/photography/collections/{id}/gallery-draft
+  client -> controller : Forward command
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state
+  dialog --> owner : Show "Could not finish this action" with Try again (L2-026)
+end
+@enduml

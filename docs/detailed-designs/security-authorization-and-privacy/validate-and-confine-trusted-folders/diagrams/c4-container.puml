@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Validate and confine trusted folders
+
+Person(owner, "Workspace owner", "Manages trusted folder roots and repository working paths")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(ui, "Life OS Workspace App", "Web SPA", "Renders /settings add-a-trusted-folder and /project local-folder dialogs and feedback toasts")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service", "Stages non-restricted folders, validates roots, and enforces canonical path confinement across file consumers")
+  Container(workers, "Workspace File Consumers", "Local Services & Bots", "Photo importer, document/video reader, repo inspector, backup exporter, and static site builder")
+  ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Persists staged/active TrustedFolderRoot records, repository paths, and /activity denial events")
+}
+System_Ext(hostfs, "Host Operating System Filesystem", "Physical directories and symbolic links on the owner workstation")
+
+Rel(owner, ui, "Submits Local root and Working directory in", "Loopback Browser")
+Rel(ui, api, "Calls folder-staging and project-folder validation endpoints on", "JSON / Loopback")
+Rel(workers, api, "Requests confined file handles exclusively through", "In-process Gateway")
+Rel(api, db, "Reads ValidatedActive roots and logs traversal/escape denials in", "Parameterized SQL")
+Rel(api, hostfs, "Executes realpath canonicalization and confined file I/O on", "OS Filesystem API")
+@enduml

@@ -1,0 +1,142 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage a bot profile
+
+enum BotLifecycleStatus {
+  Active
+  Paused
+  Deleted
+}
+
+enum BotProfileSection {
+  Purpose
+  Goals
+  Limits
+  Memories
+  Watchlist
+  Capabilities
+}
+
+enum ActionDecision {
+  Allowed
+  RequiresOwnerApproval
+  Denied
+}
+
+class BotProfile {
+  +Guid BotId
+  +string Name
+  +string RoleLabel
+  +BotLifecycleStatus Status
+  +string Purpose
+  +string Goals
+  +string Limits
+  +IReadOnlyList<string> Memories
+  +IReadOnlyList<string> Watchlist
+  +IReadOnlyList<string> Capabilities
+  +UpdateSection(section: BotProfileSection, value: string): Result<void>
+  +RemoveMemory(memoryId: Guid): Result<void>
+  +Pause(): Result<void>
+  +Resume(): Result<void>
+  +Delete(typedName: string, confirmed: bool): Result<void>
+  +EvaluateAction(action: ProposedBotAction): ActionDecision
+}
+
+class ProposedBotAction {
+  +Guid ActionId
+  +Guid BotId
+  +string RequiredCapability
+  +bool HasExternalSideEffect
+  +bool IsDestructive
+  +int EstimatedMinutes
+  +string Summary
+}
+
+class UpdateBotSectionCommand {
+  +Guid BotId
+  +BotProfileSection Section
+  +string Value
+}
+
+class UpdateBotSectionCommandHandler {
+  +Handle(command: UpdateBotSectionCommand): Task<Result<BotProfile>>
+}
+
+class ToggleBotPauseCommand {
+  +Guid BotId
+  +bool PauseRequested
+}
+
+class ToggleBotPauseCommandHandler {
+  +Handle(command: ToggleBotPauseCommand): Task<Result<BotLifecycleStatus>>
+}
+
+class DeleteBotCommand {
+  +Guid BotId
+  +string TypedConfirmationName
+  +bool Confirmed
+}
+
+class DeleteBotCommandHandler {
+  +Handle(command: DeleteBotCommand): Task<Result<void>>
+}
+
+class BotCapabilityPolicyGuard {
+  +EvaluateAndGateAsync(action: ProposedBotAction): Task<ActionDecision>
+}
+
+interface IBotProfileStore {
+  +GetByIdAsync(botId: Guid): Task<BotProfile?>
+  +SaveAsync(profile: BotProfile): Task<void>
+  +RevokeAllPermissionsAsync(botId: Guid): Task<void>
+}
+
+interface IScheduleCoordinator {
+  +HaltBotExecutionAsync(botId: Guid): Task<void>
+  +ResumeBotExecutionAsync(botId: Guid): Task<void>
+  +CancelAllSchedulesAsync(botId: Guid): Task<int>
+}
+
+interface IApprovalQueueWriter {
+  +EnqueueApprovalAsync(action: ProposedBotAction): Task<Guid>
+}
+
+interface IActivityAuditWriter {
+  +AppendEventAsync(category: string, summary: string, metadata: string): Task<void>
+}
+
+UpdateBotSectionCommandHandler ..> UpdateBotSectionCommand : handles
+UpdateBotSectionCommandHandler --> BotProfile : mutates
+UpdateBotSectionCommandHandler --> IBotProfileStore : persists
+UpdateBotSectionCommand --> BotProfileSection : targets
+
+ToggleBotPauseCommandHandler ..> ToggleBotPauseCommand : handles
+ToggleBotPauseCommandHandler --> BotProfile : pauses / resumes
+ToggleBotPauseCommandHandler --> IScheduleCoordinator : halts / resumes runs
+ToggleBotPauseCommandHandler --> IBotProfileStore : persists
+
+DeleteBotCommandHandler ..> DeleteBotCommand : handles
+DeleteBotCommandHandler --> BotProfile : validates confirmation
+DeleteBotCommandHandler --> IScheduleCoordinator : cancels schedules
+DeleteBotCommandHandler --> IBotProfileStore : revokes permissions
+DeleteBotCommandHandler --> IActivityAuditWriter : logs deletion
+
+BotCapabilityPolicyGuard ..> ProposedBotAction : evaluates
+BotCapabilityPolicyGuard --> BotProfile : checks limits/capabilities
+BotCapabilityPolicyGuard --> IApprovalQueueWriter : queues /review item
+BotCapabilityPolicyGuard --> IActivityAuditWriter : logs refusal/gate
+
+BotProfile --> BotLifecycleStatus : has
+BotProfile ..> ActionDecision : returns
+@enduml

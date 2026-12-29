@@ -1,0 +1,63 @@
+@startuml
+title UML sequence behaviour — Block blank public title, read-only edits, and failed saves
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PageEditorPage" as page
+  participant "PageEditorApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitePagesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SaveWebsitePageDraftCommandHandler" as handler
+  participant "WebsitePageDraft" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Workspace is in read-only mode (L2-036)
+  page --> owner : Render Read only banner and disable form controls and image selection changes
+  opt Direct API write attempted while read-only
+    client -> ctrl : PUT /api/sites/{siteId}/pages/{pageKey}
+    ctrl --> client : 403 Forbidden (write blocked)
+  end
+else Blank Public title submitted (invalid) (L2-036)
+  owner -> page : Clear Public title and activate Save draft
+  page -> client : Submit SaveWebsitePageDraftCommand with blank PublicTitle
+  client -> ctrl : PUT /api/sites/{siteId}/pages/{pageKey}
+  ctrl -> handler : Dispatch SaveWebsitePageDraftCommand (L2-036)
+  handler -> entity : ApplyEdits("", intro, searchDesc, webCopies)
+  entity --> handler : ValidationFailure ("Enter a value for public title.")
+  handler --> ctrl : 400 Invalid page draft
+  ctrl --> client : Validation problem details
+  client --> page : Invalid state
+  page --> owner : Display "Enter a value for public title." linked to field and keep unsaved edits
+else Local persistence failure while saving
+  owner -> page : Activate Save draft with valid fields
+  page -> client : Submit SaveWebsitePageDraftCommand
+  client -> ctrl : PUT /api/sites/{siteId}/pages/{pageKey}
+  ctrl -> handler : Dispatch SaveWebsitePageDraftCommand
+  handler -> store : Write updated page draft
+  store --> handler : Local storage write error
+  handler --> ctrl : 500 Local write failed
+  ctrl --> client : Failure response
+  client --> page : Error state
+  page --> owner : Preserve all edited copy and image selections with Try again
+end
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage build history and restoration
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SiteHistoryController", "Loopback Controller (Proposed)", "Exposes /api/sites/{siteId}/releases, /export, and /restore-draft")
+  Component(listHandler, "ListSiteBuildsQueryHandler", "Query Handler (Proposed)", "Returns chronological local builds per site")
+  Component(exportHandler, "ExportStaticFolderCommandHandler", "Command Handler (Proposed)", "Prepares static export folder locally without remote upload or private manifest")
+  Component(restoreHandler, "RestoreEarlierDraftCommandHandler", "Command Handler (Proposed)", "Requires confirmation and restores historical page snapshot into local draft")
+  Component(entity, "SiteBuildRecord", "Domain Aggregate (Proposed)", "Owns BuildExportStatus, paths, and immutable snapshot metadata")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists build metadata, private manifests, and editable drafts")
+  ComponentDb(fs, "Local Filesystem (Releases & Exports)", "Validated Local Directory", "Stores static release bundles and exported folders")
+}
+
+Rel(ctrl, listHandler, "Dispatches ListSiteBuildsQuery")
+Rel(ctrl, exportHandler, "Dispatches ExportStaticFolderCommand")
+Rel(ctrl, restoreHandler, "Dispatches RestoreEarlierDraftCommand")
+Rel(listHandler, store, "Reads SiteBuildRecord list")
+Rel(exportHandler, entity, "Resolves static output path")
+Rel(exportHandler, fs, "Copies static HTML/CSS/assets locally (excludes private manifest)")
+Rel(restoreHandler, store, "Reads snapshot and overwrites local page drafts in one transaction")
+@enduml

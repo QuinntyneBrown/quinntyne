@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Inspect lightbox photograph (1Lightbox)
+
+Person(visitor, "Portfolio visitor", "Inspects full-screen photographs, toggles zoom, swipes on touch devices, and navigates with keyboard")
+System(portfolio, "Photography Portfolio", "Static public website (photography.quinton.com) providing full-screen 1Lightbox inspection; zero workspace backend")
+System_Ext(cdn, "Static File Host / CDN", "Serves prebuilt HTML, CSS, JS, and display/thumbnail image derivatives read-only over HTTPS")
+
+Rel(visitor, portfolio, "Inspects frames, toggles zoom, swipes, and dismisses 1Lightbox", "HTTPS")
+Rel(portfolio, cdn, "Loads display previews and thumbnail strips from", "HTTPS GET")
+@enduml

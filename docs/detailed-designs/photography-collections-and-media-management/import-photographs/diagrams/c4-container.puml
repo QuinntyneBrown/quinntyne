@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Import photographs and browse library
+
+Person(owner, "Workspace owner", "Browses collections and imports local photos")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /photography, add-photos dialog, /collection, /photograph, and /chat")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service validating image types, indexing collections, and isolating local media I/O")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store indexing collections, picks, and asset metadata")
+  ContainerDb(vault, "Local Media Vault", "<TO SUPPLY>", "Read-only immutable master copies and generated local preview derivatives")
+}
+System_Ext(disk, "Owner Local Filesystem", "Validated source directories containing local JPEG/PNG/WebP images")
+
+Rel(owner, app, "Selects files and browses /photography", "HTTP/Loopback")
+Rel(app, api, "Queries library and submits import batch", "JSON/HTTP Loopback")
+Rel(api, disk, "Reads source files read-only", "Local file I/O")
+Rel(api, vault, "Writes immutable copy and derivatives", "Local file I/O")
+Rel(api, db, "Reads and persists collection and photo records", "Local transaction")
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Touch swipe threshold (> 48 px) and zoomed-state guard in 1Lightbox
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "LightboxOverlay" as overlay
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "TouchSwipeRecognizer" as swipe
+  participant "LightboxStateMachine" as fsm
+end box
+
+visitor -> overlay : Touch start on active image (startX)
+overlay -> swipe : OnTouchStart(startX)
+visitor -> overlay : Touch end on active image (endX)
+overlay -> swipe : OnTouchEnd(endX, fsm.State)
+
+alt State is OpenUnzoomed and |deltaX| > 48 px (e.g., 49 px)
+  swipe --> overlay : NextSlide or PreviousSlide [L2-051]
+  overlay -> fsm : Next() or Previous() with cyclic wrap [L2-051]
+  fsm --> overlay : Adjacent LightboxSlide (State = OpenUnzoomed)
+  overlay --> visitor : Advance or retreat cyclically by 1 (<= 100 ms, CLS = 0) [L2-051, L2-054]
+else State is OpenUnzoomed and |deltaX| <= 48 px (including 48 px)
+  swipe --> overlay : Ignored (below or equal to 48 px threshold) [L2-051]
+  overlay --> visitor : Keep active image unchanged [L2-051]
+else State is OpenZoomed (any |deltaX|, e.g., 120 px)
+  swipe --> overlay : Ignored (swipe disabled while zoomed) [L2-051]
+  overlay --> visitor : Keep active zoomed image unchanged [L2-051]
+end
+@enduml

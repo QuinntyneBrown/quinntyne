@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Protect data and restore backups
+
+Person(owner, "Workspace owner", "Commits workspace records, runs local builds and deliveries, and executes backups or restores")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace enforcing RPO = 0 persistence, atomic staging, crash recovery, and verified backup/restore")
+System_Ext(keychain, "OS Secure Keychain", "Stores master encryption keys used for local backup archives")
+System_Ext(localfs, "Local Durable Filesystem", "Stores WAL database files, atomic release/delivery outputs, and encrypted local backup archives")
+
+Rel(owner, lifeos, "Commits records, builds local releases, and runs Backup settings workflows", "Loopback")
+Rel(lifeos, keychain, "Retrieves backup encryption key material", "OS Keychain API")
+Rel(lifeos, localfs, "Performs synchronous WAL flushes, fsync+rename swaps, and archive I/O", "Local file I/O")
+@enduml

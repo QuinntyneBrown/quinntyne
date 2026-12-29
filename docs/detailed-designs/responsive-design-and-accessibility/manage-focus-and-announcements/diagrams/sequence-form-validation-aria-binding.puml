@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Programmatic form validation ARIA bindings
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Owner / Visitor" as user
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceFormController" as wsForm
+  participant "FormValidationBinder" as wsBinder
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceMutationApi" as api
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "WorkspaceValidationService" as valSvc
+end box
+box "Frontend — Photography Portfolio Static Site (Zero Workspace Backend)" #E0F2FE
+  participant "StaticInquiryForm" as pubForm
+  participant "StaticInquiryValidationBinder" as pubBinder
+end box
+
+alt Workspace dialog or form validation failure (add-a-task invalid or /new-bot duplicate)
+  user -> wsForm : Submit blank Task or duplicate bot name "Shutter" (L2-066 AC3)
+  wsForm -> api : POST command payload (loopback)
+  api -> valSvc : ValidateFieldsAndUniqueness(payload)
+  valSvc --> api : ValidationErrors (fieldId, message)
+  api --> wsForm : 422 ProblemDetails with field error list
+  wsForm -> wsBinder : ApplyFieldErrors(errors)
+  wsBinder --> user : Set aria-invalid="true" and aria-describedby -> inline error (proposed policy)
+else Public 1Inquiry client-side validation failure (zero workspace backend, zero storage)
+  user -> pubForm : Submit 1Inquiry with invalid email or blank notes (L2-066 AC3)
+  pubForm -> pubForm : Validate client-side bounds (name 1..70, email <= 120, notes 1..380)
+  pubForm -> pubBinder : ApplyFieldErrors(clientErrors)
+  pubBinder --> user : Set aria-invalid="true" and aria-describedby -> visible inline errors (zero HTTP/storage)
+end
+
+user -> wsForm : Correct invalid field value and re-validate
+wsForm -> wsBinder : ClearFieldErrors(correctedFieldIds)
+wsBinder --> user : Remove aria-invalid and stale aria-describedby bindings
+@enduml

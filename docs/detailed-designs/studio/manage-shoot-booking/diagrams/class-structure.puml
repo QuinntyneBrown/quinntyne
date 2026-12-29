@@ -1,0 +1,114 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage shoot booking (Proposed types)
+
+enum ShootStage {
+  Enquiry
+  Estimate
+  ReadyForBooking
+  Booked
+  Proofing
+}
+
+enum PrepTaskStatus {
+  Open
+  Completed
+}
+
+class CallSheet {
+  +string Assignment
+  +DateOnly Date
+  +TimeOnly TimeInToronto
+  +string Location
+  +string Brief
+  +Validate(): List<string>
+}
+
+class PrepTask {
+  +Guid TaskId
+  +string Title
+  +PrepTaskStatus Status
+  +Toggle(): void
+}
+
+class Shoot {
+  +Guid ShootId
+  +Guid ClientId
+  +ShootStage Stage
+  +bool QuoteAccepted
+  +CallSheet CallSheet
+  +List<PrepTask> Tasks
+  +UpdateCallSheet(sheet: CallSheet): Result
+  +AddTask(title: string): Result<PrepTask>
+  +ConfirmBooking(sheet: CallSheet): Result
+  +MoveToProofing(): Result
+}
+
+class UpdateCallSheetCommand {
+  +Guid ShootId
+  +CallSheet CallSheet
+}
+
+class AddPrepTaskCommand {
+  +Guid ShootId
+  +string Task
+}
+
+class ConfirmBookingCommand {
+  +Guid ShootId
+  +CallSheet FinalCallSheet
+}
+
+class MoveShootToProofingCommand {
+  +Guid ShootId
+}
+
+interface IShootRepository {
+  +GetById(shootId: Guid): Task<Shoot?>
+  +Save(shoot: Shoot): Task<void>
+}
+
+class UpdateCallSheetCommandHandler {
+  +Handle(command: UpdateCallSheetCommand): Task<Result>
+}
+
+class AddPrepTaskCommandHandler {
+  +Handle(command: AddPrepTaskCommand): Task<Result<PrepTask>>
+}
+
+class ConfirmBookingCommandHandler {
+  +Handle(command: ConfirmBookingCommand): Task<Result>
+}
+
+class MoveShootToProofingCommandHandler {
+  +Handle(command: MoveShootToProofingCommand): Task<Result>
+}
+
+Shoot *-- "1" CallSheet : owns
+Shoot *-- "*" PrepTask : contains
+Shoot --> ShootStage : has
+PrepTask --> PrepTaskStatus : has
+UpdateCallSheetCommandHandler ..> UpdateCallSheetCommand : handles
+UpdateCallSheetCommandHandler --> IShootRepository : uses
+UpdateCallSheetCommandHandler --> Shoot : mutates
+AddPrepTaskCommandHandler ..> AddPrepTaskCommand : handles
+AddPrepTaskCommandHandler --> IShootRepository : uses
+AddPrepTaskCommandHandler --> Shoot : mutates
+ConfirmBookingCommandHandler ..> ConfirmBookingCommand : handles
+ConfirmBookingCommandHandler --> IShootRepository : uses
+ConfirmBookingCommandHandler --> Shoot : mutates
+MoveShootToProofingCommandHandler ..> MoveShootToProofingCommand : handles
+MoveShootToProofingCommandHandler --> IShootRepository : uses
+MoveShootToProofingCommandHandler --> Shoot : mutates
+@enduml

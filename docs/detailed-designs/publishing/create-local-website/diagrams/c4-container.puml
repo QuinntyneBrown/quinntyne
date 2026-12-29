@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Create local website
+
+Person(owner, "Workspace owner", "Configures site name, bare hostname, and template")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /new-site form, live template preview (view-6-*), and validation states")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Validates bare hostnames, prevents duplicates, and scaffolds local drafts")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores local website drafts and starter static page definitions")
+}
+
+Rel(owner, spa, "Uses /new-site", "Loopback")
+Rel(spa, api, "Submits CreateLocalWebsiteCommand", "JSON/Loopback")
+Rel(api, store, "Checks hostname uniqueness and saves draft", "Local I/O")
+@enduml

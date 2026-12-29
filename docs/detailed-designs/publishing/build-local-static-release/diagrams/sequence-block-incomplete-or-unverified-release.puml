@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Block incomplete checklist, read-only mode, or unverified rights
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReleasePage" as page
+  participant "ReleaseApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SiteReleasesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "BuildLocalReleaseCommandHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+  database "Local Filesystem (Releases)" as fs
+end box
+
+alt Workspace is in read-only mode (L2-038)
+  page --> owner : Render Read only banner and disable checkboxes and Approve & build locally
+  opt Direct API build request attempted
+    client -> ctrl : POST /api/sites/{siteId}/releases
+    ctrl --> client : 403 Forbidden (build denied)
+  end
+else Any Owner review checkbox is unchecked (invalid) (L2-038)
+  owner -> page : Activate Approve & build locally with incomplete checklist
+  page -> client : Submit BuildLocalReleaseCommand (missing check)
+  client -> ctrl : POST /api/sites/{siteId}/releases
+  ctrl -> handler : Dispatch BuildLocalReleaseCommand (L2-038)
+  handler -> handler : OwnerReviewChecklist.IsComplete() == false
+  handler --> ctrl : 400 Incomplete owner review
+  ctrl --> client : Validation problem details
+  client --> page : Invalid state
+  page --> owner : Block build with "Complete this check before building." (zero files written) (L2-038)
+else [Proposed production policy] Curated image lacks active public usage rights
+  owner -> page : Submit BuildLocalReleaseCommand with all checkboxes checked
+  page -> client : POST /api/sites/{siteId}/releases
+  client -> ctrl : POST /api/sites/{siteId}/releases
+  ctrl -> handler : Dispatch BuildLocalReleaseCommand
+  handler -> store : Verify active non-revoked rights in /rights
+  store --> handler : Unverified or revoked asset IDs returned
+  handler --> ctrl : 422 Rights gate blocked [Proposed policy]
+  ctrl --> client : Unverified asset list
+  client --> page : Build blocked
+  page --> owner : Identify unverified assets and keep prior release intact
+else Local filesystem error during staging
+  handler -> fs : Write staged static files
+  fs --> handler : Disk I/O failure
+  handler -> fs : CleanupStaging(stagingPath) leaving prior releases untouched
+  handler --> ctrl : 500 Local build failed
+  ctrl --> client : Error response
+  client --> page : Error state
+  page --> owner : Confirm prior releases remain intact and offer Try again
+end
+@enduml

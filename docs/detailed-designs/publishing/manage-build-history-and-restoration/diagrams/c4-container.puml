@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage build history and restoration
+
+Person(owner, "Workspace owner", "Exports static folders locally and confirms draft restoration")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /history build list, Export static folder action, and restore-an-earlier-draft confirm dialog")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Lists builds, exports static bundles locally, and enforces two-step draft restoration")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores build history records, private release manifests, and restorable page snapshots")
+  ContainerDb(fs, "Local Filesystem (Releases & Exports)", "Validated Local Directory", "Holds built static bundles and exported local static folders")
+}
+
+Rel(owner, spa, "Uses /history", "Loopback")
+Rel(spa, api, "Queries builds and triggers local export or confirmed restore", "JSON/Loopback")
+Rel(api, store, "Reads build records and restores local page drafts", "Local I/O")
+Rel(api, fs, "Copies static HTML and public assets locally excluding private manifests", "Local filesystem")
+@enduml

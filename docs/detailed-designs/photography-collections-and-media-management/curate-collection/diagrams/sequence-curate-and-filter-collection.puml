@@ -1,0 +1,72 @@
+@startuml
+title UML sequence behaviour — Curate frames, filter sets, and open single photograph
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "CollectionCurationPage" as page
+  participant "CollectionApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "CollectionsController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "GetCollectionFramesQueryHandler" as handler
+  participant "PhotoCollection" as agg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "CollectionRepository" as repo
+end box
+
+owner -> page : Open /collection and switch set or filter (All, Picks, set-1, set-2) (L2-026)
+page -> client : Request filtered collection frames
+client -> controller : GET /api/photography/collections/{id}?filter=picks
+controller -> handler : Dispatch GetCollectionFramesQuery
+handler -> repo : Load PhotoCollection
+repo --> handler : Collection frames and pick flags
+handler -> agg : FilterFrames(CollectionFilterMode) (L2-026)
+agg --> handler : Filtered frames + accurate TotalCount and PickedCount
+
+alt Matching frames found (L2-026)
+  handler --> controller : CollectionSnapshot (populated)
+  controller --> client : HTTP 200 frames and counts
+  client --> page : Update thumbnail grid and counts
+  page --> owner : Render thumbnails (All / Picks / all-picked) (L2-026)
+
+  alt Owner clicks a frame thumbnail (L2-026)
+    owner -> page : Click QB_4201.ARW thumbnail
+    page --> owner : Route directly to /photograph on frame QB_4201.ARW (L2-026)
+  else Owner multi-selects frames (selected) (L2-026)
+    owner -> page : Multi-select QB_4201.ARW, QB_4203.ARW, QB_4205.ARW
+    page --> owner : Show selection bar (3 photographs selected) with Prepare package -> /delivery
+  else Owner clicks Pick all (all-picked) (L2-026)
+    owner -> page : Activate Pick all
+    page -> client : PATCH /api/photography/collections/{id}/picks (pickAll = true)
+    client -> controller : Apply bulk pick update
+    controller -> repo : Save updated pick flags
+    repo --> controller : Commit succeeded (6 picked)
+    controller --> client : HTTP 200 all-picked snapshot
+    client --> page : Update counts and switch button to Clear picks
+    page --> owner : Display 6 photographs · 6 picked (L2-026)
+  end
+else Zero frames match active Picks filter (no-results) (L2-026)
+  handler --> controller : CollectionSnapshot (0 matches)
+  controller --> client : HTTP 200 empty filtered list
+  client --> page : Enter no-results state
+  page --> owner : Display empty filter notice with filter reset to All (L2-026)
+end
+@enduml

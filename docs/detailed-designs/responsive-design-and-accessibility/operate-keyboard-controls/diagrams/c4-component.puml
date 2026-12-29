@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Operate keyboard controls
+
+Container_Boundary(workspaceSpa, "Life OS Workspace App") {
+  Component(skipLink, "SkipLinkController", "Proposed DOM module", "Focuses <main> when Skip to content is activated")
+  Component(editGuard, "EditableFieldGuard", "Proposed input guard", "Suppresses T and P inside input, textarea, select, contenteditable=true")
+  Component(router, "GlobalShortcutRouter", "Proposed key dispatcher", "Routes Ctrl/Cmd+K, Escape, T, and delegates /photograph keys")
+  Component(searchLauncher, "WorkspaceSearchLauncher", "Proposed dialog controller", "Opens search-workspace, focuses query input, closes on Escape")
+  Component(photoNav, "PhotographFrameNavigator", "Proposed viewer controller", "Handles ArrowLeft/ArrowRight (frame-1..17) and P pick toggle")
+}
+
+Container_Boundary(loopbackApi, "Local Workspace API") {
+  Component(searchApi, "WorkspaceSearchApi", "Proposed loopback endpoint", "Returns local workspace pages, bots, and records")
+  Component(curationApi, "PhotoCurationApi", "Proposed loopback endpoint", "Loads collection frames and persists Picked/unpicked state")
+}
+
+Container_Boundary(portfolioBundle, "Public Static Sites Runtime (Zero Workspace Backend)") {
+  Component(pubSkip, "StaticSkipLinkHandler", "Client-side module", "Moves focus to <main> on all 13 public screens")
+  Component(showcaseCtrl, "PublicShowcaseKeyController", "Proposed client module", "Handles cyclic ArrowLeft/ArrowRight on 0Photography and 1SelectedWork")
+  Component(lightboxCtrl, "LightboxInteractionController", "Proposed client state machine", "Manages Closed/OpenUnzoomed/OpenZoomed, two-stage Escape, zoom reset")
+  Component(swipeRec, "SwipeGestureRecognizer", "Proposed touch module", "Triggers cyclic slide move only when unzoomed and |deltaX| > 48px")
+}
+
+Rel(router, editGuard, "Checks editable-field status before single-key shortcuts")
+Rel(router, searchLauncher, "Opens search-workspace on Ctrl+K / Cmd+K")
+Rel(router, photoNav, "Dispatches ArrowLeft, ArrowRight, and P on /photograph")
+Rel(searchLauncher, searchApi, "Queries local index", "Loopback HTTP")
+Rel(photoNav, curationApi, "Persists pick state and loads frames", "Loopback HTTP")
+Rel(swipeRec, lightboxCtrl, "Emits SwipeOutcome when touch ends")
+Rel(showcaseCtrl, lightboxCtrl, "Opens matching slide in OpenUnzoomed state")
+Rel(skipLink, router, "Transfers focus without keyboard traps")
+Rel(pubSkip, showcaseCtrl, "Focuses <main> strictly in browser")
+@enduml

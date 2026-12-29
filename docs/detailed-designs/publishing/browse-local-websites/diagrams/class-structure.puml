@@ -1,0 +1,74 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse local websites (Proposed types)
+
+enum SiteLifecycleState {
+  Draft
+  BuiltLocally
+}
+
+enum SiteTemplateKind {
+  Portfolio
+  Catalog
+  Personal
+}
+
+class WebsiteDraftSummary {
+  +Guid SiteId
+  +string DisplayName
+  +string Hostname
+  +SiteTemplateKind Template
+  +SiteLifecycleState LifecycleState
+  +string? LatestReleaseCode
+  +EditRoute(): string
+  +HistoryRoute(): string
+}
+
+class SiteStatusDetails {
+  +Guid SiteId
+  +int PageCount
+  +int LocalBuildCount
+  +DateTime? LastBuiltAtUtc
+}
+
+class ListLocalSitesQuery {
+}
+
+class GetSiteStatusDetailsQuery {
+  +Guid SiteId
+}
+
+interface IWebsiteRepository {
+  +ListSummaries(): Task<List<WebsiteDraftSummary>>
+  +GetStatusDetails(siteId: Guid): Task<Result<SiteStatusDetails>>
+}
+
+class ListLocalSitesQueryHandler {
+  +Handle(query: ListLocalSitesQuery): Task<List<WebsiteDraftSummary>>
+}
+
+class GetSiteStatusDetailsQueryHandler {
+  +Handle(query: GetSiteStatusDetailsQuery): Task<Result<SiteStatusDetails>>
+}
+
+WebsiteDraftSummary --> SiteLifecycleState : has
+WebsiteDraftSummary --> SiteTemplateKind : uses
+ListLocalSitesQueryHandler ..> ListLocalSitesQuery : handles
+ListLocalSitesQueryHandler --> IWebsiteRepository : reads
+ListLocalSitesQueryHandler ..> WebsiteDraftSummary : returns
+GetSiteStatusDetailsQueryHandler ..> GetSiteStatusDetailsQuery : handles
+GetSiteStatusDetailsQueryHandler --> IWebsiteRepository : reads
+GetSiteStatusDetailsQueryHandler ..> SiteStatusDetails : returns
+IWebsiteRepository "1" --> "*" WebsiteDraftSummary : projects
+@enduml

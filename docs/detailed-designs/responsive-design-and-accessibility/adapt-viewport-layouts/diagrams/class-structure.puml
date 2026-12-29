@@ -1,0 +1,110 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Adapt viewport layouts
+
+enum ViewportTier {
+  XS
+  SM
+  MD
+  LG
+  XL
+}
+
+enum NavigationSurfaceMode {
+  MobileDrawerClosed
+  MobileDrawerOpen
+  CompactRail
+  PersistentSidebar
+}
+
+class ViewportGeometrySnapshot <<proposed>> {
+  +int InnerWidthPx
+  +int ScrollWidthPx
+  +int InnerHeightPx
+  +ViewportTier Tier
+  +HasHorizontalOverflow(): bool
+}
+
+class DialogLayoutSpec <<proposed>> {
+  +ViewportTier Tier
+  +int MaxWidthPx
+  +int MinWidthPercent
+  +int MaxBodyViewportHeightPercent
+  +bool InternalScrollEnabled
+}
+
+class ToastStackPolicy <<proposed>> {
+  +ViewportTier Tier
+  +int MaxVisibleCount
+  +int MaxWidthPx
+  +bool FullWidthEdgeInset
+}
+
+class LayoutViolation <<proposed>> {
+  +string ScreenId
+  +ViewportTier Tier
+  +string RuleCode
+  +string Detail
+}
+
+class BreakpointEvaluator <<proposed>> {
+  +Evaluate(innerWidthPx: int, scrollWidthPx: int, innerHeightPx: int): ViewportGeometrySnapshot
+  +ResolveTier(innerWidthPx: int): ViewportTier
+}
+
+class ResponsiveShellController <<proposed>> {
+  +NavigationSurfaceMode SurfaceMode
+  +OnViewportChanged(snapshot: ViewportGeometrySnapshot): NavigationSurfaceMode
+  +ToggleMobileDrawer(open: bool): NavigationSurfaceMode
+}
+
+class MobileNavigationDrawer <<proposed>> {
+  +bool IsOpen
+  +bool BackgroundInert
+  +Open(): void
+  +Close(restoreFocusToOpener: bool): void
+  +HandleEscape(): void
+}
+
+class ResponsiveDialogContainer <<proposed>> {
+  +DialogLayoutSpec ActiveSpec
+  +ApplyBounds(tier: ViewportTier, scrollable: bool): DialogLayoutSpec
+}
+
+class ToastStackLayoutManager <<proposed>> {
+  +ToastStackPolicy ActivePolicy
+  +ComputeStackLayout(tier: ViewportTier, pendingCount: int): ToastStackPolicy
+}
+
+class TouchTargetAuditRule <<proposed>> {
+  +int PreferredTouchMinPx
+  +int DenseInlineMinPx
+  +ValidateTarget(widthPx: int, heightPx: int, tier: ViewportTier, isDenseInline: bool): LayoutViolation?
+}
+
+class OverflowAuditGuard <<proposed>> {
+  +AuditScreen(screenId: string, snapshot: ViewportGeometrySnapshot): List<LayoutViolation>
+}
+
+BreakpointEvaluator ..> ViewportGeometrySnapshot : creates
+ViewportGeometrySnapshot --> ViewportTier : classifies
+ResponsiveShellController --> NavigationSurfaceMode : owns
+ResponsiveShellController --> MobileNavigationDrawer : coordinates
+ResponsiveShellController ..> ViewportGeometrySnapshot : observes
+ResponsiveDialogContainer --> DialogLayoutSpec : computes
+ToastStackLayoutManager --> ToastStackPolicy : enforces
+OverflowAuditGuard ..> ViewportGeometrySnapshot : checks
+OverflowAuditGuard "1" --> "*" TouchTargetAuditRule : applies
+OverflowAuditGuard ..> LayoutViolation : reports
+@enduml

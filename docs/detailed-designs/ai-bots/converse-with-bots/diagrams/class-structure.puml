@@ -1,0 +1,110 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Converse with AI bots
+
+enum BotExecutionStatus {
+  Active
+  Paused
+  Deleted
+}
+
+enum MessageAuthorType {
+  Owner
+  Bot
+}
+
+enum AttachmentKind {
+  PhotoCollection
+  Photograph
+  Document
+  ProjectSummary
+}
+
+class ChatThread {
+  +Guid ThreadId
+  +Guid BotId
+  +string BotName
+  +BotExecutionStatus BotStatus
+  +IReadOnlyList<ChatMessage> Messages
+  +AppendOwnerMessage(body: string, attachments: IReadOnlyList<AttachmentRef>): Result<ChatMessage>
+}
+
+class ChatMessage {
+  +Guid MessageId
+  +MessageAuthorType AuthorType
+  +string AuthorName
+  +string Body
+  +IReadOnlyList<AttachmentRef> Attachments
+  +DateTimeOffset CreatedAt
+}
+
+class AttachmentRef {
+  +string ItemId
+  +AttachmentKind Kind
+  +string Label
+}
+
+class SendChatMessageCommand {
+  +Guid BotId
+  +string Body
+  +IReadOnlyList<string> AttachmentIds
+}
+
+class SendChatMessageCommandHandler {
+  +Handle(command: SendChatMessageCommand): Task<Result<ChatMessage>>
+}
+
+class GetConversationQuery {
+  +Guid BotId
+}
+
+class GetConversationQueryHandler {
+  +Handle(query: GetConversationQuery): Task<Result<ChatThread>>
+}
+
+interface IChatStore {
+  +GetThreadByBotAsync(botId: Guid): Task<ChatThread?>
+  +AppendMessageAsync(threadId: Guid, message: ChatMessage): Task<void>
+}
+
+interface IBotStatusReader {
+  +GetStatusAsync(botId: Guid): Task<BotExecutionStatus>
+}
+
+interface IAttachmentCatalog {
+  +ListAvailableAsync(): Task<IReadOnlyList<AttachmentRef>>
+  +ResolveAsync(ids: IReadOnlyList<string>): Task<Result<IReadOnlyList<AttachmentRef>>>
+}
+
+interface IBotRuntimeDispatcher {
+  +EnqueueReplyAsync(botId: Guid, messageId: Guid): Task<void>
+}
+
+SendChatMessageCommandHandler ..> SendChatMessageCommand : handles
+SendChatMessageCommandHandler --> IBotStatusReader : checks Active status
+SendChatMessageCommandHandler --> IAttachmentCatalog : resolves references
+SendChatMessageCommandHandler --> ChatThread : mutates
+SendChatMessageCommandHandler --> IChatStore : persists
+SendChatMessageCommandHandler --> IBotRuntimeDispatcher : queues reply
+
+GetConversationQueryHandler ..> GetConversationQuery : handles
+GetConversationQueryHandler --> IChatStore : reads thread
+GetConversationQueryHandler --> IBotStatusReader : reads status
+
+ChatThread "1" *-- "*" ChatMessage : owns
+ChatThread --> BotExecutionStatus : reflects
+ChatMessage "1" o-- "*" AttachmentRef : links
+ChatMessage --> MessageAuthorType : authored by
+AttachmentRef --> AttachmentKind : typed as
+@enduml

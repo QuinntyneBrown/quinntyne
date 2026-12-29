@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Track software repositories
+
+Person(owner, "Workspace owner", "Manages tracked repositories in /repositories")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /repositories, add-repository dialog, and feedback notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Validates repository visibility rules, filters, sorts, and registers repositories")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores tracked repository records and approved folder roots")
+}
+
+System_Ext(fs, "Local filesystem", "Existing local working directories inside approved roots")
+
+Rel(owner, app, "Filters, sorts, and submits add-repository", "Browser / Local UI")
+Rel(app, api, "Queries and registers repositories", "JSON / Loopback HTTP")
+Rel(api, store, "Reads and persists tracked repositories", "Parameterized local queries")
+Rel(api, fs, "Validates directory existence inside approved roots", "OS filesystem API")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage the local documents library
+
+Person(owner, "Workspace owner", "Browses, reads, edits, and adds local reference documents and discusses them in /chat")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace serving /documents and linking reference items into /chat and /videos")
+System_Ext(fs, "Validated local folders", "Owner-approved local directories confined by trusted-folder rules (proposed policy)")
+
+Rel(owner, lifeos, "Reads, edits, adds documents, and launches Discuss in Chat in", "Local browser UI")
+Rel(lifeos, fs, "Reads and writes approved local document files within", "Local filesystem")
+@enduml

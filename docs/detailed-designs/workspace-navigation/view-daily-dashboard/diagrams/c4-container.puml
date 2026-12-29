@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — View the daily dashboard
+
+Person(owner, "Workspace owner", "Uses /today as the daily home screen")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders TodayDashboardPage (/today), AddTaskDialog (add-a-task), and task-added notification")
+  Container(api, "Local Workspace API", "Proposed local service", "Aggregates daily dashboard feeds and handles personal task creation and completion")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores calendar events, personal tasks, collections, approvals, and health snapshots")
+}
+
+Rel(owner, ui, "Views daily summary and manages tasks in", "Browser")
+Rel(ui, api, "Loads /api/today and mutates /api/tasks over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries daily projections and persists tasks in", "Local driver")
+@enduml

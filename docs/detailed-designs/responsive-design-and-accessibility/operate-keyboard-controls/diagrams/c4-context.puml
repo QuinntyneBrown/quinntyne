@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Operate keyboard controls
+
+Person(owner, "Workspace owner", "Operates 39 Life OS routes, search, theme toggle, and /photograph by keyboard")
+Person_Ext(visitor, "Public visitor", "Navigates public pages, 0Photography modal, 1SelectedWork, and 1Lightbox by keyboard or touch")
+
+System(workspace, "Quinntyne Life OS Workspace", "Local loopback workspace supporting Skip to content, Ctrl/Cmd+K, Escape, T, and /photograph keys")
+System(personalSite, "Personal Public Website", "Static 7-screen public site with Skip to content and 0Photography cyclic modal keyboard controls")
+System(portfolioSite, "Photography Portfolio", "Static 6-screen public portfolio with 1SelectedWork and 1Lightbox keyboard, Escape, and swipe controls")
+
+Rel(owner, workspace, "Operates skip link, shortcuts, dialogs, and frame review", "Keyboard / Browser DOM")
+Rel(visitor, personalSite, "Navigates pages and 0Photography modal", "Keyboard / Static Browser DOM")
+Rel(visitor, portfolioSite, "Cycles slides, zooms, dismisses Escape, and swipes 1Lightbox", "Keyboard and Touch / Static Browser DOM")
+@enduml

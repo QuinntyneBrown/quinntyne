@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Operate keyboard controls
+
+Person(owner, "Workspace owner", "Drives Life OS solely by keyboard")
+Person_Ext(visitor, "Public visitor", "Operates public media viewers by keyboard and touch")
+
+System_Boundary(workspaceSys, "Quinntyne Life OS Local Workspace (Loopback Only)") {
+  Container(workspaceSpa, "Life OS Workspace App", "HTML/CSS/TypeScript (proposed)", "Hosts Skip to content, Ctrl/Cmd+K, Escape, T, and /photograph Arrow/P handlers")
+  Container(loopbackApi, "Loopback Workspace Host", "Local HTTP/IPC service (proposed)", "Handles local search queries, theme preference persistence, and photo pick mutations")
+  ContainerDb(localStore, "Local Workspace Store", "Encrypted local DB (proposed)", "Stores workspace index, preferences, and frame pick flags")
+}
+
+System_Boundary(publicSys, "Public Static Properties (Zero Workspace Backend)") {
+  Container(personalBundle, "Personal Website Bundle", "Static HTML/CSS/JS", "Implements Skip to content and 0Photography cyclic ArrowLeft/ArrowRight/Escape modal")
+  Container(portfolioBundle, "Photography Portfolio Bundle", "Static HTML/CSS/JS", "Implements Skip to content, 1SelectedWork cycling, and 1Lightbox zoom/Escape/swipe")
+  Container(staticHost, "Static Asset Host / CDN", "Read-only static HTTP", "Serves prebuilt static documents and images only")
+}
+
+Rel(owner, workspaceSpa, "Sends keyboard events", "Browser DOM")
+Rel(workspaceSpa, loopbackApi, "Queries search and persists theme/pick changes", "JSON / Loopback HTTP")
+Rel(loopbackApi, localStore, "Reads index and writes state", "Local storage driver")
+
+Rel(visitor, personalBundle, "Sends keyboard events", "Browser DOM")
+Rel(visitor, portfolioBundle, "Sends keyboard and touch swipe events", "Browser DOM")
+Rel(personalBundle, staticHost, "Loads static HTML/JS/images", "HTTPS GET")
+Rel(portfolioBundle, staticHost, "Loads static HTML/JS/images", "HTTPS GET")
+@enduml

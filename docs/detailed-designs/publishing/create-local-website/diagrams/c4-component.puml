@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Create local website
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SitesController", "Loopback Controller (Proposed)", "Exposes POST /api/sites and enforces owner write permission")
+  Component(handler, "CreateLocalWebsiteCommandHandler", "Command Handler (Proposed)", "Validates BareHostname, checks uniqueness, and initializes WebsiteDraft")
+  Component(blueprint, "SiteTemplateBlueprint", "Domain Service (Proposed)", "Generates static starter pages for Portfolio, Catalog, and Personal")
+  Component(entity, "WebsiteDraft", "Domain Aggregate (Proposed)", "Owns BareHostname, template selection, and Draft lifecycle state")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists website drafts and enforces hostname uniqueness")
+}
+
+Rel(ctrl, handler, "Dispatches CreateLocalWebsiteCommand")
+Rel(handler, blueprint, "Builds starter pages for selected template")
+Rel(handler, entity, "Constructs via CreateDraft")
+Rel(handler, store, "Checks duplicate hostname and persists draft")
+@enduml

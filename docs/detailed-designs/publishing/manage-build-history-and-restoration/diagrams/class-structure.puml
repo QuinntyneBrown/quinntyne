@@ -1,0 +1,90 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage build history and restoration (Proposed types)
+
+enum BuildExportStatus {
+  LocalBuildAvailable
+  StaticFolderExported
+}
+
+enum DraftRestorationState {
+  Selected
+  AwaitingConfirmation
+  Restored
+  Cancelled
+}
+
+class SiteBuildRecord {
+  +Guid ReleaseId
+  +Guid SiteId
+  +string Hostname
+  +string ReleaseLabel
+  +int PageTypeCount
+  +bool IsLatest
+  +string StaticOutputPath
+  +string PrivateManifestPath
+  +BuildExportStatus ExportStatus
+  +DateTime BuiltAtUtc
+  +MarkExportedLocally(): void
+}
+
+class ListSiteBuildsQuery {
+  +Guid SiteId
+}
+
+class ExportStaticFolderCommand {
+  +Guid SiteId
+  +Guid ReleaseId
+}
+
+class RestoreEarlierDraftCommand {
+  +Guid SiteId
+  +Guid ReleaseId
+  +bool Confirmed
+}
+
+interface ISiteHistoryRepository {
+  +ListBySite(siteId: Guid): Task<List<SiteBuildRecord>>
+  +GetById(releaseId: Guid): Task<SiteBuildRecord?>
+  +RestoreDraftSnapshot(siteId: Guid, releaseId: Guid): Task<void>
+  +SaveBuildRecord(record: SiteBuildRecord): Task<void>
+}
+
+interface ILocalExportFileSystem {
+  +ExportStaticBundleAtomically(sourceStaticPath: string, exportPath: string): Task<string>
+}
+
+class ListSiteBuildsQueryHandler {
+  +Handle(query: ListSiteBuildsQuery): Task<List<SiteBuildRecord>>
+}
+
+class ExportStaticFolderCommandHandler {
+  +Handle(command: ExportStaticFolderCommand): Task<Result<string>>
+}
+
+class RestoreEarlierDraftCommandHandler {
+  +Handle(command: RestoreEarlierDraftCommand): Task<Result>
+}
+
+SiteBuildRecord --> BuildExportStatus : tracks
+RestoreEarlierDraftCommand ..> DraftRestorationState : completes confirmation
+ListSiteBuildsQueryHandler ..> ListSiteBuildsQuery : handles
+ListSiteBuildsQueryHandler --> ISiteHistoryRepository : reads
+ExportStaticFolderCommandHandler ..> ExportStaticFolderCommand : handles
+ExportStaticFolderCommandHandler --> ISiteHistoryRepository : loads & updates
+ExportStaticFolderCommandHandler --> ILocalExportFileSystem : copies static bundle via
+ExportStaticFolderCommandHandler --> SiteBuildRecord : mutates
+RestoreEarlierDraftCommandHandler ..> RestoreEarlierDraftCommand : handles
+RestoreEarlierDraftCommandHandler --> ISiteHistoryRepository : restores snapshot via
+@enduml

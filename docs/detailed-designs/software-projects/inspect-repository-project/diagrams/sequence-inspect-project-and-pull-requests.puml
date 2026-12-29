@@ -1,0 +1,82 @@
+@startuml
+title UML sequence behaviour — Inspect project overview and read-only pull requests
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ProjectPage" as page
+  participant "PullRequestDetailDialog" as prDialog
+  participant "ProjectApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ProjectController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "GetProjectOverviewQueryHandler" as overviewHandler
+  participant "GetPullRequestDetailQueryHandler" as prHandler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ProjectStore" as db
+  participant "RemotePullRequestReader" as prReader
+end box
+
+owner -> page : Open /project (Overview or Pull requests tab)
+page -> client : Request project overview (slug)
+client -> controller : GET /api/projects/{slug}
+controller -> controller : Verify loopback Host/Origin and owner access
+controller -> overviewHandler : Dispatch GetProjectOverviewQuery (L2-012)
+overviewHandler -> db : GetBySlugAsync(slug)
+db --> overviewHandler : Local ProjectRecord
+overviewHandler -> prReader : ListPullRequestsAsync(slug)
+
+alt Remote PR metadata available
+  prReader --> overviewHandler : PullRequestSnapshot list (Healthy)
+  overviewHandler --> controller : PartialProjectResult (Healthy)
+  controller --> client : 200 OK
+  client --> page : Project overview and PR list
+  page --> owner : Render Overview and Pull requests tabs (L2-012)
+else Remote PR metadata unreachable (partial)
+  prReader --> overviewHandler : RemoteUnavailableError
+  overviewHandler --> controller : PartialProjectResult (RemoteMetadataStatus = Unavailable) (L2-012)
+  controller --> client : 200 OK (partial degradation metadata)
+  client --> page : Local project overview with degraded PR section
+  page --> owner : Render local overview intact with inline Retry control (L2-012)
+end
+
+owner -> page : Select pull request row (e.g., #247, #244, or #019)
+page -> prDialog : Open read-only PR dialog (busy state)
+prDialog -> client : Request PR detail (slug, number)
+client -> controller : GET /api/projects/{slug}/pull-requests/{number}
+controller -> prHandler : Dispatch GetPullRequestDetailQuery (L2-012)
+prHandler -> prReader : GetPullRequestAsync(slug, number)
+
+alt PR detail loads
+  prReader --> prHandler : Read-only PullRequestSnapshot
+  prHandler --> controller : PullRequestSnapshot (IsReadOnly = true)
+  controller --> client : 200 OK
+  client --> prDialog : Read-only PR details
+  prDialog --> owner : Display read-only PR details with zero editable fields (L2-012)
+  owner -> prDialog : Press Escape
+  prDialog --> owner : Dismiss dialog and return focus to /project (L2-012)
+else PR detail fetch fails (failed)
+  prReader --> prHandler : FetchFailure
+  prHandler --> controller : Failure result
+  controller --> client : 503 Service Unavailable
+  client --> prDialog : Failure error
+  prDialog --> owner : Render failed dialog state with Try again
+end
+@enduml

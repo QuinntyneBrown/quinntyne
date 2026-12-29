@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Browse meetings and open room or scheduler
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MeetingsPage" as page
+  participant "MeetingsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingsController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "ListMeetingsQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "MeetingReadStore" as store
+end box
+
+owner -> page : Navigate to /meetings (L2-022)
+page -> client : Request paginated meetings directory
+client -> controller : GET /api/meetings?page=1&sort=newest
+controller -> controller : Verify loopback origin and owner read access
+controller -> handler : Dispatch ListMeetingsQuery
+handler -> store : Load upcoming meetings and past note summaries
+store --> handler : Weekly planning item, brief, and past note summary
+handler --> controller : MeetingDirectoryResult (Populated)
+controller --> client : HTTP 200 directory payload
+client --> page : Populated directory state
+page --> owner : Render Upcoming meetings, brief, and Meeting notes (L2-022)
+
+alt Owner opens meeting room
+  owner -> page : Activate Open meeting room
+  page --> owner : Route to /meeting-room for Weekly planning (L2-022)
+else Owner creates a new meeting
+  owner -> page : Activate New meeting
+  page --> owner : Route to /schedule (L2-022)
+else Owner requests next page in long directory
+  owner -> page : Activate Next page
+  page -> client : Request page 2 of directory
+  client -> controller : GET /api/meetings?page=2&sort=newest
+  controller -> handler : Dispatch ListMeetingsQuery (page=2)
+  handler -> store : Load next page slice
+  store --> handler : Page 2 items
+  handler --> controller : MeetingDirectoryResult
+  controller --> client : HTTP 200 page 2 payload
+  client --> page : Update visible list
+  page --> owner : Render next directory slice
+end
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Inspect the chronological activity audit log
+
+Person(owner, "Workspace owner", "Inspects private audit events at /activity")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders read-only /activity list, filter recovery, and event-details modal")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Serves filtered read-only event queries and appends hash-chained audit entries (proposed policy)")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores append-only, tamper-evident activity ledger with zero update/delete access from /activity")
+}
+
+Rel(owner, app, "Filters events and opens read-only event-details modal", "Browser / Local UI")
+Rel(app, api, "Queries chronological events and event details (read-only)", "JSON / Loopback HTTP")
+Rel(api, store, "Reads chronological events and appends hash-chained entries", "Parameterized local queries")
+@enduml

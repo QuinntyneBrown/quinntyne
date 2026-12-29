@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Inspect the chronological activity audit log
+
+Person(owner, "Workspace owner", "Filters chronological audit events and inspects read-only event details")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); private local audit trail with zero external telemetry and isolated from public static sites")
+
+Rel(owner, lifeos, "Filters /activity, opens read-only event-details dialogs, and navigates to /work-queue and /automations")
+@enduml

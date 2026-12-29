@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage the local documents library
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "DocumentsLibraryPage, InlineDocumentEditor, AddDocumentDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "DocumentsController", "Proposed HTTP controller", "Exposes GET /api/library/documents, POST create, and PUT content endpoints with write-access guard")
+  Component(getHandler, "GetDocumentsLibraryQueryHandler", "Proposed query handler", "Loads recently opened documents and selected document body")
+  Component(updateHandler, "UpdateDocumentContentCommandHandler", "Proposed command handler", "Validates nonblank document text and commits inline edit")
+  Component(createHandler, "CreateDocumentCommandHandler", "Proposed command handler", "Validates nonblank Title and adds LibraryDocument")
+  Component(entity, "LibraryDocument", "Proposed domain entity", "Enforces nonblank title and body invariants")
+  Component(repo, "DocumentLibraryRepository", "Proposed repository", "Reads and persists local documents within confined roots (proposed policy)")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists local document records")
+}
+
+Rel(ui, ctrl, "Calls document library endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetDocumentsLibraryQuery to")
+Rel(ctrl, updateHandler, "Dispatches UpdateDocumentContentCommand to")
+Rel(ctrl, createHandler, "Dispatches CreateDocumentCommand to")
+Rel(getHandler, repo, "Loads document list and body from")
+Rel(updateHandler, repo, "Loads and saves updated document via")
+Rel(updateHandler, entity, "Calls UpdateBody(text) on")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, repo, "Persists new document via")
+Rel(repo, store, "Queries and commits document rows in")
+@enduml

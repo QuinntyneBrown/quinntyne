@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Edit document text inline with validation and read-only guard
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner or caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "DocumentsLibraryPage" as page
+  participant "InlineDocumentEditor" as editor
+  participant "DocumentsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "DocumentsController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "UpdateDocumentContentCommandHandler" as handler
+  participant "LibraryDocument" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "DocumentLibraryRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+alt Caller lacks write permission (ReadOnly) (L2-009)
+  page -> editor : Render in ReadOnly state and disable inline editing and Add document
+  page --> caller : Display "Read only" banner and "Check access"
+  opt Direct write attempted (proposed production policy)
+    caller -> client : Attempt PUT /api/library/documents/{id}/content
+    client -> controller : PUT content update
+    controller --> client : 403 Forbidden (L2-009)
+  end
+else Owner edits document inline (L2-009)
+  caller -> editor : Modify document text and trigger save
+  alt Document text is cleared / blank (L2-009)
+    editor -> editor : Block submission and transition to Invalid
+    editor --> caller : Display "Enter a value for document text." linked to editor
+  else Document text is nonblank (L2-009)
+    editor -> editor : Transition Editing -> Submitting (lock concurrent saves)
+    editor -> client : Send UpdateDocumentContentCommand(documentId, bodyText)
+    client -> controller : PUT /api/library/documents/{id}/content
+    controller -> handler : Dispatch UpdateDocumentContentCommand (L2-009)
+    handler -> repo : FindById(documentId)
+    repo -> store : Read document row
+    store --> repo : Existing LibraryDocument
+    handler -> entity : UpdateBody(bodyText)
+    entity --> handler : Updated LibraryDocument
+    handler -> repo : Save(document)
+    repo -> store : Commit document update locally
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Updated LibraryDocument
+    controller --> client : 200 OK
+    client --> editor : Save succeeded
+    editor -> editor : Transition Submitting -> Success (L2-009)
+    editor --> caller : Render "Checklist saved locally" with "Open Documents"
+  end
+end
+@enduml

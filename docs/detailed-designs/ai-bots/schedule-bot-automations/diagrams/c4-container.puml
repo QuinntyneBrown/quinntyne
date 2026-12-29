@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Schedule bot automations
+
+Person(owner, "Workspace owner", "Schedules and triggers single-bot automations at /automations")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /automations list, new-schedule dialog, and schedule feedback notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Validates schedules in America/Toronto time, toggles pause state, and enqueues manual runs")
+  Container(runner, "Local Work Queue Runner", "Background worker (<TO SUPPLY>)", "Executes queued single-run and scheduled jobs within bot capability limits")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores automation schedules, work-queue job records, and activity audit entries")
+}
+
+Rel(owner, app, "Creates schedules, toggles Pause/Resume, and triggers Run once", "Browser / Local UI")
+Rel(app, api, "Reads schedules and submits create, pause, or run-once requests", "JSON / Loopback HTTP")
+Rel(api, store, "Persists schedules, queued runs, and audit records", "Parameterized local queries")
+Rel(api, runner, "Signals newly queued manual or recurring run", "Local IPC / Queue")
+Rel(runner, store, "Updates job progress and writes audit records", "Parameterized local queries")
+@enduml

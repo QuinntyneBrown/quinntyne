@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Preview website viewports
+
+Person(owner, "Workspace owner", "Toggles Desktop and Mobile frames and checks all five site pages")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /preview tabs, viewport switcher, and sandboxed static preview frame")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Compiles static-only preview HTML from saved drafts without workspace API endpoints")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Reads saved website page drafts and derived public web copies")
+}
+
+Rel(owner, spa, "Uses /preview", "Loopback")
+Rel(spa, api, "Requests rendered static preview HTML", "JSON/Loopback")
+Rel(api, store, "Reads saved page drafts and web-copy paths", "Local I/O")
+@enduml

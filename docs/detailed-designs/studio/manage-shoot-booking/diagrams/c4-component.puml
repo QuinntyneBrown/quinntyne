@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage shoot booking
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ShootsController", "Loopback Controller (Proposed)", "Exposes /api/shoots endpoints and enforces owner write policy")
+  Component(callSheetHandler, "UpdateCallSheetCommandHandler", "Command Handler (Proposed)", "Validates and updates call sheet fields")
+  Component(taskHandler, "AddPrepTaskCommandHandler", "Command Handler (Proposed)", "Adds preparation tasks to a shoot")
+  Component(bookingHandler, "ConfirmBookingCommandHandler", "Command Handler (Proposed)", "Confirms booking when quote is accepted")
+  Component(proofingHandler, "MoveShootToProofingCommandHandler", "Command Handler (Proposed)", "Advances Booked shoot to Proofing")
+  Component(entity, "Shoot", "Domain Aggregate (Proposed)", "Owns ShootStage state machine, CallSheet, and PrepTask items")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists shoot state and task checklists")
+}
+
+Rel(ctrl, callSheetHandler, "Dispatches UpdateCallSheetCommand")
+Rel(ctrl, taskHandler, "Dispatches AddPrepTaskCommand")
+Rel(ctrl, bookingHandler, "Dispatches ConfirmBookingCommand")
+Rel(ctrl, proofingHandler, "Dispatches MoveShootToProofingCommand")
+Rel(callSheetHandler, entity, "Calls UpdateCallSheet")
+Rel(taskHandler, entity, "Calls AddTask")
+Rel(bookingHandler, entity, "Calls ConfirmBooking")
+Rel(proofingHandler, entity, "Calls MoveToProofing")
+Rel(callSheetHandler, store, "Persists shoot")
+Rel(taskHandler, store, "Persists shoot")
+Rel(bookingHandler, store, "Persists Booked state")
+Rel(proofingHandler, store, "Persists Proofing state")
+@enduml

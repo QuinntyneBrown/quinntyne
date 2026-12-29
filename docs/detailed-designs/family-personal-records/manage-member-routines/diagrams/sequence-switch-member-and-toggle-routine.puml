@@ -1,0 +1,73 @@
+@startuml
+title UML sequence behaviour — Switch member profile, toggle routine, and return to family
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MemberProfilePage" as page
+  participant "DailyRoutinesChecklist" as checklist
+  participant "MemberApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MemberController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetMemberProfileQueryHandler" as getHandler
+  participant "ToggleRoutineCompletionCommandHandler" as toggleHandler
+  participant "MemberRoutine" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "MemberRoutineRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+alt Switch member among Alex, Jordan, and Sam (L2-006)
+  owner -> page : Select member slug ("jordan" or "sam", default "alex")
+  page -> client : Send GetMemberProfileQuery(memberSlug)
+  client -> controller : GET /api/family/members/{slug}
+  controller -> getHandler : Dispatch GetMemberProfileQuery (L2-006)
+  getHandler -> repo : GetProfileBySlug(slug)
+  repo -> store : Query member record, daily routines, and Family skating event
+  store --> repo : Member profile rows
+  repo --> getHandler : MemberProfileSnapshot
+  getHandler --> controller : MemberProfileSnapshot
+  controller --> client : 200 OK profile
+  client --> page : Updated heading, routines, and NextEvent
+  page -> checklist : Render scoped daily routines
+  page --> owner : Display selected member heading, routines, and next event
+else Toggle daily routine check state (L2-006)
+  owner -> checklist : Check daily routine item
+  checklist -> client : Send ToggleRoutineCompletionCommand(routineId)
+  client -> controller : PATCH /api/family/routines/{id}/completion
+  controller -> toggleHandler : Dispatch ToggleRoutineCompletionCommand
+  toggleHandler -> repo : FindRoutineById(routineId)
+  repo -> store : Read routine row
+  store --> repo : Routine record
+  repo --> toggleHandler : MemberRoutine
+  toggleHandler -> entity : ToggleCompletion()
+  entity --> toggleHandler : Updated RoutineStatus
+  toggleHandler -> repo : SaveRoutine(routine)
+  repo -> store : Commit routine update
+  store --> repo : Committed
+  toggleHandler --> controller : Updated MemberRoutine
+  controller --> client : 200 OK
+  client --> checklist : Update check state
+  checklist --> owner : Show toggled daily routine
+else Return to household overview (L2-006)
+  owner -> page : Activate "All members"
+  page --> owner : Navigate directly to /family
+end
+@enduml

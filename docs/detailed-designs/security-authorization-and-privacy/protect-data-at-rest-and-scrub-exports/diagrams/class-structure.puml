@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Protect data at rest and scrub exports
+
+class MasterPhotoRecord <<proposed>> {
+  +string AssetId
+  +string MasterFilePath
+  +string BaselineSha256
+  +bool IsReadOnlyOnDisk
+  +VerifyDigestMatches(currentSha256: string): bool
+}
+
+class DerivativePhotoCopy <<proposed>> {
+  +Guid DerivativeId
+  +string SourceAssetId
+  +string DerivativeFilePath
+  +string EditPresetName
+}
+
+class ImmutableMasterVault <<proposed>> {
+  +ImportAndSealMaster(filePath: string): MasterPhotoRecord
+  +SaveEditedCopy(assetId: string, preset: string): DerivativePhotoCopy
+  +VerifyMasterIntact(assetId: string): bool
+}
+
+class ExifMetadataScrubber <<proposed>> {
+  +string[] StrippedTagFamilies
+  +ScrubImageForExport(sourcePath: string, targetPath: string, allowlistedTags: string[]): ScrubReport
+}
+
+class StaticExportSanitizer <<proposed>> {
+  +BuildSanitizedRelease(siteId: string, allowlistedAssets: string[]): SanitizedBundleReport
+}
+
+class SecretVaultService <<proposed>> {
+  +StoreCredential(providerSlug: string, rawSecret: string): MaskedSecretDescriptor
+  +GetMaskedStatus(providerSlug: string): MaskedSecretDescriptor
+}
+
+class EncryptedWorkspaceStore <<proposed>> {
+  +string CipherAlgorithm
+  +UnlockWithKeychainKey(keyId: string): void
+  +WriteEncryptedRecord(table: string, payload: object): void
+}
+
+class ChainedActivityEntry <<proposed>> {
+  +long SequenceNumber
+  +DateTimeOffset OccurredAtUtc
+  +string DomainCategory
+  +string CanonicalPayloadJson
+  +string PreviousEntrySha256
+  +string EntrySha256
+}
+
+class HashChainedActivityLedger <<proposed>> {
+  +AppendEvent(category: string, payloadJson: string): ChainedActivityEntry
+  +VerifyChainIntegrity(): ChainVerificationResult
+}
+
+class ChainVerificationResult <<proposed>> {
+  +bool IsIntact
+  +long? FirstTamperedSequence
+}
+
+ImmutableMasterVault "1" --> "*" MasterPhotoRecord : seals / verifies
+ImmutableMasterVault "1" --> "*" DerivativePhotoCopy : writes separately
+StaticExportSanitizer --> ExifMetadataScrubber : strips GPS/EXIF/IPTC via
+StaticExportSanitizer --> ImmutableMasterVault : verifies untouched master via
+HashChainedActivityLedger "1" --> "*" ChainedActivityEntry : appends
+HashChainedActivityLedger --> EncryptedWorkspaceStore : persists in
+HashChainedActivityLedger ..> ChainVerificationResult : produces
+@enduml

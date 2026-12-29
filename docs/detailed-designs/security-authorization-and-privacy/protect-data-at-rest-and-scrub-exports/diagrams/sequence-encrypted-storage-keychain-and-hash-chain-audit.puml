@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Encrypt records at rest, isolate keychain secrets, and verify SHA-256 audit hash chain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SettingsAndActivityViews" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SecurityPersistenceController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SecretVaultService" as secretSvc
+  participant "HashChainedActivityLedger" as ledger
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "OsKeychainMasterKeyProvider" as keychain
+  database "EncryptedWorkspaceStore (AES-256)" as encdb
+end box
+
+owner -> ui : Save provider API key on /settings (Providers) and mutate private /life-records (L2-063 AC3, AC4)
+ui -> ctrl : PUT /api/settings/providers/api-key + POST /api/life-records
+ctrl -> secretSvc : StoreCredential("model-provider", rawApiKey) (L2-063 AC3 [Proposed policy])
+secretSvc -> keychain : Store secret in OS secure keychain (never plaintext JSON, backup, or log)
+keychain --> secretSvc : VaultKeyRef
+secretSvc --> ctrl : MaskedSecretDescriptor("Configured in OS vault")
+
+ctrl -> keychain : Retrieve 256-bit DB master key
+keychain --> ctrl : MasterKeyHandle
+ctrl -> encdb : WriteEncryptedRecord("life_records", payload) via AES-256-GCM / SQLCipher (zero external telemetry)
+encdb --> ctrl : Encrypted commit
+ctrl -> ledger : AppendEvent("life-records.created", canonicalPayloadJson) (L2-063 AC4 [Proposed policy])
+ledger -> encdb : Read latest EntrySha256
+encdb --> ledger : PreviousEntrySha256
+ledger -> ledger : Compute EntrySha256 = SHA-256(PreviousEntrySha256 || canonicalPayloadJson)
+ledger -> encdb : Append ChainedActivityEntry (no update/delete endpoint, zero telemetry egress)
+encdb --> ledger : Appended
+ctrl --> ui : 200 OK (masked secret status + encrypted record saved)
+
+owner -> ui : Run /activity integrity verification check (L2-063 AC4)
+ui -> ctrl : GET /api/activity/verify-chain
+ctrl -> ledger : VerifyChainIntegrity()
+ledger -> encdb : Stream ordered ChainedActivityEntry rows
+encdb --> ledger : Ordered ledger rows
+
+alt Prior row modified or deleted directly in storage (L2-063 AC4 tampering test)
+  ledger -> ledger : Recompute SHA-256 chain -> mismatch at tampered sequence N
+  ledger --> ctrl : ChainVerificationResult(IsIntact=false, FirstTamperedSequence=N)
+  ctrl --> ui : 409 Conflict { intact: false, tamperedSequence: N }
+  ui --> owner : Flag audit log tampering at sequence N
+else All historical rows unmodified
+  ledger -> ledger : All SHA-256 links match genesis through head
+  ledger --> ctrl : ChainVerificationResult(IsIntact=true)
+  ctrl --> ui : 200 OK { intact: true }
+  ui --> owner : Confirm tamper-evident audit chain intact
+end
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Cycle selected work and open exact slide in 1Lightbox
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "SelectedWorkPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "StaticPortfolioManifestLoader" as loader
+  participant "SelectedWorkCarousel" as carousel
+  participant "PortfolioNavigationService" as nav
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+visitor -> page : Open 1SelectedWork
+page -> loader : LoadSelectedWork()
+loader -> bundle : GET selected-work.json (read-only static file)
+bundle --> loader : Ordered SelectedSlide[] with aspect ratios and alt text
+loader --> page : Validated slides
+page -> carousel : Load(slides) -> Ready [L2-048]
+carousel --> page : SlidePairWindow(slotA=A, slotB=B)
+page --> visitor : Render two-photograph stage with descriptive alt text [L2-048, L2-054]
+
+alt Visitor activates Next arrow on final slide
+  visitor -> page : Click Next or press ArrowRight
+  page -> carousel : Next() wraps index N-1 -> 0 [L2-048]
+  carousel --> page : Wrapped SlidePairWindow
+  page --> visitor : Update stage with zero layout shift (<= 100 ms) [L2-048, L2-054]
+else Visitor activates Previous arrow on first slide
+  visitor -> page : Click Previous or press ArrowLeft
+  page -> carousel : Previous() wraps index 0 -> N-1 [L2-048]
+  carousel --> page : Wrapped SlidePairWindow
+  page --> visitor : Update stage with zero layout shift (<= 100 ms) [L2-048, L2-054]
+end
+
+alt Visitor activates photograph A or photograph B
+  visitor -> page : Click or press Enter on slot A or slot B
+  page -> carousel : ResolveSlotIndex(slot) -> exact index A or B [L2-048]
+  carousel --> page : exactSlideIndex
+  page -> nav : OpenLightbox(seriesSlug, exactSlideIndex) [L2-048]
+  nav --> visitor : Render 1Lightbox on exact matching slide (<= 100 ms) [L2-048, L2-054]
+else Visitor activates View gallery link
+  visitor -> page : Activate 1Gallery link
+  page -> nav : OpenGallery(seriesSlug) [L2-048]
+  nav --> visitor : Render 1Gallery locally (<= 100 ms) [L2-048, L2-054]
+end
+@enduml

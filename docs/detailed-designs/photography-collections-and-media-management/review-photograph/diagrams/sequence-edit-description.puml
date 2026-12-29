@@ -1,0 +1,68 @@
+@startuml
+title UML sequence behaviour — Edit photograph description on /photograph
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographReviewPage" as page
+  participant "EditDescriptionDialog" as dialog
+  participant "PhotographApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographsController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "PhotographReviewService" as svc
+  participant "PhotographFrame" as frame
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "PhotographRepository" as repo
+end box
+
+owner -> page : Activate Edit description on /photograph (L2-027)
+page -> dialog : Open edit-description modal (default)
+dialog --> owner : Show Image description textarea and Save description
+owner -> dialog : Enter description and click Save description
+dialog -> dialog : Enter busy state and disable duplicate submit
+dialog -> client : PATCH /api/photography/frames/{frameId}/description
+client -> controller : Forward UpdateDescriptionCommand
+controller -> svc : UpdateDescription(frameId, description)
+svc -> repo : LoadFrame(frameId)
+repo --> svc : PhotographFrame (QB_4201.ARW)
+svc -> frame : UpdateDescription(description) (L2-027)
+
+alt Nonblank image description (L2-027)
+  frame --> svc : Valid description updated
+  svc -> repo : Save updated PhotographFrame metadata
+  repo --> svc : Commit succeeded
+  svc --> controller : DescriptionUpdatedResult
+  controller --> client : HTTP 200 OK
+  client --> dialog : Close dialog
+  dialog -> page : Emit description-saved notification and refresh details
+  page --> owner : Display "Description saved" toast (L2-027)
+else Blank or whitespace-only description (invalid) (L2-027)
+  frame --> svc : ValidationError ("Enter a value for image description.")
+  svc --> controller : Invalid description
+  controller --> client : HTTP 400 ProblemDetails
+  client --> dialog : Enter invalid state (zero metadata mutation)
+  dialog --> owner : Show "Check one field · Enter a value for image description." (L2-027)
+else Local service unavailable (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state preserving typed description
+  dialog --> owner : Show "Your input is preserved." with Try again
+end
+@enduml

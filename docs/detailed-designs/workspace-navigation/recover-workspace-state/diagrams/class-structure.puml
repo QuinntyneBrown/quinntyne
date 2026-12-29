@@ -1,0 +1,127 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Recover workspace errors, offline mode, and permissions
+
+enum PageResilienceState {
+  Default
+  Loading
+  Empty
+  Error
+  Offline
+  Forbidden
+  Edge
+  Partial
+  ReadOnly
+}
+
+enum DialogSubmissionState {
+  Default
+  Busy
+  Invalid
+  Failed
+  Confirm
+}
+
+enum AccessLevel {
+  Owner
+  ReadOnly
+  Forbidden
+}
+
+class PageResilienceBoundary {
+  +string RouteKey
+  +PageResilienceState State
+  +bool MutationsEnabled
+  +TryAgain(): void
+  +Reconnect(): void
+  +CheckAccess(): void
+}
+
+class SectionFallbackPanel {
+  +string SectionKey
+  +bool IsAvailable
+  +string NoticeMessage
+  +RetrySection(): void
+}
+
+class ResilientDialogController {
+  +string DialogKey
+  +DialogSubmissionState State
+  +Map<string, string> PreservedInputs
+  +Map<string, string> FieldErrors
+  +Submit(): void
+  +TryAgain(): void
+  +Confirm(): void
+}
+
+class LocalSnapshotCache {
+  +ReadSnapshot(routeKey: string): object
+  +WriteSnapshot(routeKey: string, payload: object): void
+}
+
+class AccessDecision {
+  +string RouteKey
+  +AccessLevel Level
+  +bool SupportsReadOnly
+  +bool SupportsPartial
+}
+
+class WorkspaceAccessMiddleware {
+  +Invoke(routeKey: string, isMutation: bool): Task<AccessDecision>
+}
+
+class EvaluateAccessQuery {
+  +string RouteKey
+}
+
+class EvaluateAccessQueryHandler {
+  +Handle(query: EvaluateAccessQuery): Task<AccessDecision>
+}
+
+class WorkspacePolicyEvaluator {
+  +Evaluate(routeKey: string): AccessDecision
+}
+
+class ProbeLocalServiceQuery {
+  +string RouteKey
+  +string SectionKey
+}
+
+class SectionHealthStatus {
+  +string SectionKey
+  +bool IsHealthy
+  +string DiagnosticCode
+}
+
+class ProbeLocalServiceQueryHandler {
+  +Handle(query: ProbeLocalServiceQuery): Task<SectionHealthStatus[]>
+}
+
+class LocalHealthRepository {
+  +CheckStoreAndWorkers(routeKey: string): Task<SectionHealthStatus[]>
+}
+
+PageResilienceBoundary --> PageResilienceState : renders
+PageResilienceBoundary "1" *-- "*" SectionFallbackPanel : isolates failures in
+PageResilienceBoundary ..> LocalSnapshotCache : reads cached copy in Offline
+ResilientDialogController --> DialogSubmissionState : transitions
+WorkspaceAccessMiddleware ..> EvaluateAccessQuery : dispatches
+EvaluateAccessQueryHandler ..> EvaluateAccessQuery : handles
+EvaluateAccessQueryHandler --> WorkspacePolicyEvaluator : delegates to
+WorkspacePolicyEvaluator ..> AccessDecision : produces
+AccessDecision --> AccessLevel : specifies
+ProbeLocalServiceQueryHandler ..> ProbeLocalServiceQuery : handles
+ProbeLocalServiceQueryHandler --> LocalHealthRepository : probes via
+ProbeLocalServiceQueryHandler ..> SectionHealthStatus : returns
+@enduml

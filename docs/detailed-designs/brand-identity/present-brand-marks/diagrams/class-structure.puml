@@ -1,0 +1,82 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Present brand marks (2Identity)
+
+enum BrandMarkVariant <<proposed>> {
+  QLockup
+  StandaloneSymbol
+  Wordmark
+}
+
+enum SpecimenTheme <<proposed>> {
+  Light
+  Dark
+}
+
+enum ClearSpaceAuditStatus <<proposed>> {
+  Unverified
+  Compliant
+  ClearSpaceViolation
+  AspectRatioDistorted
+  PublicRouteLeak
+}
+
+class ClearSpaceRule <<proposed>> {
+  +int MinClearSpacePx = 16
+  +float ReferenceScaleRatio = 0.25
+  +IsSatisfied(top: float, right: float, bottom: float, left: float): bool
+}
+
+class BrandMarkAsset <<proposed>> {
+  +BrandMarkVariant Variant
+  +string ViewBox
+  +string[] SvgPaths
+  +string AccessibleLabel
+  +int NaturalWidth
+  +int NaturalHeight
+}
+
+class SpecimenPanel <<proposed>> {
+  +BrandMarkVariant Variant
+  +SpecimenTheme Theme
+  +bool ShowQuarterSymbolGuide
+}
+
+class BrandMarkRenderer <<proposed>> {
+  +Render(asset: BrandMarkAsset, theme: SpecimenTheme, rule: ClearSpaceRule): HTMLElement
+}
+
+class BrandMarkAuditService <<proposed>> {
+  +ClearSpaceAuditStatus Status
+  +AuditClearSpace(element: HTMLElement, rule: ClearSpaceRule): ClearSpaceAuditStatus
+  +AuditPublicBundleExclusion(routeManifest: string[]): ClearSpaceAuditStatus
+}
+
+class IdentityBoardView <<proposed>> {
+  +bool IsPublicRoute = false
+  +SpecimenPanel[] Panels
+  +Mount(root: HTMLElement): void
+  +RenderSpecimens(): void
+}
+
+IdentityBoardView "1" *-- "6" SpecimenPanel : displays
+IdentityBoardView --> BrandMarkRenderer : renders marks via
+IdentityBoardView --> BrandMarkAuditService : verifies via
+SpecimenPanel --> BrandMarkVariant : shows
+SpecimenPanel --> SpecimenTheme : sets
+BrandMarkRenderer ..> BrandMarkAsset : draws
+BrandMarkRenderer ..> ClearSpaceRule : enforces
+BrandMarkAuditService --> ClearSpaceAuditStatus : reports
+BrandMarkAuditService ..> ClearSpaceRule : checks
+@enduml

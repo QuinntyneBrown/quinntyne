@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Validate and confine trusted folders
+
+Container(ui, "Life OS Workspace App", "Web SPA", "TrustedFolderStageDialog and ProjectLocalFolderDialog")
+Container(consumers, "Workspace File Consumers", "Internal Services", "Photography, Library, Repositories, Backups, and Release Exporters")
+Container_Boundary(api, "Local Workspace API") {
+  Component(folderCtrl, "TrustedFolderAndProjectController", "HTTP/IPC Controller", "Handles add-a-trusted-folder staging and /project local-folder updates")
+  Component(denylist, "SensitivePathDenylist", "Domain Policy", "Denies /, drive roots, ~/.ssh, ~/.aws, ~/.gnupg, and OS keychain directories")
+  Component(stageH, "StageTrustedFolderHandler", "Command Handler", "Stages valid non-restricted folders with zero bot/indexer access until validation succeeds")
+  Component(rootVal, "TrustedRootValidator", "Application Service", "Verifies directory existence and canonical safety to promote staged roots to ValidatedActive")
+  Component(projH, "UpdateProjectWorkingDirectoryHandler", "Command Handler", "Validates Working directory inside active roots and updates metadata without moving files")
+  Component(gateway, "ConfinedFilesystemGateway", "Infrastructure Security Boundary", "Rejects NUL bytes, .. segments, and external symlinks across all workspace file I/O")
+  Component(resolver, "CanonicalPathResolver", "OS Adapter", "Resolves symlinks and junctions via OS realpath before containment comparison")
+  Component(audit, "ActivityAuditWriter", "Audit Service", "Records path-traversal and symlink-escape denials in /activity")
+}
+ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Stores TrustedFolderRoot and ActivityEntry records")
+System_Ext(hostfs, "Host Operating System Filesystem", "Physical directories and files")
+
+Rel(ui, folderCtrl, "Submits Local root or Working directory to", "JSON / Loopback")
+Rel(folderCtrl, stageH, "Dispatches StageTrustedFolderCommand to")
+Rel(folderCtrl, projH, "Dispatches UpdateProjectFolderCommand to")
+Rel(stageH, denylist, "Rejects restricted roots using")
+Rel(stageH, db, "Saves StagedForValidation record in")
+Rel(rootVal, resolver, "Resolves physical root path via")
+Rel(rootVal, db, "Promotes verified root to ValidatedActive in")
+Rel(projH, gateway, "Verifies Working directory confinement via")
+Rel(projH, db, "Updates tracked repository path in")
+Rel(consumers, gateway, "Opens every read/write file operation through")
+Rel(gateway, resolver, "Canonicalizes target path via")
+Rel(gateway, db, "Loads ValidatedActive roots from")
+Rel(gateway, audit, "Logs rejected traversal and symlink escapes via")
+Rel(resolver, hostfs, "Calls realpath / GetFinalPathNameByHandle on", "OS Syscall")
+@enduml

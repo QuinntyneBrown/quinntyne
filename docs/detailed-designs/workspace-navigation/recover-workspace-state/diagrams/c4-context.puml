@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Recover workspace errors, offline mode, and permissions
+
+Person(owner, "Workspace owner or caller", "Recovers from local disconnects, inspects partial panels, and verifies access")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace enforcing Std8/Std7/StdForm resilience and permission guards; zero public-site backend")
+System_Ext(worker, "Local background worker", "Optional local worker supplying secondary feeds such as approvals and tasks")
+
+Rel(owner, lifeos, "Retries failed loads, reconnects offline copies, and checks access in", "Local browser UI")
+Rel(lifeos, worker, "Queries secondary panel feeds and probes availability via", "Local IPC")
+@enduml

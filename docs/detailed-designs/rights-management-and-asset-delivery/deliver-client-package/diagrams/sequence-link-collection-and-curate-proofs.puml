@@ -1,0 +1,81 @@
+@startuml
+title UML sequence behaviour — Link collection and curate proofs on /delivery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ClientDeliveryPage" as page
+  participant "ChooseCollectionDialog" as chooseDialog
+  participant "ProofPreviewDialog" as previewDialog
+  participant "DeliveryApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ClientDeliveryController" as controller
+end box
+box "Backend — Delivery Application and Domain" #ECFDF3
+  participant "ClientDeliveryService" as svc
+  participant "ClientDeliveryPackage" as pkg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "ClientDeliveryRepository" as repo
+end box
+
+alt Owner links or relinks a collection via choose-a-collection (L2-029)
+  owner -> page : Activate Choose collection for Oak Studio
+  page -> chooseDialog : Open choose-a-collection dialog (default)
+  chooseDialog --> owner : List Northern light, In good company, After hours
+  owner -> chooseDialog : Select Northern light (Replace current proof selection)
+  chooseDialog -> chooseDialog : Enter busy state
+  chooseDialog -> client : POST /api/delivery/assignments/oak-studio/collection
+  client -> controller : Forward LinkCollectionCommand
+  controller -> svc : LinkCollection("oak-studio", "northern-light")
+  svc -> repo : LoadByAssignment("oak-studio")
+  repo --> svc : Current ClientDeliveryPackage
+  svc -> pkg : LinkCollection("northern-light", proofs) (L2-029)
+  pkg --> svc : Status reset to RightsVerificationRequired (prior readiness cleared)
+  svc -> repo : Save updated ClientDeliveryPackage
+  repo --> svc : Commit succeeded
+  svc --> controller : LinkResult (RequiresRightsReverification = true)
+  controller --> client : HTTP 200 OK
+  client --> chooseDialog : Close dialog
+  chooseDialog -> page : Emit collection-linked-verify-rights-again warning
+  page --> owner : Show "Collection linked · Verify rights again" linking to /rights (L2-029)
+else Owner previews and removes a proof via proof-preview (L2-029)
+  owner -> page : Activate proof QB-009 on /delivery
+  page -> previewDialog : Open proof-preview dialog (default)
+  previewDialog --> owner : Offer Open photograph and Remove proof
+  owner -> previewDialog : Activate Remove proof
+  previewDialog -> client : DELETE /api/delivery/assignments/oak-studio/proofs/QB-009
+  client -> controller : Forward RemoveProofCommand
+  controller -> svc : RemoveProof("oak-studio", "QB-009")
+  svc -> repo : LoadByAssignment("oak-studio")
+  repo --> svc : Current package
+  svc -> pkg : RemoveProof("QB-009") (L2-029)
+  pkg --> svc : Updated selection count
+  svc -> repo : Save package
+  repo --> svc : Commit succeeded
+  svc --> controller : CurationResult
+  controller --> client : HTTP 200 OK
+  client --> previewDialog : Close dialog
+  previewDialog -> page : Emit proof-removed notification
+  page --> owner : Display "Proof removed" toast (or no-results with Show all proofs if 0 selected) (L2-029)
+else Local service failure during link or removal (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> page : Keep current selection intact and show Try again
+  page --> owner : Display local service error with Try again
+end
+@enduml

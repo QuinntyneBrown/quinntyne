@@ -1,0 +1,107 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Run a structured meeting room
+
+enum MeetingSessionStatus {
+  Scheduled
+  BlockedInsufficientParticipants
+  Live
+  MinutesSaved
+}
+
+enum ParticipantStatus {
+  Ready
+  Skipped
+  Unavailable
+}
+
+enum ActionScope {
+  LocalPersonalTask
+  ExternalEffect
+}
+
+class ParticipantReadiness {
+  +string BotId
+  +string DisplayName
+  +ParticipantStatus Status
+}
+
+class MeetingNote {
+  +string NoteId
+  +string Author
+  +string Content
+  +string RecordedAtIso
+}
+
+class MeetingMinutes {
+  +string DecisionsSummary
+  +string NextStepsSummary
+  +string SavedAtIso
+}
+
+class MeetingActionItem {
+  +string ActionId
+  +string Description
+  +ActionScope Scope
+  +bool IsPromoted
+}
+
+class MeetingSession {
+  +string SessionId
+  +string SeriesId
+  +string Title
+  +string ScheduleLabel
+  +bool SchedulePaused
+  +MeetingSessionStatus Status
+  +List<ParticipantReadiness> Participants
+  +List<MeetingNote> Notes
+  +MeetingMinutes Minutes
+  +List<MeetingActionItem> Actions
+  +Start(): DomainResult
+  +RecordNote(author: string, content: string): MeetingNote
+  +EndAndSaveMinutes(decisions: string, nextSteps: string): MeetingMinutes
+  +ToggleSchedulePause(): bool
+}
+
+interface MeetingSessionRepository {
+  +Load(sessionId: string): MeetingSession
+  +Save(session: MeetingSession): void
+}
+
+interface PersonalTaskHandoffPort {
+  +CreatePersonalTask(description: string, sourceSessionId: string): string
+}
+
+interface ApprovalInboxPort {
+  +QueueForOwnerReview(action: MeetingActionItem, sourceSessionId: string): string
+}
+
+class MeetingSessionApplicationService {
+  +StartSession(sessionId: string): SessionTransitionResult
+  +RecordNote(sessionId: string, content: string): NoteResult
+  +EndAndSaveMinutes(sessionId: string): MinutesResult
+  +PromoteAction(sessionId: string, actionId: string): HandoffResult
+  +ToggleSchedulePause(sessionId: string): PauseResult
+}
+
+MeetingSessionApplicationService --> MeetingSessionRepository : loads / saves
+MeetingSessionApplicationService --> MeetingSession : mutates
+MeetingSessionApplicationService --> PersonalTaskHandoffPort : promotes local task
+MeetingSessionApplicationService --> ApprovalInboxPort : gates external action
+MeetingSession "1" *-- "2..*" ParticipantReadiness : tracks
+MeetingSession "1" *-- "*" MeetingNote : records
+MeetingSession "1" *-- "0..1" MeetingMinutes : captures
+MeetingSession "1" *-- "*" MeetingActionItem : tracks
+MeetingSession --> MeetingSessionStatus : has
+ParticipantReadiness --> ParticipantStatus : has
+MeetingActionItem --> ActionScope : classified as
+@enduml

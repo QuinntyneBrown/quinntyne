@@ -1,0 +1,58 @@
+@startuml
+title UML sequence behaviour — Partial participant failure and degraded recovery on /meeting-room
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MeetingRoomPage" as page
+  participant "MeetingRoomApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingRoomController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "MeetingSessionApplicationService" as svc
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "Local Bot Worker" as worker
+  database "MeetingSessionRepository" as repo
+end box
+
+owner -> page : Open /meeting-room (L2-024)
+page -> client : GET /api/meetings/{id}/room
+client -> controller : Request room snapshot
+
+alt Local Bot Worker telemetry unavailable (partial)
+  controller -> svc : LoadRoomSnapshot(sessionId)
+  svc -> repo : Load agenda, discussion, and minutes
+  repo --> svc : Saved room content
+  svc -> worker : Query participant readiness
+  worker --> svc : Timeout / worker unreachable
+  svc --> controller : PartialRoomResult (content ready, participants unavailable)
+  controller --> client : HTTP 200 partial snapshot
+  client --> page : Render healthy Agenda/Minutes tabs + Participants unavailable panel
+  page --> owner : Keep Agenda readable and offer inline Retry for Participants
+else Workspace offline (offline)
+  client -> client : Load cached local room copy
+  client --> page : Offline cached state
+  page --> owner : Show Offline · Saved copy banner, disable Start/Add, offer Reconnect
+else Local API unreachable (error)
+  controller --> client : Connection failure or HTTP 503
+  client --> page : Error state
+  page --> owner : Confirm saved minutes remain on device and offer Try again
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Converse with AI bots
+
+Person(owner, "Workspace owner", "Holds private local conversations with configured bots and attaches local references")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(provider, "Configured AI model provider", "Optional local or configured inference backend (<TO SUPPLY>); invoked only within bot limits")
+
+Rel(owner, lifeos, "Sends messages, selects attachments, and starts new threads via /chat")
+Rel(lifeos, provider, "Runs scoped bot inference when bot is active", "Local IPC / HTTPS (<TO SUPPLY>)")
+@enduml

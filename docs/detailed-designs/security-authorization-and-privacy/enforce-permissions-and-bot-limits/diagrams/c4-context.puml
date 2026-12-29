@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Enforce permissions and bot limits
+
+Person(owner, "Workspace owner", "Holds full read/write permissions across all 39 routes and approves escalated bot actions on /review")
+Person_Ext(nonowner, "Unauthorized or read-only caller", "Encounters authoritative 403 forbidden or read-only write blocks across routes and APIs")
+System(lifeos, "Quinntyne Life OS Workspace", "Enforces route/mutation permissions, paused-bot halts, bot capability boundaries, /review escalations, and /activity logs")
+System_Ext(provider, "Configured Bot Execution Worker", "Local Tutti worker or model provider invoked strictly when bot is active and policy permits")
+
+Rel(owner, lifeos, "Configures bot capabilities, pauses/resumes bots, and approves /review escalations in", "Loopback / TLS 1.3")
+Rel(nonowner, lifeos, "Receives HTTP 403 on forbidden resources and mutating read-only calls from", "HTTP / IPC")
+Rel(lifeos, provider, "Dispatches permitted local prompts and tool calls to", "Scoped Worker API")
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+title UML sequence behaviour — Asset budget rejection and slow query fallback
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReleasePageView" as release
+  participant "SearchWorkspaceDialog" as search
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ReleaseBuildController" as buildctrl
+  participant "SearchController" as searchctrl
+end box
+box "Backend — Performance Enforcement Domain" #ECFDF3
+  participant "StaticAssetBudgetEnforcer" as gate
+  participant "IndexedQueryHandler" as handler
+  participant "QueryLatencyBudgetMonitor" as mon
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "StructuredLogWriter" as logger
+end box
+
+alt Static bundle exceeds critical payload or omits image dimensions
+  owner -> release : Trigger local static build on /release
+  release -> buildctrl : POST /api/sites/{id}/build
+  buildctrl -> gate : Evaluate(stagingBundlePath) against WebVitalsBudgetSpec (L2-069)
+  gate -> gate : Measure gzipped critical JS+CSS (> 150 KB) or missing width/height
+  gate --> buildctrl : AssetBudgetVerdict.PayloadLimitExceeded or MissingImageDimensions
+  buildctrl -> logger : Record redacted build budget failure locally
+  buildctrl --> release : 422 Unprocessable Entity with budget violation details
+  release --> owner : Block release export and highlight offending assets (L2-069)
+else Local query exceeds 300 ms p99 budget
+  owner -> search : Submit broad query across 10,000 records
+  search -> searchctrl : GET /api/search?q=...
+  searchctrl -> handler : ExecuteAsync(WorkspaceSearchQuery)
+  handler -> mon : Report duration > 300 ms (L2-069)
+  mon -> logger : Write local latency breach warning (subsystem=search)
+  mon --> handler : LatencyBudgetStatus.ExceededP99
+  handler --> searchctrl : Return results without blocking shell navigation
+  searchctrl --> search : 200 OK with results
+  search --> owner : Render matches while shell remains responsive
+end
+@enduml

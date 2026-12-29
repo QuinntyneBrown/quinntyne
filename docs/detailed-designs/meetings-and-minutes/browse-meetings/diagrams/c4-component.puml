@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse meetings and notes
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "MeetingsController", "Local API controller", "Exposes GET /api/meetings and checks owner access")
+  Component(handler, "ListMeetingsQueryHandler", "Query handler", "Loads upcoming meetings, briefs, and past note summaries")
+  Component(store, "MeetingReadStore", "Persistence gateway", "Executes paginated local reads and returns offline cache metadata")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Persists meeting schedules and archived meeting notes")
+}
+
+Rel(ctrl, handler, "Dispatches ListMeetingsQuery")
+Rel(handler, store, "Loads paginated directory and notes")
+Rel(store, db, "Queries meeting and note tables")
+@enduml

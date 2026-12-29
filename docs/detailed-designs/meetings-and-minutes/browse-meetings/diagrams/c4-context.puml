@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse meetings and notes
+
+Person(owner, "Workspace owner", "Reviews upcoming bot meetings and past meeting notes")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first personal workspace running on loopback (127.0.0.1 / ::1)")
+
+Rel(owner, lifeos, "Browses meetings, briefs, and notes on /meetings")
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Triage unified issues
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "IssuesPage, IssueDetailDialog, IssuesApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "IssuesController", "API controller (proposed)", "Exposes GET /api/issues, GET /api/issues/{id}, and POST /api/issues/{id}/promote-task")
+  Component(queryHandler, "QueryUnifiedIssuesQueryHandler", "Query handler (proposed)", "Merges GitHub and docs/issues records and applies source, repository, and status filters")
+  Component(detailHandler, "GetIssueDetailQueryHandler", "Query handler (proposed)", "Loads read-only UnifiedIssue detail payload")
+  Component(promoteHandler, "PromoteIssueToTaskCommandHandler", "Command handler (proposed)", "Creates a PersonalTaskRecord for /today from an open UnifiedIssue")
+  Component(issueEntity, "UnifiedIssue", "Domain entity (proposed)", "Models normalized read-only issue metadata and PromoteToTask() transition")
+  Component(mdReader, "LocalDocsIssuesReader", "Infrastructure adapter (proposed)", "Parses docs/issues Markdown files within approved local folder roots")
+  Component(issueStore, "IssueIndexStore", "Persistence port (proposed)", "Queries cached GitHub issues and local issue index")
+  Component(taskStore, "PersonalTaskStore", "Persistence port (proposed)", "Persists promoted personal tasks for /today")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores issue index and personal tasks")
+
+Rel(app, ctrl, "Calls GET/POST /api/issues/*", "JSON / Loopback HTTP")
+Rel(ctrl, queryHandler, "Dispatches QueryUnifiedIssuesQuery")
+Rel(ctrl, detailHandler, "Dispatches GetIssueDetailQuery")
+Rel(ctrl, promoteHandler, "Dispatches PromoteIssueToTaskCommand")
+Rel(queryHandler, issueStore, "Reads cached GitHub issues")
+Rel(queryHandler, mdReader, "Reads docs/issues Markdown records")
+Rel(detailHandler, issueStore, "Loads issue detail")
+Rel(detailHandler, mdReader, "Loads local Markdown issue body")
+Rel(promoteHandler, issueStore, "Loads target UnifiedIssue")
+Rel(promoteHandler, issueEntity, "Calls PromoteToTask()")
+Rel(promoteHandler, taskStore, "Persists PersonalTaskRecord")
+Rel(issueStore, db, "Reads issue index", "Parameterized SQL")
+Rel(taskStore, db, "Writes personal task", "Parameterized SQL")
+@enduml

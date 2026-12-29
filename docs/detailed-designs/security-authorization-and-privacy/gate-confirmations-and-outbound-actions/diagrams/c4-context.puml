@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Gate confirmations and outbound actions
+
+Person(owner, "Workspace owner", "Reviews and explicitly confirms revocations, bot deletions, draft restores, approvals, outbox drafts, deliveries, and local builds")
+System(lifeos, "Quinntyne Life OS Workspace", "Enforces two-step confirmation gates, active-rights checks, local-only outbox queuing, and local-only static builds")
+System_Ext(hostfs, "Local Device Filesystem", "Receives local static website builds, exported static folders, and local client proof packages (nothing uploaded)")
+
+Rel(owner, lifeos, "Completes confirm / approve-this-change steps and prepares local drafts and builds in", "Loopback Browser")
+Rel(lifeos, hostfs, "Writes verified local static releases and local delivery packages to (zero silent SMTP or network upload)", "Confined Local File I/O")
+@enduml

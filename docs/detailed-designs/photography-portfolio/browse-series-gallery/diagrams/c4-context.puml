@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse series gallery (1Gallery)
+
+Person(visitor, "Portfolio visitor", "Reads a series gallery note, inspects labelled photographs, and opens 1Lightbox")
+System(portfolio, "Photography Portfolio", "Static public website (photography.quinton.com) delivering series galleries and lightbox inspection; zero workspace backend")
+System_Ext(cdn, "Static File Host / CDN", "Serves prebuilt HTML, CSS, JS, series JSON manifests, and image derivatives read-only over HTTPS")
+
+Rel(visitor, portfolio, "Views gallery note, activates labelled frames, and cycles galleries", "HTTPS")
+Rel(portfolio, cdn, "Loads static gallery manifests and thumbnail derivatives from", "HTTPS GET")
+@enduml

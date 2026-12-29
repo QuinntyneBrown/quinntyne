@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Handle degraded and resilient states
+
+Person(owner, "Workspace owner", "Interacts with 39 routes and 63 dialogs")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Local Loopback Host)") {
+  Container(spa, "Life OS Workspace App", "Web SPA", "Enforces Std8/Std7/StdForm states, 200 ms busy lock, 30 s timeout abort, and 100% draft retention")
+  ContainerDb(cache, "Client Local Read Cache", "Browser Storage / Memory", "Serves cached local views read-only while offline")
+  Container(api, "Local Workspace API", "Loopback Backend Service", "Aggregates isolated panel providers and returns structured partial or failure responses")
+  ContainerDb(db, "Local Workspace Store", "Embedded Store", "Primary local source of truth for workspace records")
+}
+
+System_Ext(extsync, "External Sync Providers", "Optional network-dependent sync targets")
+
+Rel(owner, spa, "Edits forms, clicks Retry, and views cached routes", "Browser / Loopback")
+Rel(spa, cache, "Reads cached snapshots during offline mode", "Local Browser API")
+Rel(spa, api, "Submits guarded mutations and panel queries (<= 30 s timeout)", "JSON / Loopback HTTP")
+Rel(api, db, "Reads and persists local records", "Local SQL")
+Rel(api, extsync, "Invokes external sync when online", "HTTPS")
+@enduml

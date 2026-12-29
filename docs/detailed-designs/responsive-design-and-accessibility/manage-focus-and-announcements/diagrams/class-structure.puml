@@ -1,0 +1,109 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage focus and announcements
+
+enum ModalSemanticRole {
+  Dialog
+  AlertDialog
+}
+
+enum ModalLifecycleState {
+  Closed
+  Opening
+  Open
+  Closing
+  Restored
+}
+
+enum LiveRegionPoliteness {
+  Polite
+  Assertive
+}
+
+enum NotificationSeverity {
+  Info
+  Success
+  Warning
+  Danger
+  Error
+  Failed
+  WithAction
+  Persistent
+}
+
+class FocusTrapSession <<proposed>> {
+  +string ModalId
+  +ModalSemanticRole Role
+  +ModalLifecycleState State
+  +string TriggerElementId
+  +string LabelledById
+  +List<string> FocusableElementIds
+  +ComputeNextFocusId(activeId: string, shiftKey: bool): string
+}
+
+class ModalSemanticsAdapter <<proposed>> {
+  +ApplyModalAttributes(modalId: string, role: ModalSemanticRole, titleId: string): void
+  +SetBackgroundInert(inert: bool): void
+}
+
+class ModalFocusManager <<proposed>> {
+  +FocusTrapSession? ActiveSession
+  +OpenModal(modalId: string, role: ModalSemanticRole, triggerId: string, titleId: string): FocusTrapSession
+  +HandleTabKey(activeId: string, shiftKey: bool): string
+  +CloseModal(): string
+}
+
+class LiveAnnouncement <<proposed>> {
+  +string NotificationGroupId
+  +NotificationSeverity Severity
+  +LiveRegionPoliteness Politeness
+  +string Message
+  +bool Persistent
+}
+
+class AriaLiveAnnouncer <<proposed>> {
+  +string PoliteRegionId
+  +string AssertiveRegionId
+  +ResolvePoliteness(severity: NotificationSeverity): LiveRegionPoliteness
+  +Announce(announcement: LiveAnnouncement): void
+}
+
+class NotificationRegionController <<proposed>> {
+  +List<LiveAnnouncement> ActiveNotifications
+  +Enqueue(announcement: LiveAnnouncement): void
+  +DismissByKeyboard(notificationIndex: int): string
+}
+
+class FieldErrorBinding <<proposed>> {
+  +string FieldId
+  +string ErrorElementId
+  +string ErrorMessage
+  +bool AriaInvalid
+}
+
+class FormValidationBinder <<proposed>> {
+  +ApplyFieldErrors(errors: List<FieldErrorBinding>): void
+  +ClearFieldErrors(fieldIds: List<string>): void
+}
+
+ModalFocusManager "1" *-- "0..1" FocusTrapSession : manages
+ModalFocusManager --> ModalSemanticsAdapter : configures via
+FocusTrapSession --> ModalSemanticRole : declares
+FocusTrapSession --> ModalLifecycleState : tracks
+NotificationRegionController "1" --> "*" LiveAnnouncement : renders
+NotificationRegionController --> AriaLiveAnnouncer : announces via
+LiveAnnouncement --> NotificationSeverity : carries
+LiveAnnouncement --> LiveRegionPoliteness : routes by
+FormValidationBinder "1" --> "*" FieldErrorBinding : binds
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Inspect a repository project
+
+Person(owner, "Workspace owner", "Inspects repository overview, read-only pull requests, and local working directory")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(fs, "Local filesystem", "Approved local project folders validated without moving or deleting files")
+System_Ext(github, "GitHub", "External remote host providing optional read-only pull request metadata")
+
+Rel(owner, lifeos, "Views /project tabs, inspects PR dialogs, and updates local folder path")
+Rel(lifeos, fs, "Verifies approved working directory path (read-only)", "OS filesystem API")
+Rel(lifeos, github, "Reads pull request metadata when online (read-only)", "HTTPS")
+@enduml

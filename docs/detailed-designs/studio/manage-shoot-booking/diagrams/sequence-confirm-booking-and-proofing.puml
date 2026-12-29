@@ -1,0 +1,78 @@
+@startuml
+title UML sequence behaviour — Confirm booking and move shoot to proofing
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ShootPage" as page
+  participant "ConfirmBookingDialog" as dialog
+  participant "ShootApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ShootsController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ConfirmBooking / MoveToProofing Handler" as handler
+  participant "Shoot" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Confirm booking from ready state (accepted quote) (L2-031)
+  owner -> page : Activate Confirm booking on accepted shoot (ready)
+  page -> dialog : Open confirm-booking prefilled with call sheet
+  owner -> dialog : Verify Assignment, Date, Toronto time, Location, Brief and confirm
+  dialog -> client : Submit ConfirmBookingCommand
+  client -> ctrl : POST /api/shoots/{id}/confirm-booking
+  ctrl -> ctrl : Verify owner write permission
+  ctrl -> handler : Dispatch ConfirmBookingCommand (L2-031)
+  handler -> store : Load Shoot aggregate
+  store --> handler : Shoot record
+  handler -> entity : ConfirmBooking(finalCallSheet)
+  alt Quote not accepted or required call-sheet field blank
+    entity --> handler : Guard violation or validation error
+    handler --> ctrl : 400 / 409 Invalid booking transition
+    ctrl --> client : Error details
+    client --> dialog : Validation / precondition error
+    dialog --> owner : Block booking confirmation and retain entered fields
+  else Quote accepted and call sheet valid
+    entity --> handler : Stage transitioned to Booked
+    handler -> store : Persist Booked shoot locally
+    store --> handler : Commit confirmed
+    handler --> ctrl : Booked Shoot DTO
+    ctrl --> client : 200 OK
+    client --> page : Booking confirmed
+    page --> owner : Update stage badge to Booked and emit booking-confirmed (L2-031)
+  end
+else Move booked shoot to proofing (L2-031)
+  owner -> page : Activate Complete shoot on Booked shoot
+  page -> client : Submit MoveShootToProofingCommand
+  client -> ctrl : POST /api/shoots/{id}/move-to-proofing
+  ctrl -> ctrl : Verify owner write permission
+  ctrl -> handler : Dispatch MoveShootToProofingCommand (L2-031)
+  handler -> store : Load Shoot aggregate
+  store --> handler : Shoot record (Stage = Booked)
+  handler -> entity : MoveToProofing()
+  entity --> handler : Stage transitioned to Proofing
+  handler -> store : Persist Proofing shoot locally
+  store --> handler : Commit confirmed
+  handler --> ctrl : Proofing Shoot DTO
+  ctrl --> client : 200 OK
+  client --> page : Proofing stage active
+  page --> owner : Emit shoot-moved-to-proofing and expose /delivery link (L2-031)
+end
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+title UML sequence behaviour — Local UI transition and indexed workspace query
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceRouterShell" as router
+  participant "SearchWorkspaceDialog" as dialog
+  participant "WorkspaceSearchApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SearchController" as ctrl
+end box
+box "Backend — Query Application and Domain" #ECFDF3
+  participant "IndexedQueryHandler" as handler
+  participant "QueryLatencyBudgetMonitor" as mon
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "IndexedWorkspaceStore" as db
+end box
+
+owner -> router : Switch route (/today -> /issues) or press Ctrl/Cmd+K with network disconnected
+router -> router : Swap active view or open search-workspace without blocking network calls (L2-069)
+router --> owner : UI settles in <= 100 ms (p95) (L2-069)
+owner -> dialog : Enter query text or filtered list criteria
+dialog -> client : Dispatch WorkspaceSearchQuery
+client -> ctrl : GET /api/search?q=... (loopback)
+ctrl -> handler : ExecuteAsync(WorkspaceSearchQuery)
+handler -> db : Query FTS5 / B-tree indexes across up to 10,000 records (L2-069)
+db --> handler : Ranked matching records
+handler -> mon : Record elapsed duration against 150 ms p95 / 300 ms p99 targets (L2-069)
+mon --> handler : LatencyBudgetStatus.WithinP95
+handler --> ctrl : Typed result set
+ctrl --> client : 200 OK JSON results
+client --> dialog : Update results list
+dialog --> owner : Render filtered matches without layout shift
+@enduml

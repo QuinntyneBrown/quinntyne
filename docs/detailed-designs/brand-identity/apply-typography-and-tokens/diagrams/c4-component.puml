@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Apply typography and tokens (All 53 Screens)
+
+Container_Boundary(frontend, "Property Web Frontend (Workspace App or Public Static Site)") {
+  Component(themeCtrl, "DesignTokenThemeController", "Proposed client controller", "Applies data-theme (light/dark) and resolves PropertyTypographyProfile for the active property")
+  Component(fontGuard, "WebfontSwapGuard", "Proposed client guard [Proposed policy]", "Monitors font-display: swap lifecycle and keeps fallback stacks stable without blocking controls")
+}
+
+Container_Boundary(auditor, "Contrast Verification CLI (Build / Verification)") {
+  Component(contrastSvc, "TokenContrastAuditor", "Proposed wrapper over check_contrast.py", "Runs WCAG AA contrast checks against tokens.css and contrast-pairs.json")
+}
+
+Container(pkg, "Shared Token & Font Asset Bundle", "tokens.css, WOFF2 fonts", "Implemented tokens.css, DM Sans, DM Serif Display, and pending Instrument Serif asset")
+
+Rel(themeCtrl, pkg, "Consumes semantic CSS variables and font-family tokens from")
+Rel(fontGuard, pkg, "Loads self-hosted WOFF2 files with font-display: swap from")
+Rel(contrastSvc, pkg, "Parses light and dark CSS colour tokens from")
+@enduml

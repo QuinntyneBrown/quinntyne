@@ -1,0 +1,89 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage studio assignments (Proposed types)
+
+enum AssignmentStage {
+  Enquiry
+  Estimate
+  Booked
+  Proofing
+}
+
+class StudioAssignment {
+  +Guid AssignmentId
+  +string ClientName
+  +string ContactName
+  +string ContactEmail
+  +string Title
+  +string Brief
+  +string ScheduledSlot
+  +AssignmentStage Stage
+  +CreateEnquiry(client: string, contact: string, email: string, title: string, brief: string): Result<StudioAssignment>
+  +TargetRoute(): string
+}
+
+class NextStepSummary {
+  +Guid AssignmentId
+  +string ActionLabel
+  +string ClientName
+  +string TargetRoute
+}
+
+class ListStudioAssignmentsQuery {
+  +AssignmentStage? StageFilter
+}
+
+class CreateEnquiryCommand {
+  +string ClientOrStudio
+  +string Contact
+  +string Email
+  +string Assignment
+  +string Brief
+}
+
+class ValidationFailure {
+  +string FieldName
+  +string Message
+}
+
+interface IStudioAssignmentRepository {
+  +ListByStage(stage: AssignmentStage?): Task<List<StudioAssignment>>
+  +ListNextSteps(): Task<List<NextStepSummary>>
+  +Save(assignment: StudioAssignment): Task<void>
+}
+
+class ListStudioAssignmentsQueryHandler {
+  +Handle(query: ListStudioAssignmentsQuery): Task<List<StudioAssignment>>
+}
+
+class GetStudioNextStepsQueryHandler {
+  +Handle(): Task<Result<List<NextStepSummary>>>
+}
+
+class CreateEnquiryCommandHandler {
+  +Handle(command: CreateEnquiryCommand): Task<Result<StudioAssignment>>
+}
+
+StudioAssignment --> AssignmentStage : has
+ListStudioAssignmentsQuery --> AssignmentStage : filters by
+ListStudioAssignmentsQueryHandler ..> ListStudioAssignmentsQuery : handles
+ListStudioAssignmentsQueryHandler --> IStudioAssignmentRepository : reads
+GetStudioNextStepsQueryHandler --> IStudioAssignmentRepository : reads
+GetStudioNextStepsQueryHandler ..> NextStepSummary : returns
+CreateEnquiryCommandHandler ..> CreateEnquiryCommand : handles
+CreateEnquiryCommandHandler ..> ValidationFailure : returns on invalid
+CreateEnquiryCommandHandler --> StudioAssignment : creates
+CreateEnquiryCommandHandler --> IStudioAssignmentRepository : persists via
+IStudioAssignmentRepository "1" --> "*" StudioAssignment : stores
+@enduml

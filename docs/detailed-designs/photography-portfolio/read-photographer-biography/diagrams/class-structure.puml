@@ -1,0 +1,52 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Read photographer biography (1About)
+
+enum BiographyViewState <<proposed>> {
+  LoadingContent
+  Rendered
+  ContentUnavailable
+}
+
+class PhotographerBiography <<proposed>> {
+  +string Heading
+  +string[] Paragraphs
+  +string LocationNote
+  +string PortraitSrc
+  +string PortraitAltText
+  +string PortraitAspectRatio
+  +string InquiryLinkLabel
+}
+
+class BiographyContentLoader <<proposed>> {
+  +BiographyViewState State
+  +LoadBiography(): Promise<PhotographerBiography>
+}
+
+class PortfolioNavigationService <<proposed>> {
+  +OpenInquiry(): void
+}
+
+class AboutPage <<proposed>> {
+  +Mount(root: HTMLElement): void
+  +RenderBiography(bio: PhotographerBiography): void
+  +RenderUnavailableFallback(): void
+  +OnInquiryLinkActivate(): void
+}
+
+AboutPage --> BiographyContentLoader : loads copy
+AboutPage --> PortfolioNavigationService : navigates
+BiographyContentLoader --> BiographyViewState : tracks
+BiographyContentLoader ..> PhotographerBiography : produces
+@enduml

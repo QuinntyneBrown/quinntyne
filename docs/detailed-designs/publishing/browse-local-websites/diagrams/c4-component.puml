@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse local websites
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SitesController", "Loopback Controller (Proposed)", "Exposes GET /api/sites and GET /api/sites/{siteId}/details")
+  Component(listHandler, "ListLocalSitesQueryHandler", "Query Handler (Proposed)", "Loads configured local website summaries")
+  Component(detailsHandler, "GetSiteStatusDetailsQueryHandler", "Query Handler (Proposed)", "Loads secondary status metrics independently for partial-failure isolation")
+  Component(repo, "WebsiteRepository", "Repository (Proposed)", "Queries Local Workspace Store for site configurations")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores site drafts and build summaries")
+}
+
+Rel(ctrl, listHandler, "Dispatches ListLocalSitesQuery")
+Rel(ctrl, detailsHandler, "Dispatches GetSiteStatusDetailsQuery")
+Rel(listHandler, repo, "Reads site list")
+Rel(detailsHandler, repo, "Reads site status details")
+Rel(repo, store, "Executes local queries")
+@enduml

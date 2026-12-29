@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Create a member daily routine
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MemberProfilePage" as page
+  participant "NewRoutineDialog" as dialog
+  participant "MemberApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MemberController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateMemberRoutineCommandHandler" as handler
+  participant "MemberRoutine" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "MemberRoutineRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Add routine" on /member
+page -> dialog : Open new-routine in Default state
+owner -> dialog : Enter Routine and activate "Save"
+
+alt Routine input is blank (L2-006)
+  dialog -> dialog : Block submission and enter Invalid state without saving
+  dialog --> owner : Show "Enter a value for routine." linked to Routine input
+else Routine input is nonblank (L2-006)
+  dialog -> dialog : Enter Busy state and prevent duplicate submits
+  dialog -> client : Send CreateMemberRoutineCommand(memberSlug, routineTitle)
+  client -> controller : POST /api/family/members/{slug}/routines
+  alt Local service commits routine
+    controller -> handler : Dispatch CreateMemberRoutineCommand (L2-006)
+    handler -> entity : Construct MemberRoutine(memberId, title, Pending, shared=false)
+    entity --> handler : Valid MemberRoutine
+    handler -> repo : SaveRoutine(routine)
+    repo -> store : Insert routine row
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created MemberRoutine
+    controller --> client : 201 Created
+    client --> dialog : Return created routine
+    dialog -> page : Append routine, close dialog, and emit routine-added notification (L2-006)
+    page --> owner : Display new routine and routine-added toast
+  else Local service disconnected
+    client --> dialog : Connection failure
+    dialog -> dialog : Transition to Failed while preserving typed Routine
+    dialog --> owner : Display disconnect notice with preserved input and "Try again"
+  end
+end
+@enduml

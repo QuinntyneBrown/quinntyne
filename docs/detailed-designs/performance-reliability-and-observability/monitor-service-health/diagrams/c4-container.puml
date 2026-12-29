@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Monitor service health
+
+Person(owner, "Workspace owner", "Inspects service readiness on /health")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Local Loopback Host)") {
+  Container(spa, "Life OS Workspace App", "Web SPA", "Renders /health (Std8), Refresh action, and service-status-refreshed notification")
+  Container(api, "Local Workspace API", "Loopback Backend Service", "Runs subsystem health probes within 2 s and enforces local observability policy")
+  Container(worker, "Background Worker Runtime", "Local Process Pool", "Reports work-queue and Tutti worker readiness")
+  ContainerDb(db, "Local Workspace Store", "Embedded Transactional Store", "Stores workspace state and backup metadata")
+  ContainerDb(logs, "Rotated Local Log Store", "Local Filesystem (<= 50 MB)", "Retains up to 5 x 10 MB redacted structured JSON log files")
+}
+
+System_Ext(osfs, "Validated Trusted Folders & Backups", "Local OS directories verified for reachability and freshness")
+
+Rel(owner, spa, "Opens /health and triggers Refresh", "Browser / Loopback")
+Rel(spa, api, "Requests health snapshot and manual refresh", "JSON / Loopback HTTP")
+Rel(api, db, "Probes local database readiness and backup timestamps", "Local SQL")
+Rel(api, worker, "Queries queue and worker execution readiness", "Local IPC")
+Rel(api, osfs, "Checks trusted folder accessibility and latest backup age", "Local file I/O")
+Rel(api, logs, "Appends redacted JSON log lines with rotation", "Local file I/O")
+@enduml

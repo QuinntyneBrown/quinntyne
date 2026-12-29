@@ -1,0 +1,91 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Review photograph and edit non-destructively
+
+enum ViewerDisplayMode {
+  Original
+  Compare
+  EditedCopy
+}
+
+enum ZoomMode {
+  Fit
+  Zoomed
+}
+
+enum PickStatus {
+  Picked
+  Unpicked
+}
+
+class OriginalMasterRef {
+  +string MasterPath
+  +string Sha256Checksum
+  +bool IsReadOnly
+}
+
+class EditedCopyVariant {
+  +string CopyId
+  +string ParentFrameId
+  +string PresetName
+  +string OutputPath
+  +string CreatedAtIso
+}
+
+class PhotographFrame {
+  +string FrameId
+  +string CollectionId
+  +string FileName
+  +int FrameIndex
+  +int TotalFrames
+  +PickStatus Pick
+  +string ImageDescription
+  +OriginalMasterRef Master
+  +List<EditedCopyVariant> EditedCopies
+  +TogglePick(): PickStatus
+  +UpdateDescription(description: string): ValidationResult
+  +AddEditedCopy(copy: EditedCopyVariant): void
+}
+
+interface ImmutableMasterStore {
+  +ReadOriginalPreview(master: OriginalMasterRef): byte[]
+  +WriteSeparateEditedCopy(master: OriginalMasterRef, presetName: string): string
+  +ComputeSha256(masterPath: string): string
+}
+
+class MasterIntegrityGuard {
+  +VerifyUnchanged(master: OriginalMasterRef): IntegrityResult
+}
+
+interface PhotographRepository {
+  +LoadFrame(frameId: string): PhotographFrame
+  +Save(frame: PhotographFrame): void
+}
+
+class PhotographReviewService {
+  +GetFrame(frameId: string): PhotographFrame
+  +TogglePick(frameId: string): PickStatus
+  +SaveEditedCopy(frameId: string, presetName: string): EditedCopyVariant
+  +UpdateDescription(frameId: string, description: string): ValidationResult
+}
+
+PhotographReviewService --> PhotographRepository : loads / saves
+PhotographReviewService --> ImmutableMasterStore : reads master / writes copy
+PhotographReviewService --> MasterIntegrityGuard : verifies [Proposed policy]
+PhotographReviewService --> PhotographFrame : mutates
+MasterIntegrityGuard --> ImmutableMasterStore : computes hash via
+PhotographFrame "1" *-- "1" OriginalMasterRef : protects
+PhotographFrame "1" *-- "*" EditedCopyVariant : owns
+PhotographFrame --> PickStatus : has
+PhotographReviewService ..> ViewerDisplayMode : serves derivatives for
+PhotographReviewService ..> ZoomMode : tracks viewport option
+@enduml

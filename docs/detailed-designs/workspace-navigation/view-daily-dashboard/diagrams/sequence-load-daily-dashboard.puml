@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Load daily dashboard with empty and partial recovery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "TodayDashboardPage" as page
+  participant "TodayApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "TodayController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetTodayDashboardQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "TodaySummaryReadRepository" as summaryRepo
+  participant "PersonalTaskRepository" as taskRepo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /today
+page -> client : Request GetTodayDashboardQuery(localDate)
+client -> controller : GET /api/today
+controller -> handler : Dispatch GetTodayDashboardQuery (L2-003)
+handler -> summaryRepo : Read calendar summary, featured collection, approvals, and health
+summaryRepo -> store : Query daily projections
+store --> summaryRepo : Daily projection rows
+summaryRepo --> handler : Summary sections (with availability status)
+handler -> taskRepo : ListForToday()
+taskRepo -> store : Query personal tasks
+store --> taskRepo : Task rows
+taskRepo --> handler : PersonalTask[]
+
+alt Tasks or calendar items present and all feeds healthy (L2-003)
+  handler --> controller : TodayDashboardSnapshot (Default)
+  controller --> client : 200 OK snapshot
+  client --> page : Populated dashboard data
+  page --> owner : Render greeting, calendar, My tasks, Northern light (/collection), approvals (/review), and health (/health)
+else Zero tasks and zero agenda items (L2-003)
+  handler --> controller : TodayDashboardSnapshot (IsEmpty = true)
+  controller --> client : 200 OK empty snapshot
+  client --> page : Empty dashboard payload
+  page --> owner : Render Empty state with "Add a task" and "/calendar" recovery actions
+else Approvals feed unavailable (L2-003 / Std8 partial)
+  handler --> controller : TodayDashboardSnapshot (Approvals = Unavailable)
+  controller --> client : 200 OK partial snapshot
+  client --> page : Partial dashboard payload
+  page --> owner : Render healthy panels and localized unavailable notice with Retry
+end
+@enduml

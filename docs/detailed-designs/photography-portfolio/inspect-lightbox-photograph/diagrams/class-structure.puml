@@ -1,0 +1,77 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Inspect lightbox photograph (1Lightbox)
+
+enum LightboxViewerState <<proposed>> {
+  Closed
+  OpenUnzoomed
+  OpenZoomed
+}
+
+enum SwipeDecision <<proposed>> {
+  NextSlide
+  PreviousSlide
+  Ignored
+}
+
+class LightboxSlide <<proposed>> {
+  +string FrameId
+  +int Position
+  +string DisplaySrc
+  +string ThumbnailSrc
+  +int Width
+  +int Height
+  +string AspectRatio
+  +string AltText
+}
+
+class LightboxStateMachine <<proposed>> {
+  +LightboxViewerState State
+  +int CurrentPosition
+  +int TotalCount
+  +LightboxSlide[] Slides
+  +Open(slides: LightboxSlide[], startPosition: int): LightboxSlide
+  +Next(): LightboxSlide
+  +Previous(): LightboxSlide
+  +SelectPosition(position: int): LightboxSlide
+  +ToggleZoom(): LightboxViewerState
+  +HandleEscape(): LightboxViewerState
+}
+
+class TouchSwipeRecognizer <<proposed>> {
+  +int MinSwipeDeltaPx = 48
+  +float StartX
+  +OnTouchStart(clientX: float): void
+  +OnTouchEnd(clientX: float, state: LightboxViewerState): SwipeDecision
+}
+
+class PortfolioNavigationService <<proposed>> {
+  +ReturnToGallery(seriesSlug: string): void
+}
+
+class LightboxOverlay <<proposed>> {
+  +Mount(root: HTMLElement, trigger: HTMLElement): void
+  +RenderSlide(slide: LightboxSlide, state: LightboxViewerState): void
+  +OnKeyDown(key: string): void
+  +RestoreFocus(): void
+}
+
+LightboxOverlay --> LightboxStateMachine : drives transitions
+LightboxOverlay --> TouchSwipeRecognizer : interprets touch
+LightboxOverlay --> PortfolioNavigationService : returns to 1Gallery
+LightboxStateMachine "1" *-- "1..*" LightboxSlide : displays
+LightboxStateMachine --> LightboxViewerState : owns
+TouchSwipeRecognizer ..> LightboxViewerState : guards on
+TouchSwipeRecognizer ..> SwipeDecision : returns
+@enduml

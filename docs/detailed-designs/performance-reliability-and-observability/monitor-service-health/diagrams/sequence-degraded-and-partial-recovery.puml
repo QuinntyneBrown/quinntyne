@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Degraded, partial, and empty health recovery
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "HealthPageView" as page
+  participant "HealthApiClient" as client
+  participant "WorkspaceRouter" as router
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "HealthController" as ctrl
+end box
+box "Backend — Health Application and Domain" #ECFDF3
+  participant "RefreshServiceHealthHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "TrustedFoldersProbe" as folderprobe
+  participant "BackupFreshnessProbe" as backupprobe
+end box
+
+owner -> page : Open /health or trigger Refresh
+page -> client : GET /api/health
+client -> ctrl : Request health snapshot
+ctrl -> handler : Load current subsystem checks
+
+alt Subsystem degraded or Recovery panel unavailable (partial)
+  handler -> folderprobe : Verify validated trusted folders (L2-073)
+  folderprobe --> handler : Unavailable (root unreachable, RecoveryRoute=/settings)
+  handler -> backupprobe : Check backup freshness metadata (L2-073)
+  backupprobe --> handler : Timeout / worker missed recovery update
+  handler --> ctrl : Partial ServiceHealthSnapshot (healthy services + degraded notice)
+  ctrl --> client : 200 OK (partial snapshot)
+  client --> page : Service rows + RecoveryPanelAvailable=false
+  page --> owner : Render healthy service rows and Recovery unavailable with Retry (L2-068, L2-073)
+  owner -> page : Activate Backup settings or Inspect jobs (L2-068)
+  page -> router : Navigate to /settings or /work-queue
+  router --> owner : Display recovery target screen
+else No services connected (empty)
+  handler --> ctrl : Empty ServiceHealthSnapshot (0 connected services)
+  ctrl --> client : 200 OK (empty)
+  client --> page : HealthPageState.Empty
+  page --> owner : Render No services connected with Open Settings (L2-068)
+  owner -> page : Activate Open Settings
+  page -> router : Navigate to /settings
+  router --> owner : Display /settings configuration
+else Local service stopped responding (error)
+  client --> page : Loopback transport failure
+  page --> owner : Render Health could not load with Try again (saved work remains on device)
+end
+@enduml

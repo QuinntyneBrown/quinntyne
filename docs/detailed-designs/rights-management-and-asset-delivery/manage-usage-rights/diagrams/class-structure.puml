@@ -1,0 +1,90 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Manage usage rights and consent history
+
+enum UsageScope {
+  PrivateProofs
+  PublicPortfolio
+  MarketingEmail
+}
+
+enum PermissionStatus {
+  NoEvidence
+  Allowed
+  Revoked
+}
+
+enum ConsentAction {
+  Recorded
+  Revoked
+}
+
+class PermittedUseGrant {
+  +UsageScope Scope
+  +PermissionStatus Status
+  +string AgreementReference
+  +string UpdatedAtIso
+}
+
+class ConsentHistoryEntry {
+  +string EntryId
+  +UsageScope Scope
+  +ConsentAction Action
+  +string EvidenceSummary
+  +string RecordedAtIso
+}
+
+class AssignmentRightsRecord {
+  +string AssignmentId
+  +string ClientName
+  +string ContactName
+  +int LinkedPhotoCount
+  +List<PermittedUseGrant> Grants
+  +List<ConsentHistoryEntry> History
+  +RecordPermission(scope: UsageScope, agreementRef: string): DomainResult
+  +RevokePermission(scope: UsageScope, confirmed: bool): DomainResult
+}
+
+class RecordPermissionCommand {
+  +string AssignmentId
+  +UsageScope Scope
+  +string AgreementReferenceAndDate
+}
+
+class RevokePermissionCommand {
+  +string AssignmentId
+  +UsageScope Scope
+  +bool Confirmed
+}
+
+interface UsageRightsRepository {
+  +Load(assignmentId: string): AssignmentRightsRecord
+  +Save(record: AssignmentRightsRecord): void
+}
+
+class UsageRightsService {
+  +GetAssignmentRights(assignmentId: string): AssignmentRightsRecord
+  +RecordPermission(cmd: RecordPermissionCommand): RightsMutationResult
+  +RevokePermission(cmd: RevokePermissionCommand): RightsMutationResult
+}
+
+UsageRightsService ..> RecordPermissionCommand : handles
+UsageRightsService ..> RevokePermissionCommand : handles
+UsageRightsService --> UsageRightsRepository : loads / saves
+UsageRightsService --> AssignmentRightsRecord : mutates
+AssignmentRightsRecord "1" *-- "3" PermittedUseGrant : owns
+AssignmentRightsRecord "1" *-- "*" ConsentHistoryEntry : appends
+PermittedUseGrant --> UsageScope : scoped to
+PermittedUseGrant --> PermissionStatus : has
+ConsentHistoryEntry --> UsageScope : refers to
+ConsentHistoryEntry --> ConsentAction : records
+@enduml

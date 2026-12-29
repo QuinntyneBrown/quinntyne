@@ -1,0 +1,36 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Protect data and restore backups
+
+Container(spa, "Life OS Workspace App", "Web SPA", "BackupSettingsView, Release/Delivery views, and WorkQueuePageView")
+
+Container_Boundary(api, "Local Workspace API & Recovery Runtime") {
+  Component(ctrl, "BackupAndReleaseController", "Loopback Controller", "Exposes backup, restore, and local release/delivery endpoints")
+  Component(store, "DurableWorkspaceStore", "Transactional Repository", "Commits WAL FULL transactions and atomic temp-file + fsync + rename writes (RPO = 0)")
+  Component(staging, "AtomicStagingManager", "Filesystem Coordinator", "Writes to isolated staging folders, verifies SHA-256, swaps atomically, cleans orphans")
+  Component(recovery, "StartupRecoveryCoordinator", "Boot Routine", "Reconciles interrupted running /work-queue jobs to failed/queued and logs to /activity")
+  Component(createh, "CreateBackupCommandHandler", "Application Handler", "Builds encrypted backup archive with SHA-256 BackupManifest")
+  Component(restoreh, "RestoreBackupCommandHandler", "Application Handler", "Validates checksums before touching live data and restores <= 1 GB within <= 5 min")
+  Component(verifier, "ArchiveIntegrityVerifier", "Integrity Guard", "Verifies SHA-256 digests and rejects tampered archives before live mutation")
+}
+
+ContainerDb(db, "Durable Workspace Database", "WAL Store", "Live workspace records, jobs, and /activity")
+ContainerDb(stagingfs, "Release & Delivery Store", "Local Disk", "Isolated staging and target output directories")
+ContainerDb(backups, "Encrypted Backup Store", "Local Disk", "Encrypted backup archives and SHA-256 manifests")
+
+Rel(spa, ctrl, "Triggers commits, builds, and Backup settings", "JSON / Loopback")
+Rel(ctrl, store, "Commits workspace records durably")
+Rel(ctrl, staging, "Stages and swaps /release, /delivery, or /history artifacts")
+Rel(ctrl, createh, "Dispatches CreateBackupCommand")
+Rel(ctrl, restoreh, "Dispatches RestoreBackupCommand")
+Rel(recovery, store, "Replays WAL, reconciles running jobs, appends /activity")
+Rel(recovery, staging, "Sweeps orphaned staging folders on startup")
+Rel(createh, store, "Snapshots consistent database state")
+Rel(createh, backups, "Writes encrypted archive and SHA-256 manifest")
+Rel(restoreh, verifier, "Validates archive checksums prior to live swap")
+Rel(verifier, backups, "Reads archive and verifies SHA-256 manifest")
+Rel(restoreh, store, "Atomically restores verified database snapshot")
+Rel(staging, stagingfs, "Stages, verifies, and swaps target folder")
+Rel(store, db, "Flushes WAL FULL / fsync")
+@enduml

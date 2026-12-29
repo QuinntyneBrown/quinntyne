@@ -1,0 +1,121 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Inspect a repository project
+
+enum PullRequestStatus {
+  ReviewRequested
+  Draft
+  Open
+  Closed
+}
+
+enum ProjectSectionStatus {
+  Healthy
+  Unavailable
+}
+
+class ProjectRecord {
+  +Guid Id
+  +string Slug
+  +string Name
+  +string Summary
+  +string Visibility
+  +string DefaultBranch
+  +string Language
+  +string LocalFolderPath
+  +string? GitHubUrl
+  +int OpenIssueCount
+  +UpdateLocalFolder(approvedPath: string): Result<void>
+}
+
+class PullRequestSnapshot {
+  +int Number
+  +string Title
+  +string Summary
+  +PullRequestStatus Status
+  +string SourceBranch
+  +string TargetBranch
+  +int FilesChanged
+  +int Additions
+  +int Deletions
+  +bool IsReadOnly
+}
+
+class PartialProjectResult {
+  +ProjectRecord Project
+  +IReadOnlyList<PullRequestSnapshot> PullRequests
+  +ProjectSectionStatus RemoteMetadataStatus
+  +string? DegradationNotice
+}
+
+class GetProjectOverviewQuery {
+  +string Slug
+  +string ActiveTab
+}
+
+class GetProjectOverviewQueryHandler {
+  +Handle(query: GetProjectOverviewQuery): Task<Result<PartialProjectResult>>
+}
+
+class GetPullRequestDetailQuery {
+  +string Slug
+  +int PullRequestNumber
+}
+
+class GetPullRequestDetailQueryHandler {
+  +Handle(query: GetPullRequestDetailQuery): Task<Result<PullRequestSnapshot>>
+}
+
+class UpdateLocalFolderCommand {
+  +string Slug
+  +string WorkingDirectory
+}
+
+class UpdateLocalFolderCommandHandler {
+  +Handle(command: UpdateLocalFolderCommand): Task<Result<ProjectRecord>>
+}
+
+interface IProjectStore {
+  +GetBySlugAsync(slug: string): Task<ProjectRecord?>
+  +SaveAsync(project: ProjectRecord): Task<void>
+}
+
+interface IRemotePullRequestReader {
+  +ListPullRequestsAsync(slug: string): Task<Result<IReadOnlyList<PullRequestSnapshot>>>
+  +GetPullRequestAsync(slug: string, number: int): Task<Result<PullRequestSnapshot>>
+}
+
+interface ITrustedFolderValidator {
+  +ValidateApprovedFolderAsync(path: string): Task<ValidationResult>
+}
+
+GetProjectOverviewQueryHandler ..> GetProjectOverviewQuery : handles
+GetProjectOverviewQueryHandler ..> PartialProjectResult : returns
+GetProjectOverviewQueryHandler --> IProjectStore : reads local data
+GetProjectOverviewQueryHandler --> IRemotePullRequestReader : reads PR metadata
+
+GetPullRequestDetailQueryHandler ..> GetPullRequestDetailQuery : handles
+GetPullRequestDetailQueryHandler ..> PullRequestSnapshot : returns
+GetPullRequestDetailQueryHandler --> IRemotePullRequestReader : fetches details
+
+UpdateLocalFolderCommandHandler ..> UpdateLocalFolderCommand : handles
+UpdateLocalFolderCommandHandler --> ITrustedFolderValidator : validates path
+UpdateLocalFolderCommandHandler --> ProjectRecord : mutates path only
+UpdateLocalFolderCommandHandler --> IProjectStore : persists
+
+PartialProjectResult "1" *-- "1" ProjectRecord : wraps
+PartialProjectResult "1" o-- "*" PullRequestSnapshot : includes
+PartialProjectResult --> ProjectSectionStatus : reports
+PullRequestSnapshot --> PullRequestStatus : has
+@enduml

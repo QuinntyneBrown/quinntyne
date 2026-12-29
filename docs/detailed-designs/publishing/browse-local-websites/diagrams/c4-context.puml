@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse local websites
+
+Person(owner, "Workspace owner", "Reviews local website drafts and navigates to editing, creation, or build history")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace and static site generator running on loopback")
+System_Ext(publicHost, "Independent static public sites", "Static HTML and asset files hosted externally with zero workspace backend")
+
+Rel(owner, lifeos, "Browses local website drafts on /sites", "Loopback UI")
+Rel(lifeos, publicHost, "Targets static export only; zero runtime API link", "Offline export boundary")
+@enduml

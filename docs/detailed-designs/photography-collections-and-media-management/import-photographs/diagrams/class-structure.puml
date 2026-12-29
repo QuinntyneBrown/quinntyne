@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Import photographs and browse library
+
+enum ImportMediaType {
+  Jpeg
+  Png
+  WebP
+}
+
+enum LibraryFilterTab {
+  AllPhotos
+  Picks
+}
+
+class LocalFileDescriptor {
+  +string FileName
+  +string MimeType
+  +long ByteLength
+  +string SourcePath
+}
+
+class ImportPhotographsCommand {
+  +string CollectionId
+  +List<LocalFileDescriptor> Files
+}
+
+class PhotoCollectionSummary {
+  +string CollectionId
+  +string Title
+  +int PhotoCount
+  +int PickCount
+  +bool IsPrivate
+}
+
+class PhotographAsset {
+  +string AssetId
+  +string CollectionId
+  +string FileName
+  +ImportMediaType MediaType
+  +bool IsPicked
+  +string MasterChecksumSha256
+  +string ThumbnailPath
+}
+
+class PhotoImportValidator {
+  +Validate(collectionId: string, files: List<LocalFileDescriptor>): ValidationResult
+}
+
+interface LocalMediaFileStore {
+  +CopyImmutableMaster(source: LocalFileDescriptor): StoredMasterRef
+  +GenerateThumbnail(masterRef: StoredMasterRef): string
+}
+
+interface PhotographyRepository {
+  +ListLibrary(tab: LibraryFilterTab, query: string, page: int): LibrarySnapshot
+  +AddAssets(collectionId: string, assets: List<PhotographAsset>): void
+}
+
+class ImportPhotographsCommandHandler {
+  +Handle(cmd: ImportPhotographsCommand): ImportResult
+}
+
+ImportPhotographsCommandHandler ..> ImportPhotographsCommand : handles
+ImportPhotographsCommandHandler --> PhotoImportValidator : validates with
+ImportPhotographsCommandHandler --> LocalMediaFileStore : copies read-only via
+ImportPhotographsCommandHandler --> PhotographyRepository : indexes via
+ImportPhotographsCommand "1" *-- "*" LocalFileDescriptor : carries
+PhotoCollectionSummary "1" --> "*" PhotographAsset : groups
+PhotographAsset --> ImportMediaType : typed as
+PhotographyRepository ..> LibraryFilterTab : filters by
+@enduml

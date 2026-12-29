@@ -1,0 +1,57 @@
+@startuml
+title UML sequence behaviour — Manual service health refresh
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "HealthPageView" as page
+  participant "HealthApiClient" as client
+  participant "NotificationBanner" as toast
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "HealthController" as ctrl
+end box
+box "Backend — Health Application and Domain" #ECFDF3
+  participant "RefreshServiceHealthHandler" as handler
+  participant "SubsystemHealthRegistry" as registry
+  participant "RedactionFilter" as redact
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "Core Subsystem Probes" as probes
+  participant "StructuredLogWriter" as logwriter
+end box
+
+owner -> page : Activate Refresh on /health (L2-068)
+page -> page : Enter loading state and guard duplicate refresh
+page -> client : Request manual health refresh (deadline <= 2000 ms)
+client -> ctrl : POST /api/health/refresh (loopback)
+ctrl -> ctrl : Verify loopback origin and owner access
+ctrl -> handler : Dispatch RefreshServiceHealthCommand (L2-073)
+handler -> registry : Resolve registered subsystem probes
+registry --> handler : Database, folders, queue, providers, backup, host, renderer, mail
+handler -> probes : Execute all probes concurrently within <= 2 s SLA (L2-073)
+probes --> handler : SubsystemCheckResult list with status and LastCheckedUtc
+handler -> redact : Scrub health refresh LogEntry (L2-073)
+redact --> handler : Redacted LogEntry
+handler -> logwriter : Append local JSON log line (<= 50 MB cap)
+logwriter --> handler : Local write acknowledged
+handler --> ctrl : ServiceHealthSnapshot
+ctrl --> client : 200 OK with ServiceHealthSnapshot
+client --> page : Updated service statuses and timestamps
+page -> page : Render Private host, Local database, Tutti worker, Static renderer, Mail channel and Recovery panel (L2-068)
+page -> toast : Emit polite status notification service-status-refreshed (L2-068, L2-073)
+toast --> owner : Display Service status refreshed with Open Health and Dismiss
+@enduml

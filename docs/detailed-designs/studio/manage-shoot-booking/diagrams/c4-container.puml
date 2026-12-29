@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage shoot booking
+
+Person(owner, "Workspace owner", "Manages shoot call sheets, tasks, and booking confirmation")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /shoot details, edit-call-sheet, add-task, and confirm-booking dialogs")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Enforces write permissions, quote-acceptance guards, and shoot transitions")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists shoots, call sheets, prep tasks, and quote acceptance state")
+}
+
+Rel(owner, spa, "Uses /shoot", "Loopback")
+Rel(spa, api, "Submits shoot updates and stage transitions", "JSON/Loopback")
+Rel(api, store, "Reads and writes shoot aggregates", "Local I/O")
+@enduml

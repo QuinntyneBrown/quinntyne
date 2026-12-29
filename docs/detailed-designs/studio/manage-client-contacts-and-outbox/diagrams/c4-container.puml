@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage client contacts and outbox
+
+Person(owner, "Workspace owner", "Edits contacts and queues email drafts for review")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /clients Contacts and Outbox tabs with edit-contact and draft-email dialogs")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Validates contacts and stores email drafts locally without outbound SMTP/HTTP")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists client contacts and local outbox drafts")
+}
+
+Rel(owner, spa, "Uses /clients", "Loopback")
+Rel(spa, api, "Queries contacts and saves local drafts", "JSON/Loopback")
+Rel(api, store, "Reads and writes contacts and outbox drafts", "Local I/O")
+@enduml

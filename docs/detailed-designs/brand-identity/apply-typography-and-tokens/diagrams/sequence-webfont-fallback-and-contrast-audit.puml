@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Webfont fallback resilience and WCAG AA contrast audit gate
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Visitor or release verifier" as actor
+box "Frontend — Property UI (Workspace App or Public Static Site)" #E0F2FE
+  participant "Property Screen" as screen
+end box
+box "Frontend — Theme and Font Loader" #ECFDF3
+  participant "WebfontSwapGuard" as fontGuard
+end box
+box "Build / Verification — Token Package and Contrast Auditor" #FFF4E5
+  participant "Shared Token & Font Asset Bundle" as pkg
+  participant "TokenContrastAuditor (check_contrast.py)" as auditor
+end box
+
+alt Proposed production policy: Webfont download fails or stalls on slow network
+  actor -> screen : Load screen under slow or offline font delivery
+  screen -> fontGuard : ObserveFontLoad(families) -> FallbackActive [L2-056]
+  fontGuard -> pkg : Request WOFF2 font asset
+  pkg --> fontGuard : Timeout or 404
+  fontGuard --> screen : FontLoadState = FallbackRetained (font-display: swap) [L2-056]
+  screen --> actor : Keep text visible with fallback font stack, preserve layout stability, keep interactive controls unblocked [L2-056]
+else Offline build-time WCAG AA contrast gate
+  actor -> auditor : RunAudit("tokens.css", "contrast-pairs.json") [L2-056]
+  auditor -> pkg : Parse light and dark colour tokens
+  pkg --> auditor : Token map for light and dark themes
+  alt All pairs >= 4.5:1 (normal text) and >= 3.0:1 (large text and UI)
+    auditor --> actor : ContrastAuditState = Passed (108 passed, 0 failed) [L2-056]
+  else Any light or dark pair below threshold
+    auditor --> actor : ContrastAuditState = Failed with failing token pair and ratio (block release) [L2-056]
+  end
+end
+@enduml

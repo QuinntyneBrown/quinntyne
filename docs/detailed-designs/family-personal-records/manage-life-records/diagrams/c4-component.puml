@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage categorized personal life records
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "LifeRecordsPage, LifeRecordEntryDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "LifeRecordsController", "Proposed HTTP controller", "Exposes GET /api/life-records, POST /api/life-records, and PUT /api/life-records/{id}")
+  Component(listHandler, "ListLifeRecordsByAreaQueryHandler", "Proposed query handler", "Filters records strictly to the selected LifeRecordArea")
+  Component(createHandler, "CreateLifeRecordCommandHandler", "Proposed command handler", "Validates Entry and creates area-scoped LifeRecord")
+  Component(updateHandler, "UpdateLifeRecordCommandHandler", "Proposed command handler", "Validates Entry and updates existing LifeRecord")
+  Component(entity, "LifeRecord", "Proposed domain entity", "Enforces nonblank entry text and PrivateOwnerOnly privacy scope")
+  Component(repo, "LifeRecordRepository", "Proposed repository", "Queries, inserts, and updates LifeRecord rows by area")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Stores encrypted private life records (proposed policy)")
+}
+
+Rel(ui, ctrl, "Calls life-records endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, listHandler, "Dispatches ListLifeRecordsByAreaQuery to")
+Rel(ctrl, createHandler, "Dispatches CreateLifeRecordCommand to")
+Rel(ctrl, updateHandler, "Dispatches UpdateLifeRecordCommand to")
+Rel(listHandler, repo, "Queries area entries from")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, repo, "Inserts new entry via")
+Rel(updateHandler, repo, "Loads and updates entry via")
+Rel(updateHandler, entity, "Calls UpdateEntry(text) on")
+Rel(repo, store, "Reads and writes life-record rows in")
+@enduml

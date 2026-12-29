@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Handle degraded and resilient states
+
+Person(owner, "Workspace owner", "Uses 39 workspace routes and 63 dialogs across healthy, degraded, and offline conditions")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace implementing Std8/Std7/StdForm resilience states and input-preserving dialogs")
+System_Ext(extsync, "External Sync Providers", "Optional GitHub or AI provider endpoints that may be unreachable while offline")
+
+Rel(owner, lifeos, "Submits forms, retries degraded panels, and reads cached local views", "Loopback")
+Rel(lifeos, extsync, "Runs optional external sync actions when online", "HTTPS")
+@enduml

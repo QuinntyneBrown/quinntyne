@@ -1,0 +1,63 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse series collections (1Collections)
+
+enum CollectionsViewState <<proposed>> {
+  LoadingManifest
+  Populated
+  EmptyCatalog
+  ManifestError
+}
+
+class SeriesSummary <<proposed>> {
+  +string SeriesSlug
+  +string Title
+  +int PhotoCount
+  +string CoverSrc
+  +string CoverAltText
+  +string AspectRatio
+}
+
+class RawSeriesManifestEntry <<proposed>> {
+  +string Slug
+  +string Title
+  +int DeclaredCount
+  +string[] FrameIds
+  +string CoverSrc
+  +string CoverAltText
+}
+
+class SeriesCatalogService <<proposed>> {
+  +CollectionsViewState State
+  +LoadSeries(): Promise<SeriesSummary[]>
+  +ReconcileCount(entry: RawSeriesManifestEntry): int
+}
+
+class PortfolioNavigationService <<proposed>> {
+  +OpenGallery(seriesSlug: string): void
+}
+
+class CollectionsPage <<proposed>> {
+  +Mount(root: HTMLElement): void
+  +RenderSeriesGrid(items: SeriesSummary[]): void
+  +RenderEmptyState(): void
+  +OnSelectSeries(seriesSlug: string): void
+}
+
+CollectionsPage --> SeriesCatalogService : queries
+CollectionsPage --> PortfolioNavigationService : navigates
+SeriesCatalogService --> CollectionsViewState : tracks
+SeriesCatalogService "1" o-- "0..*" SeriesSummary : builds
+SeriesCatalogService ..> RawSeriesManifestEntry : parses
+@enduml

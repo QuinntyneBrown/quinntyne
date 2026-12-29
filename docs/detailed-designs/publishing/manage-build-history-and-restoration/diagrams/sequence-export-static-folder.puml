@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Browse builds and export local static folder without uploading
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "HistoryPage" as page
+  participant "HistoryApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SiteHistoryController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ListBuilds / ExportStaticFolder Handler" as handler
+  participant "SiteBuildRecord" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+  database "Local Filesystem (Releases & Exports)" as fs
+end box
+
+owner -> page : Open /history for photography.quinton.com or www.quinton.com
+page -> client : Request build history
+client -> ctrl : GET /api/sites/{siteId}/releases
+ctrl -> handler : Dispatch ListSiteBuildsQuery (L2-039)
+handler -> store : Read chronological SiteBuildRecord rows
+store --> handler : Build records
+handler --> ctrl : Build list DTO
+ctrl --> client : 200 OK
+client --> page : Build list loaded
+page --> owner : Render build history with New build (/release) and Export static folder (L2-039)
+
+owner -> page : Activate Export static folder
+page -> client : Submit ExportStaticFolderCommand
+client -> ctrl : POST /api/sites/{siteId}/releases/{releaseId}/export
+ctrl -> handler : Dispatch ExportStaticFolderCommand (L2-039)
+handler -> store : Load SiteBuildRecord
+store --> handler : SiteBuildRecord
+handler -> fs : ExportStaticBundleAtomically (HTML, CSS, public assets only; private manifest excluded; zero upload)
+alt Local filesystem write error
+  fs --> handler : I/O failure
+  handler --> ctrl : 500 Local export failed
+  ctrl --> client : Error response
+  client --> page : Export failed
+  page --> owner : Report local export failure and offer Try again
+else Export folder prepared locally
+  fs --> handler : Exported local folder path
+  handler -> entity : MarkExportedLocally()
+  handler -> store : Update export status locally
+  store --> handler : Saved
+  handler --> ctrl : Export path DTO (uploaded = false)
+  ctrl --> client : 200 OK
+  client --> page : Export complete
+  page --> owner : Emit static-folder-prepared-nothing-uploaded confirming zero remote uploads (L2-039)
+end
+@enduml

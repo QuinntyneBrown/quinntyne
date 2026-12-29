@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage the household family overview
+
+Person(owner, "Workspace owner", "Manages household profiles and plans")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders FamilyOverviewPage (/family), HouseholdListContainer (long lists), and NewFamilyMemberDialog")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves household overview reads and validated family member creation")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores family member profiles, shared events, and household category summaries")
+}
+
+Rel(owner, ui, "Browses household entries, opens /member, and creates members in", "Browser")
+Rel(ui, api, "Fetches /api/family and posts /api/family/members over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries household records and inserts new members in", "Local driver")
+@enduml

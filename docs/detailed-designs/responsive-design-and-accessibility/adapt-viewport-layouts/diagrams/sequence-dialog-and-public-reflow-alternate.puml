@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Responsive dialog, toast bounds, and public static reflow
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner / Visitor" as user
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BreakpointEvaluator" as eval
+  participant "ResponsiveDialogContainer" as dialog
+  participant "ToastStackLayoutManager" as toast
+  participant "OverflowAuditGuard" as guard
+end box
+box "Frontend — Photography Portfolio Static Site (No Backend)" #E0F2FE
+  participant "StaticBreakpointRules" as pubCss
+  participant "ResponsiveGridAdapter" as pubGrid
+end box
+
+user -> eval : Open search-workspace (scroll variant) at XS (360px)
+eval -> dialog : ApplyBounds(tier=XS, scrollable=true) (L2-064 AC3)
+dialog --> user : Render >= 92% width sheet with sticky header and internal body scroll
+eval -> toast : ComputeStackLayout(tier=XS, pendingCount=5) (L2-064)
+toast --> user : Render max 3 stacked toasts with full-width edge inset
+
+user -> eval : Resize to MD (768px) then XL (1280px)
+eval -> dialog : ApplyBounds(MD <= 640px & <= 80vh; XL <= 760px) (L2-064 AC3)
+dialog --> user : Keep header, body, and actions reachable with zero horizontal scroll
+eval -> toast : ComputeStackLayout(XL maxWidth <= 420px)
+toast --> user : Anchor non-overlapping toast stack clear of primary action bar
+
+user -> pubCss : Open 1Gallery on public static site at 360px -> 1280px (no workspace backend)
+pubCss -> pubGrid : Reflow 1-2 col (XS) to 4+ col (XL) strictly in browser (L2-064 AC1)
+pubGrid --> user : Render unclipped gallery thumbnails and controls
+
+user -> guard : Run viewport geometry and touch-target audit
+alt scrollWidth <= innerWidth and targets >= 44x44px on XS/SM (proposed policy)
+  guard --> user : Audit passed (L2-064 AC1, AC4)
+else Horizontal overflow or undersized touch target detected
+  guard --> user : Emit LayoutViolation (ruleCode=OVERFLOW or TARGET_SIZE_POLICY, L2-064 AC1, AC4)
+end
+@enduml

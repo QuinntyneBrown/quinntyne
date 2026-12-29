@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Navigate and search the workspace
+
+Person(owner, "Workspace owner", "Operates keyboard shortcuts, navigation, and search")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders persistent shell, mobile drawer (<576px), search-workspace dialog, and 39 notification groups")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves loopback search queries and theme preference persistence")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores searchable route/bot/record index and theme preference")
+}
+
+Rel(owner, ui, "Uses keyboard shortcuts (Ctrl/Cmd+K, T, Escape, Skip to content) and navigation in", "Browser")
+Rel(ui, api, "Queries search index and persists theme preference over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Reads index entries and writes theme preference in", "Local driver")
+@enduml

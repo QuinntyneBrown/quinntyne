@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage client contacts and outbox
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ClientsController", "Loopback Controller (Proposed)", "Exposes /api/clients and /api/clients/outbox with zero outbound mail transport")
+  Component(searchHandler, "SearchClientsQueryHandler", "Query Handler (Proposed)", "Filters contacts and distinguishes no-results from empty")
+  Component(updateHandler, "UpdateClientContactCommandHandler", "Command Handler (Proposed)", "Validates and updates ClientContact fields")
+  Component(draftHandler, "SaveEmailDraftCommandHandler", "Command Handler (Proposed)", "Saves EmailDraft in LocalDraft status")
+  Component(queueHandler, "QueueEmailDraftCommandHandler", "Command Handler (Proposed)", "Queues EmailDraft in Outbox as QueuedForReview without sending")
+  Component(contactEntity, "ClientContact", "Domain Aggregate (Proposed)", "Owns contact validation invariants")
+  Component(draftEntity, "EmailDraft", "Domain Entity (Proposed)", "Owns OutboxDraftStatus transitions")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists contacts and local outbox records")
+}
+
+Rel(ctrl, searchHandler, "Dispatches SearchClientsQuery")
+Rel(ctrl, updateHandler, "Dispatches UpdateClientContactCommand")
+Rel(ctrl, draftHandler, "Dispatches SaveEmailDraftCommand")
+Rel(ctrl, queueHandler, "Dispatches QueueEmailDraftCommand")
+Rel(searchHandler, store, "Reads client contacts")
+Rel(updateHandler, contactEntity, "Validates and updates")
+Rel(updateHandler, store, "Persists contact")
+Rel(draftHandler, draftEntity, "Constructs LocalDraft")
+Rel(draftHandler, store, "Persists LocalDraft")
+Rel(queueHandler, draftEntity, "Transitions to QueuedForReview")
+Rel(queueHandler, store, "Persists Outbox record")
+@enduml

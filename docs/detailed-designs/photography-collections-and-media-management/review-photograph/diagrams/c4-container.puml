@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Review photograph and edit non-destructively
+
+Person(owner, "Workspace owner", "Navigates frames via keyboard, compares views, keeps copies, and edits descriptions")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /photograph, edit-description dialog, keyboard controls, and compare/zoom viewer")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service managing frame reads, picks, descriptions, and non-destructive edited-copy creation")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting pick state, descriptions, master checksums, and copy metadata")
+  ContainerDb(vault, "Local Media Vault", "<TO SUPPLY>", "Read-only immutable master storage plus separate derivative and edited-copy directory")
+}
+
+Rel(owner, app, "Inspects frames and presses ArrowLeft/ArrowRight/P", "HTTP/Loopback")
+Rel(app, api, "Loads frame derivatives and submits pick, copy, or description updates", "JSON/HTTP Loopback")
+Rel(api, vault, "Reads masters read-only and writes separate edited copies", "Local file I/O")
+Rel(api, db, "Reads and updates frame metadata and checksums", "Local transaction")
+@enduml

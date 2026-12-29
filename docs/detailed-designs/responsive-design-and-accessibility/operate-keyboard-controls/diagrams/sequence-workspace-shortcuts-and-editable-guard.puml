@@ -1,0 +1,68 @@
+@startuml
+title UML sequence behaviour — Global workspace shortcuts and editable-field guard
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SkipLinkController" as skip
+  participant "GlobalShortcutRouter" as router
+  participant "EditableFieldGuard" as guard
+  participant "WorkspaceSearchLauncher" as search
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceSearchApi" as api
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "WorkspaceIndexService" as indexSvc
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> skip : Press Tab then Enter on Skip to content (L2-065 AC1)
+skip --> owner : Move keyboard focus directly to <main> landmark
+
+owner -> router : Press Ctrl+K or Cmd+K (L2-065 AC3)
+router -> search : OpenAndFocusInput()
+search -> api : GET /api/workspace/search-index (loopback)
+api -> indexSvc : LoadSearchableRoutesAndBots()
+indexSvc -> store : Query local workspace index
+store --> indexSvc : Indexed entries
+indexSvc --> api : SearchCatalogDto
+api --> search : 200 OK catalog
+search --> owner : Render search-workspace with focus in query input
+
+owner -> router : Press Escape (L2-065 AC3)
+router -> search : DismissOnEscape()
+search --> owner : Close search-workspace and restore focus to trigger
+
+alt Focus is outside editable fields (<input>, <textarea>, <select>, contenteditable=true)
+  owner -> router : Press T (L2-065 AC2)
+  router -> guard : AllowsSingleKeyShortcut(ctx)
+  guard --> router : true
+  router -> api : PUT /api/workspace/preferences/theme (loopback)
+  api -> store : Persist toggled light/dark theme
+  store --> api : Saved
+  api --> router : 200 OK theme updated
+  router --> owner : Apply toggled theme with >= 2px focus indicator (proposed policy)
+else Focus is inside text input (e.g., edit-description or search field)
+  owner -> router : Type 't' or 'p' inside editable control (L2-065 AC2)
+  router -> guard : AllowsSingleKeyShortcut(ctx)
+  guard --> router : false (EditableField scope)
+  router --> owner : Suppress shortcut; insert character into field normally
+end
+@enduml

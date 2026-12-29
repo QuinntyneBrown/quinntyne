@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Review photograph and edit non-destructively
+
+Person(owner, "Workspace owner", "Inspects single frames, compares non-destructive edits, toggles picks, and edits descriptions")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace enforcing strict original-master immutability on /photograph")
+
+Rel(owner, lifeos, "Reviews frames, keeps edited copies, and updates descriptions on /photograph")
+@enduml

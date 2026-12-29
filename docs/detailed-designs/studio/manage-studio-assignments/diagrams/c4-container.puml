@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage studio assignments
+
+Person(owner, "Workspace owner", "Reviews pipeline stages and adds enquiries")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /studio pipeline, stage tabs, and new-enquiry dialog")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Validates studio enquiries and serves pipeline queries")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists studio assignments, clients, and next-step summaries")
+}
+
+Rel(owner, spa, "Uses /studio", "Loopback")
+Rel(spa, api, "Queries pipeline and submits enquiries", "JSON/Loopback")
+Rel(api, store, "Reads and writes studio assignments", "Local I/O")
+@enduml

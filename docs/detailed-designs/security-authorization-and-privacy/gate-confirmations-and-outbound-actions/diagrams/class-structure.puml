@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Gate confirmations and outbound actions
+
+enum GatedActionKind <<proposed>> {
+  RevokePermission
+  DeleteBot
+  RestoreEarlierDraft
+  ApproveReviewChange
+}
+
+enum PermissionStatus <<proposed>> {
+  ActiveVerified
+  Revoked
+}
+
+enum DeliveryReadiness <<proposed>> {
+  Unlinked
+  PendingRightsVerification
+  VerifiedReady
+  PreparedLocally
+  HandedOff
+}
+
+class ConfirmationChallenge <<proposed>> {
+  +Guid ChallengeId
+  +GatedActionKind ActionKind
+  +string TargetId
+  +string ExpectedTypedName
+  +bool IsConfirmed
+  +VerifyConfirmation(typedInput: string): bool
+}
+
+class ConfirmationGateService <<proposed>> {
+  +OpenChallenge(kind: GatedActionKind, targetId: string): ConfirmationChallenge
+  +RequireConfirmed(challengeId: Guid, typedInput: string): void
+}
+
+class OutboxEmailDraft <<proposed>> {
+  +Guid DraftId
+  +string ToAddress
+  +string Subject
+  +string Body
+  +string Status
+  +QueueForOwnerReview(): void
+}
+
+class UsagePermissionRecord <<proposed>> {
+  +Guid PermissionId
+  +string ClientSlug
+  +string[] CoveredAssetIds
+  +PermissionStatus Status
+  +Revoke(): void
+}
+
+class DeliveryPackage <<proposed>> {
+  +Guid PackageId
+  +string LinkedCollectionId
+  +string[] SelectedAssetIds
+  +DeliveryReadiness Readiness
+  +RelinkCollection(newCollectionId: string): void
+}
+
+class AssetRightsVerificationGate <<proposed>> {
+  +VerifyAssetsPermitted(assetIds: string[]): RightsGateResult
+}
+
+class RightsGateResult <<proposed>> {
+  +bool AllPermitted
+  +string[] UnverifiedAssetIds
+}
+
+ConfirmationGateService "1" --> "*" ConfirmationChallenge : issues / verifies
+ConfirmationChallenge --> GatedActionKind : classifies
+UsagePermissionRecord --> PermissionStatus : holds
+DeliveryPackage --> DeliveryReadiness : transitions
+AssetRightsVerificationGate --> UsagePermissionRecord : inspects
+AssetRightsVerificationGate ..> RightsGateResult : returns
+@enduml

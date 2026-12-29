@@ -1,0 +1,78 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Create local website (Proposed types)
+
+enum SiteTemplateKind {
+  Portfolio
+  Catalog
+  Personal
+}
+
+enum SiteLifecycleState {
+  Draft
+  BuiltLocally
+}
+
+class BareHostname {
+  +string Value
+  +Parse(raw: string): Result<BareHostname>
+}
+
+class StarterPageSpec {
+  +string PageKey
+  +string DefaultTitle
+  +string DefaultIntro
+}
+
+class WebsiteDraft {
+  +Guid SiteId
+  +string SiteName
+  +BareHostname Hostname
+  +SiteTemplateKind Template
+  +SiteLifecycleState LifecycleState
+  +List<StarterPageSpec> Pages
+  +CreateDraft(name: string, hostname: BareHostname, template: SiteTemplateKind, pages: List<StarterPageSpec>): WebsiteDraft
+}
+
+class CreateLocalWebsiteCommand {
+  +string SiteName
+  +string Hostname
+  +SiteTemplateKind Template
+}
+
+class SiteTemplateBlueprint {
+  +BuildStarterPages(template: SiteTemplateKind): List<StarterPageSpec>
+}
+
+interface IWebsiteRepository {
+  +ExistsByHostname(hostname: BareHostname): Task<bool>
+  +Save(draft: WebsiteDraft): Task<void>
+}
+
+class CreateLocalWebsiteCommandHandler {
+  +Handle(command: CreateLocalWebsiteCommand): Task<Result<WebsiteDraft>>
+}
+
+WebsiteDraft *-- "1" BareHostname : identified by
+WebsiteDraft *-- "1..*" StarterPageSpec : initializes
+WebsiteDraft --> SiteTemplateKind : uses
+WebsiteDraft --> SiteLifecycleState : starts in Draft
+CreateLocalWebsiteCommand --> SiteTemplateKind : selects
+CreateLocalWebsiteCommandHandler ..> CreateLocalWebsiteCommand : handles
+CreateLocalWebsiteCommandHandler --> BareHostname : validates via
+CreateLocalWebsiteCommandHandler --> SiteTemplateBlueprint : reads starter pages
+CreateLocalWebsiteCommandHandler --> IWebsiteRepository : checks & saves
+CreateLocalWebsiteCommandHandler --> WebsiteDraft : creates
+SiteTemplateBlueprint ..> StarterPageSpec : produces
+@enduml

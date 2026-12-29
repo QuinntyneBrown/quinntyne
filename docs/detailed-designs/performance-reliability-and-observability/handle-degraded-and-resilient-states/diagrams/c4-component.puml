@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Handle degraded and resilient states
+
+Container_Boundary(spa, "Life OS Workspace App") {
+  Component(pagehost, "ResilientPageContainer", "Shell Wrapper", "Manages Std8, Std7, and StdForm page state transitions")
+  Component(panels, "PanelIsolationBoundary", "UI Boundary", "Isolates each panel on 12 partial-capable routes with scoped Retry")
+  Component(formctrl, "FormResilienceController", "Dialog/Form Controller", "Retains 100% user input across invalid, busy, and failed states")
+  Component(guard, "MutationGuard", "Timeout & Lock Guard", "Shows busy > 200 ms, blocks duplicate clicks, aborts at <= 30 s")
+  Component(conn, "ConnectivityMonitor", "Offline Observer", "Switches to Offline · Saved copy and guards external sync actions")
+}
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(compctrl, "WorkspaceCompositionController", "Loopback Controller", "Fans out independent panel fetches and returns partial-aware envelopes")
+  Component(providers, "Panel Data Providers", "Application Services", "Independent data providers per workspace subsection")
+  Component(errmap, "ResilienceErrorMapper", "Error Translator", "Maps write failures and timeouts to structured ProblemDetails")
+}
+
+ContainerDb(cache, "Client Local Read Cache", "Browser Cache", "Cached local views for offline reading")
+ContainerDb(db, "Local Workspace Store", "Embedded Store", "Local workspace state")
+
+Rel(pagehost, panels, "Composes isolated panels")
+Rel(pagehost, conn, "Subscribes to online/offline transitions")
+Rel(conn, cache, "Serves cached read views when offline")
+Rel(formctrl, guard, "Executes mutations through busy/timeout guard")
+Rel(guard, compctrl, "Sends guarded loopback HTTP request")
+Rel(panels, compctrl, "Requests panel bundle or single-panel retry")
+Rel(compctrl, providers, "Calls each panel provider independently")
+Rel(providers, db, "Reads and writes local records")
+Rel(compctrl, errmap, "Formats failed panel or write errors")
+@enduml

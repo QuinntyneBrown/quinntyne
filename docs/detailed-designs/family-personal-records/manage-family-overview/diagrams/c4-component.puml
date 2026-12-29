@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage the household family overview
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "FamilyOverviewPage, HouseholdListContainer, NewFamilyMemberDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "FamilyController", "Proposed HTTP controller", "Exposes GET /api/family and POST /api/family/members")
+  Component(getHandler, "GetFamilyOverviewQueryHandler", "Proposed query handler", "Aggregates household members, shared events, and household summary links")
+  Component(createHandler, "CreateFamilyMemberCommandHandler", "Proposed command handler", "Validates Name and persists new FamilyMember")
+  Component(entity, "FamilyMember", "Proposed domain entity", "Enforces nonblank Name and derives Slug and Initials")
+  Component(memberRepo, "FamilyMemberRepository", "Proposed repository", "Reads and writes FamilyMember records")
+  Component(overviewRepo, "HouseholdOverviewReadRepository", "Proposed repository", "Reads shared family events and household category summaries")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists private household data")
+}
+
+Rel(ui, ctrl, "Calls family overview and member endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetFamilyOverviewQuery to")
+Rel(ctrl, createHandler, "Dispatches CreateFamilyMemberCommand to")
+Rel(getHandler, memberRepo, "Loads member list from")
+Rel(getHandler, overviewRepo, "Loads shared events and summaries from")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, memberRepo, "Persists new member via")
+Rel(memberRepo, store, "Reads and writes member rows in")
+Rel(overviewRepo, store, "Queries household event and summary rows from")
+@enduml

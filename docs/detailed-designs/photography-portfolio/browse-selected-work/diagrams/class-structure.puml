@@ -1,0 +1,77 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse selected work (1SelectedWork)
+
+enum SelectedWorkState <<proposed>> {
+  LoadingManifest
+  Ready
+  SingleItemFallback
+  EmptyCatalog
+  MediaError
+}
+
+class SelectedSlide <<proposed>> {
+  +string SlideId
+  +int PositionIndex
+  +string SeriesSlug
+  +string DerivativeSrc
+  +int Width
+  +int Height
+  +string AspectRatio
+  +string AltText
+}
+
+class SlidePairWindow <<proposed>> {
+  +SelectedSlide SlotA
+  +SelectedSlide SlotB
+  +int SlotAIndex
+  +int SlotBIndex
+}
+
+class SelectedWorkCarousel <<proposed>> {
+  +SelectedWorkState State
+  +int ActiveIndex
+  +SelectedSlide[] Slides
+  +Load(slides: SelectedSlide[]): void
+  +Next(): SlidePairWindow
+  +Previous(): SlidePairWindow
+  +GetVisiblePair(): SlidePairWindow
+  +ResolveSlotIndex(slot: string): int
+}
+
+class StaticPortfolioManifestLoader <<proposed>> {
+  +LoadSelectedWork(): Promise<SelectedSlide[]>
+  +ValidateSlide(slide: SelectedSlide): bool
+}
+
+class PortfolioNavigationService <<proposed>> {
+  +OpenLightbox(seriesSlug: string, slideIndex: int): void
+  +OpenGallery(seriesSlug: string): void
+}
+
+class SelectedWorkPage <<proposed>> {
+  +Mount(root: HTMLElement): void
+  +RenderPair(pair: SlidePairWindow): void
+  +OnSlotActivate(slot: string): void
+  +OnMediaDecodeError(slot: string, altText: string): void
+}
+
+SelectedWorkPage --> SelectedWorkCarousel : drives state
+SelectedWorkPage ..> StaticPortfolioManifestLoader : loads slides
+SelectedWorkPage --> PortfolioNavigationService : navigates
+SelectedWorkCarousel "1" *-- "0..*" SelectedSlide : holds
+SelectedWorkCarousel --> SelectedWorkState : tracks
+SelectedWorkCarousel ..> SlidePairWindow : computes
+StaticPortfolioManifestLoader ..> SelectedSlide : validates
+@enduml

@@ -1,0 +1,92 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage the personal business and consulting overview
+
+enum EngagementStage {
+  Discovery
+  Proposal
+  Delivery
+}
+
+enum FeedAvailability {
+  Available
+  Unavailable
+}
+
+class ConsultingEngagement {
+  +Guid Id
+  +string Name
+  +EngagementStage Stage
+  +string Category
+  +DateTime CreatedAt
+}
+
+class PhotographyBusinessSummary {
+  +string StudioRoute
+  +string EstimatesRoute
+  +int ActiveShootsCount
+  +int OpenEstimatesCount
+}
+
+class WeeklyPlanningLink {
+  +string Label
+  +string TargetRoute
+}
+
+class BusinessOverviewSnapshot {
+  +ConsultingEngagement[] Engagements
+  +FeedAvailability ConsultingFeedState
+  +PhotographyBusinessSummary StudioSummary
+  +FeedAvailability PhotographyFeedState
+  +WeeklyPlanningLink WeeklyPlanning
+}
+
+class GetBusinessOverviewQuery {
+  +string OptionalFeedKey
+}
+
+class GetBusinessOverviewQueryHandler {
+  +Handle(query: GetBusinessOverviewQuery): Task<BusinessOverviewSnapshot>
+}
+
+class CreateConsultingEngagementCommand {
+  +string Name
+}
+
+class CreateConsultingEngagementCommandHandler {
+  +Handle(command: CreateConsultingEngagementCommand): Task<ConsultingEngagement>
+}
+
+class ConsultingEngagementRepository {
+  +ListAll(): Task<ConsultingEngagement[]>
+  +Save(engagement: ConsultingEngagement): Task<void>
+}
+
+class StudioBusinessSummaryReadRepository {
+  +GetSummary(): Task<PhotographyBusinessSummary>
+}
+
+ConsultingEngagement --> EngagementStage : in stage
+BusinessOverviewSnapshot "1" *-- "*" ConsultingEngagement : lists
+BusinessOverviewSnapshot "1" --> "0..1" PhotographyBusinessSummary : summarizes
+BusinessOverviewSnapshot "1" --> "1" WeeklyPlanningLink : exposes
+BusinessOverviewSnapshot --> FeedAvailability : tracks per feed
+GetBusinessOverviewQueryHandler ..> GetBusinessOverviewQuery : handles
+GetBusinessOverviewQueryHandler --> ConsultingEngagementRepository : loads consulting from
+GetBusinessOverviewQueryHandler --> StudioBusinessSummaryReadRepository : loads studio from
+GetBusinessOverviewQueryHandler ..> BusinessOverviewSnapshot : builds
+CreateConsultingEngagementCommandHandler ..> CreateConsultingEngagementCommand : handles
+CreateConsultingEngagementCommandHandler --> ConsultingEngagement : constructs
+CreateConsultingEngagementCommandHandler --> ConsultingEngagementRepository : persists via
+@enduml

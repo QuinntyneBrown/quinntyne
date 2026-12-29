@@ -1,0 +1,72 @@
+@startuml
+title UML sequence behaviour — Filter studio pipeline and handle partial failure
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "StudioPage" as page
+  participant "StudioApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "StudioController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ListStudioAssignmentsQueryHandler" as listHandler
+  participant "GetStudioNextStepsQueryHandler" as stepsHandler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select stage tab (All work / Enquiry / Estimate / Booked / Proofing)
+page -> client : Request filtered assignments and next steps
+client -> ctrl : GET /api/studio/assignments?stage=...
+ctrl -> ctrl : Verify owner access policy
+alt Forbidden access
+  ctrl --> client : 403 Forbidden (zero payload)
+  client --> page : Forbidden response
+  page --> owner : Render Access required with View settings link
+else Authorized owner
+  ctrl -> listHandler : Dispatch ListStudioAssignmentsQuery (L2-030)
+  listHandler -> store : Query assignments matching stage filter
+  store --> listHandler : Matching assignment rows
+  listHandler --> ctrl : Typed assignment list
+  ctrl --> client : 200 OK assignment payload
+  client --> page : Filtered assignments
+  alt Zero matches for active stage tab
+    page --> owner : Render no-results state with clear-filter recovery (L2-030)
+  else One or more matches
+    page --> owner : Render filtered studio assignment cards (L2-030)
+  end
+
+  client -> ctrl : GET /api/studio/next-steps
+  ctrl -> stepsHandler : Dispatch GetStudioNextStepsQuery
+  stepsHandler -> store : Read pending follow-ups
+  alt Next-steps worker unavailable (partial state)
+    store --> stepsHandler : Subsystem timeout or read error
+    stepsHandler --> ctrl : Partial failure result
+    ctrl --> client : 503 Service Unavailable for next steps
+    client --> page : Degraded next-steps result
+    page --> owner : Keep assignment list active and show Next steps unavailable with Retry
+  else Next steps loaded
+    store --> stepsHandler : NextStepSummary list
+    stepsHandler --> ctrl : Typed next-steps list
+    ctrl --> client : 200 OK next-steps payload
+    client --> page : Next steps ready
+    page --> owner : Render Next steps panel and route links (/shoot, /estimates, /delivery)
+  end
+end
+@enduml

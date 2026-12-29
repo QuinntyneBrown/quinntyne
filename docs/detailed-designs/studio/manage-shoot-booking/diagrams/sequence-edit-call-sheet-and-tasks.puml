@@ -1,0 +1,78 @@
+@startuml
+title UML sequence behaviour — Edit call sheet and add preparation task
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ShootPage" as page
+  participant "EditCallSheetDialog / AddShootTaskDialog" as dialog
+  participant "ShootApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ShootsController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "UpdateCallSheet / AddPrepTask Handler" as handler
+  participant "Shoot" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Workspace is in read-only mode (L2-031)
+  page --> owner : Display Read only banner and disable Edit shoot and Add task
+else Writable owner session
+  owner -> dialog : Submit call-sheet changes or new preparation task
+  dialog -> dialog : Enter busy state and block duplicate submits
+  dialog -> client : Send UpdateCallSheetCommand or AddPrepTaskCommand
+  client -> ctrl : PUT /api/shoots/{id}/call-sheet or POST /api/shoots/{id}/tasks
+  ctrl -> ctrl : Verify owner write permission
+  alt Unauthorized write attempt
+    ctrl --> client : 403 Forbidden
+    client --> dialog : Read-only rejection
+    dialog --> owner : Block mutation and display access guidance
+  else Authorized write
+    ctrl -> handler : Dispatch shoot edit command (L2-031)
+    handler -> store : Load Shoot aggregate
+    store --> handler : Shoot record
+    handler -> entity : UpdateCallSheet(...) or AddTask(title)
+    alt Required field is blank (invalid) (L2-031)
+      entity --> handler : Field validation errors
+      handler --> ctrl : 400 Invalid input
+      ctrl --> client : Problem details
+      client --> dialog : Validation errors
+      dialog --> owner : Show invalid field messages without mutating stored shoot
+    else Valid input
+      entity --> handler : Updated Shoot aggregate
+      handler -> store : Commit Shoot changes locally
+      alt Local store failure
+        store --> handler : Write error
+        handler --> ctrl : 500 Save failed
+        ctrl --> client : Failure response
+        client --> dialog : Failed status
+        dialog --> owner : Preserve entered values and show Try again
+      else Commit succeeded
+        store --> handler : Persisted confirmation
+        handler --> ctrl : Updated Shoot DTO
+        ctrl --> client : 200 OK / 201 Created
+        client --> dialog : Success
+        dialog --> page : Close dialog and update shoot view
+        page --> owner : Emit call-sheet-saved or task-added notification (L2-031)
+      end
+    end
+  end
+end
+@enduml

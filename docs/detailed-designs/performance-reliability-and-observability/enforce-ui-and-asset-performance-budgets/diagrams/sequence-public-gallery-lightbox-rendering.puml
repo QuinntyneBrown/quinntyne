@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Public static gallery and lightbox rendering
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Public site visitor" as visitor
+box "Frontend — Photography Portfolio (Static Browser)" #E0F2FE
+  participant "StaticGalleryPage" as gallery
+  participant "PublicStaticLightboxController" as lightbox
+  participant "ZoomStateModel" as zoom
+end box
+box "Static Delivery — Static Web Host / CDN (No Workspace Backend)" #FFF4E5
+  participant "StaticAssetHost" as cdn
+end box
+
+visitor -> gallery : Request 1Gallery on simulated 4G mobile
+gallery -> cdn : GET static HTML + critical CSS + JS (<= 150 KB gzipped) (L2-069)
+cdn --> gallery : Static HTML with explicit width/height aspect ratios and critical assets
+gallery -> gallery : Reserve AspectRatioLayoutBox geometry before image decode (LCP <= 2.5 s, CLS <= 0.05) (L2-069)
+gallery --> visitor : Render layout-stable gallery grid (zero workspace backend calls)
+visitor -> gallery : Select photograph to open 1Lightbox
+gallery -> lightbox : Open slide in <= 100 ms (INP <= 200 ms) (L2-069)
+lightbox -> zoom : Initialize ZoomState.Unzoomed
+zoom --> lightbox : Unzoomed state
+lightbox --> visitor : Display full-screen frame (CLS = 0)
+visitor -> lightbox : Toggle zoom on current frame
+lightbox -> zoom : ToggleZoom() -> ZoomState.Zoomed
+zoom --> lightbox : Zoomed state
+lightbox --> visitor : Render zoomed frame (CLS = 0)
+visitor -> lightbox : Press ArrowRight or select thumbnail
+lightbox -> zoom : ResetOnSlideChange(nextIndex) -> ZoomState.Unzoomed (L2-069)
+zoom --> lightbox : Unzoomed state restored
+lightbox --> visitor : Render next frame within <= 100 ms with CLS = 0 (L2-069)
+@enduml

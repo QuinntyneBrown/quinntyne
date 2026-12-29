@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse the chaptered videos library
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "VideosLibraryPage, ChapteredVideoPlayer, AddVideoDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "VideosController", "Proposed HTTP controller", "Exposes GET /api/library/videos, PATCH chapter progress, and POST /api/library/videos")
+  Component(getHandler, "GetVideosLibraryQueryHandler", "Proposed query handler", "Loads recently opened videos, chapters, and selected video state")
+  Component(advanceHandler, "AdvanceVideoChapterCommandHandler", "Proposed command handler", "Advances active chapter index and persists playback offset")
+  Component(createHandler, "CreateVideoCommandHandler", "Proposed command handler", "Validates nonblank Title and adds LibraryVideo")
+  Component(entity, "LibraryVideo", "Proposed domain entity", "Owns ordered VideoChapter markers and bounded AdvanceToNextChapter() rule")
+  Component(repo, "VideoLibraryRepository", "Proposed repository", "Reads and persists video records within confined local roots (proposed policy)")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists local video catalog and chapter metadata")
+}
+
+Rel(ui, ctrl, "Calls video library and chapter endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetVideosLibraryQuery to")
+Rel(ctrl, advanceHandler, "Dispatches AdvanceVideoChapterCommand to")
+Rel(ctrl, createHandler, "Dispatches CreateVideoCommand to")
+Rel(getHandler, repo, "Loads video catalog and chapters from")
+Rel(advanceHandler, repo, "Loads and persists chapter progress via")
+Rel(advanceHandler, entity, "Calls AdvanceToNextChapter() on")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, repo, "Persists new video via")
+Rel(repo, store, "Queries and commits video rows in")
+@enduml

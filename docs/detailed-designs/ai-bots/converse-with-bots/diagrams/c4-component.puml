@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Converse with AI bots
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "ChatPage, AttachmentsDialog, NewMessageDialog, ChatApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "ChatController", "API controller (proposed)", "Exposes thread reads, attachment catalog reads, and message posting with write-permission guards")
+  Component(getHandler, "GetConversationQueryHandler", "Query handler (proposed)", "Loads ChatThread messages and target bot execution status")
+  Component(sendHandler, "SendChatMessageCommandHandler", "Command handler (proposed)", "Validates non-empty body, enforces active bot status, and dispatches reply")
+  Component(thread, "ChatThread", "Domain aggregate (proposed)", "Appends ChatMessage with validated AttachmentRef items")
+  Component(botReader, "BotStatusReader", "Infrastructure reader (proposed)", "Checks whether target bot is Active, Paused, or Deleted")
+  Component(catalog, "AttachmentCatalog", "Infrastructure reader (proposed)", "Lists approved local workspace references attachable to chat")
+  Component(chatStore, "ChatStore", "Persistence port (proposed)", "Reads and writes private local chat messages")
+  Component(dispatcher, "BotRuntimeDispatcher", "Execution port (proposed)", "Queues reply execution on Local Bot Worker")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Persists private chat history and bot state")
+
+Rel(app, ctrl, "Calls GET/POST /api/chat/*", "JSON / Loopback HTTP")
+Rel(ctrl, getHandler, "Dispatches GetConversationQuery")
+Rel(ctrl, sendHandler, "Dispatches SendChatMessageCommand")
+Rel(ctrl, catalog, "Lists attachable local references")
+Rel(getHandler, chatStore, "Loads ChatThread")
+Rel(getHandler, botReader, "Reads BotExecutionStatus")
+Rel(sendHandler, botReader, "Verifies bot is Active (not Paused)")
+Rel(sendHandler, catalog, "Verifies attachment references")
+Rel(sendHandler, thread, "Appends ChatMessage")
+Rel(sendHandler, chatStore, "Persists message")
+Rel(sendHandler, dispatcher, "Dispatches reply run")
+Rel(chatStore, db, "Reads and writes messages", "Parameterized SQL")
+Rel(botReader, db, "Reads bot status", "Parameterized SQL")
+@enduml

@@ -1,0 +1,60 @@
+@startuml
+title UML sequence behaviour — Browse local websites and route to workflows
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SitesPage" as page
+  participant "SitesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ListLocalSitesQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Navigate to /sites
+page -> client : Request local website drafts
+client -> ctrl : GET /api/sites
+ctrl -> ctrl : Verify owner access policy
+ctrl -> handler : Dispatch ListLocalSitesQuery (L2-034)
+handler -> store : Read local website draft summaries
+store --> handler : WebsiteDraftSummary list
+handler --> ctrl : Site list DTO
+ctrl --> client : 200 OK
+client --> page : Local websites payload
+alt Zero local websites exist (L2-034)
+  page --> owner : Render empty state with New site recovery CTA
+  owner -> page : Activate New site
+  page --> owner : Route to /new-site (L2-034)
+else One or more local sites exist (e.g. www.quinton.com, photography.quinton.com)
+  page --> owner : Render site cards with Edit pages, Releases, and New site controls (L2-034)
+  alt Owner activates Edit pages
+    owner -> page : Select Edit pages for target site
+    page --> owner : Route to /page-editor scoped to selected site (L2-034)
+  else Owner activates Releases
+    owner -> page : Select Releases for target site
+    page --> owner : Route to /history scoped to selected site (L2-034)
+  else Owner activates New site
+    owner -> page : Select New site
+    page --> owner : Route to /new-site (L2-034)
+  end
+end
+@enduml

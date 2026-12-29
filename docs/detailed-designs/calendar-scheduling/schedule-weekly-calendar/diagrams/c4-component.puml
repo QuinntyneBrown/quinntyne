@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Schedule events on the weekly calendar
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "WeeklyCalendarPage, WeeklyTasksPanel, NewEventDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "CalendarController", "Proposed HTTP controller", "Exposes GET /api/calendar/week and POST /api/calendar/events")
+  Component(getHandler, "GetWeeklyCalendarQueryHandler", "Proposed query handler", "Loads 7-day Toronto schedule and cross-domain weekly tasks")
+  Component(createHandler, "CreateCalendarEventCommandHandler", "Proposed command handler", "Validates Event and Time inputs and persists CalendarEvent")
+  Component(entity, "CalendarEvent", "Proposed domain entity", "Enforces nonblank title, day index 0..6, and linked route metadata")
+  Component(eventRepo, "CalendarEventRepository", "Proposed repository", "Reads and persists weekly CalendarEvent rows")
+  Component(taskRepo, "WeeklyTaskReadRepository", "Proposed repository", "Reads tasks handed off from /today, /issues, and /meeting-room")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Stores calendar and task data")
+}
+
+Rel(ui, ctrl, "Calls weekly calendar and event endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetWeeklyCalendarQuery to")
+Rel(ctrl, createHandler, "Dispatches CreateCalendarEventCommand to")
+Rel(getHandler, eventRepo, "Reads 7-day events from")
+Rel(getHandler, taskRepo, "Reads cross-domain weekly tasks from")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, eventRepo, "Persists new event via")
+Rel(eventRepo, store, "Queries and inserts event rows in")
+Rel(taskRepo, store, "Queries personal task rows from")
+@enduml

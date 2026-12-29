@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage the personal business and consulting overview
+
+Person(owner, "Workspace owner", "Tracks consulting engagements, checks photography studio status, and opens weekly planning")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace serving /business and linking to /studio, /estimates, and /meeting-room")
+System_Ext(worker, "Local background worker", "Optional local worker refreshing studio summary counts")
+
+Rel(owner, lifeos, "Reviews engagements, adds consulting work, and opens /studio, /estimates, or /meeting-room in", "Local browser UI")
+Rel(lifeos, worker, "Reads studio pipeline summary updates from", "Local IPC")
+@enduml

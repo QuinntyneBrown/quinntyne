@@ -1,0 +1,73 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Curate collection and prepare gallery draft
+
+enum CollectionFilterMode {
+  All
+  Picks
+}
+
+class CollectionFrameItem {
+  +string AssetId
+  +string FileName
+  +string ThumbnailPath
+  +bool IsPicked
+  +bool IsOriginalProtected
+}
+
+class PhotoCollection {
+  +string CollectionId
+  +string Title
+  +int TotalCount
+  +int PickedCount
+  +List<CollectionFrameItem> Frames
+  +FilterFrames(mode: CollectionFilterMode): List<CollectionFrameItem>
+  +PickAll(): void
+  +ClearPicks(): void
+  +BuildGalleryDraft(targetSiteSlug: string): GalleryDraftReference
+}
+
+class GalleryDraftReference {
+  +string DraftId
+  +string CollectionId
+  +string TargetSiteSlug
+  +List<string> SelectedAssetIds
+  +bool RequiresRightsReview
+  +bool OriginalsRemainPrivate
+}
+
+class PrepareGalleryDraftCommand {
+  +string CollectionId
+  +string TargetSiteSlug
+}
+
+interface CollectionRepository {
+  +Load(collectionId: string): PhotoCollection
+  +Save(collection: PhotoCollection): void
+}
+
+interface SiteDraftHandoffPort {
+  +StageLocalGalleryDraft(draft: GalleryDraftReference): string
+}
+
+class PrepareGalleryDraftHandler {
+  +Handle(cmd: PrepareGalleryDraftCommand): GalleryDraftResult
+}
+
+PrepareGalleryDraftHandler ..> PrepareGalleryDraftCommand : handles
+PrepareGalleryDraftHandler --> CollectionRepository : loads from
+PrepareGalleryDraftHandler --> PhotoCollection : builds draft from
+PrepareGalleryDraftHandler --> SiteDraftHandoffPort : stages draft via
+PhotoCollection "1" *-- "*" CollectionFrameItem : contains
+PhotoCollection ..> CollectionFilterMode : filters by
+PhotoCollection ..> GalleryDraftReference : produces
+@enduml

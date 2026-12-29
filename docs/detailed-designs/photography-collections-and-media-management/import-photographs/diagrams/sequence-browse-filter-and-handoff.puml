@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Browse collections, filter picks, and hand off to Shutter
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographyLibraryPage" as page
+  participant "PhotographyApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographyController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "ListLibraryQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "PhotographyRepository" as repo
+end box
+
+owner -> page : Open /photography (L2-025)
+page -> client : Request library snapshot (All photos)
+client -> controller : GET /api/photography/library?tab=all-photos
+controller -> handler : Dispatch ListLibraryQuery
+handler -> repo : ListLibrary(AllPhotos, query="")
+repo --> handler : 3 collections (Northern light, In good company, After hours) + 18 photos
+handler --> controller : LibrarySnapshot
+controller --> client : HTTP 200 library payload
+client --> page : Render collection cards and thumbnail grid
+page --> owner : Display collections and All photos grid (L2-025)
+
+alt Owner activates a collection card (L2-025)
+  owner -> page : Select Northern light card
+  page --> owner : Navigate to /collection scoped to Northern light (L2-025)
+else Owner filters Picks or searches with zero matches (L2-025)
+  owner -> page : Switch to Picks or enter unmatched search term
+  page -> client : GET /api/photography/library?tab=picks&q=Waterloo
+  client -> controller : Forward filtered query
+  controller -> handler : Dispatch ListLibraryQuery
+  handler -> repo : Query matching assets
+  repo --> handler : Empty frame list
+  handler --> controller : LibrarySnapshot (0 matches)
+  controller --> client : HTTP 200 empty results
+  client --> page : Render no-results state
+  page --> owner : Display "No matching photos." with Show all photos reset (L2-025)
+else Owner selects photos and activates Ask Shutter (L2-025)
+  owner -> page : Select QB_4201.ARW, QB_4203.ARW, QB_4205.ARW (selected state)
+  page --> owner : Display selection bar (3 photographs selected)
+  owner -> page : Activate Ask Shutter
+  page --> owner : Navigate to /chat with Shutter and selected photo context (L2-025)
+end
+@enduml

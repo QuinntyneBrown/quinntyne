@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse selected work (1SelectedWork)
+
+Person(visitor, "Portfolio visitor", "Browses curated photography on desktop, tablet, or mobile")
+System(portfolio, "Photography Portfolio", "Static public website (photography.quinton.com) presenting selected work, collections, gallery, lightbox, biography, and inquiry builder; zero workspace backend")
+System_Ext(cdn, "Static File Host / CDN", "Serves prebuilt HTML, CSS, JS, fonts, and web-optimized image derivatives read-only over HTTPS")
+
+Rel(visitor, portfolio, "Views two-photo selected work carousel and navigates to lightbox or gallery", "HTTPS")
+Rel(portfolio, cdn, "Loads static pages, manifests, and image derivatives from", "HTTPS GET")
+@enduml

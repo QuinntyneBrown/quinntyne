@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Inspect lightbox photograph (1Lightbox)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(overlay, "LightboxOverlay", "Proposed UI component", "Renders full-screen stage, alt text, k/N counter, arrows, thumbnail strip, zoom toggle, and focus trap")
+  Component(fsm, "LightboxStateMachine", "Proposed client domain", "Enforces cyclic wrap (1..N), zoom reset on slide change, and two-stage Escape state machine")
+  Component(swipe, "TouchSwipeRecognizer", "Proposed gesture recognizer", "Evaluates horizontal touch delta strictly above 48 px only when unzoomed")
+  Component(nav, "PortfolioNavigationService", "Proposed client router", "Returns visitor to 1Gallery upon final dismissal")
+}
+
+Container(assets, "Prebuilt Static Bundle", "Static files", "Serves web display previews and thumbnails")
+
+Rel(overlay, fsm, "Dispatches Open, Next, Previous, SelectIndex, ToggleZoom, and Escape to")
+Rel(overlay, swipe, "Delegates touchstart/touchend coordinates to")
+Rel(swipe, fsm, "Checks OpenUnzoomed state and triggers Next/Previous on")
+Rel(overlay, nav, "Routes back to 1Gallery on Closed transition via")
+Rel(overlay, assets, "Loads active displaySrc and thumbnailSrc from", "HTTPS GET")
+@enduml

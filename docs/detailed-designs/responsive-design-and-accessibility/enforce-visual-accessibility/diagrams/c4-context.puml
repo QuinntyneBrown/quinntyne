@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Enforce visual accessibility
+
+Person(owner, "Workspace owner", "Edits photo descriptions, runs contrast audits, and uses Life OS in light/dark themes")
+Person_Ext(visitor, "Public visitor", "Views public sites at 200% zoom, custom text spacing, dark mode, or reduced motion")
+
+System(workspace, "Quinntyne Life OS Workspace", "Local loopback workspace with light/dark tokens, image description editing, and pre-release contrast/alt verification")
+System(personalSite, "Personal Public Website", "Static 7-screen public site with pre-verified WCAG AA contrast, DM Serif Display/Instrument Serif typography, alt text, and reduced motion")
+System(portfolioSite, "Photography Portfolio", "Static 6-screen public portfolio with pre-verified WCAG AA contrast, descriptive photo alt text, zoom-safe layout, and reduced motion")
+System(identityBoard, "Brand Identity Board", "Static 2Identity specification defining light/dark specimens and typography pairings")
+
+Rel(owner, workspace, "Edits descriptions and triggers local contrast and release audits", "Loopback HTTP / CLI")
+Rel(owner, identityBoard, "References approved typography and theme token pairings", "Local static view")
+Rel(visitor, personalSite, "Reads pages under OS theme, zoom, spacing, and motion preferences", "HTTPS static delivery")
+Rel(visitor, portfolioSite, "Views galleries and 1Lightbox under OS theme, zoom, and motion preferences", "HTTPS static delivery")
+@enduml

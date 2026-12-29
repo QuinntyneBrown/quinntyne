@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Schedule a meeting
+
+Person(owner, "Workspace owner", "Configures meeting name, cadence, and bot participants")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /schedule and /meetings")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback-only service enforcing participant rules, uniqueness, and owner write access")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting meeting series and bot registry")
+}
+
+Rel(owner, app, "Submits meeting series form", "HTTP/Loopback")
+Rel(app, api, "Loads active bots and posts meeting series", "JSON/HTTP Loopback")
+Rel(api, db, "Checks bot status, name uniqueness, and writes MeetingSeries", "Local query")
+@enduml

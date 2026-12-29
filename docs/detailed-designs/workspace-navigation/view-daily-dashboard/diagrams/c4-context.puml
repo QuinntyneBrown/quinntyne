@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — View the daily dashboard
+
+Person(owner, "Workspace owner", "Reviews daily schedule, tasks, featured photography, pending approvals, and service status")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace serving /today and linked personal, photography, approval, and health routes")
+System_Ext(worker, "Local background worker", "Supplies asynchronous approval queue and service health status")
+
+Rel(owner, lifeos, "Reviews daily summary, adds and checks tasks, and navigates linked domains in", "Local browser UI")
+Rel(lifeos, worker, "Reads pending approvals and worker health from", "Local IPC")
+@enduml

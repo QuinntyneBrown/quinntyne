@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Clear-space audit and public-route exclusion check for 2Identity
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner / verifier" as verifier
+box "Frontend — Identity Board Specification View" #E0F2FE
+  participant "IdentityBoardView" as view
+end box
+box "Frontend — Brand Mark Domain and Clear-Space Spec" #ECFDF3
+  participant "BrandMarkAuditService" as audit
+  participant "ClearSpaceRule" as rule
+end box
+box "Build / Assets — Shared Brand SVG and Token Package" #FFF4E5
+  participant "Public Static Build Manifest" as manifest
+end box
+
+verifier -> audit : AuditClearSpace(renderedMarkElement, rule) [L2-055]
+audit -> view : Measure bounding box and aspect ratio across XS–XL
+view --> audit : Computed top/right/bottom/left insets and rendered aspect ratio
+audit -> rule : IsSatisfied(top, right, bottom, left) (>= 16 px) [L2-055]
+
+alt Any side < 16 px or SVG aspect ratio distorted
+  rule --> audit : false
+  audit --> verifier : ClearSpaceViolation or AspectRatioDistorted (fail verification) [L2-055]
+else All four sides >= 16 px and proportions intact
+  rule --> audit : true
+  audit -> manifest : AuditPublicBundleExclusion(routeManifest) [L2-055]
+  manifest --> audit : Public route list for www.quinton.com and photography.quinton.com
+  alt Route manifest contains 2Identity
+    audit --> verifier : PublicRouteLeak (block public export; 2Identity is not a public route) [L2-055]
+  else 2Identity absent from public route list
+    audit --> verifier : Compliant (all clear-space and internal-only checks passed) [L2-055]
+  end
+end
+@enduml

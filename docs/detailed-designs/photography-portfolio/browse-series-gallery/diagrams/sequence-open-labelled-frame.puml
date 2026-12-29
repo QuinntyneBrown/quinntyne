@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Render labelled gallery and open exact frame k in 1Lightbox
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "GalleryPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "GalleryNavigator" as navigator
+  participant "PortfolioNavigationService" as nav
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+visitor -> page : Open 1Gallery for seriesSlug
+page -> navigator : LoadSeries(seriesSlug) -> LoadingSeries
+navigator -> bundle : GET galleries.json (read-only static manifest)
+bundle --> navigator : Ordered GallerySeries[] with GalleryFrame[]
+navigator --> page : GallerySeries (State = Rendered) [L2-050]
+page --> visitor : Render gallery note, labelled frames with reserved aspect ratios (CLS = 0), and descriptive alt text [L2-050, L2-054]
+
+visitor -> page : Click or press Enter on labelled image k
+page -> nav : OpenLightbox(seriesSlug, position = k) [L2-050]
+nav --> visitor : Display 1Lightbox on exact image k with position k/N and matching alt text (<= 100 ms) [L2-050, L2-054]
+@enduml

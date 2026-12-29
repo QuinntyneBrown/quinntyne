@@ -1,0 +1,63 @@
+@startuml
+title UML sequence behaviour — Photograph frame navigation and pick toggle
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "GlobalShortcutRouter" as router
+  participant "EditableFieldGuard" as guard
+  participant "PhotographFrameNavigator" as nav
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotoCurationApi" as api
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "PhotoCurationService" as curationSvc
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> router : Press ArrowRight on /photograph frame-1 (L2-065)
+router -> nav : StepFrame(+1)
+nav -> api : GET /api/photography/frames/frame-2 (loopback)
+api -> curationSvc : LoadFrameMetadata("frame-2")
+curationSvc -> store : Read frame metadata and preview path
+store --> curationSvc : Frame metadata (original master untouched)
+curationSvc --> api : FrameViewDto
+api --> nav : 200 OK frame-2
+nav --> owner : Display frame-2 with updated position indicator
+
+owner -> router : Press P outside editable fields (L2-065 AC2)
+router -> guard : AllowsSingleKeyShortcut(ctx)
+guard --> router : true (PhotographViewer scope)
+router -> nav : TogglePick()
+nav -> api : PATCH /api/photography/frames/frame-2/pick (loopback)
+api -> curationSvc : TogglePickState("frame-2")
+
+alt Write authorized and local store commits
+  curationSvc -> store : Persist Picked/unpicked transition
+  store --> curationSvc : Commit confirmed
+  curationSvc --> api : UpdatedPickStateDto
+  api --> nav : 200 OK new pick state
+  nav --> owner : Update Picked button aria-pressed state
+else Read-only guard or local write failure
+  curationSvc --> api : 403 Forbidden or 503 LocalUnavailable
+  api --> nav : ProblemDetails error
+  nav --> owner : Retain previous pick state and present recoverable error notice
+end
+@enduml

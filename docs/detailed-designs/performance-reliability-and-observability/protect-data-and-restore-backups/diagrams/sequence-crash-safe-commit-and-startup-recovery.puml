@@ -1,0 +1,52 @@
+@startuml
+title UML sequence behaviour — Crash-safe persistence and startup recovery after SIGKILL
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "EstimatesOrRightsView" as view
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceWriteController" as ctrl
+end box
+box "Backend — Recovery Application and Domain" #ECFDF3
+  participant "StartupRecoveryCoordinator" as recovery
+  participant "AtomicStagingManager" as staging
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "DurableWorkspaceStore (WAL FULL)" as db
+end box
+
+owner -> view : Save payment in /estimates or permission in /rights
+view -> ctrl : POST /api/estimates/{id}/payments (loopback)
+ctrl -> db : CommitTransaction with WAL journaling and synchronous=FULL (RPO = 0) (L2-072)
+db -> db : Flush WAL frame via fsync before acknowledgement
+db --> ctrl : Durable commit confirmed
+ctrl --> view : 201 Created (record committed)
+view --> owner : Display confirmation
+
+note over ctrl, db : Unexpected process crash (SIGKILL) while a /work-queue job is in Running state
+
+recovery -> db : Open WAL store on restart and replay committed frames (L2-072)
+db --> recovery : Committed payment/permission intact (RPO = 0)
+recovery -> db : Query /work-queue jobs left in JobStatus.Running (L2-072)
+db --> recovery : Interrupted job(s) found
+recovery -> db : Reconcile each interrupted job to Failed (with retry) or resumable Queued (L2-072)
+recovery -> db : Append ActivityAuditEntry in /activity for crash reconciliation (L2-072)
+db --> recovery : Reconciliation committed durably
+recovery -> staging : CleanupOrphanedStagingFolders()
+staging --> recovery : Orphaned staging directories removed
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Handle degraded and resilient states
+
+enum PageResilienceState {
+  Loading
+  Default
+  Empty
+  Partial
+  Offline
+  Error
+  Forbidden
+  ReadOnly
+}
+
+enum DialogSubmissionState {
+  Idle
+  Validating
+  Invalid
+  Submitting
+  Busy
+  Failed
+  Succeeded
+}
+
+enum PanelHealthState {
+  Loading
+  Ready
+  Degraded
+}
+
+enum ConnectivityState {
+  Online
+  Offline
+}
+
+class FormDraftBuffer {
+  +FormId: string
+  +FieldValues: Map<string, string>
+  +Snapshot(values: Map<string, string>): void
+  +RestoreAll(): Map<string, string>
+}
+
+class MutationGuard {
+  +BusyIndicatorDelayMs: int
+  +DefaultTimeoutMs: int
+  +InFlight: bool
+  +ExecuteAsync(budgetMs: int): Task<bool>
+  +AbortOnTimeout(): void
+}
+
+class FormResilienceController {
+  +State: DialogSubmissionState
+  +FieldErrors: Map<string, string>
+  +Submit(values: Map<string, string>): Task<DialogSubmissionState>
+  +RetryLastDraft(): Task<DialogSubmissionState>
+}
+
+class PanelFetchResult {
+  +PanelKey: string
+  +Health: PanelHealthState
+  +Payload: object
+  +ErrorMessage: string
+}
+
+class PanelIsolationBoundary {
+  +PanelKey: string
+  +Health: PanelHealthState
+  +ApplyResult(result: PanelFetchResult): void
+  +RetryPanel(): Task<PanelFetchResult>
+}
+
+class ConnectivityMonitor {
+  +State: ConnectivityState
+  +IsExternalSyncAllowed(): bool
+  +AttemptReconnect(): Task<ConnectivityState>
+}
+
+class ResilientPageContainer {
+  +RoutePath: string
+  +State: PageResilienceState
+  +EvaluatePageState(results: List<PanelFetchResult>): PageResilienceState
+}
+
+FormResilienceController "1" *-- "1" FormDraftBuffer : preserves input in
+FormResilienceController "1" *-- "1" MutationGuard : guards writes with
+FormResilienceController --> DialogSubmissionState : transitions
+ResilientPageContainer "1" *-- "*" PanelIsolationBoundary : isolates
+ResilientPageContainer --> ConnectivityMonitor : observes
+ResilientPageContainer --> PageResilienceState : transitions
+PanelIsolationBoundary ..> PanelFetchResult : renders
+PanelIsolationBoundary --> PanelHealthState : tracks
+ConnectivityMonitor --> ConnectivityState : reports
+@enduml

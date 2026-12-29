@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Prepare and hand off private client delivery package
+
+Person(owner, "Workspace owner", "Assembles private client delivery packages for Oak Studio, Pine & Press, Mira James, and Vale Editions")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /delivery and choose-a-collection, proof-preview, review-package, and record-handoff dialogs")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service enforcing rights verification, local watermarking, EXIF stripping, and handoff persistence")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting delivery packages, linked collections, usage rights, and handoff references")
+  ContainerDb(vault, "Local Media Vault", "<TO SUPPLY>", "Read-only immutable photographic masters used as input for watermarked proofs")
+}
+System_Ext(exportDir, "Owner Local Export Folder", "Validated local directory holding prepared client package files (zero network upload)")
+
+Rel(owner, app, "Links collections, previews proofs, prepares packages, and records handoff", "HTTP/Loopback")
+Rel(app, api, "Submits delivery commands and queries", "JSON/HTTP Loopback")
+Rel(api, db, "Reads usage rights and persists package and handoff records", "Local transaction")
+Rel(api, vault, "Reads photographic masters read-only", "Local file I/O")
+Rel(api, exportDir, "Writes watermarked metadata-stripped local package", "Local file I/O")
+@enduml

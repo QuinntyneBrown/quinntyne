@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage client estimates and payments
+
+Person(owner, "Workspace owner", "Manages CAD quotes, acceptances, and manual payment records")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /estimates, new/revise estimate, read-only versions, record-acceptance, and record-payment dialogs")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Calculates CAD totals, versions estimates, and records manual payments with zero external payment calls")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists estimates, immutable versions, acceptance references, payment ledgers, and shoot readiness")
+}
+
+Rel(owner, spa, "Uses /estimates", "Loopback")
+Rel(spa, api, "Submits estimates, acceptances, and manual receipts", "JSON/Loopback")
+Rel(api, store, "Reads and writes estimate and ledger records", "Local I/O")
+@enduml

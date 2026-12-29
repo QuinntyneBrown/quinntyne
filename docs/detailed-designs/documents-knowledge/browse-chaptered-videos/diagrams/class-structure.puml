@@ -1,0 +1,90 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Browse the chaptered videos library
+
+class VideoChapter {
+  +int ChapterIndex
+  +string Label
+  +int StartSeconds
+}
+
+class LibraryVideo {
+  +Guid Id
+  +string Slug
+  +string Title
+  +int CurrentChapterIndex
+  +int PlaybackPositionSeconds
+  +VideoChapter[] Chapters
+  +DateTime LastOpenedAt
+  +AdvanceToNextChapter(): VideoChapter
+}
+
+class ChatVideoReference {
+  +Guid VideoId
+  +string Slug
+  +string Title
+  +int ActiveChapterIndex
+  +string TargetRoute
+}
+
+class VideosLibrarySnapshot {
+  +LibraryVideo[] RecentlyOpened
+  +LibraryVideo SelectedVideo
+}
+
+class GetVideosLibraryQuery {
+  +string SelectedSlug
+}
+
+class GetVideosLibraryQueryHandler {
+  +Handle(query: GetVideosLibraryQuery): Task<VideosLibrarySnapshot>
+}
+
+class AdvanceVideoChapterCommand {
+  +Guid VideoId
+}
+
+class AdvanceVideoChapterCommandHandler {
+  +Handle(command: AdvanceVideoChapterCommand): Task<LibraryVideo>
+}
+
+class CreateVideoCommand {
+  +string Title
+}
+
+class CreateVideoCommandHandler {
+  +Handle(command: CreateVideoCommand): Task<LibraryVideo>
+}
+
+class VideoLibraryRepository {
+  +ListRecentlyOpened(): Task<LibraryVideo[]>
+  +FindBySlug(slug: string): Task<LibraryVideo>
+  +FindById(id: Guid): Task<LibraryVideo>
+  +Save(video: LibraryVideo): Task<void>
+}
+
+LibraryVideo "1" *-- "1..*" VideoChapter : defines
+LibraryVideo ..> ChatVideoReference : builds handoff
+VideosLibrarySnapshot "1" *-- "*" LibraryVideo : lists
+VideosLibrarySnapshot "1" --> "0..1" LibraryVideo : selects
+GetVideosLibraryQueryHandler ..> GetVideosLibraryQuery : handles
+GetVideosLibraryQueryHandler --> VideoLibraryRepository : queries
+GetVideosLibraryQueryHandler ..> VideosLibrarySnapshot : returns
+AdvanceVideoChapterCommandHandler ..> AdvanceVideoChapterCommand : handles
+AdvanceVideoChapterCommandHandler --> LibraryVideo : advances
+AdvanceVideoChapterCommandHandler --> VideoLibraryRepository : loads / saves
+CreateVideoCommandHandler ..> CreateVideoCommand : handles
+CreateVideoCommandHandler --> LibraryVideo : constructs
+CreateVideoCommandHandler --> VideoLibraryRepository : persists via
+@enduml

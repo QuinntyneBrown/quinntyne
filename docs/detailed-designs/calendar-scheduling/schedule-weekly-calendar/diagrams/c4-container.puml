@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Schedule events on the weekly calendar
+
+Person(owner, "Workspace owner", "Manages weekly schedule and tasks")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders WeeklyCalendarPage (/calendar), WeeklyTasksPanel, NewEventDialog (new-event), and event-saved toast")
+  Container(api, "Local Workspace API", "Proposed local service", "Serves weekly calendar queries, validates local event creation, and reads cross-domain tasks")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores calendar events and personal tasks promoted from /today, /issues, and /meeting-room")
+}
+
+Rel(owner, ui, "Switches days, creates events, and activates linked cards in", "Browser")
+Rel(ui, api, "Fetches /api/calendar/week and posts /api/calendar/events over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Reads and writes events and reads cross-domain tasks in", "Local driver")
+@enduml

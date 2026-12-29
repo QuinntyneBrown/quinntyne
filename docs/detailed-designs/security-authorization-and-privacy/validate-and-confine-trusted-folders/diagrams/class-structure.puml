@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Validate and confine trusted folders
+
+enum TrustedFolderStatus <<proposed>> {
+  StagedForValidation
+  ValidatedActive
+  ValidationFailed
+  Revoked
+}
+
+class TrustedFolderRoot <<proposed>> {
+  +Guid RootId
+  +string SubmittedPath
+  +string? CanonicalRealPath
+  +TrustedFolderStatus Status
+  +bool IsReadableByServices(): bool
+  +PromoteToValidated(canonicalPath: string): void
+}
+
+class SensitivePathDenylist <<proposed>> {
+  +string[] ForbiddenPrefixes
+  +IsRestrictedPath(candidatePath: string): bool
+}
+
+class CanonicalPathResolver <<proposed>> {
+  +ContainsNulOrDotDot(rawPath: string): bool
+  +ResolveRealPath(rawPath: string): string
+}
+
+class ConfinedFilesystemGateway <<proposed>> {
+  +OpenConfinedRead(requestedPath: string, callerService: string): FileStream
+  +OpenConfinedWrite(requestedPath: string, callerService: string): FileStream
+  +VerifyDirectoryConfined(directoryPath: string): ConfinementResult
+}
+
+class ConfinementResult <<proposed>> {
+  +bool IsConfined
+  +string? CanonicalPath
+  +string? DenialReason
+}
+
+class StageTrustedFolderHandler <<proposed>> {
+  +Handle(localRoot: string): StageOutcome
+}
+
+class UpdateProjectWorkingDirectoryHandler <<proposed>> {
+  +Handle(projectId: string, workingDirectory: string): UpdatePathOutcome
+}
+
+StageTrustedFolderHandler --> SensitivePathDenylist : checks
+StageTrustedFolderHandler --> TrustedFolderRoot : creates staged
+UpdateProjectWorkingDirectoryHandler --> ConfinedFilesystemGateway : validates directory via
+ConfinedFilesystemGateway --> CanonicalPathResolver : resolves symlinks via
+ConfinedFilesystemGateway --> SensitivePathDenylist : blocks restricted targets via
+ConfinedFilesystemGateway "1" --> "*" TrustedFolderRoot : enforces containment within
+ConfinedFilesystemGateway ..> ConfinementResult : returns
+TrustedFolderRoot --> TrustedFolderStatus : holds
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Bounded worker scheduling and derivative generation
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkQueuePageView" as wqview
+  participant "WorkspaceRouterShell" as router
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkQueueController" as ctrl
+end box
+box "Backend — Worker Scheduling Domain" #ECFDF3
+  participant "BoundedWorkerPool" as pool
+  participant "WorkerResourcePolicy" as policy
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "MediaDerivativePipeline" as pipeline
+  database "Local Media Derivative Cache" as derivs
+end box
+
+owner -> wqview : Enqueue 100 proof, derivative, and static build jobs (L2-070)
+wqview -> ctrl : POST /api/work-queue/batch (100 jobs)
+ctrl -> pool : Enqueue 100 BackgroundJob records (JobStatus.Queued)
+pool -> policy : ComputeWorkerCap(CPU_cores) -> max(1, floor(CPU_cores / 2)) (L2-070)
+policy --> pool : Concurrency cap and 1 GB per-worker memory ceiling
+pool -> pool : Admit at most max(1, floor(CPU_cores / 2)) jobs to JobStatus.Running; keep remainder Queued
+pool -> pipeline : Execute off-thread RAW/ARW derivative and proof worker (<= 1 GB RAM) (L2-070)
+pipeline -> derivs : Write <= 400 px thumbnails and <= 2400 px display previews
+derivs --> pipeline : Derivatives persisted
+pipeline --> pool : Worker slot released; admit next queued job
+ctrl --> wqview : 202 Accepted (100 jobs accepted)
+owner -> router : Navigate to /today while worker pool runs under load
+router --> owner : /today settles in <= 100 ms (p95) without CPU starvation (L2-070)
+@enduml

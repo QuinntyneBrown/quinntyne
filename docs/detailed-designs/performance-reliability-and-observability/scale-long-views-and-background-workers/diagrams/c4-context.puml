@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Scale long views and background workers
+
+Person(owner, "Workspace owner", "Scrolls 19 long-capable workspace views and manages /work-queue and /automations jobs")
+Person_Ext(visitor, "Public portfolio visitor", "Browses 1Gallery and 1Lightbox using pre-generated static image derivatives")
+
+System(lifeos, "Quinntyne Life OS", "Local-first workspace enforcing virtualized lists, off-thread media derivatives, and bounded worker pools")
+System(portfolio, "Public Photography Portfolio", "Static 1Gallery and 1Lightbox bundle serving pre-generated derivatives with zero workspace backend")
+System_Ext(mediafs, "Local Photo Masters & Staging Disk", "Stores read-only RAW/ARW masters, derivative cache, and isolated job staging folders")
+System_Ext(cdn, "Static Web Host / CDN", "Serves exported static portfolio HTML and pre-generated <= 400 px / <= 2400 px derivatives")
+
+Rel(owner, lifeos, "Scrolls long views and queues or cancels background jobs", "Loopback")
+Rel(lifeos, mediafs, "Reads immutable masters, caches derivatives, and cleans job staging files", "Local file I/O")
+Rel(visitor, portfolio, "Views 1Gallery and 1Lightbox", "HTTPS")
+Rel(portfolio, cdn, "Loads pre-generated <= 400 px thumbnails and <= 2400 px previews", "HTTPS")
+@enduml

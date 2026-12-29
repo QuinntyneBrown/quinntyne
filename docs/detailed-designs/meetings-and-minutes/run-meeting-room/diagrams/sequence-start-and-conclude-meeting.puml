@@ -1,0 +1,88 @@
+@startuml
+title UML sequence behaviour — Start session, record notes, and save minutes
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "MeetingRoomPage" as page
+  participant "MeetingRoomApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingRoomController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "MeetingSessionApplicationService" as svc
+  participant "MeetingSession" as session
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "Local Bot Worker" as worker
+  database "MeetingSessionRepository" as repo
+end box
+
+owner -> page : Activate Start now on /meeting-room (L2-024)
+page -> client : Request session start
+client -> controller : POST /api/meetings/{id}/start
+controller -> svc : StartSession(sessionId)
+svc -> repo : Load MeetingSession
+repo --> svc : Scheduled session
+svc -> worker : Query readiness for Quinntyne and Shutter
+worker --> svc : ParticipantReadiness list
+
+alt At least two active bots report Ready (L2-024)
+  svc -> session : Start() with >= 2 Ready bots
+  session --> svc : Status transitioned to Live
+  svc -> repo : Save Live MeetingSession
+  repo --> svc : Commit succeeded
+  svc --> controller : SessionTransitionResult (Live)
+  controller --> client : HTTP 200 Live session state
+  client --> page : Switch to live Discussion view (In session)
+  page --> owner : Display active discussion and Add a note composer (L2-024)
+
+  owner -> page : Enter note and click Add
+  page -> client : POST /api/meetings/{id}/notes
+  client -> controller : Forward note content
+  controller -> svc : RecordNote(sessionId, content)
+  svc -> session : RecordNote("Owner", content) (L2-024)
+  session --> svc : MeetingNote appended
+  svc -> repo : Save session notes
+  repo --> svc : Commit succeeded
+  svc --> controller : NoteResult
+  controller --> client : HTTP 201 Note recorded
+  client --> page : Append note and emit note-recorded
+  page --> owner : Show note-recorded notification (L2-024)
+
+  owner -> page : Activate End & save minutes
+  page -> client : POST /api/meetings/{id}/end
+  client -> controller : End live session
+  controller -> svc : EndAndSaveMinutes(sessionId)
+  svc -> session : EndAndSaveMinutes(decisions, nextSteps) (L2-024)
+  session --> svc : Status transitioned to MinutesSaved
+  svc -> repo : Persist MeetingMinutes in one unit of work
+  repo --> svc : Commit succeeded
+  svc --> controller : MinutesResult
+  controller --> client : HTTP 200 MinutesSaved
+  client --> page : Transition to minutes view and emit minutes-saved
+  page --> owner : Show saved Decisions and next steps with minutes-saved toast (L2-024)
+else Fewer than two active bots are Ready (e.g. Shutter skipped) (L2-024)
+  svc -> session : Start() with < 2 Ready bots
+  session --> svc : Reject (BlockedInsufficientParticipants)
+  svc --> controller : PreconditionFailed ("Two active bots are required to start.")
+  controller --> client : HTTP 409 Conflict
+  client --> page : Enter not-enough-participants state
+  page --> owner : Display "Two active bots are required to start." and block Live mode (L2-024)
+end
+@enduml

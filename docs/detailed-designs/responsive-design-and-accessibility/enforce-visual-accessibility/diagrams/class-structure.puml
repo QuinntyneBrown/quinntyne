@@ -1,0 +1,110 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Enforce visual accessibility
+
+enum ThemeName {
+  Light
+  Dark
+}
+
+enum ContrastThresholdKind {
+  NormalText_4_5
+  LargeTextOrUi_3_0
+  Decorative_1_0
+}
+
+enum MotionMode {
+  Standard
+  Reduced
+}
+
+enum AuditOutcome {
+  Passed
+  FailedContrast
+  MissingAltText
+  UnresolvedToken
+}
+
+class ColorTokenPair <<proposed>> {
+  +string ForegroundToken
+  +string BackgroundToken
+  +ContrastThresholdKind Threshold
+  +ThemeName Theme
+  +float MeasuredRatio
+  +Passes(): bool
+}
+
+class ContrastAuditReport <<proposed>> {
+  +AuditOutcome Outcome
+  +int PassedCount
+  +int FailedCount
+  +int UnresolvedCount
+  +List<ColorTokenPair> Failures
+}
+
+class ContrastAuditGate <<proposed>> {
+  +string TokensCssPath
+  +string PairsJsonPath
+  +RunContrastVerification(): ContrastAuditReport
+}
+
+class CheckContrastScript <<tool>> {
+  +ParseThemes(css: string): Map<string, Map<string, string>>
+  +ComputeRatio(fgHex: string, bgHex: string): float
+}
+
+class ImageAltMetadata <<proposed>> {
+  +string AssetId
+  +string Filename
+  +string AltText
+  +bool IsDecorative
+  +bool AriaHidden
+}
+
+class ImageAltPolicyGuard <<proposed>> {
+  +ValidateImage(meta: ImageAltMetadata): AuditOutcome
+  +ValidateDecorativeIcon(ariaHidden: bool, altText: string): bool
+}
+
+class ThemeTokenApplicator <<proposed>> {
+  +ThemeName ActiveTheme
+  +ApplyTheme(theme: ThemeName): void
+}
+
+class TypographyScalePolicy <<proposed>> {
+  +string AppFontFamily
+  +string PublicDisplayFont
+  +string PublicSerifAccentFont
+  +string FontDisplayStrategy
+  +VerifyZoomAndTextSpacing(zoomPercent: int): bool
+}
+
+class MotionPreferenceController <<proposed>> {
+  +MotionMode Mode
+  +float ReducedMaxDurationMs
+  +EvaluatePreference(prefersReduced: bool): MotionMode
+}
+
+ContrastAuditGate ..> CheckContrastScript : invokes
+ContrastAuditGate ..> ContrastAuditReport : produces
+ContrastAuditReport "1" *-- "*" ColorTokenPair : reports
+ContrastAuditReport --> AuditOutcome : classifies
+ColorTokenPair --> ContrastThresholdKind : enforces
+ColorTokenPair --> ThemeName : scoped to
+ImageAltPolicyGuard ..> ImageAltMetadata : validates
+ImageAltPolicyGuard ..> AuditOutcome : returns
+ThemeTokenApplicator --> ThemeName : applies
+MotionPreferenceController --> MotionMode : owns
+ThemeTokenApplicator ..> TypographyScalePolicy : pairs with
+@enduml

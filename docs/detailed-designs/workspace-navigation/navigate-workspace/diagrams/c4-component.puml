@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Navigate and search the workspace
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "WorkspaceShellComponent, SearchWorkspaceDialog, NotificationCenterComponent, ThemePreferenceStore")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "WorkspaceSearchController", "Proposed HTTP controller", "Exposes GET /api/workspace/search and PUT /api/workspace/preferences/theme")
+  Component(searchHandler, "SearchWorkspaceQueryHandler", "Proposed query handler", "Validates query input and executes local workspace lookup")
+  Component(themeHandler, "UpdateThemePreferenceCommandHandler", "Proposed command handler", "Validates and persists Light/Dark theme selection")
+  Component(index, "WorkspaceSearchIndex", "Proposed domain query service", "Matches query terms against 39 routes, bots, and indexed local records")
+  Component(prefRepo, "PreferenceRepository", "Proposed repository", "Reads and writes workspace preference records")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists local index and preferences")
+}
+
+Rel(ui, ctrl, "Calls search and theme endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, searchHandler, "Dispatches SearchWorkspaceQuery to")
+Rel(ctrl, themeHandler, "Dispatches UpdateThemePreferenceCommand to")
+Rel(searchHandler, index, "Queries matching routes and entities via")
+Rel(index, store, "Reads indexed workspace metadata from")
+Rel(themeHandler, prefRepo, "Saves theme preference via")
+Rel(prefRepo, store, "Reads and writes preference row in")
+@enduml

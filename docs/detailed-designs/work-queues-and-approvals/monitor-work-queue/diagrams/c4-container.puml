@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Monitor the background work queue
+
+Person(owner, "Workspace owner", "Tracks background jobs at /work-queue")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /work-queue job tabs, partial-telemetry retry, and cancel/re-queue notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Combines persisted job runs with live worker telemetry and handles cancel and re-queue commands")
+  Container(worker, "Local Work Queue Runner", "Background worker (<TO SUPPLY>)", "Executes local jobs, reports live telemetry, and aborts cancelled runs cleanly")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores background job run records and activity audit entries")
+}
+
+Rel(owner, app, "Inspects job tabs, clicks Cancel job, or clicks Queue again", "Browser / Local UI")
+Rel(app, api, "Queries work queue and submits cancel or re-queue requests", "JSON / Loopback HTTP")
+Rel(api, store, "Reads and persists job runs and audit events", "Parameterized local queries")
+Rel(api, worker, "Fetches live telemetry, signals cancel, or dispatches queued run", "Local IPC")
+Rel(worker, store, "Updates run progress and completion states", "Parameterized local queries")
+@enduml

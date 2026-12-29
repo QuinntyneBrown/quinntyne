@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Monitor the background work queue
+
+Person(owner, "Workspace owner", "Monitors local background jobs, cancels active runs, and re-queues cancelled or completed jobs")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+
+Rel(owner, lifeos, "Inspects /work-queue, cancels or re-queues jobs, and navigates to /automations and /activity")
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage focus and announcements
+
+Container_Boundary(workspaceSpa, "Life OS Workspace App (Frontend — Proposed Policy)") {
+  Component(modalMgr, "ModalFocusManager", "Proposed focus controller", "Captures trigger, traps Tab/Shift+Tab, restores focus on close")
+  Component(modalSem, "ModalSemanticsAdapter", "Proposed ARIA adapter", "Assigns role=dialog/alertdialog, aria-modal=true, aria-labelledby, background inert")
+  Component(notifCtrl, "NotificationRegionController", "Proposed toast controller", "Manages 39 notification groups and keyboard-dismissible persistent toasts")
+  Component(liveAnn, "AriaLiveAnnouncer", "Proposed live-region service", "Routes info/success/with-action to polite status and danger/error/failed to assertive alert")
+  Component(formBinder, "FormValidationBinder", "Proposed form ARIA module", "Sets aria-invalid=true and aria-describedby for invalid and duplicate errors")
+}
+
+Container_Boundary(loopbackApi, "Local Workspace API") {
+  Component(mutApi, "WorkspaceMutationApi", "Proposed loopback endpoint", "Processes dialog and form commands on 127.0.0.1 / ::1")
+  Component(valSvc, "WorkspaceValidationService", "Proposed domain validator", "Detects invalid fields and duplicate names (e.g., /new-bot)")
+}
+
+Container_Boundary(publicSite, "Public Static Sites Runtime (Zero Workspace Backend)") {
+  Component(pubModal, "StaticModalFocusManager", "Proposed client module", "Applies focus trap and restoration on 0Photography modal and 1Lightbox")
+  Component(pubVal, "StaticInquiryValidationBinder", "Proposed client module", "Validates 1Inquiry fields and binds aria-invalid/aria-describedby client-side")
+  Component(pubDom, "StaticBrowserAccessibilityTree", "Browser DOM", "Exposes modal roles, focus order, and inline error associations locally")
+}
+
+Rel(modalMgr, modalSem, "Configures ARIA modal attributes and background inert")
+Rel(notifCtrl, liveAnn, "Publishes non-focus-stealing announcements")
+Rel(formBinder, mutApi, "Submits workspace form payloads", "Loopback HTTP")
+Rel(mutApi, valSvc, "Validates fields and uniqueness")
+Rel(mutApi, notifCtrl, "Returns success or failure outcome for live announcement")
+Rel(pubModal, pubDom, "Traps and restores focus strictly in browser")
+Rel(pubVal, pubDom, "Binds 1Inquiry ARIA errors strictly in browser")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage usage rights and consent history
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "UsageRightsController", "Local API controller", "Exposes assignment rights queries, record-permission, and confirmation-gated revoke endpoints")
+  Component(svc, "UsageRightsService", "Application service", "Validates consent evidence, checks explicit confirmation flag, and commits rights transitions")
+  Component(agg, "AssignmentRightsRecord", "Domain aggregate", "Owns PrivateProofs, PublicPortfolio, and MarketingEmail grants plus consent history")
+  Component(repo, "UsageRightsRepository", "Persistence gateway", "Loads and persists encrypted assignment rights and append-only consent history")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Stores usage permissions and consent history ledger")
+}
+
+Rel(ctrl, svc, "Dispatches RecordPermissionCommand and RevokePermissionCommand")
+Rel(svc, agg, "Invokes RecordPermission and Revoke")
+Rel(svc, repo, "Loads and persists AssignmentRightsRecord")
+Rel(repo, db, "Reads and writes rights tables")
+@enduml

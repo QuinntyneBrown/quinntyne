@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Inspect lightbox photograph (1Lightbox)
+
+Person(visitor, "Portfolio visitor", "Uses arrows, keyboard, thumbnails, zoom, Escape, and touch swipes in 1Lightbox")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Runs 1Lightbox state machine, zoom reset, two-stage Escape dismissal, and touch swipe guard locally")
+  Container(assets, "Prebuilt Static Bundle", "HTML, JSON manifests, WebP/JPEG derivatives", "Read-only static display previews and thumbnails; excludes raw masters and workspace APIs")
+}
+
+Rel(visitor, webapp, "Interacts via pointer, keyboard, and touch gestures", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Fetches prebuilt display and thumbnail derivatives from", "Static HTTP GET")
+@enduml

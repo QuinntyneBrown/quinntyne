@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Configure workspace settings
+
+Person(owner, "Workspace owner", "Configures preferences, policies, providers, channels, and trusted folders on /settings")
+System(lifeos, "Quinntyne Life OS Workspace", "Single-owner local-first workspace running on loopback")
+System_Ext(osvault, "OS Secure Credential Store", "Operating system keychain holding provider and channel secrets")
+System_Ext(hostfs, "Local Device Filesystem", "Candidate trusted folder roots and local preference backup archives")
+
+Rel(owner, lifeos, "Manages 5 settings tabs, toggles theme, and stages trusted folders in", "Browser / Loopback")
+Rel(lifeos, osvault, "Stores and reads masked provider and channel credentials in [Proposed policy]", "OS Keychain API")
+Rel(lifeos, hostfs, "Stages candidate trusted folders and writes preference backups to", "Local File I/O")
+@enduml

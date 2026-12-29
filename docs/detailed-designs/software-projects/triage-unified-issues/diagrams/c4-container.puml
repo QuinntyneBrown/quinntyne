@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Triage unified issues
+
+Person(owner, "Workspace owner", "Triages unified issues in /issues")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /issues, read-only issue dialogs, and added-to-my-tasks notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Aggregates GitHub and docs/issues records, serves read-only details, and promotes tasks")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores cached GitHub issues, parsed local issue index, and /today personal tasks")
+}
+
+System_Ext(fs, "Local filesystem", "Approved repository folders holding docs/issues/*.md")
+
+Rel(owner, app, "Filters issues, opens detail dialogs, and promotes tasks", "Browser / Local UI")
+Rel(app, api, "Queries issues and promotes tasks", "JSON / Loopback HTTP")
+Rel(api, store, "Reads indexed issues and writes promoted personal tasks", "Parameterized local queries")
+Rel(api, fs, "Reads docs/issues Markdown files (read-only)", "OS filesystem API")
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Curate collection and prepare gallery draft
+
+Person(owner, "Workspace owner", "Curates collection picks, switches sets, and prepares local gallery drafts")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace hosting /collection, /photograph, /page-editor, and /rights with zero public-site backend")
+
+Rel(owner, lifeos, "Curates frames and prepares device-local gallery drafts on /collection")
+@enduml

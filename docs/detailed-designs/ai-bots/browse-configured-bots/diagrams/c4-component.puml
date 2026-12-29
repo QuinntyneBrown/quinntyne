@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse configured bots
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "BotsPage, BotsApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "BotsController", "API controller (proposed)", "Exposes GET /api/bots with loopback and owner authorization checks")
+  Component(handler, "ListConfiguredBotsQueryHandler", "Query handler (proposed)", "Projects configured local bots and computes empty-directory metadata")
+  Component(summary, "BotSummary", "Read model (proposed)", "Holds BotId, Name, PurposeSummary, and BotDirectoryStatus")
+  Component(storePort, "BotDirectoryStore", "Persistence port (proposed)", "Queries active and paused local bots excluding deleted bots")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Persists configured bot profiles")
+
+Rel(app, ctrl, "Calls GET /api/bots", "JSON / Loopback HTTP")
+Rel(ctrl, handler, "Dispatches ListConfiguredBotsQuery")
+Rel(handler, storePort, "Loads configured bot summaries")
+Rel(handler, summary, "Projects BotSummary records")
+Rel(storePort, db, "Reads bot records", "Parameterized SQL")
+@enduml

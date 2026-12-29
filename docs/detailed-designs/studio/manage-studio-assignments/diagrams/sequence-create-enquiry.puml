@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Capture new client enquiry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "NewEnquiryDialog" as dialog
+  participant "StudioApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "StudioController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateEnquiryCommandHandler" as handler
+  participant "StudioAssignment" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> dialog : Open New enquiry and fill Client, Contact, Email, Assignment, Brief
+owner -> dialog : Activate Save enquiry
+dialog -> dialog : Enter busy state and disable duplicate submit
+dialog -> client : Submit CreateEnquiryCommand payload
+client -> ctrl : POST /api/studio/enquiries
+ctrl -> handler : Dispatch CreateEnquiryCommand (L2-030)
+handler -> entity : StudioAssignment.CreateEnquiry(fields)
+alt Missing required field or invalid email format (L2-030)
+  entity --> handler : ValidationFailure list (field-linked)
+  handler --> ctrl : 400 Invalid enquiry payload
+  ctrl --> client : Validation problem details
+  client --> dialog : Field errors
+  dialog --> owner : Render invalid state with field-linked errors and keep entered input
+else Valid enquiry payload
+  entity --> handler : New StudioAssignment (Stage = Enquiry)
+  handler -> store : Persist assignment in local transaction
+  alt Local store write failure
+    store --> handler : Persistence error
+    handler --> ctrl : 500 Local persistence failed
+    ctrl --> client : Failure response
+    client --> dialog : Save failed
+    dialog --> owner : Render failed state preserving all fields with Try again
+  else Persisted locally
+    store --> handler : Commit confirmed (zero outbound calls)
+    handler --> ctrl : Created StudioAssignment DTO
+    ctrl --> client : 201 Created
+    client --> dialog : Enquiry saved locally
+    dialog --> owner : Close dialog and refresh /studio Enquiry stage (L2-030)
+  end
+end
+@enduml

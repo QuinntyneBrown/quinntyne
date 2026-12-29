@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Edit website pages
+
+Person(owner, "Workspace owner", "Edits page copy and curates approved public web copies locally")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace saving website drafts strictly on this device")
+
+Rel(owner, lifeos, "Edits site pages and curates web copies on /page-editor", "Loopback UI")
+@enduml

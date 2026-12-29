@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Protect data at rest and scrub exports
+
+Person(owner, "Workspace owner", "Operates /photograph, /settings, /release, /history, and /activity")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(ui, "Life OS Workspace App", "Web SPA", "Renders non-destructive /photograph views, masked secret badges on /settings, /release exclusion review, and read-only /activity ledger")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service", "Enforces SHA-256 master immutability, EXIF/private-note scrubbing, OS secret vaulting, and SHA-256 audit hash chaining with zero telemetry")
+  ContainerDb(encdb, "AES-256 Encrypted Workspace Store", "SQLCipher / AES-256-GCM", "Encrypts /life-records, /clients, /estimates, /chat memories, master SHA-256 manifests, and hash-chained /activity rows")
+}
+System_Ext(oskeychain, "Operating System Secure Keychain", "Holds 256-bit DB master key and provider/channel API secrets")
+System_Ext(masterfs, "Read-Only Master Photo Storage", "Protected original camera files (e.g. QB_4201.ARW) and separate edited copies")
+System_Ext(releasefs, "Local Static Export Folder", "Sanitized static HTML/images stripped of GPS/EXIF/IPTC and private workspace notes")
+
+Rel(owner, ui, "Saves edited photo copies, configures secrets, builds static bundles, and audits events in", "Loopback HTTP")
+Rel(ui, api, "Sends commands and queries over loopback to", "JSON / Loopback")
+Rel(api, oskeychain, "Fetches DB encryption key and stores/masks provider secrets in", "OS Keychain API")
+Rel(api, encdb, "Reads and writes encrypted domain tables and SHA-256-chained /activity records in", "Encrypted SQL")
+Rel(api, masterfs, "Seals read-only originals and verifies SHA-256 checksums before/after edits on", "Confined File I/O")
+Rel(api, releasefs, "Writes EXIF-scrubbed, note-free static bundles to", "Confined File I/O")
+@enduml

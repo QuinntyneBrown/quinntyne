@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage the personal business and consulting overview
+
+Person(owner, "Workspace owner", "Manages consulting and studio business summaries")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Renders BusinessOverviewPage (/business), BusinessFeedFallbackPanel (partial), and NewEngagementDialog")
+  Container(api, "Local Workspace API", "Proposed local service", "Aggregates consulting and photography feeds independently and persists new engagements")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores consulting engagements and studio/estimate summary projections")
+}
+
+Rel(owner, ui, "Views business overview, retries degraded panels, and adds engagements in", "Browser")
+Rel(ui, api, "Calls /api/business/overview, /api/business/feeds/{feedKey}, and /api/business/engagements over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Queries consulting and studio summaries and writes engagements in", "Local driver")
+@enduml

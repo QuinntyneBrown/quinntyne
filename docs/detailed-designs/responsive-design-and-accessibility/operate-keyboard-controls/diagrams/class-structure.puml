@@ -1,0 +1,109 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Operate keyboard controls
+
+enum ShortcutScope {
+  GlobalWorkspace
+  EditableField
+  ModalOverlay
+  PhotographViewer
+  PublicShowcaseModal
+  PortfolioLightbox
+}
+
+enum LightboxZoomState {
+  Closed
+  OpenUnzoomed
+  OpenZoomed
+}
+
+enum SwipeOutcome {
+  AdvanceNext
+  RetreatPrevious
+  IgnoredBelowThreshold
+  IgnoredWhileZoomed
+}
+
+class KeyboardEventContext <<proposed>> {
+  +string Key
+  +bool CtrlKey
+  +bool MetaKey
+  +bool AltKey
+  +string TargetTagName
+  +bool TargetContentEditable
+  +ShortcutScope Scope
+}
+
+class EditableFieldGuard <<proposed>> {
+  +IsEditableTarget(ctx: KeyboardEventContext): bool
+  +AllowsSingleKeyShortcut(ctx: KeyboardEventContext): bool
+}
+
+class SkipLinkController <<proposed>> {
+  +string TargetLandmarkId
+  +ActivateSkipToMain(): bool
+}
+
+class GlobalShortcutRouter <<proposed>> {
+  +ShortcutScope ActiveScope
+  +Dispatch(ctx: KeyboardEventContext): bool
+}
+
+class WorkspaceSearchLauncher <<proposed>> {
+  +bool IsOpen
+  +OpenAndFocusInput(): void
+  +DismissOnEscape(): void
+}
+
+class PhotographFrameNavigator <<proposed>> {
+  +int CurrentFrameIndex
+  +int TotalFrames
+  +bool IsPicked
+  +StepFrame(delta: int): int
+  +TogglePick(): Promise<bool>
+}
+
+class LightboxInteractionController <<proposed>> {
+  +LightboxZoomState State
+  +int ActiveSlideIndex
+  +int SlideCount
+  +OpenSlide(index: int): void
+  +StepCyclic(delta: int): int
+  +SelectThumbnail(index: int): void
+  +ToggleZoom(): LightboxZoomState
+  +HandleEscape(): LightboxZoomState
+}
+
+class SwipeGestureRecognizer <<proposed>> {
+  +int ThresholdPx
+  +EvaluateSwipe(deltaXPx: int, state: LightboxZoomState): SwipeOutcome
+}
+
+class FocusIndicatorPolicyRule <<proposed>> {
+  +int MinOutlineWidthPx
+  +float MinContrastRatio
+  +VerifyVisibleFocusAndNoTrap(screenId: string): bool
+}
+
+GlobalShortcutRouter --> EditableFieldGuard : guards via
+GlobalShortcutRouter --> ShortcutScope : tracks
+GlobalShortcutRouter ..> KeyboardEventContext : inspects
+GlobalShortcutRouter --> WorkspaceSearchLauncher : opens
+GlobalShortcutRouter --> PhotographFrameNavigator : routes /photograph keys
+LightboxInteractionController --> LightboxZoomState : owns
+SwipeGestureRecognizer ..> LightboxZoomState : checks
+SwipeGestureRecognizer ..> SwipeOutcome : returns
+LightboxInteractionController --> SwipeGestureRecognizer : consumes
+SkipLinkController ..> FocusIndicatorPolicyRule : audited by
+@enduml

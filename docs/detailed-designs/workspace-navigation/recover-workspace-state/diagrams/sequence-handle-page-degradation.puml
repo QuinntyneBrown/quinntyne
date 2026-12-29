@@ -1,0 +1,74 @@
+@startuml
+title UML sequence behaviour — Page error, offline, and partial recovery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PageResilienceBoundary" as page
+  participant "SectionFallbackPanel" as panel
+  participant "LocalSnapshotCache" as cache
+  participant "WorkspaceHealthApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceResilienceController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ProbeLocalServiceQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LocalHealthRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open any workspace route
+page -> page : Enter Loading state
+page -> client : Request route data and subsection feeds
+
+alt Single subsection fails on one of 12 partial-capable pages (L2-002)
+  client -> controller : GET route payload
+  controller -> handler : Evaluate subsection health
+  handler -> repo : CheckStoreAndWorkers(routeKey)
+  repo -> store : Read healthy panels; secondary worker times out
+  store --> repo : Partial dataset + section timeout
+  repo --> handler : SectionHealthStatus[] (mixed)
+  handler --> controller : Partial response
+  controller --> client : 200 OK with degraded section flag
+  client --> page : Healthy sections + unavailable section metadata
+  page -> panel : Render inline unavailable notice with Retry (L2-002)
+  panel --> owner : Keep healthy panels usable and display Retry
+  owner -> panel : Activate Retry on degraded subsection
+  panel -> client : Re-fetch degraded subsection only
+  client --> panel : Restored subsection data
+  panel --> owner : Replace notice with healthy panel
+else Local service fails to respond (L2-002)
+  client --> page : Connection refused / timeout error
+  page -> page : Transition to Error state
+  page --> owner : Confirm saved work remains on device and show Try again
+  owner -> page : Activate Try again
+  page -> client : Retry route load
+else Device is disconnected (L2-002)
+  page -> cache : ReadSnapshot(routeKey)
+  cache --> page : Cached local snapshot
+  page -> page : Transition to Offline and disable mutating edits
+  page --> owner : Show "Offline · Saved copy" banner and Reconnect action
+  owner -> page : Activate Reconnect
+  page -> client : GET /api/workspace/connectivity
+  client -> controller : Probe local host
+  controller --> client : 200 OK Ready
+  client --> page : Connectivity restored
+  page --> owner : Reload live route state
+end
+@enduml

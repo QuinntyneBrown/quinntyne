@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Prepare and hand off private client delivery package
+
+enum DeliveryPackageStatus {
+  Unlinked
+  RightsVerificationRequired
+  CuratingProofs
+  PreparedLocally
+  HandedOff
+}
+
+class DeliveryProofItem {
+  +string ProofId
+  +string AssetId
+  +string CodeLabel
+  +bool IsSelected
+}
+
+class HandoffRecord {
+  +string TransferReference
+  +string RecordedAtIso
+}
+
+class ClientDeliveryPackage {
+  +string PackageId
+  +string AssignmentId
+  +string ClientName
+  +string ContactEmail
+  +string LinkedCollectionId
+  +DeliveryPackageStatus Status
+  +List<DeliveryProofItem> Proofs
+  +HandoffRecord Handoff
+  +LinkCollection(collectionId: string, proofs: List<DeliveryProofItem>): void
+  +RemoveProof(proofId: string): void
+  +MarkPreparedLocally(localBundlePath: string): void
+  +RecordHandoff(reference: string): ValidationResult
+}
+
+interface UsageRightsReadPort {
+  +HasActivePrivateProofsPermission(assignmentId: string, assetIds: List<string>): RightsCheckResult
+  +HasActivePublicPortfolioPermission(assetIds: List<string>): RightsCheckResult
+}
+
+class RightsVerificationPolicy {
+  +EvaluateForDelivery(pkg: ClientDeliveryPackage): PolicyDecision
+  +EvaluateForPublicBuild(assetIds: List<string>): PolicyDecision
+}
+
+interface LocalPackageAssembler {
+  +BuildWatermarkedLocalBundle(pkg: ClientDeliveryPackage): string
+}
+
+interface ClientDeliveryRepository {
+  +LoadByAssignment(assignmentId: string): ClientDeliveryPackage
+  +Save(pkg: ClientDeliveryPackage): void
+}
+
+class ClientDeliveryService {
+  +LinkCollection(assignmentId: string, collectionId: string): LinkResult
+  +RemoveProof(assignmentId: string, proofId: string): CurationResult
+  +PrepareLocalPackage(assignmentId: string): PrepareResult
+  +RecordHandoff(assignmentId: string, reference: string): HandoffResult
+}
+
+ClientDeliveryService --> ClientDeliveryRepository : loads / saves
+ClientDeliveryService --> ClientDeliveryPackage : mutates
+ClientDeliveryService --> RightsVerificationPolicy : enforces
+ClientDeliveryService --> LocalPackageAssembler : builds locally via
+RightsVerificationPolicy --> UsageRightsReadPort : reads /rights via
+ClientDeliveryPackage "1" *-- "*" DeliveryProofItem : contains
+ClientDeliveryPackage "1" *-- "0..1" HandoffRecord : records
+ClientDeliveryPackage --> DeliveryPackageStatus : has
+@enduml

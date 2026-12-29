@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse selected work (1SelectedWork)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(page, "SelectedWorkPage", "Proposed UI component", "Renders two-photo feature stage (slots A and B), prev/next controls, gallery link, and aspect-ratio frames")
+  Component(carousel, "SelectedWorkCarousel", "Proposed client domain", "Owns cyclic pair indexing, wrap-around rules, and SelectedWorkState transitions")
+  Component(nav, "PortfolioNavigationService", "Proposed client router", "Opens 1Lightbox on exact slide A or B and routes to 1Gallery within 100 ms locally")
+  Component(loader, "StaticPortfolioManifestLoader", "Proposed static reader", "Loads prebuilt selected-work metadata and validates aspect ratios and alt text")
+}
+
+Container(assets, "Prebuilt Static Bundle", "Static files", "Serves selected-work.json and derivative images")
+
+Rel(page, loader, "Loads selected slides via")
+Rel(loader, assets, "Reads static manifest and derivatives from", "HTTPS GET")
+Rel(page, carousel, "Dispatches Next, Previous, and SelectSlot actions to")
+Rel(page, nav, "Requests 1Lightbox(exactSlideIndex) or 1Gallery navigation via")
+@enduml

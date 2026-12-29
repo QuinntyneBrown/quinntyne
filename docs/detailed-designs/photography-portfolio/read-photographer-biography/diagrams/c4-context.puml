@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Read photographer biography (1About)
+
+Person(visitor, "Portfolio visitor", "Reads the photographer's biography and follows the link to submit an inquiry")
+System(portfolio, "Photography Portfolio", "Static public website (photography.quinton.com) presenting biography and inquiry navigation; zero workspace backend")
+System_Ext(cdn, "Static File Host / CDN", "Serves prebuilt static HTML, CSS, JS, biography content, and portrait derivatives read-only over HTTPS")
+
+Rel(visitor, portfolio, "Reads biography and activates the Inquiry link", "HTTPS")
+Rel(portfolio, cdn, "Loads static biography page and assets from", "HTTPS GET")
+@enduml

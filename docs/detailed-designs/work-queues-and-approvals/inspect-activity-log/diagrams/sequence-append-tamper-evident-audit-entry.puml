@@ -1,0 +1,56 @@
+@startuml
+title UML sequence behaviour — Append tamper-evident audit entry and reject mutations (proposed production policy)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ActivityLogPage" as page
+  participant "ActivityApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceMutationHandler" as mutator
+  participant "ActivityController" as controller
+end box
+box "Backend — Work Queues and Approvals Application and Domain" #ECFDF3
+  participant "AppendAuditEntryService" as appendSvc
+  participant "ActivityEvent" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "AppendOnlyAuditStore" as auditDb
+end box
+
+alt State-changing workspace, bot, approval, rights, or release operation commits
+  mutator -> appendSvc : AppendStateChangeAsync(category, actor, summary, metadataJson) [Proposed production policy: L2-021]
+  appendSvc -> auditDb : GetLatestEntryAsync()
+  auditDb --> appendSvc : Prior ActivityEvent (SequenceNumber, EntryHash)
+  appendSvc -> appendSvc : Compute EntryHash = SHA-256(PreviousHash || CanonicalPayload)
+  appendSvc -> entity : ActivityEvent.CreateChained(nextSeq, ..., prevHash, entryHash) [Proposed production policy: L2-021]
+  entity --> appendSvc : Immutable ActivityEvent
+  appendSvc -> auditDb : AppendAsync(entry) (insert-only within state-change transaction)
+  auditDb --> appendSvc : Committed sequence number and digest
+  appendSvc --> mutator : ActivityEvent persisted
+  mutator --> page : Emit refreshed activity indicator
+  page --> caller : Display newly committed read-only entry in chronological order
+else Edit or delete attempt against /activity
+  caller -> client : Direct HTTP PUT/PATCH/DELETE /api/activity/{eventId}
+  client -> controller : PUT/PATCH/DELETE /api/activity/{eventId}
+  controller -> controller : Reject mutation (read-only controller; zero edit/delete endpoints) [Proposed production policy: L2-021]
+  controller --> client : 405 Method Not Allowed (or 403 Forbidden)
+  client --> page : Mutation rejected
+  page --> caller : Preserve append-only audit trail unchanged (L2-021)
+end
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+title UML sequence behaviour — Select video, advance chapter, and hand off to chat
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "VideosLibraryPage" as page
+  participant "ChapteredVideoPlayer" as player
+  participant "VideosApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "VideosController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetVideosLibraryQueryHandler" as getHandler
+  participant "AdvanceVideoChapterCommandHandler" as advanceHandler
+  participant "LibraryVideo" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "VideoLibraryRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select video (e.g., studio-lighting-walkthrough or architecture-review) (L2-010)
+page -> client : Send GetVideosLibraryQuery(slug)
+client -> controller : GET /api/library/videos/{slug}
+controller -> getHandler : Dispatch GetVideosLibraryQuery (L2-010)
+getHandler -> repo : ListRecentlyOpened() and FindBySlug(slug)
+repo -> store : Query video catalog and chapter markers
+store --> repo : Video and chapter rows
+repo --> getHandler : LibraryVideo[] + selected LibraryVideo
+getHandler -> entity : Build ChatVideoReference(videoId, slug, title, activeChapterIndex)
+entity --> getHandler : ChatVideoReference
+getHandler --> controller : VideosLibrarySnapshot with ChatVideoReference
+controller --> client : 200 OK video view
+client --> page : Selected LibraryVideo (Chapter 1 of 3) and handoff reference
+page -> player : Render video player and chapter highlight
+
+alt Owner activates Next chapter (L2-010)
+  owner -> player : Click "Next chapter"
+  player -> client : Send AdvanceVideoChapterCommand(videoId)
+  client -> controller : PATCH /api/library/videos/{id}/chapter
+  controller -> advanceHandler : Dispatch AdvanceVideoChapterCommand (L2-010)
+  advanceHandler -> repo : FindById(videoId)
+  repo -> store : Read LibraryVideo
+  store --> repo : Video record
+  repo --> advanceHandler : LibraryVideo
+  advanceHandler -> entity : AdvanceToNextChapter()
+  entity --> advanceHandler : Next VideoChapter (Chapter 2 of 3, updated StartSeconds)
+  advanceHandler -> repo : Save(video)
+  repo -> store : Persist updated chapter position
+  store --> repo : Committed
+  repo --> advanceHandler : Saved
+  advanceHandler --> controller : Updated LibraryVideo
+  controller --> client : 200 OK
+  client --> player : Updated chapter index and playback offset
+  player --> owner : Seek player to chapter offset and highlight Chapter 2 of 3 (chapter state)
+else Owner activates Discuss in Chat (L2-010)
+  owner -> page : Click "Discuss in Chat"
+  page -> page : Pass ChatVideoReference into /chat route state
+  page --> owner : Route to /chat with active video reference context available
+end
+@enduml

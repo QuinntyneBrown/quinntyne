@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Enforce paused-bot blocks, capability limits, and review escalation
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Owner or Scheduled Trigger" as trigger
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ChatComposerGuard" as chatUi
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotActionController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "BotExecutionDispatcher" as disp
+  participant "BotCapabilityPolicyEvaluator" as eval
+  participant "ApprovalEscalationService" as reviewSvc
+  participant "ActivityAuditWriter" as audit
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Encrypted Workspace Store" as db
+end box
+
+trigger -> chatUi : Submit /chat message or fire /automations schedule for Shutter
+chatUi -> ctrl : POST /api/bots/shutter/execute
+ctrl -> disp : DispatchPromptOrJob("shutter", proposedAction)
+disp -> db : Load BotProfile("shutter")
+db --> disp : BotProfile(Status, AllowedCapabilities, OperationalLimits)
+
+alt Bot is in paused state (L2-059 AC3)
+  disp -> eval : Evaluate(bot[Status=Paused], proposedAction)
+  eval --> disp : PolicyDecision(BlockPaused)
+  disp --> ctrl : 409 Conflict { status: "Paused", executed: false }
+  ctrl --> chatUi : Surface Paused status and block reply/action
+  chatUi --> trigger : Display Paused badge until resumed on /bot-profile
+else Active bot attempts unlisted or out-of-limit action (L2-059 AC4 [Proposed policy])
+  disp -> eval : Evaluate(bot[Status=Active], unlistedAction)
+  eval --> disp : PolicyDecision(DenyOutOfScope, "Capability not granted")
+  disp -> audit : AppendRefusalEntry("shutter", unlistedAction) (L2-059 AC4)
+  audit -> db : Insert append-only /activity refusal record
+  db --> audit : Committed
+  disp --> ctrl : 403 Forbidden (action refused and logged to /activity)
+  ctrl --> chatUi : Notify refusal logged in /activity
+else Active bot requests external or destructive action without approval (L2-059 AC4 [Proposed policy])
+  disp -> eval : Evaluate(bot[Status=Active], externalOrDestructiveAction, hasPriorApproval=false)
+  eval --> disp : PolicyDecision(RequireOwnerApproval)
+  disp -> reviewSvc : CreatePendingReviewItem("shutter", externalOrDestructiveAction)
+  reviewSvc -> db : Insert unread /review item
+  db --> reviewSvc : ReviewItemId
+  disp -> audit : AppendEscalationEntry("shutter", ReviewItemId)
+  audit -> db : Insert /activity escalation entry
+  disp --> ctrl : 202 AcceptedPendingReview { reviewItemId }
+  ctrl --> chatUi : Execution blocked pending explicit owner approval on /review
+end
+@enduml

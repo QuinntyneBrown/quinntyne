@@ -1,0 +1,92 @@
+@startuml
+title UML sequence behaviour — Edit bot profile sections and toggle pause or resume
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BotProfilePage" as page
+  participant "EditBotSectionDialog" as dialog
+  participant "BotProfileApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotProfileController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "UpdateBotSectionCommandHandler" as editHandler
+  participant "ToggleBotPauseCommandHandler" as pauseHandler
+  participant "BotProfile" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "BotProfileStore" as db
+  participant "ScheduleCoordinator" as sched
+end box
+
+alt Edit any of the 6 tabs (Purpose, Goals, Limits, Memories, Watchlist, Capabilities)
+  owner -> page : Select tab and click Edit
+  page -> dialog : Open edit-<section> modal
+  owner -> dialog : Submit section value
+  dialog -> dialog : Enter busy state (prevent duplicate writes)
+  dialog -> client : Put UpdateBotSectionCommand
+  client -> controller : PUT /api/bots/{botId}/sections/{section}
+  controller -> controller : Verify loopback Host/Origin and owner write permission
+  controller -> editHandler : Dispatch UpdateBotSectionCommand (L2-016)
+  editHandler -> db : GetByIdAsync(botId)
+  db --> editHandler : BotProfile
+  editHandler -> entity : UpdateSection(section, value) (L2-016)
+  alt Value is blank (invalid)
+    entity --> editHandler : ValidationFailure (blank input)
+    editHandler --> controller : ValidationError result
+    controller --> client : 400 Bad Request
+    client --> dialog : Field validation error
+    dialog --> owner : Render invalid state without mutating state, preserving input (L2-016)
+  else Value is nonblank
+    entity --> editHandler : Updated BotProfile
+    editHandler -> db : SaveAsync(profile)
+    alt Save succeeds
+      db --> editHandler : Commit result
+      editHandler --> controller : Updated BotProfile
+      controller --> client : 200 OK
+      client --> dialog : Success result
+      dialog -> page : Close modal and refresh tab
+      page --> owner : Emit matching <section>-updated notification (L2-016)
+    else Local store fails (failed)
+      db --> editHandler : StorageException
+      editHandler --> controller : Failure result
+      controller --> client : 503 Service Unavailable
+      client --> dialog : Failure error
+      dialog --> owner : Render failed state with Try again, preserving input
+    end
+  end
+else Pause or resume bot execution
+  owner -> page : Click Pause on active bot (or Resume on paused bot)
+  page -> client : Post ToggleBotPauseCommand
+  client -> controller : POST /api/bots/{botId}/pause (or /resume)
+  controller -> pauseHandler : Dispatch ToggleBotPauseCommand (L2-016)
+  pauseHandler -> db : GetByIdAsync(botId)
+  db --> pauseHandler : BotProfile
+  pauseHandler -> entity : Pause() (or Resume()) (L2-016)
+  entity --> pauseHandler : Transitioned BotLifecycleStatus
+  pauseHandler -> sched : HaltBotExecutionAsync(botId) (or ResumeBotExecutionAsync)
+  sched --> pauseHandler : Execution state updated
+  pauseHandler -> db : SaveAsync(profile)
+  db --> pauseHandler : Commit result
+  pauseHandler --> controller : Updated BotLifecycleStatus
+  controller --> client : 200 OK
+  client --> page : Updated status
+  page --> owner : Render paused/active state and emit bot-paused or bot-resumed (L2-016)
+end
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Add a household family member
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "FamilyOverviewPage" as page
+  participant "NewFamilyMemberDialog" as dialog
+  participant "FamilyApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "FamilyController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateFamilyMemberCommandHandler" as handler
+  participant "FamilyMember" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "FamilyMemberRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Add member"
+page -> dialog : Open new-family-member in Default state
+owner -> dialog : Submit Name field
+
+alt Name is blank (L2-005)
+  dialog -> dialog : Block submission and enter Invalid state
+  dialog --> owner : Show "Enter a value for name." linked to Name input
+else Name is valid (L2-005)
+  dialog -> dialog : Enter Busy state and disable duplicate submit
+  dialog -> client : Send CreateFamilyMemberCommand(name)
+  client -> controller : POST /api/family/members
+  alt Local service available
+    controller -> handler : Dispatch CreateFamilyMemberCommand (L2-005)
+    handler -> entity : Construct validated FamilyMember(name)
+    entity --> handler : FamilyMember with Slug and Initials
+    handler -> repo : Save(member)
+    repo -> store : Insert family member row
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created FamilyMember
+    controller --> client : 201 Created
+    client --> dialog : Return created member
+    dialog -> page : Append member card and close dialog
+    page --> owner : Display newly added household member locally
+  else Local service disconnected
+    client --> dialog : Disconnect error
+    dialog -> dialog : Enter Failed state while preserving typed Name
+    dialog --> owner : Show disconnect error with preserved input and "Try again"
+  end
+end
+@enduml

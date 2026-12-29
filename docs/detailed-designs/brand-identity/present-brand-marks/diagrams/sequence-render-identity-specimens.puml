@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Render light and dark brand specimens on 2Identity
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner / designer" as owner
+box "Frontend — Identity Board Specification View" #E0F2FE
+  participant "IdentityBoardView" as view
+  participant "BrandMarkRenderer" as renderer
+end box
+box "Frontend — Brand Mark Domain and Clear-Space Spec" #ECFDF3
+  participant "ClearSpaceRule" as rule
+end box
+box "Build / Assets — Shared Brand SVG and Token Package" #FFF4E5
+  participant "Shared Brand Asset Package" as pkg
+end box
+
+owner -> view : Open internal 2Identity board (XS through XL viewport)
+view -> pkg : Load BrandMarkAsset definitions (QLockup, StandaloneSymbol, Wordmark) [L2-055]
+pkg --> view : Canonical SVG paths (viewBox 64x64, 224x64) and light/dark tokens
+loop For each variant in {QLockup, StandaloneSymbol, Wordmark} and theme in {Light, Dark}
+  view -> renderer : Render(asset, theme, rule) [L2-055]
+  renderer -> rule : Read MinClearSpacePx (16 px) and ReferenceScaleRatio (0.25x) [L2-055]
+  rule --> renderer : Clear-space padding (>= 16 px all 4 sides) and 0.25x guide geometry
+  renderer --> view : SpecimenPanel SVG + clear-space overlay
+end
+view --> owner : Display 6 light/dark specimens with 0.25x guide and zero horizontal overflow or clipping [L2-055]
+@enduml

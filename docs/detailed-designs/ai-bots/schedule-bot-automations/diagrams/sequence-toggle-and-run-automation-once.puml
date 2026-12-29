@@ -1,0 +1,85 @@
+@startuml
+title UML sequence behaviour — Toggle schedule pause/resume and trigger manual single run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "AutomationsPage" as page
+  participant "AutomationsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "AutomationsController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "ToggleAutomationPauseCommandHandler" as toggleHandler
+  participant "RunAutomationOnceCommandHandler" as runHandler
+  participant "AutomationSchedule" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "AutomationScheduleStore" as schedDb
+  participant "BotStatusReader" as botReader
+  database "WorkQueueEnqueuer" as queueDb
+  database "ActivityAuditWriter" as audit
+end box
+
+alt Toggle pause or resume on a schedule row
+  owner -> page : Click Pause (or Resume) on schedule row
+  page -> client : Post ToggleAutomationPauseCommand
+  client -> controller : POST /api/automations/{scheduleId}/toggle-pause
+  controller -> controller : Verify loopback Host/Origin and owner write permission
+  controller -> toggleHandler : Dispatch ToggleAutomationPauseCommand (L2-018)
+  toggleHandler -> schedDb : GetByIdAsync(scheduleId)
+  schedDb --> toggleHandler : AutomationSchedule
+  toggleHandler -> entity : Pause() (or Resume()) (L2-018)
+  entity --> toggleHandler : Updated ScheduleStatus (Paused or Active)
+  toggleHandler -> schedDb : SaveAsync(schedule)
+  schedDb --> toggleHandler : Commit result
+  toggleHandler -> audit : AppendEventAsync("automation", "Updated schedule status", metadata)
+  audit --> toggleHandler : Audit recorded
+  toggleHandler --> controller : Updated ScheduleStatus
+  controller --> client : 200 OK
+  client --> page : Schedule status updated
+  page --> owner : Transition row between Active and paused and emit schedule-updated (L2-018)
+else Trigger Run once on an active schedule
+  owner -> page : Activate Run once on active schedule
+  page -> client : Post RunAutomationOnceCommand
+  client -> controller : POST /api/automations/{scheduleId}/run-once
+  controller -> runHandler : Dispatch RunAutomationOnceCommand (L2-018)
+  runHandler -> schedDb : GetByIdAsync(scheduleId)
+  schedDb --> runHandler : AutomationSchedule
+  runHandler -> botReader : IsActiveAsync(schedule.BotId)
+  alt Schedule and assigned bot are Active
+    botReader --> runHandler : true
+    runHandler -> entity : CreateManualRunRequest() (L2-018)
+    entity --> runHandler : QueuedJobRequest
+    runHandler -> queueDb : EnqueueSingleRunAsync(request) onto /work-queue (L2-018)
+    queueDb --> runHandler : Queued RunId
+    runHandler -> audit : AppendEventAsync("automation", "Queued single run", metadata)
+    audit --> runHandler : Audit recorded
+    runHandler --> controller : Queued RunId
+    controller --> client : 202 Accepted
+    client --> page : Single run queued
+    page --> owner : Display confirmation feedback with link to /work-queue (L2-018)
+  else Schedule or assigned bot is Paused
+    botReader --> runHandler : false (paused)
+    runHandler --> controller : ExecutionBlockedConflict
+    controller --> client : 409 Conflict
+    client --> page : Conflict notice
+    page --> owner : Keep queue unchanged and instruct owner to resume schedule or bot
+  end
+end
+@enduml

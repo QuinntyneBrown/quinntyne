@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage focus and announcements
+
+Person(owner, "Workspace owner (keyboard / screen reader)", "Interacts with 63 dialogs, 39 notification groups, and forms in Life OS")
+Person_Ext(visitor, "Public visitor (keyboard / screen reader)", "Operates 0Photography modal, 1Lightbox, and 1Inquiry form with assistive tech")
+
+System(workspace, "Quinntyne Life OS Workspace", "Local loopback workspace enforcing WCAG 2.2 AA dialog roles, focus trapping, live regions, and ARIA errors (proposed policy)")
+System(personalSite, "Personal Public Website", "Static 7-screen public site hosting 0Photography modal with dialog semantics and focus restoration")
+System(portfolioSite, "Photography Portfolio", "Static 6-screen public portfolio hosting 1Lightbox focus trap and client-only 1Inquiry ARIA validation")
+System_Ext(screenReader, "Assistive Technology / Screen Reader", "Consumes accessibility tree roles, aria-modal, live regions, and aria-describedby bindings")
+
+Rel(owner, workspace, "Opens dialogs, reads notifications, and submits forms", "Keyboard / Browser DOM")
+Rel(visitor, personalSite, "Opens and dismisses 0Photography modal", "Keyboard / Static Browser DOM")
+Rel(visitor, portfolioSite, "Operates 1Lightbox and submits 1Inquiry", "Keyboard / Static Browser DOM")
+Rel(workspace, screenReader, "Exposes dialog/alertdialog roles and polite/assertive live regions", "Browser Accessibility API")
+Rel(personalSite, screenReader, "Exposes modal semantics and focus restoration", "Browser Accessibility API")
+Rel(portfolioSite, screenReader, "Exposes lightbox modal and aria-invalid/aria-describedby errors", "Browser Accessibility API")
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Add a document to the local library
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "DocumentsLibraryPage" as page
+  participant "AddDocumentDialog" as dialog
+  participant "DocumentsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "DocumentsController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateDocumentCommandHandler" as handler
+  participant "LibraryDocument" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "DocumentLibraryRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Add document" on /documents
+page -> dialog : Open add-document in Default state
+owner -> dialog : Submit Title field
+
+alt Title is blank (L2-009)
+  dialog -> dialog : Block submission and enter Invalid state
+  dialog --> owner : Show "Enter a value for title." linked to Title input
+else Title is valid (L2-009)
+  dialog -> dialog : Enter Busy state and prevent duplicate submit
+  dialog -> client : Send CreateDocumentCommand(title)
+  client -> controller : POST /api/library/documents
+  alt Local service commits document (L2-009)
+    controller -> handler : Dispatch CreateDocumentCommand (L2-009)
+    handler -> entity : Construct LibraryDocument(slug, title)
+    entity --> handler : Valid LibraryDocument
+    handler -> repo : Save(document)
+    repo -> store : Insert document row locally
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created LibraryDocument
+    controller --> client : 201 Created
+    client --> dialog : Return created document
+    dialog -> page : Prepend to Recently opened, close dialog, and emit added-to-library (L2-009)
+    page --> owner : Display newly added document and added-to-library notification
+  else Local service disconnected
+    client --> dialog : Connection failure
+    dialog -> dialog : Enter Failed state while preserving typed Title
+    dialog --> owner : Show error with preserved Title and "Try again"
+  end
+end
+@enduml

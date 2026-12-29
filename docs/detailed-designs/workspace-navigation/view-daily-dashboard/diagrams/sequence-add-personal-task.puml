@@ -1,0 +1,86 @@
+@startuml
+title UML sequence behaviour — Add and complete a personal task
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "TodayDashboardPage" as page
+  participant "AddTaskDialog" as dialog
+  participant "TodayApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "TodayController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreatePersonalTaskCommandHandler" as createHandler
+  participant "ToggleTaskCompletionCommandHandler" as toggleHandler
+  participant "PersonalTask" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "PersonalTaskRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+alt Add task via add-a-task dialog (L2-003)
+  owner -> page : Activate "Add task"
+  page -> dialog : Open add-a-task in Default state
+  owner -> dialog : Submit Task input
+  alt Task input is blank (L2-003)
+    dialog -> dialog : Block submission and enter Invalid state
+    dialog --> owner : Show "Enter a value for task." linked to Task input
+  else Task input is nonblank (L2-003)
+    dialog -> dialog : Enter Busy state and disable duplicate submit
+    dialog -> client : Send CreatePersonalTaskCommand(title)
+    client -> controller : POST /api/tasks
+    alt Local service available
+      controller -> createHandler : Dispatch CreatePersonalTaskCommand (L2-003)
+      createHandler -> entity : Construct PersonalTask(title, Open, Today)
+      entity --> createHandler : Valid PersonalTask
+      createHandler -> repo : Save(task)
+      repo -> store : Insert task row
+      store --> repo : Committed
+      repo --> createHandler : Saved
+      createHandler --> controller : Created PersonalTask
+      controller --> client : 201 Created
+      client --> dialog : Return created task
+      dialog -> page : Append task, close dialog, and emit task-added notification (L2-003)
+      page --> owner : Display updated My tasks list and task-added toast
+    else Local service disconnected
+      client --> dialog : Connection failure
+      dialog -> dialog : Transition to Failed while preserving typed Task
+      dialog --> owner : Show error with preserved input and "Try again"
+    end
+  end
+else Toggle existing task completion (L2-003)
+  owner -> page : Check task item in My tasks
+  page -> client : Send ToggleTaskCompletionCommand(taskId)
+  client -> controller : PATCH /api/tasks/{id}/completion
+  controller -> toggleHandler : Dispatch ToggleTaskCompletionCommand
+  toggleHandler -> repo : FindById(taskId)
+  repo -> store : Read task row
+  store --> repo : Task record
+  repo --> toggleHandler : PersonalTask
+  toggleHandler -> entity : ToggleCompletion()
+  entity --> toggleHandler : Updated status (Open <-> Completed)
+  toggleHandler -> repo : Save(task)
+  repo -> store : Commit status update
+  store --> repo : Committed
+  toggleHandler --> controller : Updated PersonalTask
+  controller --> client : 200 OK
+  client --> page : Refresh completion counter
+  page --> owner : Show updated task check state and count
+end
+@enduml

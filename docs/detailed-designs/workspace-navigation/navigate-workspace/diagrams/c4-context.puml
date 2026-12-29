@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Navigate and search the workspace
+
+Person(owner, "Workspace owner", "Navigates 39 local Life OS routes, runs global search, and reviews notifications")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first personal workspace bound to loopback (127.0.0.1 / ::1); zero public-site backend")
+System_Ext(os, "Owner device browser and OS", "Provides viewport sizing (XS–XL), keyboard focus, and local display")
+
+Rel(owner, lifeos, "Navigates routes, searches with Ctrl/Cmd+K, toggles theme, and dismisses feedback via", "Local browser UI")
+Rel(lifeos, os, "Renders responsive shell and reads keyboard events through", "DOM / Web APIs")
+@enduml

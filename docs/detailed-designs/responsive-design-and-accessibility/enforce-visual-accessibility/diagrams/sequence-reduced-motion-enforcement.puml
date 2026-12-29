@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Reduced-motion preference enforcement (proposed policy)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Owner / Public visitor" as user
+box "Frontend — Life OS Workspace App or Photography Portfolio Static Site (Zero Backend on Public)" #E0F2FE
+  participant "MotionPreferenceController" as motion
+  participant "Dialog / Tab / 1Lightbox View" as view
+  participant "Browser CSS Motion Engine" as css
+end box
+
+user -> css : Enable OS or browser prefers-reduced-motion: reduce (L2-067 AC4)
+css -> motion : Emit MediaQueryList change (prefersReduced=true)
+
+alt prefers-reduced-motion is reduce (proposed production policy)
+  motion -> motion : Transition MotionMode.Standard -> MotionMode.Reduced
+  motion -> css : Apply --duration-fast/base/slow/deliberate = 0.01ms (<= 10ms) and scroll-behavior: auto
+  user -> view : Open dialog, switch tab, or navigate/zoom 1Lightbox (L2-067 AC4)
+  view -> css : Resolve computed transition-duration and animation-duration
+  css --> view : Duration <= 10ms (0.01ms) and skeleton/shimmer animations disabled
+  view --> user : Perform instant visual update without non-essential motion
+else prefers-reduced-motion is no-preference
+  motion -> motion : Keep MotionMode.Standard
+  user -> view : Open dialog, switch tab, or navigate/zoom 1Lightbox
+  view -> css : Apply standard motion tokens (120ms-320ms)
+  view --> user : Render standard animated transition
+end
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Edit website pages (Proposed types)
+
+enum PageDraftStatus {
+  LocalDraft
+  SavedLocally
+}
+
+class PublicImageAssetRef {
+  +Guid AssetId
+  +string WebCopyPath
+  +string AltText
+  +bool IsOriginalMaster
+  +bool HasActivePublicRights
+}
+
+class WebsitePageDraft {
+  +Guid SiteId
+  +string PageKey
+  +string PublicTitle
+  +string Introduction
+  +string SearchDescription
+  +List<Guid> SelectedImageIds
+  +PageDraftStatus Status
+  +DateTime UpdatedAtUtc
+  +ApplyEdits(title: string, intro: string, searchDesc: string, webCopies: List<PublicImageAssetRef>): Result
+}
+
+class GetWebsitePageDraftQuery {
+  +Guid SiteId
+  +string PageKey
+}
+
+class SaveWebsitePageDraftCommand {
+  +Guid SiteId
+  +string PageKey
+  +string PublicTitle
+  +string Introduction
+  +string SearchDescription
+  +List<Guid> SelectedImageIds
+}
+
+interface IWebsitePageRepository {
+  +GetPageDraft(siteId: Guid, pageKey: string): Task<WebsitePageDraft?>
+  +ResolveWebCopies(assetIds: List<Guid>): Task<List<PublicImageAssetRef>>
+  +SavePageDraft(draft: WebsitePageDraft): Task<void>
+}
+
+class GetWebsitePageDraftQueryHandler {
+  +Handle(query: GetWebsitePageDraftQuery): Task<WebsitePageDraft>
+}
+
+class SaveWebsitePageDraftCommandHandler {
+  +Handle(command: SaveWebsitePageDraftCommand): Task<Result<WebsitePageDraft>>
+}
+
+WebsitePageDraft --> PageDraftStatus : has
+WebsitePageDraft o-- "*" PublicImageAssetRef : curates web copies only
+GetWebsitePageDraftQueryHandler ..> GetWebsitePageDraftQuery : handles
+GetWebsitePageDraftQueryHandler --> IWebsitePageRepository : reads
+SaveWebsitePageDraftCommandHandler ..> SaveWebsitePageDraftCommand : handles
+SaveWebsitePageDraftCommandHandler --> IWebsitePageRepository : verifies & persists
+SaveWebsitePageDraftCommandHandler --> WebsitePageDraft : mutates
+@enduml

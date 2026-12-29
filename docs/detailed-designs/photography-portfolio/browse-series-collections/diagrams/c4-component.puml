@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse series collections (1Collections)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(page, "CollectionsPage", "Proposed UI component", "Renders responsive XS–XL series cards with title, exact integer photo count, and cover alt text")
+  Component(catalog, "SeriesCatalogService", "Proposed client domain", "Parses static manifest, derives exact photoCount from frame list length, and tracks CollectionsViewState")
+  Component(nav, "PortfolioNavigationService", "Proposed client router", "Navigates locally to 1Gallery for the selected seriesSlug within 100 ms")
+}
+
+Container(assets, "Prebuilt Static Bundle", "Static files", "Hosts collections.json and series cover derivatives")
+
+Rel(page, catalog, "Loads verified SeriesSummary list from")
+Rel(catalog, assets, "Reads static collections.json from", "HTTPS GET")
+Rel(page, nav, "Routes selected seriesSlug to 1Gallery via")
+@enduml

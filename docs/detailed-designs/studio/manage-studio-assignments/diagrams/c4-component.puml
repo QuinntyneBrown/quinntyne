@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage studio assignments
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "StudioController", "Loopback Controller (Proposed)", "Exposes /api/studio/assignments, /next-steps, and /enquiries")
+  Component(listHandler, "ListStudioAssignmentsQueryHandler", "Query Handler (Proposed)", "Filters assignments by AssignmentStage")
+  Component(stepsHandler, "GetStudioNextStepsQueryHandler", "Query Handler (Proposed)", "Loads Next steps independently for partial-failure isolation")
+  Component(createHandler, "CreateEnquiryCommandHandler", "Command Handler (Proposed)", "Validates enquiry fields and creates Enquiry assignment")
+  Component(entity, "StudioAssignment", "Domain Aggregate (Proposed)", "Owns AssignmentStage lifecycle and enquiry invariants")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Persists assignments and enquiry records")
+}
+
+Rel(ctrl, listHandler, "Dispatches ListStudioAssignmentsQuery")
+Rel(ctrl, stepsHandler, "Dispatches GetStudioNextStepsQuery")
+Rel(ctrl, createHandler, "Dispatches CreateEnquiryCommand")
+Rel(listHandler, store, "Queries assignments by stage")
+Rel(stepsHandler, store, "Reads pending studio next steps")
+Rel(createHandler, entity, "Constructs via CreateEnquiry")
+Rel(createHandler, store, "Persists new assignment")
+@enduml

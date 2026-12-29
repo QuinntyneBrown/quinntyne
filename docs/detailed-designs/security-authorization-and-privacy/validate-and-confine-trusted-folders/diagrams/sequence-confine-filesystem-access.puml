@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Enforce real-path confinement and block traversal or symlink escapes
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Caller or Bot Worker" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "LibraryOrPhotoImportView" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "FilesystemResourceController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "ActivityAuditWriter" as audit
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ConfinedFilesystemGateway" as gw
+  participant "CanonicalPathResolver" as resolver
+  database "Encrypted Workspace Store" as db
+end box
+
+caller -> ui : Request photo import, library read, repo scan, backup, or static export path
+ui -> ctrl : POST /api/files/read { path }
+ctrl -> gw : OpenConfinedRead(path, callerService)
+gw -> db : Query ValidatedActive roots (StagedForValidation roots excluded, L2-062 AC1)
+db --> gw : Active canonical roots ["C:/projects", "C:/Users/owner/Pictures/Portfolio"]
+
+alt Path contains ".." traversal ("../../etc/passwd"), NUL byte, or unvalidated staged root (L2-062 AC1, AC2 [Proposed policy])
+  gw -> resolver : ContainsNulOrDotDot(path)
+  resolver --> gw : Violation detected (or target only in StagedForValidation)
+  gw -> audit : LogConfinementDenial(callerService, path, "Traversal, NUL, or unvalidated root")
+  audit -> db : Append /activity security denial entry (L2-062 AC2)
+  db --> audit : Committed
+  gw --> ctrl : AccessDeniedException
+  ctrl --> ui : 403 Forbidden (confinement violation logged to /activity)
+  ui --> caller : Present error without touching outside files
+else Symlink inside trusted folder points outside approved roots (L2-062 AC2 [Proposed policy])
+  gw -> resolver : ResolveRealPath("C:/projects/link-to-ssh/id_rsa")
+  resolver --> gw : Canonical real path = "C:/Users/owner/.ssh/id_rsa" (outside ValidatedActive roots)
+  gw -> audit : LogConfinementDenial(callerService, path, "Symlink escape outside trusted roots")
+  audit -> db : Append /activity security denial entry (L2-062 AC2)
+  db --> audit : Committed
+  gw --> ctrl : AccessDeniedException
+  ctrl --> ui : 403 Forbidden (symlink escape denied and audited)
+  ui --> caller : Present confinement error
+else Canonical real path resides strictly within ValidatedActive root
+  gw -> resolver : ResolveRealPath("C:/Users/owner/Pictures/Portfolio/QB_4201.ARW")
+  resolver --> gw : "C:/Users/owner/Pictures/Portfolio/QB_4201.ARW" (confined)
+  gw --> ctrl : Confined read-only FileStream
+  ctrl --> ui : 200 OK file metadata / stream
+  ui --> caller : Complete confined operation
+end
+@enduml

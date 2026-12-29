@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse series gallery (1Gallery)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(page, "GalleryPage", "Proposed UI component", "Displays gallery note, labelled photographs with explicit aspect ratios, and cyclic Next button")
+  Component(navigator, "GalleryNavigator", "Proposed client domain", "Resolves seriesSlug from static catalog, tracks GalleryViewState, and computes cyclic Next wrap")
+  Component(nav, "PortfolioNavigationService", "Proposed client router", "Opens 1Lightbox on exact image k and routes to next 1Gallery within 100 ms locally")
+}
+
+Container(assets, "Prebuilt Static Bundle", "Static files", "Serves galleries.json and web derivative images")
+
+Rel(page, navigator, "Resolves active series and cyclic Next slug via")
+Rel(navigator, assets, "Reads static galleries.json from", "HTTPS GET")
+Rel(page, nav, "Opens 1Lightbox(seriesSlug, k) or next 1Gallery via")
+@enduml

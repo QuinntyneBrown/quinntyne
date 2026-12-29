@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage the household family overview
+
+Person(owner, "Workspace owner", "Reviews household members, shared events, and household summaries and adds family members")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace managing /family overview and linking into /member, /calendar, and /life-records")
+
+Rel(owner, lifeos, "Views household profiles, navigates to /member, and adds members in", "Local browser UI")
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Import photographs and browse library
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "PhotographyController", "Local API controller", "Exposes library listing and local import endpoints")
+  Component(listHandler, "ListLibraryQueryHandler", "Query handler", "Filters collections, All photos, Picks, and search terms")
+  Component(importHandler, "ImportPhotographsCommandHandler", "Command handler", "Validates files, copies masters read-only, and indexes assets")
+  Component(validator, "PhotoImportValidator", "Domain service", "Enforces non-empty selection and JPEG/PNG/WebP format checks")
+  Component(mediaStore, "LocalMediaFileStore", "Filesystem adapter", "Reads source files without modification and writes immutable vault copies + checksums")
+  Component(repo, "PhotographyRepository", "Persistence gateway", "Persists collection counts and PhotographAsset metadata")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Stores collection and photograph index")
+}
+
+Rel(ctrl, listHandler, "Dispatches ListLibraryQuery")
+Rel(ctrl, importHandler, "Dispatches ImportPhotographsCommand")
+Rel(importHandler, validator, "Validates selection and MIME/signatures")
+Rel(importHandler, mediaStore, "Copies source files read-only and generates thumbnails")
+Rel(importHandler, repo, "Saves new PhotographAsset entries")
+Rel(listHandler, repo, "Queries collections and filtered frames")
+Rel(repo, db, "Reads and writes library tables")
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Redacted structured local logging and rotation
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Backend — Health Application and Domain" #ECFDF3
+  participant "WorkspaceService" as svc
+  participant "RedactionFilter" as redact
+  participant "LogRotationPolicy" as policy
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "StructuredLogWriter" as writer
+  database "Rotated Local Log Store" as logdisk
+end box
+
+svc -> redact : Submit raw LogEntry (timestamp, level, subsystem, correlation_id, event, duration_ms, outcome)
+redact -> redact : Scrub API keys, bearer tokens, passwords, client emails, health/finance payloads, personal note bodies (L2-073)
+redact --> svc : Redacted LogEntry (zero plaintext secrets or private record bodies)
+svc -> writer : Write redacted LogEntry locally (zero external telemetry) (L2-073)
+writer -> policy : Check active file size against 10 MB limit (L2-073)
+
+alt Active log file size + entry >= 10 MB
+  policy --> writer : Rotation required
+  writer -> logdisk : Rename active log to rotated index (.1 .. .4)
+  writer -> logdisk : Prune files exceeding 5 retained files (<= 50 MB total) (L2-073)
+  logdisk --> writer : Rotation complete
+else Active log file size < 10 MB
+  policy --> writer : Append to current file
+end
+
+writer -> logdisk : Append single-line JSON record locally
+logdisk --> writer : Write complete
+writer --> svc : Diagnostic persistence complete
+@enduml

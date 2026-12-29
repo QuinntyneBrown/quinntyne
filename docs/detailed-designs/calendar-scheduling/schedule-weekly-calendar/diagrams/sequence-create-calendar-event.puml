@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Create a validated local calendar event
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WeeklyCalendarPage" as page
+  participant "NewEventDialog" as dialog
+  participant "CalendarApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "CalendarController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateCalendarEventCommandHandler" as handler
+  participant "CalendarEvent" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "CalendarEventRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Event" button on /calendar
+page -> dialog : Open new-event dialog in Default state
+owner -> dialog : Enter Event and Time and activate "Save event"
+
+alt Event field is blank (L2-004)
+  dialog -> dialog : Block submission and enter Invalid state without mutating calendar
+  dialog --> owner : Show "Enter a value for event." linked to Event field
+else Event and Time are valid (L2-004)
+  dialog -> dialog : Enter Busy state and disable duplicate submits
+  dialog -> client : Send CreateCalendarEventCommand(eventTitle, timeLabel, dayIndex)
+  client -> controller : POST /api/calendar/events
+  alt Local service commits event
+    controller -> handler : Dispatch CreateCalendarEventCommand (L2-004)
+    handler -> entity : Construct validated CalendarEvent (America/Toronto)
+    entity --> handler : Valid CalendarEvent
+    handler -> repo : Save(calendarEvent)
+    repo -> store : Insert event row locally
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created CalendarEvent
+    controller --> client : 201 Created
+    client --> dialog : Return persisted event
+    dialog -> page : Insert event into DayScheduleBucket, close dialog, and emit event-saved (L2-004)
+    page --> owner : Display new event on selected day and show event-saved notification
+  else Local service disconnected
+    client --> dialog : Connection failure
+    dialog -> dialog : Transition to Failed while preserving Event and Time inputs
+    dialog --> owner : Display "Could not finish this action" with preserved values and "Try again"
+  end
+end
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Open a document and hand off to chat
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "DocumentsLibraryPage" as page
+  participant "DocumentsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "DocumentsController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetDocumentsLibraryQueryHandler" as handler
+  participant "LibraryDocument" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "DocumentLibraryRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Select document from Recently opened (e.g., consulting-proposal) (L2-009)
+page -> client : Send GetDocumentsLibraryQuery("consulting-proposal")
+client -> controller : GET /api/library/documents/consulting-proposal
+controller -> handler : Dispatch GetDocumentsLibraryQuery (L2-009)
+handler -> repo : ListRecentlyOpened() and FindBySlug("consulting-proposal")
+repo -> store : Query document list and content
+store --> repo : Document records
+repo --> handler : LibraryDocument[] + selected LibraryDocument
+handler -> entity : Build ChatDocumentReference(documentId, slug, title)
+entity --> handler : ChatDocumentReference
+handler --> controller : DocumentsLibrarySnapshot with ChatDocumentReference
+controller --> client : 200 OK document view
+client --> page : Selected LibraryDocument and chat handoff reference
+page --> owner : Render document content and "Discuss in Chat" link
+
+owner -> page : Activate "Discuss in Chat" (L2-009)
+page -> page : Pass ChatDocumentReference into /chat route state
+page --> owner : Route to /chat with selected document reference attached
+@enduml

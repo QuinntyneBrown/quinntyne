@@ -1,0 +1,63 @@
+@startuml
+title UML sequence behaviour — Recover from partial failure, offline, and forbidden states on /sites
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SitesPage" as page
+  participant "SitesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetSiteStatusDetailsQueryHandler" as detailsHandler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Partial data failure on secondary site details (L2-034)
+  page -> client : Request status details for site card
+  client -> ctrl : GET /api/sites/{siteId}/details
+  ctrl -> detailsHandler : Dispatch GetSiteStatusDetailsQuery
+  detailsHandler -> store : Read secondary status summary
+  store --> detailsHandler : Local worker timeout
+  detailsHandler --> ctrl : Partial failure result
+  ctrl --> client : 503 Service Unavailable
+  client --> page : Degraded detail panel
+  page --> owner : Keep available site cards usable and show Sites details unavailable with Retry (L2-034)
+  owner -> page : Activate inline Retry
+  page -> client : Re-request GET /api/sites/{siteId}/details
+  client -> ctrl : GET /api/sites/{siteId}/details
+  ctrl -> detailsHandler : Dispatch GetSiteStatusDetailsQuery
+  detailsHandler -> store : Read secondary status summary
+  store --> detailsHandler : SiteStatusDetails
+  detailsHandler --> ctrl : Recovered details DTO
+  ctrl --> client : 200 OK
+  client --> page : Details restored
+  page --> owner : Replace degraded notice with site status details
+else Offline or forbidden workspace state
+  alt Device offline
+    page --> owner : Render Offline · Saved copy banner with cached site list and Reconnect
+  else Unauthorized access (forbidden)
+    client -> ctrl : GET /api/sites
+    ctrl --> client : 403 Forbidden (zero payload)
+    client --> page : Access denied
+    page --> owner : Render Access required with View settings link
+  end
+end
+@enduml

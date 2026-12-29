@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage the personal business and consulting overview
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "BusinessOverviewPage, BusinessFeedFallbackPanel, NewEngagementDialog")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "BusinessController", "Proposed HTTP controller", "Exposes GET /api/business/overview, GET /api/business/feeds/{feedKey}, and POST /api/business/engagements")
+  Component(getHandler, "GetBusinessOverviewQueryHandler", "Proposed query handler", "Loads consulting and photography feeds independently and flags partial failures")
+  Component(createHandler, "CreateConsultingEngagementCommandHandler", "Proposed command handler", "Validates Name and persists new ConsultingEngagement")
+  Component(entity, "ConsultingEngagement", "Proposed domain entity", "Enforces nonblank Name and Discovery/Proposal/Delivery stage")
+  Component(engRepo, "ConsultingEngagementRepository", "Proposed repository", "Reads and writes consulting engagement rows")
+  Component(studioRepo, "StudioBusinessSummaryReadRepository", "Proposed repository", "Reads studio pipeline and estimate summary counts")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists business and studio records")
+}
+
+Rel(ui, ctrl, "Calls business overview, retry, and engagement endpoints on", "JSON / HTTP (loopback)")
+Rel(ctrl, getHandler, "Dispatches GetBusinessOverviewQuery to")
+Rel(ctrl, createHandler, "Dispatches CreateConsultingEngagementCommand to")
+Rel(getHandler, engRepo, "Reads consulting pipeline from")
+Rel(getHandler, studioRepo, "Reads photography business summary from")
+Rel(createHandler, entity, "Constructs validated")
+Rel(createHandler, engRepo, "Persists new engagement via")
+Rel(engRepo, store, "Queries and inserts engagement rows in")
+Rel(studioRepo, store, "Queries studio and estimate summary rows from")
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage studio assignments
+
+Person(owner, "Workspace owner", "Manages studio enquiries, stages, and assignment routing")
+System(lifeos, "Quinntyne Life OS", "Local-first personal and studio workspace running on loopback")
+
+Rel(owner, lifeos, "Filters studio pipeline and captures enquiries on /studio", "Loopback UI")
+@enduml

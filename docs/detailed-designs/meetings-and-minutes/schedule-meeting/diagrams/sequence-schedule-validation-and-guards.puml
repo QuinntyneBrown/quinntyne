@@ -1,0 +1,78 @@
+@startuml
+title UML sequence behaviour — Schedule validation, duplicate detection, and read-only guard
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ScheduleMeetingPage" as page
+  participant "MeetingsApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "MeetingsController" as controller
+end box
+box "Backend — Meetings Application and Domain" #ECFDF3
+  participant "ScheduleMeetingCommandHandler" as handler
+  participant "MeetingScheduleValidator" as validator
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "BotDirectoryReadStore" as bots
+  database "MeetingRepository" as repo
+end box
+
+alt Duplicate series name submitted (L2-023)
+  caller -> page : Submit Meeting name "Weekly planning"
+  page -> client : POST /api/meetings/series
+  client -> controller : Forward ScheduleMeetingCommand
+  controller -> handler : Dispatch command
+  handler -> repo : ExistsByNormalizedName("weekly planning")
+  repo --> handler : True (conflict)
+  handler -> validator : Validate with nameExists = true
+  validator --> handler : DuplicateSeriesError
+  handler --> controller : Conflict result
+  controller --> client : HTTP 409 Conflict
+  client --> page : Duplicate state preserving inputs
+  page --> caller : Block save with "Choose a different series name." (L2-023)
+else Blank required field or fewer than two active bots (L2-023)
+  caller -> page : Submit blank name or only one active bot
+  page -> client : POST /api/meetings/series
+  client -> controller : Forward ScheduleMeetingCommand
+  controller -> handler : Dispatch command
+  handler -> bots : Check active status of selected bots
+  bots --> handler : Fewer than 2 active bots
+  handler -> validator : Validate required fields and active bot count
+  validator --> handler : ValidationErrors
+  handler --> controller : Validation failure result
+  controller --> client : HTTP 400 ProblemDetails
+  client --> page : Invalid state preserving inputs
+  page --> caller : Display field errors and "Choose at least two active bots." (L2-023)
+else Caller has read-only access (L2-023)
+  caller -> page : Open /schedule in read-only mode
+  page -> client : GET /api/meetings/schedule-context
+  client -> controller : Inspect caller permission
+  controller --> client : HTTP 200 (writeAllowed = false)
+  client --> page : Read-only state
+  page --> caller : Show Read only banner and disable inputs and Save meeting (L2-023)
+  note over controller : [Proposed production policy] Direct POST /api/meetings/series returns HTTP 403 Forbidden
+else Local service failure during save
+  caller -> page : Submit valid meeting form
+  page -> client : POST /api/meetings/series
+  client -> controller : Forward ScheduleMeetingCommand
+  controller --> client : Connection timeout or HTTP 503
+  client --> page : Error state preserving entered form values
+  page --> caller : Offer Try again without discarding form inputs
+end
+@enduml

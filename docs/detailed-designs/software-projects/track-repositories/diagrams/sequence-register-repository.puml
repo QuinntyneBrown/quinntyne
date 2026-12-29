@@ -1,0 +1,82 @@
+@startuml
+title UML sequence behaviour — Register a software repository
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "RepositoriesPage" as page
+  participant "AddRepositoryDialog" as dialog
+  participant "RepositoriesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "RepositoriesController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "RegisterRepositoryCommandHandler" as handler
+  participant "TrackedRepository" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "TrustedFolderValidator" as folderVal
+  database "RepositoryStore" as db
+end box
+
+owner -> page : Activate Add repository
+page -> dialog : Open add-repository modal (default or linked visibility)
+owner -> dialog : Enter Repository name, Local folder, Visibility, and GitHub URL
+owner -> dialog : Submit Add repository
+dialog -> dialog : Enter busy state (block duplicate submissions)
+dialog -> client : Post RegisterRepositoryCommand
+client -> controller : POST /api/repositories
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch RegisterRepositoryCommand (L2-011)
+handler -> entity : TrackedRepository.Register(name, folder, visibility, githubUrl) (L2-011)
+
+alt Validation fails (blank name/folder or linked Private/Public missing GitHub URL)
+  entity --> handler : ValidationFailure (field errors)
+  handler --> controller : ValidationError result
+  controller --> client : 400 Bad Request (ProblemDetails)
+  client --> dialog : Validation errors
+  dialog --> owner : Render invalid state with field-linked error, preserving input (L2-011)
+else Domain validation passes (Local only permits blank GitHub URL; linked has valid URL)
+  entity --> handler : Valid TrackedRepository
+  handler -> folderVal : ValidateApprovedFolderAsync(localFolderPath)
+  alt Folder invalid or outside approved roots
+    folderVal --> handler : FolderValidationFailure
+    handler --> controller : ValidationError result
+    controller --> client : 400 Bad Request
+    client --> dialog : Field error on Local folder
+    dialog --> owner : Render invalid state on Local folder, preserving input
+  else Approved local folder confirmed
+    folderVal --> handler : Approved canonical path
+    handler -> db : AddAsync(repository) without pushing code or altering GitHub permissions (L2-011)
+    alt Persistence succeeds
+      db --> handler : Saved TrackedRepository
+      handler --> controller : Created repository result
+      controller --> client : 201 Created
+      client --> dialog : Success result
+      dialog -> page : Close modal and refresh list
+      page --> owner : Emit repository-added notification; row links to /project (L2-011)
+    else Local service or store fails (failed)
+      db --> handler : StorageException
+      handler --> controller : Failure result
+      controller --> client : 503 Service Unavailable
+      client --> dialog : Failure error
+      dialog --> owner : Render failed state with Try again, preserving entered values
+    end
+  end
+end
+@enduml

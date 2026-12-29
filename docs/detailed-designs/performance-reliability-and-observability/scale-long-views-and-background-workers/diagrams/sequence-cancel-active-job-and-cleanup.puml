@@ -1,0 +1,56 @@
+@startuml
+title UML sequence behaviour — Cancelling an active job and reclaiming staging files
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkQueuePageView" as wqview
+  participant "NotificationBanner" as toast
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkQueueController" as ctrl
+end box
+box "Backend — Worker Scheduling Domain" #ECFDF3
+  participant "CancelJobCommandHandler" as handler
+  participant "BoundedWorkerPool" as pool
+  participant "BackgroundJob" as job
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "JobStagingDirectory" as staging
+end box
+
+alt Owner cancels active proof-preparation job (Run 1008)
+  owner -> wqview : Activate Cancel job on Prepare Northern light proofs (Run 1008)
+  wqview -> ctrl : POST /api/work-queue/1008/cancel (loopback)
+  ctrl -> handler : Dispatch CancelJobCommand (deadline <= 2000 ms)
+  handler -> pool : Signal cooperative cancel token (escalate SIGKILL before 2 s) (L2-070)
+  pool --> handler : Worker process terminated within <= 2 s
+  handler -> staging : ReclaimAllTempFiles() for Run 1008 (L2-070)
+  staging --> handler : All temporary staging files deleted
+  handler -> job : Cancel() -> JobStatus.Cancelled (L2-070)
+  job --> handler : Cancelled state persisted
+  handler --> ctrl : JobStatus.Cancelled
+  ctrl --> wqview : 200 OK (Run 1008 Cancelled)
+  wqview -> toast : Emit cancelled-prepare-northern-light-proofs notification (L2-070)
+  toast --> owner : Display Cancelled Prepare Northern light proofs with Open Activity and Dismiss
+else Worker exceeds 1 GB memory limit
+  pool -> pool : Detect worker RSS > 1 GB memory ceiling (L2-070)
+  pool -> staging : ReclaimAllTempFiles() for terminated run
+  staging --> pool : Temporary work files removed
+  pool -> job : Fail("Worker memory ceiling exceeded") -> JobStatus.Failed
+  job --> pool : Failed state recorded for retry
+end
+@enduml

@@ -1,0 +1,75 @@
+@startuml
+title UML sequence behaviour — Update repository local working directory
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ProjectPage" as page
+  participant "LocalFolderDialog" as dialog
+  participant "ProjectApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ProjectController" as controller
+end box
+box "Backend — Software Projects Application and Domain" #ECFDF3
+  participant "UpdateLocalFolderCommandHandler" as handler
+  participant "ProjectRecord" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "TrustedFolderValidator" as folderVal
+  database "ProjectStore" as db
+end box
+
+owner -> page : Activate Local folder edit action on /project
+page -> dialog : Open local-folder modal with current Working directory
+owner -> dialog : Enter Working directory and click Save path
+dialog -> dialog : Enter busy state (prevent duplicate submissions)
+dialog -> client : Send UpdateLocalFolderCommand
+client -> controller : PUT /api/projects/{slug}/local-folder
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch UpdateLocalFolderCommand (L2-012)
+handler -> folderVal : ValidateApprovedFolderAsync(workingDirectory) (L2-012)
+
+alt Path is blank, traversal, or outside approved local folders (invalid)
+  folderVal --> handler : ValidationFailure (Enter a value for working directory / unapproved root)
+  handler --> controller : ValidationError result
+  controller --> client : 400 Bad Request (ProblemDetails)
+  client --> dialog : Field validation error
+  dialog --> owner : Render invalid state without saving, preserving input (L2-012)
+else Path resolves inside approved local folder
+  folderVal --> handler : Canonical approved path (zero disk files moved or deleted)
+  handler -> db : GetBySlugAsync(slug)
+  db --> handler : ProjectRecord
+  handler -> entity : UpdateLocalFolder(approvedPath) (L2-012)
+  entity --> handler : Updated ProjectRecord
+  handler -> db : SaveAsync(project) (metadata path update only)
+  alt Save succeeds
+    db --> handler : Commit result
+    handler --> controller : Updated ProjectRecord
+    controller --> client : 200 OK
+    client --> dialog : Success result
+    dialog -> page : Close modal and refresh Local folder display
+    page --> owner : Emit folder-updated notification without moving files (L2-012)
+  else Local store fails (failed)
+    db --> handler : StorageException
+    handler --> controller : Failure result
+    controller --> client : 503 Service Unavailable
+    client --> dialog : Failure error
+    dialog --> owner : Render failed state with Try again, preserving entered path
+  end
+end
+@enduml

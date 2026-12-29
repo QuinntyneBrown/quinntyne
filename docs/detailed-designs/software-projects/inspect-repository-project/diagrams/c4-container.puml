@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Inspect a repository project
+
+Person(owner, "Workspace owner", "Inspects /project Overview and Pull requests tabs")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /project, local-folder dialog, and read-only PR detail dialogs")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Serves project overview, PR snapshots, partial-failure status, and folder updates")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores repository details, tracked local folder paths, and cached PR snapshots")
+}
+
+System_Ext(fs, "Local filesystem", "Approved local folders validated without file moves")
+System_Ext(github, "GitHub API", "Optional read-only pull request metadata provider")
+
+Rel(owner, app, "Switches tabs, opens PR dialogs, and edits working directory", "Browser / Local UI")
+Rel(app, api, "Requests project details, PR details, and folder updates", "JSON / Loopback HTTP")
+Rel(api, store, "Reads and updates project records", "Parameterized local queries")
+Rel(api, fs, "Validates working directory inside approved roots", "OS filesystem API")
+Rel(api, github, "Fetches read-only PR metadata", "HTTPS")
+@enduml

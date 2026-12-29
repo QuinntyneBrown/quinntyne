@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Build local static release
+
+Person(owner, "Workspace owner", "Reviews public output manifest, completes owner checklist, and builds local static folders")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace generating static-only release folders on this device with zero remote upload")
+System_Ext(localFolder, "Local static release folder", "Static HTML, CSS, and scrubbed public assets with zero workspace backend")
+
+Rel(owner, lifeos, "Reviews exclusions and builds local release on /release", "Loopback UI")
+Rel(lifeos, localFolder, "Writes deterministic static files locally (zero network upload)", "Local filesystem")
+@enduml

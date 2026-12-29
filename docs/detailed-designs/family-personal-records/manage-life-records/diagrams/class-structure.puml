@@ -1,0 +1,92 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Manage categorized personal life records
+
+enum LifeRecordArea {
+  Health
+  Nutrition
+  Shopping
+  Finance
+  Outings
+  Consulting
+  People
+}
+
+enum PrivacyScope {
+  PrivateOwnerOnly
+}
+
+class LifeRecord {
+  +Guid Id
+  +LifeRecordArea Area
+  +string EntryText
+  +PrivacyScope Scope
+  +DateTime CreatedAt
+  +DateTime UpdatedAt
+  +UpdateEntry(entryText: string): void
+}
+
+class LifeRecordAreaView {
+  +LifeRecordArea ActiveArea
+  +string AddDialogKey
+  +LifeRecord[] Entries
+  +ResolveAddDialogKey(area: LifeRecordArea): string
+}
+
+class ListLifeRecordsByAreaQuery {
+  +LifeRecordArea Area
+  +int PageLimit
+}
+
+class ListLifeRecordsByAreaQueryHandler {
+  +Handle(query: ListLifeRecordsByAreaQuery): Task<LifeRecord[]>
+}
+
+class CreateLifeRecordCommand {
+  +LifeRecordArea Area
+  +string EntryText
+}
+
+class CreateLifeRecordCommandHandler {
+  +Handle(command: CreateLifeRecordCommand): Task<LifeRecord>
+}
+
+class UpdateLifeRecordCommand {
+  +Guid RecordId
+  +string EntryText
+}
+
+class UpdateLifeRecordCommandHandler {
+  +Handle(command: UpdateLifeRecordCommand): Task<LifeRecord>
+}
+
+class LifeRecordRepository {
+  +ListByArea(area: LifeRecordArea, limit: int): Task<LifeRecord[]>
+  +FindById(id: Guid): Task<LifeRecord>
+  +Save(record: LifeRecord): Task<void>
+}
+
+LifeRecord --> LifeRecordArea : belongs to
+LifeRecord --> PrivacyScope : guarded by
+LifeRecordAreaView --> LifeRecordArea : filters by
+LifeRecordAreaView "1" *-- "*" LifeRecord : displays
+ListLifeRecordsByAreaQueryHandler ..> ListLifeRecordsByAreaQuery : handles
+ListLifeRecordsByAreaQueryHandler --> LifeRecordRepository : queries
+CreateLifeRecordCommandHandler ..> CreateLifeRecordCommand : handles
+CreateLifeRecordCommandHandler --> LifeRecord : constructs
+CreateLifeRecordCommandHandler --> LifeRecordRepository : persists via
+UpdateLifeRecordCommandHandler ..> UpdateLifeRecordCommand : handles
+UpdateLifeRecordCommandHandler --> LifeRecord : mutates
+UpdateLifeRecordCommandHandler --> LifeRecordRepository : loads / saves
+@enduml

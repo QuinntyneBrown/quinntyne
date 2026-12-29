@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Read photographer biography (1About)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(page, "AboutPage", "Proposed UI component", "Renders biography prose (60–75ch), Skip to content, portrait alt text, and keyboard-focusable Inquiry link")
+  Component(loader, "BiographyContentLoader", "Proposed client domain", "Reads static about.json, validates copy presence, and tracks BiographyViewState")
+  Component(nav, "PortfolioNavigationService", "Proposed client router", "Navigates locally to 1Inquiry within 100 ms without blocking network calls")
+}
+
+Container(assets, "Prebuilt Static Bundle", "Static files", "Hosts static about.json and portrait derivative")
+
+Rel(page, loader, "Loads PhotographerBiography via")
+Rel(loader, assets, "Reads static about.json from", "HTTPS GET")
+Rel(page, nav, "Triggers OpenInquiry() via")
+@enduml

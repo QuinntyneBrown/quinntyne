@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Review owner approvals
+
+Person(owner, "Workspace owner", "Inspects pending bot requests, tracks read/unread status, and confirms approvals or declines")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(mail, "External mail provider", "Never invoked automatically by /review approvals; email sending remains a separate gated step")
+
+Rel(owner, lifeos, "Reviews pending items, confirms Approve once, or clicks Decline on /review")
+Rel(lifeos, mail, "Zero automatic email transmission upon local approval", "Blocked by local-first boundary")
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Schedule bot automations
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "AutomationsPage, NewScheduleDialog, AutomationsApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "AutomationsController", "API controller (proposed)", "Exposes GET/POST /api/automations, toggle-pause, and run-once endpoints")
+  Component(createHandler, "CreateAutomationScheduleCommandHandler", "Command handler (proposed)", "Validates purpose, bot, cadence, and America/Toronto time and persists schedule")
+  Component(toggleHandler, "ToggleAutomationPauseCommandHandler", "Command handler (proposed)", "Switches schedule between Active and Paused")
+  Component(runHandler, "RunAutomationOnceCommandHandler", "Command handler (proposed)", "Verifies active schedule/bot and enqueues a single job onto /work-queue")
+  Component(entity, "AutomationSchedule", "Domain aggregate (proposed)", "Owns cadence, Toronto local time, pause transitions, and manual run creation")
+  Component(botReader, "BotStatusReader", "Infrastructure reader (proposed)", "Verifies target bot exists and is Active for manual execution")
+  Component(schedStore, "AutomationScheduleStore", "Persistence port (proposed)", "Loads and saves AutomationSchedule records")
+  Component(queueWriter, "WorkQueueEnqueuer", "Cross-subsystem port (proposed)", "Inserts a Queued job run visible on /work-queue")
+  Component(auditWriter, "ActivityAuditWriter", "Cross-subsystem port (proposed)", "Appends schedule creation, pause, and run events to /activity")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores schedules, background jobs, and audit log")
+
+Rel(app, ctrl, "Calls /api/automations endpoints", "JSON / Loopback HTTP")
+Rel(ctrl, createHandler, "Dispatches CreateAutomationScheduleCommand")
+Rel(ctrl, toggleHandler, "Dispatches ToggleAutomationPauseCommand")
+Rel(ctrl, runHandler, "Dispatches RunAutomationOnceCommand")
+Rel(createHandler, botReader, "Validates assigned bot")
+Rel(createHandler, entity, "Calls AutomationSchedule.Create(...)")
+Rel(createHandler, schedStore, "Persists new schedule")
+Rel(createHandler, auditWriter, "Logs schedule creation")
+Rel(toggleHandler, entity, "Calls Pause() or Resume()")
+Rel(toggleHandler, schedStore, "Saves status change")
+Rel(toggleHandler, auditWriter, "Logs pause/resume")
+Rel(runHandler, botReader, "Verifies bot is Active")
+Rel(runHandler, entity, "Calls CreateManualRunRequest()")
+Rel(runHandler, queueWriter, "Enqueues single job on /work-queue")
+Rel(runHandler, auditWriter, "Logs manual run trigger")
+Rel(schedStore, db, "Reads and writes schedules", "Parameterized SQL")
+Rel(queueWriter, db, "Inserts queued job", "Parameterized SQL")
+Rel(auditWriter, db, "Appends audit entry", "Parameterized SQL")
+@enduml

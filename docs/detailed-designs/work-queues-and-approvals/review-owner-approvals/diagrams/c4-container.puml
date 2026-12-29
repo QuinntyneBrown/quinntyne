@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Review owner approvals
+
+Person(owner, "Workspace owner", "Reviews pending decisions at /review")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /review inbox, approve-this-change confirmation dialog, and decision notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Enforces approval confirmation gate, records terminal decisions, and updates read/unread state")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores approval requests, read states, terminal decisions, and activity audit entries")
+}
+
+Rel(owner, app, "Marks read/unread, confirms Approve once, or declines pending items", "Browser / Local UI")
+Rel(app, api, "Queries pending requests and submits approve, decline, or read-state updates", "JSON / Loopback HTTP")
+Rel(api, store, "Commits approval decisions and appends audit events atomically", "Parameterized local queries")
+@enduml

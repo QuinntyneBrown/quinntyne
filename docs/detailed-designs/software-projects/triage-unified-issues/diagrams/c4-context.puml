@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Triage unified issues
+
+Person(owner, "Workspace owner", "Filters GitHub and local docs/issues records, inspects read-only details, and promotes tasks")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback (127.0.0.1 / ::1); isolated from public static sites")
+System_Ext(fs, "Local filesystem", "Approved local repository folders containing docs/issues Markdown files")
+System_Ext(github, "GitHub", "External remote host providing cached read-only GitHub issue records")
+
+Rel(owner, lifeos, "Filters /issues, reads issue details, and promotes open issues to /today tasks")
+Rel(lifeos, fs, "Reads docs/issues Markdown files inside approved roots (read-only)", "OS filesystem API")
+Rel(lifeos, github, "Reads synced GitHub issue snapshots (read-only)", "HTTPS")
+@enduml

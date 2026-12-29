@@ -1,0 +1,43 @@
+@startuml
+title UML sequence behaviour — Scrolling virtualized long views with pre-generated derivatives
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "VirtualizedListViewport" as vlist
+  participant "PaginatedCollectionApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "CollectionQueryController" as ctrl
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Database" as db
+  database "Local Media Derivative Cache" as derivs
+end box
+
+owner -> vlist : Scroll continuously through /photography (10,000 items) or /activity (50,000 items)
+vlist -> vlist : Detect dataset > 100 items and compute visible window + overscan (L2-070)
+vlist -> vlist : Recycle off-screen DOM nodes so node count stays bounded and heap <= 512 MB (L2-070)
+vlist -> client : Request next cursor page for incoming viewport window
+client -> ctrl : GET /api/photography?cursor=...&limit=... (loopback)
+ctrl -> db : Fetch bounded cursor slice with derivative metadata
+db --> ctrl : CursorPageResult (derivative paths, explicit dimensions)
+ctrl --> client : 200 OK CursorPageResult
+client --> vlist : Bind visible rows without decoding RAW/ARW masters on UI thread (L2-070)
+vlist -> derivs : Load pre-generated Thumbnail400px (<= 400 px wide) (L2-070)
+derivs --> vlist : Pre-generated thumbnail bytes
+vlist --> owner : Paint scroll frame in <= 16.7 ms (60 fps) with <= 512 MB tab heap (L2-070)
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Theme shortcut, mobile drawer, and notifications
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "KeyboardShortcutService" as keys
+  participant "WorkspaceShellComponent" as shell
+  participant "ThemePreferenceStore" as theme
+  participant "NotificationCenterComponent" as notify
+  participant "WorkspaceShellApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceSearchController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "UpdateThemePreferenceCommandHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "PreferenceRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+alt Theme toggle with T shortcut (L2-001)
+  owner -> keys : Press T key
+  keys -> keys : Check IsEditableTarget(activeElement)
+  alt Focus outside text input
+    keys -> theme : Toggle Light/Dark mode (L2-001)
+    theme -> client : Send UpdateThemePreferenceCommand
+    client -> controller : PUT /api/workspace/preferences/theme
+    controller -> handler : Dispatch UpdateThemePreferenceCommand
+    handler -> repo : SaveTheme(theme)
+    repo -> store : Persist local theme preference
+    store --> repo : Saved
+    repo --> handler : Commit confirmation
+    handler --> controller : Updated ThemeMode
+    controller --> client : 200 OK
+    client --> theme : Sync persisted theme
+    theme --> owner : Apply updated light/dark tokens immediately
+  else Focus inside text input
+    keys --> owner : Ignore shortcut so "t" inserts into field
+  end
+else Mobile drawer at XS (<576px) (L2-001)
+  owner -> shell : Activate "Open menu" at viewport <576px
+  shell -> shell : Set DrawerState = Expanded and mark <main> inert
+  shell --> owner : Display mobile drawer without horizontal overflow
+  owner -> shell : Activate "Close menu" or press Escape
+  shell -> shell : Set DrawerState = Collapsed and restore focus
+  shell --> owner : Return focus to "Open menu"
+else Workspace feedback notification (L2-001)
+  shell -> notify : Publish notification for active route group
+  notify --> owner : Render dismissible toast in live region without obscuring nav
+  owner -> notify : Activate "Dismiss"
+  notify -> notify : Remove item and shift focus safely
+  notify --> owner : Clear dismissed notification
+end
+@enduml

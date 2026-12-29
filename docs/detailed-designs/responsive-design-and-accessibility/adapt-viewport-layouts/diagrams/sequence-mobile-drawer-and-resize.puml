@@ -1,0 +1,63 @@
+@startuml
+title UML sequence behaviour — Mobile navigation drawer and breakpoint resize
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BreakpointEvaluator" as eval
+  participant "ResponsiveShellController" as shell
+  participant "MobileNavigationDrawer" as drawer
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceShellApi" as api
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "WorkspaceLayoutPreferenceService" as prefSvc
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> eval : Load /today at XS viewport (360px)
+eval -> shell : Emit ViewportGeometrySnapshot (L2-064 tier=XS)
+shell -> api : GET /api/workspace/shell-preferences (loopback)
+api -> prefSvc : LoadShellPreferences()
+prefSvc -> store : Read persisted workspace layout state
+store --> prefSvc : Stored preferences
+prefSvc --> api : ShellPreferencesDto
+api --> shell : 200 OK preferences
+shell -> drawer : Collapse side nav behind Open menu (L2-064 AC2)
+drawer --> owner : Render collapsed header with Open menu button
+
+owner -> drawer : Activate Open menu
+drawer -> drawer : Transition MobileDrawerClosed -> MobileDrawerOpen
+drawer -> shell : Set main container inert=true and aria-expanded="true"
+drawer --> owner : Show drawer and focus Close menu
+
+alt Owner dismisses drawer at XS
+  owner -> drawer : Press Escape or activate Close menu (L2-064 AC2)
+  drawer -> drawer : Transition MobileDrawerOpen -> MobileDrawerClosed
+  drawer -> shell : Clear main container inert=false
+  drawer --> owner : Hide drawer and restore focus to Open menu
+else Viewport widens across LG breakpoint (>= 992px)
+  owner -> eval : Resize window from 360px to 992px
+  eval -> shell : Emit ViewportGeometrySnapshot (L2-064 tier=LG)
+  shell -> drawer : Auto-close open drawer and clear inert
+  drawer --> shell : MobileDrawerClosed confirmed
+  shell --> owner : Render PersistentSidebar with zero horizontal overflow (L2-064 AC1)
+end
+@enduml

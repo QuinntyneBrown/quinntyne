@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Review photograph and edit non-destructively
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "PhotographsController", "Local API controller", "Exposes frame fetch, pick toggle, Keep copy, and description update endpoints")
+  Component(svc, "PhotographReviewService", "Application service", "Coordinates non-destructive edits, pick toggles, and description validation")
+  Component(agg, "PhotographFrame", "Domain aggregate", "Owns pick state, description rules, and child EditedCopyVariant records")
+  Component(guard, "MasterIntegrityGuard", "Policy service [Proposed production policy]", "Verifies SHA-256 checksums so original masters stay untouched")
+  Component(vault, "ImmutableMasterStore", "Filesystem adapter", "Reads original masters strictly read-only and writes edited copies to a separate path")
+  Component(repo, "PhotographRepository", "Persistence gateway", "Loads frame sequence and persists picks, descriptions, and edited copy records")
+  ComponentDb(db, "Local Workspace Store", "<TO SUPPLY>", "Persists frame metadata, edited copy metadata, and master hashes")
+}
+
+Rel(ctrl, svc, "Dispatches frame queries and edit commands")
+Rel(svc, agg, "Toggles pick, appends edited copy, and validates description")
+Rel(svc, guard, "Verifies original master SHA-256 integrity [Proposed policy]")
+Rel(svc, vault, "Reads master read-only and writes separate edited copy")
+Rel(svc, repo, "Loads and persists PhotographFrame")
+Rel(guard, vault, "Reads original master bytes for hash verification")
+Rel(repo, db, "Reads and writes photograph metadata")
+@enduml

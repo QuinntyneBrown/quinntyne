@@ -1,0 +1,99 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Configure workspace settings
+
+enum SettingsSectionTab <<proposed>> {
+  Workspace
+  Policy
+  Providers
+  Channels
+  Storage
+}
+
+enum ThemePreference <<proposed>> {
+  Light
+  Dark
+}
+
+enum TrustedFolderStageStatus <<proposed>> {
+  StagedForValidation
+  ValidatedActive
+  ValidationRejected
+}
+
+class WorkspaceSettingsAggregate <<proposed>> {
+  +bool MondayWeekStart
+  +bool ShowLocalNotifications
+  +bool RestoreLastDashboard
+  +ThemePreference Theme
+  +bool RequireApprovalBeforeExternalActions
+  +bool AllowSelectedFilesAsContext
+  +bool KeepPrivateRecordsOutOfPrompts
+  +bool EnableLocalTuttiWorker
+  +bool AllowExternalModelRequests
+  +bool ConnectEmailForDrafts
+  +bool EnableWhatsAppSidecar
+  +bool EnableScheduledBackups
+  +bool WatchApprovedRoots
+  +ApplyPreferences(cmd: UpdateWorkspaceSettingsCommand): ValidationResult
+}
+
+class StagedTrustedFolder <<proposed>> {
+  +Guid FolderId
+  +string RawLocalRoot
+  +TrustedFolderStageStatus Status
+  +DateTimeOffset StagedAtUtc
+  +bool CanBeReadByBots(): bool
+}
+
+class UpdateWorkspaceSettingsCommand <<proposed>> {
+  +SettingsSectionTab Section
+  +Map<string, bool> Toggles
+  +ThemePreference Theme
+}
+
+class UpdateConnectionCredentialCommand <<proposed>> {
+  +string TargetSlug
+  +bool Enabled
+  +string SecretValue
+}
+
+class StageTrustedFolderCommand <<proposed>> {
+  +string LocalRoot
+}
+
+interface IOsCredentialVault <<proposed>> {
+  +PutSecret(keyRef: string, secret: string): void
+  +HasSecret(keyRef: string): bool
+}
+
+class SettingsCommandService <<proposed>> {
+  +UpdateSettings(cmd: UpdateWorkspaceSettingsCommand): SettingsResult
+  +UpdateCredential(cmd: UpdateConnectionCredentialCommand): SettingsResult
+  +StageFolder(cmd: StageTrustedFolderCommand): StageFolderResult
+}
+
+class PreferenceBackupService <<proposed>> {
+  +ExportBackup(destinationPath: string): BackupManifest
+  +RestoreBackup(archivePath: string): RestoreResult
+}
+
+SettingsCommandService ..> UpdateWorkspaceSettingsCommand : handles
+SettingsCommandService ..> UpdateConnectionCredentialCommand : handles
+SettingsCommandService ..> StageTrustedFolderCommand : handles
+SettingsCommandService --> WorkspaceSettingsAggregate : loads / mutates
+SettingsCommandService "1" --> "*" StagedTrustedFolder : stages
+SettingsCommandService --> IOsCredentialVault : stores secrets in
+PreferenceBackupService --> WorkspaceSettingsAggregate : exports / restores
+WorkspaceSettingsAggregate --> ThemePreference : holds
+StagedTrustedFolder --> TrustedFolderStageStatus : tracks
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Apply typography and tokens (All 53 Screens)
+
+Person(owner, "Workspace owner", "Uses the local Life OS workspace app and verifies design tokens before release")
+Person(visitor, "Public visitor", "Visits the static personal site or photography portfolio in light or dark theme")
+
+System(tokensys, "Shared Brand Token & Typography System", "Unified light/dark colour tokens and typography pairings (DM Sans; DM Serif Display + Instrument Serif) verified against WCAG AA")
+System(workspace, "Life OS Workspace App", "39 local app routes (kXZogrSDS6AkdxRvcYGnM4) rendered with DM Sans and shared light/dark tokens")
+System(publicsites, "Public Static Websites", "13 static screens (www.quinton.com and photography.quinton.com) rendered with DM Serif Display, Instrument Serif, and shared tokens; zero workspace backend")
+System(identity, "Brand Identity Board (2Identity)", "Internal specification board (w4PxVUez94HjZe4iigq2xa); not a public route")
+
+Rel(owner, workspace, "Operates local workspace using", "Loopback HTTP")
+Rel(visitor, publicsites, "Reads personal site and portfolio via", "HTTPS")
+Rel(owner, identity, "Inspects typography and token rules on")
+Rel(tokensys, workspace, "Supplies compiled CSS tokens and DM Sans font to", "Build-time package")
+Rel(tokensys, publicsites, "Supplies compiled static CSS tokens and serif fonts to", "Offline static build")
+Rel(tokensys, identity, "Supplies reference tokens and font specimens to", "Build-time package")
+@enduml

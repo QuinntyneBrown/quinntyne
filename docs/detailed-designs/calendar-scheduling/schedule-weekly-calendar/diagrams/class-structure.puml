@@ -1,0 +1,101 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Schedule events on the weekly calendar
+
+enum CalendarEventCategory {
+  Meeting
+  Photography
+  Family
+  Personal
+}
+
+enum TaskHandoffSource {
+  Today
+  Issues
+  MeetingRoom
+}
+
+class CalendarEvent {
+  +Guid Id
+  +string Title
+  +int DayIndex
+  +string TimeLabel
+  +string TimeZoneId
+  +CalendarEventCategory Category
+  +string LinkedRoute
+  +ResolveTargetRoute(): string
+}
+
+class CrossDomainTaskSummary {
+  +Guid TaskId
+  +string Title
+  +bool Completed
+  +TaskHandoffSource Source
+}
+
+class DayScheduleBucket {
+  +int DayIndex
+  +string DayLabel
+  +CalendarEvent[] Events
+}
+
+class WeeklyCalendarSnapshot {
+  +string RangeLabel
+  +string TimeZoneLabel
+  +DayScheduleBucket[] Days
+  +CrossDomainTaskSummary[] WeeklyTasks
+  +bool TasksAvailable
+}
+
+class GetWeeklyCalendarQuery {
+  +DateOnly WeekStartDate
+}
+
+class GetWeeklyCalendarQueryHandler {
+  +Handle(query: GetWeeklyCalendarQuery): Task<WeeklyCalendarSnapshot>
+}
+
+class CreateCalendarEventCommand {
+  +string EventTitle
+  +string TimeLabel
+  +int DayIndex
+  +CalendarEventCategory Category
+}
+
+class CreateCalendarEventCommandHandler {
+  +Handle(command: CreateCalendarEventCommand): Task<CalendarEvent>
+}
+
+class CalendarEventRepository {
+  +ListByWeek(weekStart: DateOnly): Task<CalendarEvent[]>
+  +Save(calendarEvent: CalendarEvent): Task<void>
+}
+
+class WeeklyTaskReadRepository {
+  +ListForWeek(weekStart: DateOnly): Task<CrossDomainTaskSummary[]>
+}
+
+CalendarEvent --> CalendarEventCategory : categorized as
+CrossDomainTaskSummary --> TaskHandoffSource : handed off from
+DayScheduleBucket "1" *-- "*" CalendarEvent : groups
+WeeklyCalendarSnapshot "1" *-- "7" DayScheduleBucket : contains
+WeeklyCalendarSnapshot "1" *-- "*" CrossDomainTaskSummary : displays
+GetWeeklyCalendarQueryHandler ..> GetWeeklyCalendarQuery : handles
+GetWeeklyCalendarQueryHandler --> CalendarEventRepository : loads week from
+GetWeeklyCalendarQueryHandler --> WeeklyTaskReadRepository : loads tasks from
+GetWeeklyCalendarQueryHandler ..> WeeklyCalendarSnapshot : builds
+CreateCalendarEventCommandHandler ..> CreateCalendarEventCommand : handles
+CreateCalendarEventCommandHandler --> CalendarEvent : constructs
+CreateCalendarEventCommandHandler --> CalendarEventRepository : persists via
+@enduml

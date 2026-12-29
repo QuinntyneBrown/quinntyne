@@ -1,0 +1,47 @@
+@startuml
+title UML sequence behaviour — Missing biography content fallback and theme switch on 1About
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "AboutPage" as page
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "BiographyContentLoader" as loader
+  participant "PortfolioNavigationService" as nav
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Prebuilt Static Bundle" as bundle
+end box
+
+alt Static biography content missing or unreadable
+  visitor -> page : Open 1About
+  page -> loader : LoadBiography()
+  loader -> bundle : GET about.json
+  bundle --> loader : 404 or empty payload
+  loader --> page : State = ContentUnavailable
+  page -> page : RenderUnavailableFallback()
+  page --> visitor : Show fallback notice while keeping keyboard-focusable Inquiry link operable [L2-052, L2-054]
+  visitor -> page : Activate Inquiry link
+  page -> nav : OpenInquiry() [L2-052]
+  nav --> visitor : Display 1Inquiry locally (<= 100 ms) [L2-052, L2-054]
+else Visitor switches theme at XS (< 576 px) through XL (>= 1200 px)
+  visitor -> page : Toggle light/dark theme preference
+  page -> page : Apply shared semantic tokens with WCAG AA contrast (>= 4.5:1 text, >= 3.0:1 controls) [L2-054]
+  page --> visitor : Repaint biography without layout shift or horizontal overflow [L2-054]
+end
+@enduml

@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Send a chat message with a local attachment
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ChatPage" as page
+  participant "AttachmentsDialog" as attachDialog
+  participant "ChatApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ChatController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "SendChatMessageCommandHandler" as handler
+  participant "ChatThread" as thread
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "AttachmentCatalog" as catalog
+  participant "BotStatusReader" as botReader
+  database "ChatStore" as db
+  participant "BotRuntimeDispatcher" as dispatcher
+end box
+
+owner -> page : Open Attachments on active Shutter thread
+page -> attachDialog : Open attachments dialog (busy state)
+attachDialog -> client : Fetch attachable workspace items
+client -> controller : GET /api/chat/attachments
+controller -> catalog : ListAvailableAsync()
+catalog --> controller : Local references (e.g., Northern light · 6 photos)
+controller --> client : 200 OK
+client --> attachDialog : AttachmentRef list
+owner -> attachDialog : Select local reference and close dialog
+attachDialog -> page : Transition composer to attached state (L2-014)
+page --> owner : Display attachment chip prior to send (L2-014)
+
+owner -> page : Enter non-empty message and submit
+page -> page : Enter submitting state (prevent duplicate sends) (L2-014)
+page -> client : Post SendChatMessageCommand
+client -> controller : POST /api/chat/threads/{botId}/messages
+controller -> controller : Verify loopback Host/Origin and owner write permission
+controller -> handler : Dispatch SendChatMessageCommand (L2-014)
+handler -> botReader : GetStatusAsync(botId)
+botReader --> handler : BotExecutionStatus.Active
+handler -> catalog : ResolveAsync(attachmentIds)
+catalog --> handler : Verified AttachmentRef list
+handler -> thread : AppendOwnerMessage(body, attachments) (L2-014)
+thread --> handler : Valid ChatMessage
+handler -> db : AppendMessageAsync(threadId, message)
+db --> handler : Commit result
+handler -> dispatcher : EnqueueReplyAsync(botId, messageId)
+dispatcher --> handler : Queued run handle
+handler --> controller : Created ChatMessage
+controller --> client : 201 Created
+client --> page : Success result
+page --> owner : Transition submitting to success and show sent message (L2-014)
+@enduml

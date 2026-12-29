@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Enforce UI and asset performance budgets
+
+Person(owner, "Workspace owner", "Navigates 39 local routes, runs search-workspace, and reviews galleries")
+Person_Ext(visitor, "Public site visitor", "Browses personal site and photography portfolio on mobile or desktop")
+
+System(lifeos, "Quinntyne Life OS", "Local-first workspace running on loopback with indexed local search and static site builder")
+System(publicsites, "Public Static Websites", "Personal website (0Home..0Contact) and photography portfolio (1SelectedWork..1Inquiry) with zero workspace backend")
+System_Ext(cdn, "Static Web Host / CDN", "Serves exported static HTML, CSS, JS (<= 150 KB gzipped), and sized images")
+
+Rel(owner, lifeos, "Navigates routes (<= 100 ms), searches <= 10,000 records, and builds static bundles", "Loopback")
+Rel(visitor, publicsites, "Views pages and 1Lightbox under 4G mobile throttling", "HTTPS")
+Rel(publicsites, cdn, "Loads static HTML, critical CSS/JS, and pre-sized images", "HTTPS")
+@enduml

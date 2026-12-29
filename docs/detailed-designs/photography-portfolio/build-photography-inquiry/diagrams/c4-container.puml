@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Build photography inquiry (1Inquiry)
+
+Person(visitor, "Portfolio visitor", "Fills out 1Inquiry and reviews generated draft in local mail client")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Validates inquiry fields in memory, encodes mailto: URI, renders visible fallback email, and writes zero storage")
+  Container(assets, "Prebuilt Static Bundle", "HTML, CSS, Client JS", "Read-only static files exported offline; zero server endpoints and zero cookies")
+}
+
+System_Ext(mailclient, "Visitor Mail Client", "OS or browser email application handling mailto: URIs")
+
+Rel(visitor, webapp, "Types inquiry fields and clicks Open email draft", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Loads static 1Inquiry assets from", "Static HTTP GET")
+Rel(webapp, mailclient, "Hands off percent-encoded mailto: draft locally", "mailto:")
+@enduml

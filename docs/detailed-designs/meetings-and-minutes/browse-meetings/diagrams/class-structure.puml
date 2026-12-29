@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Browse meetings and notes
+
+enum MeetingDirectoryStatus {
+  Populated
+  Empty
+  OfflineCached
+  Forbidden
+  Failed
+}
+
+class ListMeetingsQuery {
+  +int PageNumber
+  +int PageSize
+  +string SortOrder
+}
+
+class MeetingDirectoryItem {
+  +string MeetingId
+  +string Title
+  +string ScheduleSummary
+  +int BotCount
+  +string Brief
+  +bool IsPaused
+}
+
+class MeetingNoteSummary {
+  +string NoteId
+  +string MeetingId
+  +string RecordedLabel
+  +int DecisionCount
+  +int ActionCount
+  +string SummaryText
+}
+
+class MeetingDirectoryResult {
+  +MeetingDirectoryStatus Status
+  +int TotalCount
+  +int PageNumber
+  +bool HasNextPage
+  +List<MeetingDirectoryItem> UpcomingMeetings
+  +List<MeetingNoteSummary> PastNotes
+}
+
+interface MeetingReadStore {
+  +ListUpcomingAsync(page: int, pageSize: int, sortOrder: string): MeetingDirectoryResult
+  +ReadCachedDirectory(): MeetingDirectoryResult
+}
+
+class ListMeetingsQueryHandler {
+  +Handle(query: ListMeetingsQuery): MeetingDirectoryResult
+}
+
+ListMeetingsQueryHandler ..> ListMeetingsQuery : handles
+ListMeetingsQueryHandler --> MeetingReadStore : reads from
+ListMeetingsQueryHandler ..> MeetingDirectoryResult : returns
+MeetingDirectoryResult "1" *-- "*" MeetingDirectoryItem : contains
+MeetingDirectoryResult "1" *-- "*" MeetingNoteSummary : contains
+MeetingDirectoryResult --> MeetingDirectoryStatus : has
+@enduml

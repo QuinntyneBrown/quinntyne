@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse selected work (1SelectedWork)
+
+Person(visitor, "Portfolio visitor", "Inspects curated selected work and launches 1Lightbox or 1Gallery")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Renders 1SelectedWork carousel, cyclic controls, keyboard navigation, and local view handoff")
+  Container(assets, "Prebuilt Static Bundle", "HTML, JSON manifests, WebP/JPEG derivatives, WOFF2", "Read-only static artifacts exported offline; contains zero workspace APIs or private records")
+}
+
+Rel(visitor, webapp, "Navigates carousel with pointer or keyboard", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Reads static selected-work manifest and derivative images", "Static HTTP GET")
+@enduml

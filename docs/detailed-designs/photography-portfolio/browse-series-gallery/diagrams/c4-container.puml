@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse series gallery (1Gallery)
+
+Person(visitor, "Portfolio visitor", "Inspects labelled frames and navigates cyclically between series galleries")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Renders 1Gallery note, labelled thumbnail grid, exact-index 1Lightbox launch, and cyclic Next control")
+  Container(assets, "Prebuilt Static Bundle", "HTML, JSON manifests, WebP/JPEG derivatives, WOFF2", "Read-only static artifacts exported offline; contains zero workspace APIs or private data")
+}
+
+Rel(visitor, webapp, "Browses labelled frames and activates Next or frame k", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Reads galleries.json and thumbnail derivatives from", "Static HTTP GET")
+@enduml

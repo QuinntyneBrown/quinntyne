@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Enforce visual accessibility
+
+Person(owner, "Workspace owner", "Maintains photo descriptions and approves local static builds")
+Person_Ext(visitor, "Public visitor", "Uses public sites with browser zoom, text spacing, theme, and reduced motion")
+
+System_Boundary(workspaceSys, "Quinntyne Life OS Local Workspace (Loopback Only)") {
+  Container(workspaceSpa, "Life OS Workspace App", "HTML/CSS/TypeScript (proposed)", "Applies DM Sans, light/dark tokens, descriptive alt text, and <= 10ms reduced-motion rules")
+  Container(loopbackApi, "Loopback Workspace Host", "Local HTTP/IPC service (proposed)", "Persists photo descriptions and runs pre-release contrast and alt-text verification")
+  Container(contrastCli, "Contrast Verifier Tool", "Python (check_contrast.py, implemented)", "Audits tokens.css light/dark pairs against 4.5:1 and 3.0:1 WCAG 2.2 AA rules")
+  ContainerDb(localStore, "Local Workspace Store", "Encrypted local DB (proposed)", "Stores photo descriptions, alt metadata, and theme tokens")
+  Container(localExport, "Local Static Export Folder", "Local filesystem", "Receives owner-reviewed static HTML/CSS/font bundles from /release without remote upload")
+}
+
+System_Boundary(publicSys, "Public Static Properties (Zero Workspace Backend)") {
+  Container(personalBundle, "Personal Website Bundle", "Static HTML/CSS/JS", "Pre-verified light/dark tokens, DM Serif Display/Instrument Serif, alt text, reduced motion")
+  Container(portfolioBundle, "Photography Portfolio Bundle", "Static HTML/CSS/JS", "Pre-verified gallery/lightbox alt text, zoom-safe CSS, <= 10ms reduced-motion rules")
+  Container(staticHost, "Static Asset Host / CDN", "Read-only static HTTP", "Serves independently deployed static HTML, verified tokens.css, and font files")
+}
+
+Rel(owner, workspaceSpa, "Reviews photos, edits descriptions, and views themes", "Browser DOM")
+Rel(workspaceSpa, loopbackApi, "Saves descriptions and initiates /release audit", "JSON / Loopback HTTP")
+Rel(loopbackApi, contrastCli, "Executes WCAG AA contrast audit before build", "Local process")
+Rel(loopbackApi, localStore, "Reads photo alt metadata and writes descriptions", "Local storage driver")
+Rel(loopbackApi, localExport, "Writes verified static bundle locally on owner approval", "Local filesystem")
+
+Rel(visitor, personalBundle, "Renders personal site under browser preferences", "Browser DOM / CSS")
+Rel(visitor, portfolioBundle, "Renders portfolio under browser preferences", "Browser DOM / CSS")
+Rel(personalBundle, staticHost, "Loads verified CSS, fonts, and HTML", "HTTPS GET")
+Rel(portfolioBundle, staticHost, "Loads verified CSS, fonts, and HTML", "HTTPS GET")
+@enduml

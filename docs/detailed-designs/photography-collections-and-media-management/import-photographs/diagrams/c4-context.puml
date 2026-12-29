@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Import photographs and browse library
+
+Person(owner, "Workspace owner", "Imports local photographs, organizes collections, filters picks, and asks Shutter")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first workspace running on loopback with zero external uploads and no public site backend")
+System_Ext(disk, "Owner Local Filesystem", "Source folders holding original JPEG, PNG, or WebP files read strictly read-only")
+
+Rel(owner, lifeos, "Browses collections and imports photos on /photography")
+Rel(lifeos, disk, "Reads selected source files read-only without modifying originals", "Local file I/O")
+@enduml

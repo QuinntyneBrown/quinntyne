@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Create a local bot
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "NewBotPage, NewBotApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "BotsCreationController", "API controller (proposed)", "Exposes POST /api/bots with loopback and owner write-permission checks")
+  Component(handler, "CreateBotCommandHandler", "Command handler (proposed)", "Validates inputs, enforces unique bot name, applies least-privilege defaults")
+  Component(entity, "BotDefinition", "Domain aggregate (proposed)", "Factory CreateLeastPrivilege enforces zero memory/private-record access and external review gate")
+  Component(uniq, "BotUniquenessChecker", "Infrastructure service (proposed)", "Checks case-insensitive name uniqueness across existing bots")
+  Component(repo, "BotRepository", "Persistence port (proposed)", "Persists new BotDefinition record")
+  Component(audit, "ActivityAuditWriter", "Cross-subsystem port (proposed)", "Appends bot-creation audit event for /activity")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores bot definitions and activity log")
+
+Rel(app, ctrl, "Calls POST /api/bots", "JSON / Loopback HTTP")
+Rel(ctrl, handler, "Dispatches CreateBotCommand")
+Rel(handler, uniq, "Checks ExistsByNormalizedNameAsync(name)")
+Rel(handler, entity, "Calls BotDefinition.CreateLeastPrivilege(...)")
+Rel(handler, repo, "Persists BotDefinition")
+Rel(handler, audit, "Records bot creation event")
+Rel(uniq, db, "Queries normalized bot names", "Parameterized SQL")
+Rel(repo, db, "Inserts BotDefinition", "Parameterized SQL")
+Rel(audit, db, "Appends audit entry", "Parameterized SQL")
+@enduml

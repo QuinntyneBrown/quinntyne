@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Review manifest and build deterministic local static release
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ReleasePage" as page
+  participant "ReleaseApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SiteReleasesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "GetManifest / BuildRelease Handler" as handler
+  participant "StaticReleaseBuilder" as builder
+  participant "LocalStaticRelease" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+  database "Local Filesystem (Releases)" as fs
+end box
+
+owner -> page : Open /release from /preview
+page -> client : Request public output manifest
+client -> ctrl : GET /api/sites/{siteId}/release-manifest
+ctrl -> handler : Dispatch GetReleaseManifestQuery (L2-038)
+handler -> store : Read page drafts, web copies, and exclusion policy
+store --> handler : ReleaseManifest data
+handler --> ctrl : ReleaseManifest DTO
+ctrl --> client : 200 OK
+client --> page : Manifest ready
+page --> owner : Display included HTML pages and excluded private categories (L2-038)
+
+owner -> page : Check all three Owner review boxes and activate Approve & build locally
+page -> page : Enter submitting state and block duplicate builds
+page -> client : Submit BuildLocalReleaseCommand (all 3 checks true)
+client -> ctrl : POST /api/sites/{siteId}/releases
+ctrl -> ctrl : Verify owner write permission
+ctrl -> handler : Dispatch BuildLocalReleaseCommand (L2-038)
+handler -> handler : Verify OwnerReviewChecklist.IsComplete() == true (L2-038)
+handler -> store : [Proposed policy] Verify active non-revoked rights for all included images
+store --> handler : All curated web copies verified
+handler -> builder : BuildDeterministicBundle(manifest, stripExifByDefault=true) [Proposed policy]
+builder -> fs : Write static HTML, CSS, and EXIF/GPS-scrubbed web copies to staging (zero workspace API)
+fs --> builder : Staging checksum verified
+builder --> handler : StagedRelease (SHA-256)
+handler -> fs : Atomically swap staging into releases/photography.quinton.com/r001/public (zero remote upload)
+fs --> handler : Local folder ready
+handler -> entity : LocalStaticRelease.MarkBuilt(outputPath, hash)
+handler -> store : Persist private release manifest locally
+store --> handler : Commit confirmed
+handler --> ctrl : Built release DTO
+ctrl --> client : 201 Created
+client --> page : Transition submitting to success
+page --> owner : Emit built-photography-quinton-com-r001 confirming local-only static build (L2-038)
+@enduml

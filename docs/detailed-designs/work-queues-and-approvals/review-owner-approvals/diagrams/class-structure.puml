@@ -1,0 +1,97 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Review owner approvals
+
+enum ApprovalDecisionState {
+  Pending
+  Approved
+  Declined
+}
+
+enum ApprovalReadState {
+  Unread
+  Read
+}
+
+class ApprovalRequest {
+  +Guid ApprovalId
+  +string Slug
+  +string Title
+  +string RequestingBotName
+  +string Summary
+  +string InspectionRoute
+  +ApprovalReadState ReadState
+  +ApprovalDecisionState DecisionState
+  +DateTimeOffset CreatedAt
+  +DateTimeOffset? DecidedAt
+  +ApproveOnce(confirmed: bool): Result<void>
+  +Decline(): Result<void>
+  +MarkRead(): void
+  +MarkUnread(): void
+}
+
+class ApproveRequestCommand {
+  +Guid ApprovalId
+  +bool Confirmed
+}
+
+class ApproveRequestCommandHandler {
+  +Handle(command: ApproveRequestCommand): Task<Result<ApprovalRequest>>
+}
+
+class DeclineRequestCommand {
+  +Guid ApprovalId
+}
+
+class DeclineRequestCommandHandler {
+  +Handle(command: DeclineRequestCommand): Task<Result<ApprovalRequest>>
+}
+
+class UpdateApprovalReadStateCommand {
+  +IReadOnlyList<Guid> ApprovalIds
+  +ApprovalReadState TargetReadState
+}
+
+class UpdateApprovalReadStateCommandHandler {
+  +Handle(command: UpdateApprovalReadStateCommand): Task<Result<int>>
+}
+
+interface IApprovalStore {
+  +ListPendingAndRecentAsync(): Task<IReadOnlyList<ApprovalRequest>>
+  +GetByIdAsync(approvalId: Guid): Task<ApprovalRequest?>
+  +SaveAsync(request: ApprovalRequest): Task<void>
+  +SaveBatchAsync(requests: IReadOnlyList<ApprovalRequest>): Task<void>
+}
+
+interface IActivityAuditWriter {
+  +AppendEventAsync(category: string, summary: string, metadata: string): Task<void>
+}
+
+ApproveRequestCommandHandler ..> ApproveRequestCommand : handles
+ApproveRequestCommandHandler --> ApprovalRequest : approves locally
+ApproveRequestCommandHandler --> IApprovalStore : commits atomically
+ApproveRequestCommandHandler --> IActivityAuditWriter : logs decision
+
+DeclineRequestCommandHandler ..> DeclineRequestCommand : handles
+DeclineRequestCommandHandler --> ApprovalRequest : declines
+DeclineRequestCommandHandler --> IApprovalStore : commits atomically
+DeclineRequestCommandHandler --> IActivityAuditWriter : logs decision
+
+UpdateApprovalReadStateCommandHandler ..> UpdateApprovalReadStateCommand : handles
+UpdateApprovalReadStateCommandHandler --> ApprovalRequest : updates read state
+UpdateApprovalReadStateCommandHandler --> IApprovalStore : persists batch
+
+ApprovalRequest --> ApprovalDecisionState : transitions
+ApprovalRequest --> ApprovalReadState : tracks
+@enduml

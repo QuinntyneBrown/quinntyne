@@ -1,0 +1,83 @@
+@startuml
+title UML sequence behaviour — Record signed acceptance and manual payment ledger entry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "EstimatesPage" as page
+  participant "RecordAcceptance / RecordPayment Dialog" as dialog
+  participant "EstimatesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "EstimatesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "RecordAcceptance / RecordPayment Handler" as handler
+  participant "ClientEstimate" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Record signed acceptance (L2-033)
+  owner -> dialog : Open Record acceptance and enter Signed copy or confirmation reference
+  dialog -> client : Submit RecordAcceptanceCommand
+  client -> ctrl : POST /api/estimates/{id}/acceptance
+  ctrl -> handler : Dispatch RecordAcceptanceCommand (L2-033)
+  handler -> store : Load ClientEstimate
+  store --> handler : ClientEstimate
+  handler -> entity : RecordAcceptance(confirmationReference)
+  alt Blank confirmation reference (L2-033)
+    entity --> handler : Validation failure
+    handler --> ctrl : 400 Invalid acceptance reference
+    ctrl --> client : Validation error
+    client --> dialog : Invalid state
+    dialog --> owner : Block save and display inline field error
+  else Valid reference
+    entity --> handler : Status transitioned to Accepted
+    handler -> store : Save Accepted estimate and mark Shoot ready for booking in one transaction
+    store --> handler : Commit confirmed
+    handler --> ctrl : Acceptance confirmed DTO
+    ctrl --> client : 200 OK
+    client --> page : Update estimate and unlock /shoot booking confirmation
+    page --> owner : Emit acceptance-recorded notification (L2-033)
+  end
+else Record manual payment without charging a card (L2-033)
+  owner -> dialog : Open Record payment (displaying never-charges-card notice)
+  owner -> dialog : Enter Amount received in CAD and Receipt reference
+  dialog -> client : Submit RecordPaymentCommand
+  client -> ctrl : POST /api/estimates/{id}/payments
+  ctrl -> handler : Dispatch RecordPaymentCommand (L2-033)
+  handler -> store : Load ClientEstimate (e.g. Mira Outstanding $600.00)
+  store --> handler : ClientEstimate with BalanceDueCad
+  handler -> entity : RecordPayment(amountCad, receiptReference)
+  alt Non-positive amount, overpayment, or blank receipt reference
+    entity --> handler : Validation failure
+    handler --> ctrl : 400 Invalid payment input
+    ctrl --> client : Problem details
+    client --> dialog : Invalid state
+    dialog --> owner : Show field-linked errors and retain entered values
+  else Valid received CAD payment
+    entity --> handler : Appended PaymentLedgerEntry and reduced BalanceDueCad (Paid if zero)
+    handler -> store : Commit payment ledger locally (zero external payment network calls)
+    store --> handler : Commit confirmed
+    handler --> ctrl : Updated ledger DTO
+    ctrl --> client : 201 Created
+    client --> page : Refresh Payment ledger and Balance due
+    page --> owner : Emit payment-recorded notification confirming no card was charged (L2-033)
+  end
+end
+@enduml

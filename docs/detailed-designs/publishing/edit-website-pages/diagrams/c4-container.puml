@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Edit website pages
+
+Person(owner, "Workspace owner", "Edits page text and selects derived web-copy images")
+System_Boundary(lifeos, "Quinntyne Life OS") {
+  Container(spa, "Life OS Workspace App", "Web SPA (Proposed)", "Renders /page-editor tabs, form fields, web-copy selector, and read-only guards")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC Service (Proposed)", "Validates page drafts, excludes original masters, and saves locally")
+  ContainerDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores website page drafts, web-copy references, and usage-rights metadata")
+}
+
+Rel(owner, spa, "Uses /page-editor", "Loopback")
+Rel(spa, api, "Loads and saves page drafts", "JSON/Loopback")
+Rel(api, store, "Reads web-copy index and persists page drafts", "Local I/O")
+@enduml

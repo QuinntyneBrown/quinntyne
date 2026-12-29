@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Track software repositories
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "RepositoriesPage, AddRepositoryDialog, RepositoriesApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "RepositoriesController", "API controller (proposed)", "Exposes GET /api/repositories and POST /api/repositories with owner authorization")
+  Component(listHandler, "ListRepositoriesQueryHandler", "Query handler (proposed)", "Applies Starred/visibility tab filters and RecentActivity/Alphabetical sort")
+  Component(regHandler, "RegisterRepositoryCommandHandler", "Command handler (proposed)", "Validates conditional GitHub URL and creates local tracking records")
+  Component(entity, "TrackedRepository", "Domain aggregate (proposed)", "Enforces LocalOnly vs linked Private/Public visibility invariants")
+  Component(folderVal, "TrustedFolderValidator", "Infrastructure service (proposed)", "Verifies LocalFolderPath resides within approved local roots")
+  Component(storePort, "RepositoryStore", "Persistence port (proposed)", "Loads and saves TrackedRepository records locally")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Persists tracked repository records")
+
+Rel(app, ctrl, "Calls GET/POST /api/repositories", "JSON / Loopback HTTP")
+Rel(ctrl, listHandler, "Dispatches ListRepositoriesQuery")
+Rel(ctrl, regHandler, "Dispatches RegisterRepositoryCommand")
+Rel(listHandler, storePort, "Queries repositories by tab and sort order")
+Rel(regHandler, folderVal, "Validates local folder root")
+Rel(regHandler, entity, "Calls TrackedRepository.Register(...)")
+Rel(regHandler, storePort, "Persists new TrackedRepository")
+Rel(storePort, db, "Reads and writes records", "Parameterized SQL")
+@enduml

@@ -1,0 +1,99 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Enforce UI and asset performance budgets
+
+enum ZoomState {
+  Unzoomed
+  Zoomed
+}
+
+enum LatencyBudgetStatus {
+  WithinP95
+  WithinP99
+  ExceededP99
+}
+
+enum AssetBudgetVerdict {
+  Passed
+  PayloadLimitExceeded
+  MissingImageDimensions
+}
+
+class AspectRatioLayoutBox {
+  +IntrinsicWidth: int
+  +IntrinsicHeight: int
+  +AspectRatioCss: string
+  +HasExplicitDimensions(): bool
+}
+
+class ZoomStateModel {
+  +State: ZoomState
+  +ActiveFrameIndex: int
+  +ToggleZoom(): ZoomState
+  +ResetOnSlideChange(nextIndex: int): void
+}
+
+class GalleryFrameController {
+  +SelectFrame(index: int): void
+  +ToggleFrameZoom(): void
+}
+
+class WorkspaceSearchQuery {
+  +QueryText: string
+  +DomainFilter: string
+  +StatusFilter: string
+  +MaxResults: int
+}
+
+class QueryExecutionReport {
+  +DurationMs: double
+  +ScannedRecords: int
+  +Status: LatencyBudgetStatus
+}
+
+class IndexedQueryHandler {
+  +ExecuteAsync(query: WorkspaceSearchQuery): Task<QueryExecutionReport>
+}
+
+class IndexedWorkspaceStore {
+  +SearchFullText(text: string, limit: int): List<string>
+  +QueryFiltered(domain: string, status: string, limit: int): List<string>
+}
+
+class WebVitalsBudgetSpec {
+  +MaxLocalTransitionMs: int
+  +MaxQueryP95Ms: int
+  +MaxQueryP99Ms: int
+  +MaxLcpSeconds: double
+  +MaxInpMs: int
+  +MaxClsScore: double
+  +MaxCriticalGzippedBytes: int
+}
+
+class StaticAssetBudgetEnforcer {
+  +MeasureCriticalPayloadBytes(bundlePath: string): int
+  +VerifyGalleryDimensions(htmlFiles: List<string>): bool
+  +Evaluate(bundlePath: string): AssetBudgetVerdict
+}
+
+GalleryFrameController "1" *-- "1" ZoomStateModel : owns
+GalleryFrameController "1" o-- "*" AspectRatioLayoutBox : lays out
+ZoomStateModel --> ZoomState : transitions
+IndexedQueryHandler ..> WorkspaceSearchQuery : executes
+IndexedQueryHandler --> IndexedWorkspaceStore : reads indexes
+IndexedQueryHandler ..> QueryExecutionReport : emits
+QueryExecutionReport --> LatencyBudgetStatus : classifies
+StaticAssetBudgetEnforcer --> WebVitalsBudgetSpec : checks against
+StaticAssetBudgetEnforcer ..> AssetBudgetVerdict : returns
+@enduml

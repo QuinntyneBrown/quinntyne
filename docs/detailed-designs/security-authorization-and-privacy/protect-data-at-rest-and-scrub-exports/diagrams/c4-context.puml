@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Protect data at rest and scrub exports
+
+Person(owner, "Workspace owner", "Edits photograph copies on /photograph, saves provider secrets on /settings, builds clean releases on /release, and audits /activity")
+System(lifeos, "Quinntyne Life OS Workspace", "Encrypts private records at rest, isolates secrets in OS keychain, seals read-only SHA-256 masters, scrubs EXIF/notes on export, and hash-chains /activity")
+System_Ext(oskeychain, "Operating System Secure Keychain", "Stores AES-256 master encryption keys and Providers/Channels credentials outside config files")
+System_Ext(hostfs, "Local Device Filesystem", "Holds read-only photographic masters, derivative edited copies, and EXIF-scrubbed local static bundles")
+
+Rel(owner, lifeos, "Reviews photographs, saves credentials, builds static bundles, and inspects /activity in", "Loopback Browser")
+Rel(lifeos, oskeychain, "Retrieves database master keys and stores provider/channel secrets in [Proposed policy]", "OS Keychain API")
+Rel(lifeos, hostfs, "Verifies read-only master SHA-256 digests and writes scrubbed static exports to (zero external telemetry)", "Confined File I/O")
+@enduml

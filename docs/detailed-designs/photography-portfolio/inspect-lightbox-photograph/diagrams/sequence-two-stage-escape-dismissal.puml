@@ -1,0 +1,47 @@
+@startuml
+title UML sequence behaviour — Two-stage Escape dismissal in 1Lightbox
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Portfolio visitor" as visitor
+box "Frontend — Photography Portfolio UI" #E0F2FE
+  participant "LightboxOverlay" as overlay
+end box
+box "Frontend — Portfolio Client Domain" #ECFDF3
+  participant "LightboxStateMachine" as fsm
+  participant "PortfolioNavigationService" as nav
+end box
+
+alt Lightbox is in OpenZoomed state
+  visitor -> overlay : Press Escape (stage 1)
+  overlay -> fsm : HandleEscape() while OpenZoomed [L2-051]
+  fsm --> overlay : State = OpenUnzoomed (stay open on image k)
+  overlay --> visitor : Unzoom current image and keep 1Lightbox open (<= 100 ms) [L2-051, L2-054]
+  visitor -> overlay : Press Escape (stage 2)
+  overlay -> fsm : HandleEscape() while OpenUnzoomed [L2-051]
+  fsm --> overlay : State = Closed
+  overlay -> nav : ReturnToGallery(seriesSlug) [L2-051]
+  overlay -> overlay : RestoreFocus() to triggering gallery control [L2-054]
+  nav --> visitor : Display 1Gallery locally (<= 100 ms) [L2-051, L2-054]
+else Lightbox is already in OpenUnzoomed state
+  visitor -> overlay : Press Escape
+  overlay -> fsm : HandleEscape() while OpenUnzoomed [L2-051]
+  fsm --> overlay : State = Closed
+  overlay -> nav : ReturnToGallery(seriesSlug) [L2-051]
+  overlay -> overlay : RestoreFocus() to triggering gallery control [L2-054]
+  nav --> visitor : Display 1Gallery locally (<= 100 ms) [L2-051, L2-054]
+end
+@enduml

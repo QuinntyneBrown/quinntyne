@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Recover workspace errors, offline mode, and permissions
+
+Container(ui, "Life OS Workspace App", "Proposed SPA", "PageResilienceBoundary, SectionFallbackPanel, ResilientDialogController, LocalSnapshotCache")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(mw, "WorkspaceAccessMiddleware", "Proposed HTTP middleware", "Evaluates Owner, ReadOnly, and Forbidden access and rejects unauthorized calls with 403 (proposed policy)")
+  Component(ctrl, "WorkspaceResilienceController", "Proposed HTTP controller", "Exposes GET /api/workspace/connectivity and GET /api/workspace/access")
+  Component(accessHandler, "EvaluateAccessQueryHandler", "Proposed query handler", "Resolves route access decision for caller")
+  Component(probeHandler, "ProbeLocalServiceQueryHandler", "Proposed query handler", "Checks local store and subsection worker readiness")
+  Component(policy, "WorkspacePolicyEvaluator", "Proposed domain service", "Maps route capabilities (Partial, ReadOnly, StdForm) and caller permissions")
+  Component(healthRepo, "LocalHealthRepository", "Proposed repository", "Probes embedded database and local worker status")
+  ComponentDb(store, "Local Workspace Store", "Proposed embedded DB", "Persists workspace policy and data")
+}
+
+Rel(ui, mw, "Sends route, dialog, and recovery requests through", "JSON / HTTP (loopback)")
+Rel(mw, accessHandler, "Checks route permission via")
+Rel(mw, ctrl, "Forwards authorized resilience probes to")
+Rel(ctrl, accessHandler, "Dispatches EvaluateAccessQuery to")
+Rel(ctrl, probeHandler, "Dispatches ProbeLocalServiceQuery to")
+Rel(accessHandler, policy, "Evaluates route rules via")
+Rel(probeHandler, healthRepo, "Queries service readiness via")
+Rel(healthRepo, store, "Runs readiness check against")
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse meetings and notes
+
+Person(owner, "Workspace owner", "Reviews upcoming meetings and notes")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /meetings, /meeting-room, /schedule, and /automations")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback-only local service handling workspace queries and authorization")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store holding meeting series and archived meeting notes")
+}
+
+Rel(owner, app, "Opens /meetings in browser", "HTTP/Loopback")
+Rel(app, api, "Queries meeting directory", "JSON/HTTP Loopback")
+Rel(api, db, "Reads scheduled meetings and note summaries", "Local query")
+@enduml

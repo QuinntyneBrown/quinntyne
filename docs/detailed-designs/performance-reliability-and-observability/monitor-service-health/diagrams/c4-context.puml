@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Monitor service health
+
+Person(owner, "Workspace owner", "Monitors local service readiness and opens recovery settings")
+System(lifeos, "Quinntyne Life OS", "Local-first personal workspace running on loopback")
+System_Ext(osfs, "Local OS filesystem", "Hosts trusted folders, backup archives, and rotated local log files")
+System_Ext(providers, "Configured bot providers", "Optional external AI endpoints checked only when configured")
+
+Rel(owner, lifeos, "Inspects /health and activates Refresh or recovery links", "HTTPS / Loopback")
+Rel(lifeos, osfs, "Verifies trusted folders, backup freshness, and writes local JSON logs", "Local file I/O")
+Rel(lifeos, providers, "Checks configured provider reachability when enabled", "HTTPS")
+@enduml

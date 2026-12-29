@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Enforce UI and asset performance budgets
+
+Person(owner, "Workspace owner", "Uses local workspace")
+Person_Ext(visitor, "Public site visitor", "Browses static public sites")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Local Loopback Host)") {
+  Container(spa, "Life OS Workspace App", "Web SPA", "Settles route, tab, dialog, and gallery switches in <= 100 ms without blocking network calls")
+  Container(api, "Local Workspace API", "Loopback Backend Service", "Serves indexed search-workspace and filtered list queries in <= 150 ms p95 / <= 300 ms p99")
+  Container(builder, "Local Static Site Builder", "Local Build Tool", "Verifies <= 150 KB gzipped critical JS+CSS and explicit image dimensions before export")
+  ContainerDb(db, "Indexed Local Database", "Embedded Store + FTS5/B-Tree", "Stores up to 10,000+ indexed issues, repositories, life records, and activity events")
+}
+
+System_Boundary(publicsites, "Public Static Properties (No Workspace Backend)") {
+  Container(publicweb, "Static Public Sites", "Static HTML / CSS / Client JS", "0Home..0Contact and 1SelectedWork..1Inquiry enforcing LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.05")
+  Container(cdn, "Static File Host / CDN", "Static HTTP Server", "Delivers immutable pre-built HTML, CSS, JS, and sized image assets")
+}
+
+Rel(owner, spa, "Navigates routes and queries search-workspace", "Browser / Loopback")
+Rel(spa, api, "Queries search and filtered lists", "JSON / Loopback HTTP")
+Rel(api, db, "Executes indexed queries", "Local SQL")
+Rel(owner, builder, "Triggers local release build on /release", "Local Workspace")
+Rel(visitor, publicweb, "Browses galleries and 1Lightbox (CLS = 0)", "Browser")
+Rel(publicweb, cdn, "Fetches static HTML, critical JS+CSS, and pre-sized images", "HTTPS")
+@enduml

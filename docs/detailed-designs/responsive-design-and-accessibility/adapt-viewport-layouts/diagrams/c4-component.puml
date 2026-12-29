@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Adapt viewport layouts
+
+Container_Boundary(workspaceSpa, "Life OS Workspace App") {
+  Component(evaluator, "BreakpointEvaluator", "Proposed DOM service", "Classifies innerWidth into XS, SM, MD, LG, XL tiers")
+  Component(shellCtrl, "ResponsiveShellController", "Proposed UI controller", "Switches sidebar rail, mobile drawer, and main container bounds")
+  Component(drawer, "MobileNavigationDrawer", "Proposed UI component", "Collapses nav below 576px with Open/Close menu, inert lock, Escape close")
+  Component(gridAdapter, "ResponsiveGridAdapter", "Proposed layout module", "Reflows photo grids, 7-day/1-day calendar, and contained table wrappers")
+  Component(dialogBox, "ResponsiveDialogContainer", "Proposed overlay shell", "Applies XS >= 92% to XL <= 760px widths and internal scroll bounds")
+  Component(toastMgr, "ToastStackLayoutManager", "Proposed layout manager", "Caps XS stack to 3 visible and LG/XL width to <= 420px")
+  Component(auditGuard, "OverflowAuditGuard", "Proposed verification guard", "Checks scrollWidth <= innerWidth and >= 44x44px touch targets (policy)")
+}
+
+Container_Boundary(loopbackApi, "Local Workspace API") {
+  Component(prefApi, "WorkspaceShellApi", "Proposed loopback endpoint", "Reads and stores workspace layout state for 39 app routes")
+  Component(prefSvc, "WorkspaceLayoutPreferenceService", "Proposed domain service", "Validates persisted navigation and calendar view preferences")
+}
+
+Container_Boundary(publicSite, "Public Static Site Runtime (Zero Workspace Backend)") {
+  Component(pubEvaluator, "StaticBreakpointRules", "CSS media queries", "Classifies XS-XL breakpoints strictly in browser")
+  Component(pubGrid, "StaticGridAdapter", "Static CSS + client layout", "Reflows 13 public screens, 60-75ch prose measure, and 1Lightbox layout")
+}
+
+Rel(evaluator, shellCtrl, "Emits ViewportGeometrySnapshot")
+Rel(shellCtrl, drawer, "Controls MobileDrawerClosed/Open state")
+Rel(evaluator, gridAdapter, "Updates active column count and wrapper rules")
+Rel(evaluator, dialogBox, "Applies breakpoint width and <= 80vh body cap")
+Rel(evaluator, toastMgr, "Applies visible stack count and anchor bounds")
+Rel(auditGuard, gridAdapter, "Measures overflow and target boxes")
+Rel(shellCtrl, prefApi, "Reads and persists local layout preferences", "Loopback HTTP")
+Rel(prefApi, prefSvc, "Delegates preference validation")
+Rel(pubEvaluator, pubGrid, "Applies XS-XL column counts strictly in browser")
+@enduml

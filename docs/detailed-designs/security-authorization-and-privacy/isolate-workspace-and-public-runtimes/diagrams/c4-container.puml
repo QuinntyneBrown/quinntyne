@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Isolate workspace and public runtimes
+
+Person(owner, "Workspace owner", "Accesses Life OS locally or via opt-in remote TLS 1.3 + MFA")
+Person_Ext(visitor, "Public website visitor", "Browses public personal site and photography portfolio")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Owner Device)") {
+  Container(wsui, "Life OS Workspace App", "Web SPA (39 routes)", "Renders /today.. /health; accountless on loopback, MFA login prompt on remote 401")
+  Container(wsapi, "Local Workspace API", "Loopback / Opt-in TLS 1.3 Server", "Enforces 127.0.0.1 / ::1 binding, Host/Origin CSRF guard, remote MFA sessions, and 15 min lockout")
+  ContainerDb(wsdb, "Encrypted Workspace Store", "SQLCipher + OS Keychain", "Stores owner records, session state, lockout counters, and private drafts")
+  Container(builder, "Local Static Release Builder", "Build Worker", "Generates and verifies isolated static bundles excluding workspace APIs, secrets, and 2Identity")
+}
+
+System_Boundary(pubboundary, "Public Static Properties (No Workspace Backend)") {
+  Container(personalStatic, "Personal Public Website Bundle", "Static HTML/CSS/JS (7 screens)", "Serves 0Home..0Contact statically with zero workspace API or cookies")
+  Container(portfolioStatic, "Photography Portfolio Bundle", "Static HTML/CSS/JS (6 screens)", "Serves 1SelectedWork..1Inquiry statically with zero server form endpoints")
+}
+
+Rel(owner, wsui, "Uses workspace routes in", "Loopback HTTP / Opt-in TLS 1.3")
+Rel(wsui, wsapi, "Sends same-origin loopback or authenticated requests to", "JSON / HTTP")
+Rel(wsapi, wsdb, "Reads and persists sessions, lockouts, and workspace state in", "SQL")
+Rel(wsapi, builder, "Triggers local static build and isolation verification in", "In-process / Local Queue")
+Rel(builder, personalStatic, "Produces verified static artifact for (owner copies outside runtime)", "Local Static Files")
+Rel(builder, portfolioStatic, "Produces verified static artifact for (owner copies outside runtime)", "Local Static Files")
+Rel(visitor, personalStatic, "Loads static pages in browser from", "HTTPS GET")
+Rel(visitor, portfolioStatic, "Loads static pages in browser from", "HTTPS GET")
+@enduml

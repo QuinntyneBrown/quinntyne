@@ -1,0 +1,116 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Triage unified issues
+
+enum IssueSource {
+  GitHub
+  DocsIssues
+}
+
+enum IssueStatus {
+  Open
+  Closed
+}
+
+enum IssueStatusFilter {
+  OpenOnly
+  ClosedOnly
+  AnyStatus
+}
+
+class UnifiedIssue {
+  +string IssueId
+  +string RepositorySlug
+  +int Number
+  +string Title
+  +string Body
+  +IssueSource Source
+  +IssueStatus Status
+  +DateTimeOffset UpdatedAt
+  +bool IsReadOnly
+  +PromoteToTask(): Result<PersonalTaskRecord>
+}
+
+class PersonalTaskRecord {
+  +Guid TaskId
+  +string Title
+  +string SourceIssueId
+  +string RepositorySlug
+  +DateTimeOffset CreatedAt
+}
+
+class QueryUnifiedIssuesQuery {
+  +IssueSource? SourceFilter
+  +string? RepositorySlug
+  +IssueStatusFilter StatusFilter
+}
+
+class UnifiedIssuesResult {
+  +IReadOnlyList<UnifiedIssue> Items
+  +int TotalIssueCount
+  +bool IsFilterEmpty
+}
+
+class QueryUnifiedIssuesQueryHandler {
+  +Handle(query: QueryUnifiedIssuesQuery): Task<Result<UnifiedIssuesResult>>
+}
+
+class GetIssueDetailQuery {
+  +string IssueId
+}
+
+class GetIssueDetailQueryHandler {
+  +Handle(query: GetIssueDetailQuery): Task<Result<UnifiedIssue>>
+}
+
+class PromoteIssueToTaskCommand {
+  +string IssueId
+}
+
+class PromoteIssueToTaskCommandHandler {
+  +Handle(command: PromoteIssueToTaskCommand): Task<Result<PersonalTaskRecord>>
+}
+
+interface IIssueIndexStore {
+  +QueryGitHubIssuesAsync(repo: string?, status: IssueStatusFilter): Task<IReadOnlyList<UnifiedIssue>>
+  +GetByIdAsync(issueId: string): Task<UnifiedIssue?>
+}
+
+interface ILocalDocsIssuesReader {
+  +ReadMarkdownIssuesAsync(repo: string?, status: IssueStatusFilter): Task<IReadOnlyList<UnifiedIssue>>
+}
+
+interface IPersonalTaskStore {
+  +AddTaskAsync(task: PersonalTaskRecord): Task<void>
+}
+
+QueryUnifiedIssuesQueryHandler ..> QueryUnifiedIssuesQuery : handles
+QueryUnifiedIssuesQueryHandler ..> UnifiedIssuesResult : returns
+QueryUnifiedIssuesQueryHandler --> IIssueIndexStore : queries GitHub cache
+QueryUnifiedIssuesQueryHandler --> ILocalDocsIssuesReader : reads docs/issues
+QueryUnifiedIssuesQuery --> IssueStatusFilter : filters by
+
+GetIssueDetailQueryHandler ..> GetIssueDetailQuery : handles
+GetIssueDetailQueryHandler --> IIssueIndexStore : fetches detail
+GetIssueDetailQueryHandler --> ILocalDocsIssuesReader : reads local body
+
+PromoteIssueToTaskCommandHandler ..> PromoteIssueToTaskCommand : handles
+PromoteIssueToTaskCommandHandler --> UnifiedIssue : promotes
+PromoteIssueToTaskCommandHandler --> IPersonalTaskStore : persists task
+
+UnifiedIssue --> IssueSource : originates from
+UnifiedIssue --> IssueStatus : has
+UnifiedIssue ..> PersonalTaskRecord : creates
+UnifiedIssuesResult "1" o-- "*" UnifiedIssue : contains
+@enduml

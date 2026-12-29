@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Workspace conditional/duplicate validation, parameterized storage, and OWASP headers
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "WorkspaceFormValidationController" as ui
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SecurityHeadersMiddleware" as hdr
+  participant "WorkspaceDialogController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "WorkspaceInputValidator" as val
+  participant "UniquenessPolicyChecker" as uniq
+  participant "ContextOutputEncoder" as enc
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "ParameterizedSqliteGateway" as sql
+  database "Encrypted Workspace Store" as db
+end box
+
+owner -> ui : Submit add-repository or /new-bot, /schedule, /new-site form
+ui -> hdr : POST /api/repositories (or entity create/search payload)
+hdr -> ctrl : Forward request
+
+alt add-repository visibility is Private or Public with empty GitHub URL (L2-061 AC4)
+  ctrl -> val : ValidateRepository(visibility=Private, gitHubUrl="")
+  val --> ctrl : Invalid("GitHub URL is required for Private or Public repositories.")
+  ctrl -> hdr : 400 Bad Request
+  hdr --> ui : 400 + CSP, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer
+  ui --> owner : Render invalid state with aria-invalid="true"
+else Duplicate name submitted on /new-bot, /schedule, or /new-site (L2-061)
+  ctrl -> uniq : EnsureUniqueName("bot", "Shutter")
+  uniq -> sql : ExecuteBound("SELECT 1 FROM bots WHERE lower(name) = ?", ["shutter"])
+  sql -> db : Bound query
+  db --> sql : Match found
+  sql --> uniq : Exists
+  uniq --> ctrl : Duplicate("Choose a unique name.")
+  ctrl -> hdr : 409 Conflict (duplicate)
+  hdr --> ui : 409 + CSP, nosniff, no-referrer headers
+  ui --> owner : Render duplicate state without mutation
+else add-repository Local only (empty GitHub URL allowed) or XSS/SQL-like input (L2-061 AC4, AC5 [Proposed policy])
+  ctrl -> val : ValidateRepository(visibility=LocalOnly, gitHubUrl="", rawNotes="<script>alert(1)</script>")
+  val --> ctrl : Valid
+  ctrl -> sql : ExecuteBound("INSERT INTO repositories (name, folder, visibility, notes) VALUES (?, ?, ?, ?)", params)
+  sql -> db : Execute parameterized statement (zero SQL syntax error or injection) (L2-061 AC5)
+  db --> sql : Committed
+  ctrl -> enc : EncodeHtmlText(rawNotes)
+  enc --> ctrl : "&lt;script&gt;alert(1)&lt;/script&gt;" (inert text)
+  ctrl -> hdr : 201 Created encoded DTO
+  hdr --> ui : 201 + CSP ("default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"), nosniff, no-referrer
+  ui --> owner : Render inert escaped text with zero script execution
+end
+@enduml

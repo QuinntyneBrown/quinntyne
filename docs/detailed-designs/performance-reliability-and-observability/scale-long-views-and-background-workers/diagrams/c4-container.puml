@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Scale long views and background workers
+
+Person(owner, "Workspace owner", "Browses long lists and controls /work-queue")
+Person_Ext(visitor, "Public portfolio visitor", "Views static 1Gallery and 1Lightbox")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Local Loopback Host)") {
+  Container(spa, "Life OS Workspace App", "Web SPA", "Virtualizes datasets > 100 items (<= 16.7 ms frame, <= 512 MB heap) and keeps /today <= 100 ms p95")
+  Container(api, "Local Workspace API", "Loopback Backend Service", "Serves cursor-paginated queries, local derivatives, and job enqueue/cancel commands")
+  Container(pool, "Bounded Background Worker Pool", "Isolated Worker Processes", "Caps active CPU jobs to <= max(1, floor(CPU_cores / 2)) and <= 1 GB RAM; aborts cancelled jobs in <= 2 s")
+  ContainerDb(db, "Local Workspace Store", "Embedded Store", "Stores 50,000+ activity entries, 10,000+ photo metadata rows, and >= 100 queued jobs")
+  ContainerDb(derivs, "Local Media Derivative Cache", "Local Filesystem", "Stores <= 400 px thumbnails, <= 2400 px display previews, and per-run staging folders")
+}
+
+System_Boundary(portfolio, "Public Photography Portfolio (No Workspace Backend)") {
+  Container(pubweb, "Static Portfolio Site", "Static HTML / CSS / JS", "1Gallery and 1Lightbox rendering pre-generated derivatives without RAW decoding")
+  Container(cdn, "Static Web Host / CDN", "Static HTTP Server", "Serves exported static derivative files")
+}
+
+Rel(owner, spa, "Scrolls /activity, /photography, and cancels /work-queue jobs", "Browser / Loopback")
+Rel(spa, api, "Fetches cursor pages, derivative URLs, and job commands", "JSON / Loopback HTTP")
+Rel(api, db, "Reads cursor pages and updates job queue state", "Local SQL")
+Rel(api, pool, "Dispatches queued jobs and cancellation signals", "Local IPC")
+Rel(pool, derivs, "Generates <= 400 px / <= 2400 px derivatives and reclaims temp files", "Local file I/O")
+Rel(api, derivs, "Serves pre-generated local derivatives to workspace views", "Local HTTP")
+Rel(visitor, pubweb, "Browses 1Gallery and 1Lightbox", "Browser")
+Rel(pubweb, cdn, "Loads pre-exported derivatives", "HTTPS")
+@enduml

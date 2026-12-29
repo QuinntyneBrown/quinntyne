@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Apply typography and tokens (All 53 Screens)
+
+Person(user, "Workspace owner or public visitor", "Views any of the 53 screens in light or dark theme")
+
+System_Boundary(tokensys, "Cross-Property Typography & Token Delivery (Static Assets — No Public Workspace Backend)") {
+  Container(frontend, "Property Web Frontend", "Static HTML, CSS, Client JS", "One of: Life OS App (DM Sans), Personal Site, Photography Portfolio (DM Serif Display + Instrument Serif), or internal 2Identity")
+  Container(pkg, "Shared Token & Font Asset Bundle", "tokens.css, WOFF2 fonts", "Semantic light/dark CSS variables and self-hosted fonts with font-display: swap")
+  Container(auditor, "Contrast Verification CLI", "Python (check_contrast.py + contrast-pairs.json)", "Offline build-time WCAG AA verifier checking >= 4.5:1 normal text and >= 3.0:1 large/UI pairs")
+}
+
+Rel(user, frontend, "Interacts with UI and switches light/dark theme", "Browser DOM")
+Rel(frontend, pkg, "Loads compiled tokens.css and static WOFF2 fonts from", "Static file / HTTPS GET")
+Rel(auditor, pkg, "Audits light and dark semantic colour pairs in", "Local file read")
+@enduml

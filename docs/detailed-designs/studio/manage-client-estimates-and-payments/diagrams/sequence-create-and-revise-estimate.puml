@@ -1,0 +1,89 @@
+@startuml
+title UML sequence behaviour — Create, revise, and inspect estimate versions
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "EstimatesPage" as page
+  participant "EstimateEditorDialog / VersionsDialog" as dialog
+  participant "EstimatesApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "EstimatesController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SaveEstimate / ListVersions Handler" as handler
+  participant "ClientEstimate" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Create or revise estimate (new-estimate / revise-estimate) (L2-033)
+  owner -> dialog : Enter Photography fee CAD, Editing & licence CAD, and Terms
+  dialog -> dialog : Enter busy state and block duplicate submits
+  dialog -> client : Submit SaveEstimateCommand
+  client -> ctrl : POST /api/estimates or /api/estimates/{id}/revisions
+  ctrl -> handler : Dispatch SaveEstimateCommand (L2-033)
+  handler -> store : Load existing ClientEstimate (if revising)
+  store --> handler : Current aggregate or null
+  handler -> entity : Revise(photoFeeCad, licenceFeeCad, terms)
+  alt Negative amount, non-numeric fee, or blank Terms (L2-033)
+    entity --> handler : Field validation failures
+    handler --> ctrl : 400 Invalid estimate input
+    ctrl --> client : Problem details
+    client --> dialog : Invalid state
+    dialog --> owner : Show field-linked errors and keep typed inputs
+  else Valid CAD fees and terms
+    entity --> handler : Computed TotalCad and immutable EstimateVersion snapshot
+    handler -> store : Commit updated estimate and archived version locally
+    alt Local write error
+      store --> handler : Persistence error
+      handler --> ctrl : 500 Save failed
+      ctrl --> client : Failure response
+      client --> dialog : Failed status
+      dialog --> owner : Preserve entered fees and terms with Try again
+    else Commit succeeded
+      store --> handler : Saved confirmation
+      handler --> ctrl : Updated ClientEstimate DTO
+      ctrl --> client : 200 OK / 201 Created
+      client --> dialog : Estimate saved
+      dialog --> page : Close dialog and update CAD summary
+      page --> owner : Emit estimate-saved notification (L2-033)
+    end
+  end
+else Inspect historical versions read-only (versions) (L2-033)
+  owner -> page : Activate Versions
+  page -> dialog : Open read-only versions dialog
+  dialog -> client : Request historical EstimateVersion list
+  client -> ctrl : GET /api/estimates/{id}/versions
+  ctrl -> handler : Dispatch ListEstimateVersionsQuery (L2-033)
+  handler -> store : Read immutable versions
+  alt Local read error
+    store --> handler : Read error
+    handler --> ctrl : 500 Load failed
+    ctrl --> client : Failure response
+    client --> dialog : Failed state
+    dialog --> owner : Display failed notice with Try again
+  else Versions loaded
+    store --> handler : EstimateVersion list
+    handler --> ctrl : Read-only versions DTO
+    ctrl --> client : 200 OK
+    client --> dialog : Version entries
+    dialog --> owner : Render read-only versions with zero editable fields (Escape closes) (L2-033)
+  end
+end
+@enduml

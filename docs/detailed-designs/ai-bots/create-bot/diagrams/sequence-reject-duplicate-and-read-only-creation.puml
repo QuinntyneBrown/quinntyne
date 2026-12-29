@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Reject duplicate names, invalid inputs, and read-only bot creation
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace caller" as caller
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "NewBotPage" as page
+  participant "NewBotApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotsCreationController" as controller
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "CreateBotCommandHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "BotUniquenessChecker" as uniq
+end box
+
+alt Duplicate bot name submitted (e.g., Shutter)
+  caller -> page : Submit existing Name ("Shutter") and Purpose
+  page -> client : Post CreateBotCommand
+  client -> controller : POST /api/bots
+  controller -> handler : Dispatch CreateBotCommand (L2-017)
+  handler -> uniq : ExistsByNormalizedNameAsync("shutter") (L2-017)
+  uniq --> handler : true (duplicate found)
+  handler --> controller : DuplicateBotNameConflict
+  controller --> client : 409 Conflict ("Choose a unique name.")
+  client --> page : Duplicate conflict error
+  page --> caller : Render duplicate state ("Choose a unique name.") preserving input (L2-017)
+else Blank required Name or Purpose (invalid)
+  caller -> page : Submit blank Name or Purpose
+  page -> page : Validate required fields
+  page --> caller : Render invalid state ("Enter a value for name.") blocking submission (L2-017)
+else Read-only access active (read-only)
+  caller -> page : Open /new-bot with read-only permissions
+  page --> caller : Display Read only owner-only banner and disable inputs and Create bot (L2-017)
+  opt Direct API write attempted under read-only session
+    client -> controller : POST /api/bots
+    controller -> controller : Reject write due to read-only authorization
+    controller --> client : 403 Forbidden
+    client --> page : Permission denied
+    page --> caller : Retain read-only banner with Check access action (L2-017)
+  end
+else Local service failure (error / offline)
+  caller -> page : Submit valid form while local service is unreachable
+  page -> client : Post CreateBotCommand
+  client --> page : Service failure or offline error
+  page --> caller : Preserve entered form values and render Try again or Reconnect
+end
+@enduml

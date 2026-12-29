@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage a bot profile
+
+Person(owner, "Workspace owner", "Configures Shutter and Quinntyne on /bot-profile")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /bot-profile six tabs, edit modals, delete-bot modal, and feedback notifications")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Validates profile edits, pause/resume, typed deletion, and capability policy checks")
+  Container(worker, "Local Bot Worker", "Background runtime (<TO SUPPLY>)", "Halts runs when paused or deleted and submits actions to policy guard")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores bot profiles, permissions, schedules, chat history, approvals, and activity log")
+}
+
+Rel(owner, app, "Edits sections, toggles Pause/Resume, and confirms Delete bot", "Browser / Local UI")
+Rel(app, api, "Reads profile and submits configuration, pause, or delete commands", "JSON / Loopback HTTP")
+Rel(api, store, "Persists profile changes, revocations, approvals, and audit records", "Parameterized local queries")
+Rel(api, worker, "Halts or cancels active and scheduled bot runs", "Local IPC")
+Rel(worker, api, "Evaluates proposed bot actions against capability boundaries (proposed policy)", "Local IPC")
+@enduml

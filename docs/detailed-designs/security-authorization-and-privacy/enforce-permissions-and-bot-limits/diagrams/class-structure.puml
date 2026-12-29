@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Enforce permissions and bot limits
+
+enum AccessPosture <<proposed>> {
+  OwnerReadWrite
+  ViewerReadOnly
+  Forbidden
+}
+
+enum BotLifecycleStatus <<proposed>> {
+  Active
+  Paused
+  Deleted
+}
+
+enum PolicyOutcome <<proposed>> {
+  AllowLocalExecution
+  BlockPaused
+  DenyOutOfScope
+  RequireOwnerApproval
+}
+
+class RoutePermissionPolicy <<proposed>> {
+  +string RouteSlug
+  +bool SupportsReadOnlyView
+  +Evaluate(callerRole: string, isMutation: bool): AccessPosture
+}
+
+class AuthorizationGuardMiddleware <<proposed>> {
+  +Enforce(routeSlug: string, callerRole: string, isMutation: bool): HttpGuardResult
+}
+
+class BotProfile <<proposed>> {
+  +string BotSlug
+  +string DisplayName
+  +BotLifecycleStatus Status
+  +string[] ScopedReadGrants
+  +string[] AllowedCapabilities
+  +string[] OperationalLimits
+  +bool IsPaused(): bool
+}
+
+class BotToolAction <<proposed>> {
+  +string BotSlug
+  +string CapabilityKey
+  +string TargetResource
+  +bool HasExternalSideEffect
+  +bool IsDestructive
+}
+
+class PolicyDecision <<proposed>> {
+  +PolicyOutcome Outcome
+  +string Reason
+  +Guid? ReviewItemId
+}
+
+class BotCapabilityPolicyEvaluator <<proposed>> {
+  +Evaluate(bot: BotProfile, action: BotToolAction, hasPriorApproval: bool): PolicyDecision
+}
+
+class BotExecutionDispatcher <<proposed>> {
+  +DispatchPromptOrJob(botSlug: string, actions: BotToolAction[]): DispatchResult
+}
+
+AuthorizationGuardMiddleware --> RoutePermissionPolicy : evaluates
+RoutePermissionPolicy ..> AccessPosture : returns
+BotExecutionDispatcher --> BotCapabilityPolicyEvaluator : consults
+BotCapabilityPolicyEvaluator --> BotProfile : inspects
+BotCapabilityPolicyEvaluator ..> BotToolAction : checks
+BotCapabilityPolicyEvaluator ..> PolicyDecision : produces
+BotProfile --> BotLifecycleStatus : has
+PolicyDecision --> PolicyOutcome : classifies
+@enduml

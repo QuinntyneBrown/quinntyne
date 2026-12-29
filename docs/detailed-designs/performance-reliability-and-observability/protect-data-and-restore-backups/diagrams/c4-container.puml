@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Protect data and restore backups
+
+Person(owner, "Workspace owner", "Manages workspace writes, local builds, and backup/restore")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Local Loopback Host)") {
+  Container(spa, "Life OS Workspace App", "Web SPA", "Exposes /health Recovery, /settings Storage, /release, /history, /delivery, and /work-queue")
+  Container(api, "Local Workspace API & Recovery Runtime", "Loopback Backend Service", "Enforces WAL FULL commits, atomic staging swaps, startup crash recovery, and <= 5 min verified restores")
+  ContainerDb(db, "Durable Workspace Database", "Embedded WAL Store (synchronous=FULL)", "Persists records, payments, rights, work-queue state, and /activity entries with RPO = 0")
+  ContainerDb(stagingfs, "Local Release & Delivery Output Store", "Local Filesystem", "Holds isolated staging directories and atomically swapped release/delivery targets (e.g. r001)")
+  ContainerDb(backups, "Encrypted Backup Archive Store", "Local Filesystem", "Stores encrypted local archives with SHA-256 manifests")
+}
+
+System_Ext(keychain, "OS Secure Keychain", "Provides local backup encryption key")
+
+Rel(owner, spa, "Commits data and triggers builds or Backup settings", "Browser / Loopback")
+Rel(spa, api, "Calls persistence, build, and backup/restore endpoints", "JSON / Loopback HTTP")
+Rel(api, db, "Commits WAL FULL transactions and reconciles crashed jobs", "Local SQL + fsync")
+Rel(api, stagingfs, "Writes staging folders, verifies SHA-256, swaps atomically, cleans orphans", "Local file I/O")
+Rel(api, backups, "Creates and verifies encrypted SHA-256 backup archives", "Local file I/O")
+Rel(api, keychain, "Reads encryption key without storing plaintext secrets on disk", "OS Keychain API")
+@enduml

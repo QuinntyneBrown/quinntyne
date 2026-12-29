@@ -1,0 +1,58 @@
+@startuml
+title UML sequence behaviour — Search validation and no-results recovery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "SearchWorkspaceDialog" as dialog
+  participant "WorkspaceShellApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceSearchController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "SearchWorkspaceQueryHandler" as handler
+  participant "WorkspaceSearchIndex" as index
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+alt Blank or invalid query input
+  owner -> dialog : Submit blank query in search-workspace
+  dialog -> dialog : Validate input and block lookup (L2-001)
+  dialog -> dialog : Transition state to Invalid
+  dialog --> owner : Show "Enter a value for find a page or bot." linked to field
+else Valid query returns zero matches
+  owner -> dialog : Submit unmatched query "zzzz"
+  dialog -> dialog : Transition state to Busy
+  dialog -> client : Send SearchWorkspaceQuery("zzzz")
+  client -> controller : GET /api/workspace/search?q=zzzz
+  controller -> handler : Dispatch SearchWorkspaceQuery
+  handler -> index : Query local workspace index
+  index -> store : Read matching rows
+  store --> index : Empty result set
+  index --> handler : SearchResultItem[0]
+  handler --> controller : Empty match collection
+  controller --> client : 200 OK with empty array
+  client --> dialog : Return zero matches
+  dialog -> dialog : Transition state to NoResults (L2-001)
+  dialog --> owner : Render "No matches" and "Clear search" control
+  owner -> dialog : Activate "Clear search"
+  dialog -> dialog : Reset query and transition to Default
+  dialog --> owner : Restore full default workspace navigation list
+end
+@enduml

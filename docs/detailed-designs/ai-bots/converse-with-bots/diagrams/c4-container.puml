@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Converse with AI bots
+
+Person(owner, "Workspace owner", "Chats with Shutter and Quinntyne in /chat")
+
+System_Boundary(lifeos, "Quinntyne Life OS (Loopback Host)") {
+  Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "Renders /chat, attachments dialog, new-message dialog, and read-only/paused guards")
+  Container(api, "Local Workspace API", "Loopback HTTP/IPC service (<TO SUPPLY>)", "Validates messages, enforces paused-bot and read-only guards, and persists chat threads")
+  Container(worker, "Local Bot Worker", "Background runtime (<TO SUPPLY>)", "Executes active bot replies within configured limits; gates external actions via /review (proposed policy)")
+  ContainerDb(store, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Stores private chat messages, bot statuses, and attachment catalogs")
+}
+
+Rel(owner, app, "Composes messages, attaches local references, and switches threads", "Browser / Local UI")
+Rel(app, api, "Reads threads, lists attachments, and posts messages", "JSON / Loopback HTTP")
+Rel(api, store, "Reads bot status and persists chat threads", "Parameterized local queries")
+Rel(api, worker, "Dispatches active bot message run", "Local IPC / Queue")
+Rel(worker, store, "Persists bot reply and audit entry", "Parameterized local queries")
+@enduml

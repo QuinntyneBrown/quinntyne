@@ -1,0 +1,68 @@
+@startuml
+title UML sequence behaviour — Enforce bot capability boundaries (proposed production policy)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "BotProfilePage" as profilePage
+  participant "WorkspaceEventStream" as stream
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "BotActionGateEndpoint" as gate
+end box
+box "Backend — AI Bots Application and Domain" #ECFDF3
+  participant "BotCapabilityPolicyGuard" as guard
+  participant "BotProfile" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "LocalBotWorker" as worker
+  database "BotProfileStore" as profileDb
+  database "ApprovalQueueWriter" as reviewDb
+  database "ActivityAuditWriter" as auditDb
+end box
+
+worker -> gate : Submit ProposedBotAction for policy evaluation
+gate -> guard : EvaluateAndGateAsync(action) [Proposed production policy: L2-016]
+guard -> profileDb : GetByIdAsync(action.BotId)
+profileDb --> guard : BotProfile (Status, Limits, Capabilities)
+
+alt Bot is Paused or Deleted
+  guard -> auditDb : AppendEventAsync("policy-block", "Blocked action for inactive bot", metadata)
+  auditDb --> guard : Audit entry written
+  guard --> gate : ActionDecision.Denied
+  gate --> worker : 403 Forbidden (bot inactive)
+else Action exceeds Limits/Capabilities or causes external/destructive side effects
+  guard -> entity : EvaluateAction(action) [Proposed production policy: L2-016]
+  entity --> guard : ActionDecision.RequiresOwnerApproval
+  guard -> reviewDb : EnqueueApprovalAsync(action) for /review [Proposed production policy: L2-016]
+  reviewDb --> guard : Pending ApprovalRequestId
+  guard -> auditDb : AppendEventAsync("policy-gate", "Blocked bot action pending /review approval", metadata) [Proposed production policy: L2-016]
+  auditDb --> guard : Audit entry written on /activity
+  guard --> gate : ActionDecision.RequiresOwnerApproval (ApprovalRequestId)
+  gate --> worker : 202 Accepted — execution blocked pending /review approval
+  gate -> stream : Publish pending-approval notice
+  stream -> profilePage : Update Review actions indicator
+  profilePage --> owner : Surface pending approval link to /review and audit entry on /activity (L2-016)
+else Action stays within Limits and Capabilities with zero external/destructive effects
+  guard -> entity : EvaluateAction(action)
+  entity --> guard : ActionDecision.Allowed
+  guard -> auditDb : AppendEventAsync("bot-action", "Authorized local bot action", metadata)
+  auditDb --> guard : Audit entry written
+  guard --> gate : ActionDecision.Allowed
+  gate --> worker : 200 OK — proceed with bounded local action
+end
+@enduml

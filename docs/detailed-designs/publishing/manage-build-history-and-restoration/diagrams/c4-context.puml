@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage build history and restoration
+
+Person(owner, "Workspace owner", "Inspects local build history, exports static folders locally, and restores earlier workspace drafts")
+System(lifeos, "Quinntyne Life OS", "Local-first workspace managing static build history with zero remote uploads")
+System_Ext(exportFolder, "Local static export folder", "Standalone static HTML, CSS, and public assets with zero workspace backend or private manifest")
+
+Rel(owner, lifeos, "Views build history, exports static folders, and restores drafts on /history", "Loopback UI")
+Rel(lifeos, exportFolder, "Exports static bundle locally (zero network upload)", "Local filesystem")
+@enduml

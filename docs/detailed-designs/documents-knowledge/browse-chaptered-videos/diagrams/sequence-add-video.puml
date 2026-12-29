@@ -1,0 +1,66 @@
+@startuml
+title UML sequence behaviour — Add a video to the local library
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "VideosLibraryPage" as page
+  participant "AddVideoDialog" as dialog
+  participant "VideosApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "VideosController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "CreateVideoCommandHandler" as handler
+  participant "LibraryVideo" as entity
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "VideoLibraryRepository" as repo
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Activate "Add video" on /videos
+page -> dialog : Open add-video in Default state
+owner -> dialog : Submit Title field
+
+alt Title is blank (L2-010)
+  dialog -> dialog : Block addition and enter Invalid state
+  dialog --> owner : Show "Enter a value for title." linked to Title input
+else Title is valid (L2-010)
+  dialog -> dialog : Enter Busy state and prevent duplicate submit
+  dialog -> client : Send CreateVideoCommand(title)
+  client -> controller : POST /api/library/videos
+  alt Local service commits video (L2-010)
+    controller -> handler : Dispatch CreateVideoCommand (L2-010)
+    handler -> entity : Construct LibraryVideo(slug, title)
+    entity --> handler : Valid LibraryVideo
+    handler -> repo : Save(video)
+    repo -> store : Insert video row locally
+    store --> repo : Committed
+    repo --> handler : Saved
+    handler --> controller : Created LibraryVideo
+    controller --> client : 201 Created
+    client --> dialog : Return created video
+    dialog -> page : Prepend to Recently opened, close dialog, and emit added-to-library (L2-010)
+    page --> owner : Display newly added video and added-to-library notification
+  else Local service disconnected
+    client --> dialog : Connection failure
+    dialog -> dialog : Enter Failed state while preserving typed Title
+    dialog --> owner : Show error with preserved Title and "Try again"
+  end
+end
+@enduml

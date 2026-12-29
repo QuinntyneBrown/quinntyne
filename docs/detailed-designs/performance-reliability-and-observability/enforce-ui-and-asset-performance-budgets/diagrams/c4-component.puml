@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Enforce UI and asset performance budgets
+
+Container_Boundary(spa, "Life OS Workspace App") {
+  Component(router, "WorkspaceRouterShell", "Client Router", "Settles local route, tab, and dialog transitions in <= 100 ms with zero blocking network calls")
+  Component(gallery, "GalleryFrameController", "UI Component", "Renders explicit aspect-ratio frames and resets zoom state on frame change")
+  Component(searchclient, "WorkspaceSearchApiClient", "Typed Client", "Issues search-workspace and list filter queries to loopback API")
+}
+
+Container_Boundary(api, "Local Workspace API & Static Builder") {
+  Component(searchctrl, "SearchController", "Loopback Controller", "Exposes /api/search and filtered /issues, /repositories, /life-records, /activity queries")
+  Component(queryhandler, "IndexedQueryHandler", "Query Handler", "Runs FTS5 and indexed filters within <= 150 ms p95 / <= 300 ms p99")
+  Component(latmon, "QueryLatencyBudgetMonitor", "Latency Observer", "Tracks query durations and logs local warnings on p99 breaches")
+  Component(budgetgate, "StaticAssetBudgetEnforcer", "Build-Time Gate", "Rejects static bundles > 150 KB gzipped critical JS+CSS or missing image dimensions")
+}
+
+Container_Boundary(publicweb, "Public Static Site Client Bundle (No Workspace Backend)") {
+  Component(publightbox, "PublicStaticLightboxController", "Static Client JS", "Handles 0Photography and 1Lightbox slide switches with zoom reset and CLS = 0")
+}
+
+ContainerDb(db, "Indexed Local Database", "FTS5 + B-Tree Store", "Indexed local records up to 10,000+ rows")
+
+Rel(router, searchclient, "Triggers search-workspace lookup")
+Rel(searchclient, searchctrl, "GET /api/search or filtered list", "JSON / Loopback")
+Rel(searchctrl, queryhandler, "Dispatches WorkspaceSearchQuery")
+Rel(queryhandler, db, "Reads indexed rows")
+Rel(queryhandler, latmon, "Reports execution duration")
+Rel(budgetgate, publightbox, "Validates critical payload <= 150 KB gzipped at build time")
+@enduml

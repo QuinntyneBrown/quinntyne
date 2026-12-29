@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Read photographer biography (1About)
+
+Person(visitor, "Portfolio visitor", "Reads 1About in light or dark theme across XS–XL viewports and navigates to 1Inquiry")
+
+System_Boundary(portfolio, "Photography Portfolio (Static Public Site — No Workspace Backend)") {
+  Container(webapp, "Static Portfolio Web App", "Static HTML, CSS, Client JS", "Renders 1About biography copy, accessible landmarks, and local navigation to 1Inquiry")
+  Container(assets, "Prebuilt Static Bundle", "HTML, JSON content, CSS tokens, WOFF2, WebP/JPEG", "Read-only static bundle exported offline without workspace APIs")
+}
+
+Rel(visitor, webapp, "Reads biography and activates Inquiry link", "Browser DOM / HTTPS")
+Rel(webapp, assets, "Reads static about.json, styles, and portrait derivative from", "Static HTTP GET")
+@enduml

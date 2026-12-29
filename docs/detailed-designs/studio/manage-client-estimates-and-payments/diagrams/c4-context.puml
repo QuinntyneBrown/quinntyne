@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage client estimates and payments
+
+Person(owner, "Workspace owner", "Creates CAD estimates, reviews version history, records signed acceptances, and logs received payments")
+System(lifeos, "Quinntyne Life OS", "Local-first studio workspace running on loopback without payment card processing")
+
+Rel(owner, lifeos, "Manages estimates, acceptances, and manual payment ledgers on /estimates", "Loopback UI")
+@enduml

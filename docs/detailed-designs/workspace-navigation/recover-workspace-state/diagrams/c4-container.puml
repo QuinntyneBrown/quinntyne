@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Recover workspace errors, offline mode, and permissions
+
+Person(owner, "Workspace owner or caller", "Operates recovery controls across 39 routes and 63 dialogs")
+
+System_Boundary(lifeos, "Quinntyne Life OS Workspace (Loopback Only)") {
+  Container(ui, "Life OS Workspace App", "Proposed SPA", "Hosts PageResilienceBoundary, SectionFallbackPanel, ResilientDialogController, and LocalSnapshotCache")
+  Container(api, "Local Workspace API", "Proposed local service", "Enforces access policy middleware, executes route/dialog operations, and exposes connectivity probes")
+  ContainerDb(store, "Local Workspace Store", "Proposed embedded DB (<TO SUPPLY>)", "Stores authoritative local workspace records and policy configuration")
+}
+
+Rel(owner, ui, "Triggers Try again, Reconnect, Retry, and Check access in", "Browser")
+Rel(ui, api, "Calls route, dialog, access, and connectivity endpoints over", "JSON / HTTP (127.0.0.1)")
+Rel(api, store, "Reads policy rules and probes database readiness in", "Local driver")
+@enduml

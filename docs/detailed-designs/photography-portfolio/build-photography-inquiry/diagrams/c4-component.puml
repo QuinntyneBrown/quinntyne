@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Build photography inquiry (1Inquiry)
+
+Container_Boundary(webapp, "Static Portfolio Web App (Client Browser)") {
+  Component(page, "InquiryPage", "Proposed UI component", "Manages in-memory form fields, visible fallback email, escaped DOM rendering, and proposed ARIA error bindings")
+  Component(validator, "InquiryValidator", "Proposed client domain", "Validates name (1..70), email (<=120, no CR/LF), SessionType enum, optional date, and notes (1..380)")
+  Component(builder, "MailtoDraftBuilder", "Proposed client domain", "Normalizes blank date to Flexible and percent-encodes subject and body preventing header injection")
+  Component(launcher, "MailClientLauncher", "Proposed browser adapter", "Invokes mailto: URI locally with zero HTTP requests and zero browser storage writes")
+}
+
+System_Ext(mailclient, "Visitor Mail Client", "External local email application")
+
+Rel(page, validator, "Validates InquiryDraft using")
+Rel(page, builder, "Builds encoded mailto: URI via")
+Rel(page, launcher, "Launches mailto: URI via")
+Rel(launcher, mailclient, "Invokes OS/browser handler with", "mailto:")
+@enduml

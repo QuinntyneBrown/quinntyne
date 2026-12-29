@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Validate inputs and protect public forms
+
+Container_Boundary(pubjs, "Public Static Site Client Bundle (No Workspace Backend)") {
+  Component(inqVal, "PublicInquiryFormValidator", "Client JS Module", "Validates name (1..70), email (<=120, no CR/LF), sessionType enum, optional date defaulting to Flexible, notes (1..380)")
+  Component(mailtoEnc, "MailtoDraftEncoder", "Client JS Module", "Percent-encodes mailto: subject and body to block header injection; writes zero browser storage")
+  Component(contactCtrl, "PublicContactController", "Client JS Module", "Encodes 0Contact topic subjects and runs Copied / Selected fallback with 2500 ms reset")
+}
+System_Ext(mailapp, "Visitor Local Email Application", "Opens visitor mailto: draft")
+
+Container(wsui, "Life OS Workspace App", "Web SPA", "WorkspaceFormValidationController")
+Container_Boundary(wsapi, "Local Workspace API") {
+  Component(secHdr, "SecurityHeadersMiddleware", "HTTP Middleware", "Sets CSP, X-Content-Type-Options: nosniff, and Referrer-Policy: no-referrer on all workspace responses")
+  Component(wsVal, "WorkspaceInputValidator", "Application Validator", "Enforces conditional rules such as add-repository GitHub URL on Private/Public vs Local only")
+  Component(dupChk, "UniquenessPolicyChecker", "Domain Service", "Detects duplicate names on /new-bot, /schedule, and /new-site")
+  Component(outEnc, "ContextOutputEncoder", "Security Utility", "Applies HTML, attribute, and URL encoding so XSS payloads render as inert text")
+  Component(sqlGw, "ParameterizedSqliteGateway", "Data Access Adapter", "Executes all persistence and search queries via bound parameters")
+}
+ContainerDb(wsdb, "Encrypted Workspace Store", "SQLCipher", "Persists validated workspace records")
+
+Rel(inqVal, mailtoEnc, "Passes validated normalized inquiry fields to")
+Rel(mailtoEnc, mailapp, "Triggers encoded mailto: navigation in", "mailto: URI")
+Rel(contactCtrl, mailapp, "Triggers topic-prefilled mailto: links in", "mailto: URI")
+Rel(wsui, secHdr, "Submits dialog and form requests through", "JSON / Loopback")
+Rel(secHdr, wsVal, "Forwards requests for field and conditional validation to")
+Rel(wsVal, dupChk, "Checks uniqueness rules with")
+Rel(wsVal, sqlGw, "Persists valid inputs through")
+Rel(wsVal, outEnc, "Escapes untrusted strings prior to response serialization with")
+Rel(sqlGw, wsdb, "Runs bound SQL statements on", "Parameterized SQL")
+@enduml

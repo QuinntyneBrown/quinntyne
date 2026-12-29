@@ -1,0 +1,42 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage a bot profile
+
+Container(app, "Life OS Workspace App", "Single-page web app (<TO SUPPLY>)", "BotProfilePage, EditBotSectionDialog, DeleteBotDialog, BotProfileApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "BotProfileController", "API controller (proposed)", "Exposes profile read, section edit, pause/resume, and confirmed deletion endpoints")
+  Component(editHandler, "UpdateBotSectionCommandHandler", "Command handler (proposed)", "Validates nonblank section values across all six tabs")
+  Component(pauseHandler, "ToggleBotPauseCommandHandler", "Command handler (proposed)", "Transitions bot between Active and Paused and halts autonomous execution")
+  Component(delHandler, "DeleteBotCommandHandler", "Command handler (proposed)", "Enforces exact typed name + confirm, revokes permissions, cancels schedules, keeps chat authors")
+  Component(policyGuard, "BotCapabilityPolicyGuard", "Policy service (proposed policy)", "Blocks out-of-bounds or external bot actions pending /review approval and logs to /activity")
+  Component(entity, "BotProfile", "Domain aggregate (proposed)", "Owns six section fields, lifecycle transitions, and capability evaluation")
+  Component(schedCoord, "ScheduleCoordinator", "Infrastructure service (proposed)", "Suspends paused bots and cancels scheduled runs on deletion")
+  Component(profileStore, "BotProfileStore", "Persistence port (proposed)", "Loads and saves BotProfile and permission records")
+  Component(reviewWriter, "ApprovalQueueWriter", "Cross-subsystem port (proposed)", "Queues pending owner approval items for /review")
+  Component(auditWriter, "ActivityAuditWriter", "Cross-subsystem port (proposed)", "Appends auditable event entries for /activity")
+}
+
+ContainerDb(db, "Local Workspace Store", "Encrypted local database (<TO SUPPLY>)", "Persists bot profiles, schedules, approvals, and activity records")
+
+Rel(app, ctrl, "Calls GET/PUT/POST/DELETE /api/bots/{id}/*", "JSON / Loopback HTTP")
+Rel(ctrl, editHandler, "Dispatches UpdateBotSectionCommand")
+Rel(ctrl, pauseHandler, "Dispatches ToggleBotPauseCommand")
+Rel(ctrl, delHandler, "Dispatches DeleteBotCommand")
+Rel(editHandler, entity, "Calls UpdateSection(...)")
+Rel(editHandler, profileStore, "Saves updated section")
+Rel(pauseHandler, entity, "Calls Pause() or Resume()")
+Rel(pauseHandler, schedCoord, "Halts or resumes autonomous schedules")
+Rel(pauseHandler, profileStore, "Persists lifecycle state")
+Rel(delHandler, entity, "Calls Delete(typedName, confirmed)")
+Rel(delHandler, schedCoord, "Stops bot and cancels scheduled work")
+Rel(delHandler, profileStore, "Revokes permissions and marks bot deleted")
+Rel(delHandler, auditWriter, "Records bot deletion event")
+Rel(policyGuard, entity, "Calls EvaluateAction(...)")
+Rel(policyGuard, reviewWriter, "Creates /review approval request")
+Rel(policyGuard, auditWriter, "Logs blocked action to /activity")
+Rel(profileStore, db, "Reads and writes bot profiles", "Parameterized SQL")
+Rel(reviewWriter, db, "Writes approval requests", "Parameterized SQL")
+Rel(auditWriter, db, "Appends audit log entries", "Parameterized SQL")
+@enduml

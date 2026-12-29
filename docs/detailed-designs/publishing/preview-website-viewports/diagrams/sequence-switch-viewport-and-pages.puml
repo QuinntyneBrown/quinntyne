@@ -1,0 +1,62 @@
+@startuml
+title UML sequence behaviour — Switch viewports and site pages while preserving active tab
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PreviewPage" as page
+  participant "ViewportPreviewFrame" as frame
+  participant "PreviewApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "SitePreviewController" as ctrl
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "RenderSitePagePreviewQueryHandler" as handler
+  participant "StaticPreviewRenderer" as renderer
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> page : Open /preview and select page tab (Selected work / Collections / Gallery / About / Inquiry)
+page -> client : Request static preview for active pageKey
+client -> ctrl : GET /api/sites/{siteId}/preview/{pageKey}
+ctrl -> ctrl : Verify owner access policy
+ctrl -> handler : Dispatch RenderSitePagePreviewQuery (L2-037)
+handler -> store : Load saved page draft and web-copy asset refs
+store --> handler : WebsitePageDraft
+handler -> renderer : RenderStaticHtml(draft) excluding workspace API and private data
+renderer --> handler : RenderedPreviewPage (static HTML + public web copies only)
+handler --> ctrl : Preview payload DTO
+ctrl --> client : 200 OK
+client --> page : RenderedPreviewPage
+page -> frame : Render static HTML in sandboxed frame at current PreviewViewport
+frame --> owner : Display preview frame for active page (L2-037)
+
+owner -> page : Toggle Desktop (tab-desktop) or Mobile (tab-mobile)
+page -> page : Update PreviewViewport while keeping activePage unchanged (L2-037)
+page -> frame : Resize sandboxed preview frame width to match selected viewport
+frame --> owner : Display updated viewport width with same active page tab (L2-037)
+
+alt Owner activates Back to editor (L2-037)
+  owner -> page : Select Back to editor
+  page --> owner : Route to /page-editor preserving site context
+else Owner activates Review release (L2-037)
+  owner -> page : Select Review release
+  page --> owner : Route to /release
+end
+@enduml

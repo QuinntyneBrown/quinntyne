@@ -1,0 +1,70 @@
+@startuml
+title UML sequence behaviour — Navigate frames, switch comparison views, and toggle pick
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "PhotographReviewPage" as page
+  participant "PhotographApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "PhotographsController" as controller
+end box
+box "Backend — Photography Application and Domain" #ECFDF3
+  participant "PhotographReviewService" as svc
+  participant "PhotographFrame" as frame
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "PhotographRepository" as repo
+end box
+
+alt Keyboard frame navigation (ArrowLeft / ArrowRight) (L2-027)
+  owner -> page : Press ArrowRight on frame-1 (QB_4201.ARW)
+  page -> page : Reset ZoomMode to Fit and request frame-2
+  page -> client : GET /api/photography/frames/frame-2
+  client -> controller : Fetch next frame in sequence (frame-1..frame-17)
+  controller -> svc : GetFrame("frame-2")
+  svc -> repo : LoadFrame("frame-2")
+  repo --> svc : PhotographFrame (QB_4202.ARW)
+  svc --> controller : Frame snapshot (Original Protected)
+  controller --> client : HTTP 200 frame payload
+  client --> page : Render frame-2 with "The original stays untouched."
+  page --> owner : Display frame-2 (L2-027)
+else Switch Original / Compare / Edited copy or toggle Zoom/Fit (L2-027)
+  owner -> page : Select Compare tab or toggle Zoom/Fit (view-5-true / view-5-false)
+  page -> page : Update ViewerDisplayMode and ZoomMode locally (<= 100ms)
+  page --> owner : Render updated view stating "The original stays untouched." (L2-027)
+else Press P outside an editable text field (L2-027)
+  owner -> page : Press P while focus is outside input/textarea
+  page -> client : PATCH /api/photography/frames/{frameId}/pick
+  client -> controller : Toggle pick state
+  controller -> svc : TogglePick(frameId)
+  svc -> repo : LoadFrame(frameId)
+  repo --> svc : PhotographFrame (Picked)
+  svc -> frame : TogglePick() (L2-027)
+  frame --> svc : PickStatus = Unpicked
+  svc -> repo : Save updated PickStatus
+  repo --> svc : Commit succeeded
+  svc --> controller : PickResult (Unpicked)
+  controller --> client : HTTP 200 updated pick
+  client --> page : Switch badge from Picked to Mark as pick (unpicked)
+  page --> owner : Reflect Unpicked state (L2-027)
+else Press P while focus is inside EditDescriptionDialog textarea (L2-027)
+  owner -> page : Press P inside Image description textarea
+  page --> owner : Insert character 'p' into textarea without toggling pick
+end
+@enduml

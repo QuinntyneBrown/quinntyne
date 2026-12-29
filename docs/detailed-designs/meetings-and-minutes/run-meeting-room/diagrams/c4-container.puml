@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Run a structured meeting room
+
+Person(owner, "Workspace owner", "Starts sessions, records notes, saves minutes, and promotes tasks")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(app, "Life OS Workspace App", "<TO SUPPLY>", "Responsive local UI serving /meeting-room, /meetings, /today, and /review")
+  Container(api, "Local Workspace API", "<TO SUPPLY>", "Loopback service managing session state machine, notes, minutes, and action handoffs")
+  Container(worker, "Local Bot Worker", "<TO SUPPLY>", "Evaluates bot readiness (Quinntyne, Shutter) and generates structured discussion turns locally")
+  ContainerDb(db, "Local Workspace Store", "<TO SUPPLY>", "Encrypted local store persisting sessions, notes, minutes, personal tasks, and approval items")
+}
+
+Rel(owner, app, "Operates /meeting-room tabs and controls", "HTTP/Loopback")
+Rel(app, api, "Invokes room lifecycle and note endpoints", "JSON/HTTP Loopback")
+Rel(api, worker, "Checks participant readiness and requests local turns", "Local IPC")
+Rel(api, db, "Reads and commits session state, tasks, and review entries", "Local transaction")
+@enduml

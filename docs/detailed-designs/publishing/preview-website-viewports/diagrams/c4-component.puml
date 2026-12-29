@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Preview website viewports
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "SitePreviewController", "Loopback Controller (Proposed)", "Exposes GET /api/sites/{siteId}/preview/{pageKey} and enforces owner access")
+  Component(handler, "RenderSitePagePreviewQueryHandler", "Query Handler (Proposed)", "Loads page draft and coordinates static HTML rendering")
+  Component(renderer, "StaticPreviewRenderer", "Domain Service (Proposed)", "Builds static-only HTML and CSS with zero workspace API or private metadata")
+  ComponentDb(store, "Local Workspace Store", "Encrypted Local Store (<TO SUPPLY>)", "Stores saved page drafts and web-copy image descriptors")
+}
+
+Rel(ctrl, handler, "Dispatches RenderSitePagePreviewQuery")
+Rel(handler, store, "Loads WebsitePageDraft and web-copy assets")
+Rel(handler, renderer, "Compiles RenderedPreviewPage")
+@enduml

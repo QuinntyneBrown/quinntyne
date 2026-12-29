@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Enforce permissions and bot limits
+
+Person(caller, "Workspace caller", "Owner, read-only viewer, or unauthorized caller")
+System_Boundary(lifeos, "Quinntyne Life OS Workspace") {
+  Container(ui, "Life OS Workspace App", "Web SPA", "Renders forbidden (39 routes), read-only (11 routes + detail dialogs), and paused bot states (/chat, /bot-profile, /automations)")
+  Container(api, "Local Workspace API", "Loopback / IPC Service", "Enforces authoritative HTTP 403 permission checks and evaluates bot capabilities and pause status")
+  Container(scheduler, "Local Automation Scheduler", "Background Worker", "Fires scheduled bot runs from /automations through the bot execution policy gate")
+  ContainerDb(db, "Encrypted Workspace Store", "SQLCipher", "Stores route permission policies, bot profiles, /review approval items, and append-only /activity audit entries")
+}
+
+Rel(caller, ui, "Navigates routes and triggers actions in", "Browser")
+Rel(ui, api, "Issues read queries, write commands, and /chat prompts to", "JSON / HTTP")
+Rel(scheduler, api, "Dispatches scheduled bot triggers to", "In-process / Local Queue")
+Rel(api, db, "Reads permissions and bot limits; writes /activity refusals and /review items in", "Parameterized SQL")
+@enduml

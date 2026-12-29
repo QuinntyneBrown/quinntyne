@@ -1,0 +1,111 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+' --------------------------
+title Class structure — Monitor the background work queue
+
+enum JobRunStatus {
+  Queued
+  Running
+  Paused
+  Completed
+  Cancelled
+}
+
+enum WorkerTelemetryStatus {
+  Healthy
+  Unavailable
+}
+
+class BackgroundJobRun {
+  +Guid RunId
+  +int RunNumber
+  +string JobKey
+  +string Title
+  +string WorkerLabel
+  +JobRunStatus Status
+  +bool ExternalEffectsConfirmed
+  +DateTimeOffset QueuedAt
+  +DateTimeOffset? FinishedAt
+  +Cancel(): Result<void>
+  +CreateRequeueRun(nextRunNumber: int): Result<BackgroundJobRun>
+}
+
+class WorkQueueSnapshot {
+  +IReadOnlyList<BackgroundJobRun> Runs
+  +WorkerTelemetryStatus TelemetryStatus
+  +string? DegradationNotice
+}
+
+class GetWorkQueueQuery {
+  +string? SelectedJobKey
+}
+
+class GetWorkQueueQueryHandler {
+  +Handle(query: GetWorkQueueQuery): Task<Result<WorkQueueSnapshot>>
+}
+
+class CancelJobCommand {
+  +Guid RunId
+}
+
+class CancelJobCommandHandler {
+  +Handle(command: CancelJobCommand): Task<Result<BackgroundJobRun>>
+}
+
+class RequeueJobCommand {
+  +Guid SourceRunId
+}
+
+class RequeueJobCommandHandler {
+  +Handle(command: RequeueJobCommand): Task<Result<BackgroundJobRun>>
+}
+
+interface IWorkQueueStore {
+  +ListRunsAsync(): Task<IReadOnlyList<BackgroundJobRun>>
+  +GetByIdAsync(runId: Guid): Task<BackgroundJobRun?>
+  +AllocateNextRunNumberAsync(): Task<int>
+  +SaveAsync(run: BackgroundJobRun): Task<void>
+  +AddAsync(run: BackgroundJobRun): Task<void>
+}
+
+interface ILocalWorkerClient {
+  +FetchLiveTelemetryAsync(): Task<Result<WorkerTelemetryStatus>>
+  +AbortRunAsync(runId: Guid): Task<void>
+  +NotifyQueuedRunAsync(runId: Guid): Task<void>
+}
+
+interface IActivityAuditWriter {
+  +AppendEventAsync(category: string, summary: string, metadata: string): Task<void>
+}
+
+GetWorkQueueQueryHandler ..> GetWorkQueueQuery : handles
+GetWorkQueueQueryHandler ..> WorkQueueSnapshot : returns
+GetWorkQueueQueryHandler --> IWorkQueueStore : loads known runs
+GetWorkQueueQueryHandler --> ILocalWorkerClient : checks telemetry
+
+CancelJobCommandHandler ..> CancelJobCommand : handles
+CancelJobCommandHandler --> BackgroundJobRun : cancels
+CancelJobCommandHandler --> ILocalWorkerClient : aborts run
+CancelJobCommandHandler --> IWorkQueueStore : persists
+CancelJobCommandHandler --> IActivityAuditWriter : logs cancellation
+
+RequeueJobCommandHandler ..> RequeueJobCommand : handles
+RequeueJobCommandHandler --> BackgroundJobRun : clones new run
+RequeueJobCommandHandler --> IWorkQueueStore : adds new run
+RequeueJobCommandHandler --> ILocalWorkerClient : signals worker
+RequeueJobCommandHandler --> IActivityAuditWriter : logs re-queue
+
+WorkQueueSnapshot "1" o-- "*" BackgroundJobRun : lists
+WorkQueueSnapshot --> WorkerTelemetryStatus : reports
+BackgroundJobRun --> JobRunStatus : transitions
+@enduml

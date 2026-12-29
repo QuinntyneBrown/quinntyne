@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Enforce visual accessibility
+
+Container_Boundary(workspaceSpa, "Life OS Workspace App") {
+  Component(themeApp, "ThemeTokenApplicator", "Proposed CSS/DOM module", "Applies light and dark semantic tokens via [data-theme] and prefers-color-scheme")
+  Component(typoPolicy, "TypographyScalePolicy", "Proposed CSS contract", "Enforces DM Sans scaling at 200% zoom, WCAG 1.4.12 spacing, font-display: swap")
+  Component(motionCtrl, "MotionPreferenceController", "Proposed policy controller", "Caps non-essential transitions to <= 10ms under prefers-reduced-motion: reduce")
+}
+
+Container_Boundary(loopbackApi, "Loopback Workspace Host & Build Gate (Local Backend)") {
+  Component(releaseSvc, "StaticReleaseVerificationService", "Proposed build gate", "Blocks /release static export if contrast or alt-text checks fail")
+  Component(contrastGate, "ContrastAuditGate", "Proposed wrapper over check_contrast.py", "Runs 4.5:1 normal and 3.0:1 large/UI contrast verification across light and dark")
+  Component(altGuard, "ImageAltPolicyGuard", "Proposed domain guard", "Rejects empty or filename-only alt text and verifies decorative aria-hidden=true")
+  Component(metaApi, "PhotoMetadataApi", "Proposed loopback endpoint", "Reads and persists descriptive alt text from /photograph edit-description")
+}
+
+Container_Boundary(publicSite, "Public Static Sites Runtime (Zero Workspace Backend)") {
+  Component(pubTokens, "StaticVerifiedTokensCss", "Pre-verified static CSS", "Provides light/dark WCAG AA colour pairs and font-display: swap rules")
+  Component(pubVisual, "StaticVisualAccessibilityStyles", "Static CSS + client observer", "Applies DM Serif Display + Instrument Serif, 200% zoom reflow, and <= 10ms reduced motion")
+}
+
+Rel(themeApp, typoPolicy, "Supplies theme foreground and surface tokens")
+Rel(motionCtrl, themeApp, "Applies reduced-motion duration overrides (0.01ms)")
+Rel(releaseSvc, contrastGate, "Runs light/dark contrast verification")
+Rel(releaseSvc, altGuard, "Validates descriptive alt metadata for published images")
+Rel(altGuard, metaApi, "Reads stored image descriptions")
+Rel(pubTokens, pubVisual, "Supplies verified contrast and motion tokens strictly in browser")
+@enduml

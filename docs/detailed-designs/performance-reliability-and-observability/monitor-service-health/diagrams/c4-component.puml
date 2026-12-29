@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Monitor service health
+
+Container(spa, "Life OS Workspace App", "Web SPA", "HealthPageView and HealthApiClient")
+
+Container_Boundary(api, "Local Workspace API") {
+  Component(ctrl, "HealthController", "Loopback API Controller", "Exposes GET /api/health and POST /api/health/refresh")
+  Component(handler, "RefreshServiceHealthHandler", "Application Handler", "Executes subsystem probes concurrently within <= 2 s SLA")
+  Component(registry, "SubsystemHealthRegistry", "Domain Service", "Holds registered ISubsystemProbe instances")
+  Component(probes, "Core Subsystem Probes", "Probe Implementations", "Database, trusted folders, work queue, bot providers, backup freshness, host, renderer, mail")
+  Component(redact, "RedactionFilter", "Observability Guard", "Scrubs keys, tokens, passwords, emails, health/finance payloads, and note bodies")
+  Component(logger, "StructuredLogWriter", "Local Log Sink", "Writes JSON lines and enforces <= 10 MB x 5 file rotation")
+}
+
+ContainerDb(db, "Local Workspace Store", "Embedded Store", "Workspace store and backup records")
+ContainerDb(logs, "Rotated Local Log Store", "Local Disk", "Local structured JSON logs (zero external telemetry)")
+
+Rel(spa, ctrl, "POST /api/health/refresh", "JSON / Loopback")
+Rel(ctrl, handler, "Dispatches RefreshServiceHealthCommand")
+Rel(handler, registry, "Enumerates active probes")
+Rel(registry, probes, "Invokes ProbeAsync(deadline)")
+Rel(probes, db, "Verifies connectivity and backup metadata")
+Rel(handler, redact, "Passes refresh diagnostic event")
+Rel(redact, logger, "Emits scrubbed LogEntry")
+Rel(logger, logs, "Appends JSON line and rotates at 10 MB")
+@enduml

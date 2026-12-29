@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse the chaptered videos library
+
+Person(owner, "Workspace owner", "Browses local reference videos, steps through chapters, adds videos, and opens Discuss in Chat")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace serving /videos and handing off active video references to /chat")
+System_Ext(fs, "Validated local folders", "Owner-approved local directories holding reference video files (confined by proposed policy)")
+
+Rel(owner, lifeos, "Selects videos, advances chapters, adds videos, and launches /chat in", "Local browser UI")
+Rel(lifeos, fs, "Reads approved local video media files from", "Local filesystem")
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage individual member routines
+
+Person(owner, "Workspace owner", "Switches between Alex, Jordan, and Sam profiles, checks daily routines, and adds new routines")
+System(lifeos, "Quinntyne Life OS Workspace", "Local-first loopback workspace managing private /member routines and shared household events")
+
+Rel(owner, lifeos, "Inspects member routines, adds daily routines, and navigates back to /family in", "Local browser UI")
+@enduml

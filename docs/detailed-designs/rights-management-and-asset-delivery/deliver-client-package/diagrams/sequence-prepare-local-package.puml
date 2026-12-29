@@ -1,0 +1,77 @@
+@startuml
+title UML sequence behaviour — Verify usage rights and prepare local client package
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ClientDeliveryPage" as page
+  participant "ReviewPackageDialog" as dialog
+  participant "DeliveryApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "ClientDeliveryController" as controller
+end box
+box "Backend — Delivery Application and Domain" #ECFDF3
+  participant "ClientDeliveryService" as svc
+  participant "RightsVerificationPolicy" as policy
+  participant "ClientDeliveryPackage" as pkg
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  participant "UsageRightsReadPort" as rightsPort
+  participant "LocalPackageAssembler" as assembler
+  database "ClientDeliveryRepository" as repo
+end box
+
+owner -> page : Activate Review package on /delivery (L2-029)
+page -> dialog : Open review-package dialog (default)
+dialog --> owner : Show 4 watermarked proofs · Metadata removed and local-only notice
+owner -> dialog : Activate Prepare package
+dialog -> dialog : Enter busy state and disable duplicate trigger
+dialog -> client : POST /api/delivery/assignments/{id}/prepare
+client -> controller : Forward PrepareLocalPackageCommand
+controller -> svc : PrepareLocalPackage(assignmentId)
+svc -> repo : LoadByAssignment(assignmentId)
+repo --> svc : ClientDeliveryPackage with selected proofs
+svc -> policy : EvaluateForDelivery(pkg) [Proposed production policy] (L2-029)
+policy -> rightsPort : HasActivePrivateProofsPermission(assignmentId, selectedAssetIds)
+rightsPort --> policy : Active / Missing / Revoked rights status
+
+alt Active verified Private proofs permission exists on /rights (L2-029)
+  policy --> svc : PolicyDecision (Permitted)
+  svc -> assembler : BuildWatermarkedLocalBundle (watermark + strip EXIF, zero remote upload) (L2-029)
+  assembler --> svc : Local package directory path
+  svc -> pkg : MarkPreparedLocally(localBundlePath)
+  pkg --> svc : Status = PreparedLocally (ready)
+  svc -> repo : Save PreparedLocally package
+  repo --> svc : Commit succeeded
+  svc --> controller : PrepareResult (LocalPackageReady)
+  controller --> client : HTTP 200 OK
+  client --> dialog : Close dialog
+  dialog -> page : Transition to ready state and emit package-prepared-locally
+  page --> owner : Show "Local package ready", Record handoff action, and package-prepared-locally toast (L2-029)
+else Any asset lacks active verified permission or permission is revoked [Proposed production policy] (L2-029)
+  policy --> svc : PolicyDecision (Blocked, unverifiedAssetIds)
+  svc --> controller : HTTP 409 Rights verification required (zero package written)
+  controller --> client : ProblemDetails listing unverified assets
+  client --> dialog : Block export and surface link to /rights
+  dialog --> owner : Display unverified asset block and prompt Check rights on /rights (L2-029)
+else Local service unavailable during package build (failed)
+  controller --> client : Connection failure or HTTP 503
+  client --> dialog : Enter failed state (no partial upload or corrupt state)
+  dialog --> owner : Display "Could not finish this action" with Try again
+end
+@enduml

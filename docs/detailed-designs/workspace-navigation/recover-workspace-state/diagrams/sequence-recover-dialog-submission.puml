@@ -1,0 +1,64 @@
+@startuml
+title UML sequence behaviour — Dialog validation, busy locking, and disconnect recovery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+autonumber
+actor "Workspace owner" as owner
+box "Frontend — Life OS Workspace App" #E0F2FE
+  participant "ResilientDialogController" as dialog
+  participant "WorkspaceHealthApiClient" as client
+end box
+box "Backend — Local Workspace API" #D1FADF
+  participant "WorkspaceAccessMiddleware" as mw
+  participant "WorkspaceResilienceController" as controller
+end box
+box "Backend — Local Workspace Application and Domain" #ECFDF3
+  participant "EvaluateAccessQueryHandler" as handler
+end box
+box "Backend — Local Workspace Infrastructure" #FFF4E5
+  database "Local Workspace Store" as store
+end box
+
+owner -> dialog : Open editable dialog and enter field values
+owner -> dialog : Activate primary submit control
+
+alt Invalid or missing required field (L2-002)
+  dialog -> dialog : Validate fields and block submission
+  dialog -> dialog : Transition to Invalid with summary error linked to offending field
+  dialog --> owner : Focus invalid field and show inline validation guidance
+else Valid input submitted (L2-002)
+  dialog -> dialog : Store PreservedInputs and transition to Busy
+  dialog -> dialog : Disable submit trigger to prevent duplicate submissions (L2-002)
+  dialog -> client : Send typed dialog mutation
+  client -> mw : HTTP mutation request
+  alt Local service commits change
+    mw -> controller : Authorize and forward mutation
+    controller -> handler : Execute domain command
+    handler -> store : Persist record locally
+    store --> handler : Committed
+    handler --> controller : Success result
+    controller --> client : 200 OK
+    client --> dialog : Mutation succeeded
+    dialog -> dialog : Clear PreservedInputs and close dialog
+    dialog --> owner : Update route view and emit notification
+  else Local service disconnected during submit (L2-002)
+    client --> dialog : Service unavailable / disconnect error
+    dialog -> dialog : Transition to Failed and keep PreservedInputs intact
+    dialog --> owner : Show "Could not finish this action" with preserved values and "Try again"
+    owner -> dialog : Activate "Try again"
+    dialog -> dialog : Re-enter Busy and retry with PreservedInputs
+  end
+end
+@enduml

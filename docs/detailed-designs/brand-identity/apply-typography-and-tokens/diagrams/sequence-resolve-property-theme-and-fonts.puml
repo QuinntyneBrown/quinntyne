@@ -1,0 +1,50 @@
+@startuml
+title UML sequence behaviour — Resolve property typography pairing and light/dark tokens
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Workspace owner or visitor" as user
+box "Frontend — Property UI (Workspace App or Public Static Site)" #E0F2FE
+  participant "Property Screen" as screen
+end box
+box "Frontend — Theme and Font Loader" #ECFDF3
+  participant "DesignTokenThemeController" as themeCtrl
+  participant "WebfontSwapGuard" as fontGuard
+end box
+box "Build / Verification — Token Package and Contrast Auditor" #FFF4E5
+  participant "Shared Token & Font Asset Bundle" as pkg
+end box
+
+user -> screen : Open any of the 53 screens
+screen -> themeCtrl : ResolveTypography(propertyKind) [L2-056]
+alt PropertyKind is LifeOsWorkspace
+  themeCtrl --> screen : PropertyTypographyProfile(UI = "DM Sans") [L2-056]
+else PropertyKind is PublicPersonalSite or PublicPhotographyPortfolio
+  themeCtrl --> screen : PropertyTypographyProfile(Display = "DM Serif Display", Accent = "Instrument Serif") [L2-056]
+else PropertyKind is BrandIdentityBoard
+  themeCtrl --> screen : PropertyTypographyProfile(Reference pairings) [L2-056]
+end
+
+screen -> themeCtrl : ApplyTheme(Light | Dark | OsPreference) [L2-056]
+themeCtrl -> pkg : Read semantic light/dark CSS tokens (tokens.css)
+pkg --> themeCtrl : Verified WCAG AA colour tokens
+themeCtrl --> screen : Apply data-theme attribute and CSS variables
+screen -> fontGuard : ObserveFontLoad(requiredFamilies) -> FallbackActive [L2-056]
+fontGuard -> pkg : Request static WOFF2 font files (font-display: swap)
+pkg --> fontGuard : WOFF2 bytes loaded
+fontGuard --> screen : FontLoadState = WebfontSwapped [L2-056]
+screen --> user : Render screen with exact property typography and shared light/dark tokens [L2-056]
+@enduml
