@@ -1237,6 +1237,7 @@
       "kind": "dialog",
       "states": [
         "default",
+        "linked",
         "busy",
         "invalid",
         "failed"

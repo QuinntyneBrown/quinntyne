@@ -113,10 +113,29 @@
   });
   if (modal) {
     (modal.querySelector('[aria-invalid], input:enabled,textarea:enabled') || close).focus({preventScroll:true});
+    const visibility = modal.querySelector('select[aria-label="Repository visibility"]');
+    const github = modal.querySelector('input[aria-label="GitHub URL"]');
+    if (visibility && github) {
+      const syncVisibility = () => {
+        github.closest('label').hidden = visibility.value === 'Local only';
+      };
+      visibility.addEventListener('change', syncVisibility);
+      syncVisibility();
+    }
     const search = modal.querySelector('[placeholder="Find a page or bot"]');
-    if (search) search.oninput = () => {
-      modal.querySelectorAll('.item').forEach(item => item.hidden = !item.textContent.toLowerCase().includes(search.value.toLowerCase()));
-    };
+    if (search && modal.querySelector('.item')) {
+      const items = Array.from(modal.querySelectorAll('.item'));
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      search.after(status);
+      search.oninput = () => {
+        const query = search.value.trim().toLowerCase();
+        items.forEach(item => item.hidden = !item.textContent.toLowerCase().includes(query));
+        status.textContent = items.every(item => item.hidden) ? 'No matches. Try a shorter name.' : '';
+        status.hidden = !status.textContent;
+      };
+      search.oninput();
+    }
   } else {
     one('[role="alert"][tabindex]')?.focus();
     const trigger = location.hash && document.getElementById(location.hash.slice(1));
