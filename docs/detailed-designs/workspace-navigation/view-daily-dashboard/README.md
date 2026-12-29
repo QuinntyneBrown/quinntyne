@@ -85,3 +85,7 @@ Loading `/today` aggregates five workspace feeds into `TodayDashboardSnapshot`, 
 Submitting `add-a-task` validates nonblank `Task` input, persists a new `PersonalTask` in `Open` state, and emits `task-added`, while blank input blocks in `Invalid` (`Enter a value for task.`) and local disconnect preserves input in `Failed`.
 
 ![Sequence diagram for adding and completing a personal task](diagrams/sequence-add-personal-task.png)
+
+## Task persistence (005)
+
+The dashboard loads tasks from GET /api/tasks. POST validates a trimmed title and returns a new SQLite row. PATCH accepts an explicit completion flag for an existing ID. Keep the dialog open on failure and restore a checkbox if its update fails. The owner database lives outside the repository. Tests use isolated databases.

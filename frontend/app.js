@@ -50,3 +50,6 @@ document.addEventListener('keydown',event=>{
   if(event.key.toLowerCase()==='t') $('#theme').click()
 })
 
+import { taskList } from './records.js'
+if(current==='today') taskList(document.querySelector("#content"))
+

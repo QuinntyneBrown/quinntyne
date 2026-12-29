@@ -15,3 +15,8 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .toast-region { max-height:45dvh; overflow:auto; overflow-wrap:anywhere }
 .toast__body { min-width:0 }
 .toast--danger, .toast--warning, .toast--success { border-inline-start:4px solid var(--color-accent) }
+.stack, #content { display:grid; gap:var(--space-4) }
+.task { display:flex; align-items:center; gap:var(--space-3); min-height:3rem; border-bottom:1px solid var(--color-border-default); overflow-wrap:anywhere }
+.task input { width:1.15rem; height:1.15rem; accent-color:var(--color-accent); flex:none }
+.task:has(:checked) { text-decoration:line-through; color:var(--color-fg-muted) }
+.task:target { background:var(--color-accent-subtle) }

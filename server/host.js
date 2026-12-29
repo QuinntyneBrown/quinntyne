@@ -1,11 +1,13 @@
 import { createServer } from 'node:http'
 import { once } from 'node:events'
+import { open } from './data.js'
 import { route } from './routes.js'
 
-export async function start(port = 4280, dispatch = route) {
+export async function start(port = 4280, file = ':memory:') {
+  const db = open(file)
   const servers = []
   const close = () => Promise.all(servers.map(server =>
-    new Promise(resolve => server.close(resolve))))
+    new Promise(resolve => server.close(resolve)))).finally(()=>db.close())
   try {
     for (const address of ['127.0.0.1', '::1']) {
       const server = createServer(async (req, res) => {
@@ -22,7 +24,7 @@ export async function start(port = 4280, dispatch = route) {
           return res.writeHead(403).end()
         }
         try {
-          await dispatch(req,res)
+          await route(req,res,db)
         } catch {
           if (!res.headersSent) res.writeHead(500)
           res.end()
@@ -39,3 +41,4 @@ export async function start(port = 4280, dispatch = route) {
     throw error
   }
 }
+

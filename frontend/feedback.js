@@ -9,7 +9,10 @@ export function notify(message,kind='info',action,persistent=false){
   toast.setAttribute('role',['warning','danger'].includes(kind)?'alert':'status')
   const text = document.createElement('div')
   text.className = 'toast__body'
-  text.textContent = message
+  const title = document.createElement('span')
+  title.className = 'toast__title'
+  title.textContent = message
+  text.append(title)
   if(action) {
     const link = document.createElement('a')
     link.href = action.href
@@ -27,3 +30,4 @@ export function notify(message,kind='info',action,persistent=false){
     if(!toast.matches(':focus-within,:hover')) toast.remove()
   },7000)
 }
+

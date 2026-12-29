@@ -11,7 +11,7 @@ test('feedback is dismissible on every route and actions open the related item',
     await p.goto('/'+page)
     await p.keyboard.press('t')
     assert.equal(await p.getByRole('status').count(),1)
-    await p.getByLabel('Dismiss').click()
+    await p.getByLabel('Dismiss').press('Enter')
     assert.equal(await p.getByRole('status').count(),0)
   }
   await p.evaluate(async()=>{
@@ -26,3 +26,4 @@ test('feedback is dismissible on every route and actions open the related item',
   await p.getByRole('link',{name:'Review',exact:true}).last().click()
   await p.waitForURL('**/review')
 })
+

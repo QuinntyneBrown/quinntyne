@@ -1,6 +1,6 @@
 # 005 — Capture a task
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Add a task, reject blank input and persist completion after restart. Verify crit
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 004. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
+
+tests/tasks.test.js verifies validation, failed save recovery, checkbox persistence and service restart.

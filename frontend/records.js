@@ -1,0 +1,82 @@
+import { notify } from './feedback.js'
+
+export async function request(path,method='GET',data){
+  const response = await fetch('/api/'+path,{
+    method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+  })
+  if(!response.ok) throw Error('Request failed')
+  return response.json()
+}
+
+export function taskList(content){
+  const card = document.createElement('section')
+  card.className = 'card'
+  card.innerHTML = `<div class="page-header"><h2>My tasks</h2>
+    <button class="btn btn--primary">Add task</button></div>
+    <div class="tasks">Loading…</div>
+    <dialog aria-label="Add a task">
+      <form class="stack">
+        <h2>Add a task</h2>
+        <label class="field">Task<input class="input" autofocus maxlength="300"></label>
+        <div role="alert"></div>
+        <div><button type="button" class="btn">Cancel</button>
+        <button type="submit" class="btn btn--primary">Add task</button></div>
+      </form>
+    </dialog>`
+  content.append(card)
+  const dialog = card.querySelector('dialog')
+  const error = dialog.querySelector('[role=alert]')
+  const input = dialog.querySelector('input')
+  const list = card.querySelector('.tasks')
+  const add = card.querySelector('button')
+  add.onclick = ()=>dialog.showModal()
+  dialog.querySelector('button').onclick = ()=>dialog.close()
+  function row(task){
+    const label = document.createElement('label')
+    label.className = 'task'
+    label.id = 'task-'+task.id
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    box.checked = !!task.done
+    box.onchange = async ()=>{
+      box.disabled = true
+      try { await request('tasks/'+task.id,'PATCH',{done:box.checked}) }
+      catch { box.checked=!box.checked; notify('Could not save task. Try again.','danger') }
+      finally { box.disabled=false }
+    }
+    label.append(box,task.title)
+    return label
+  }
+  async function load(){
+    add.disabled = true
+    try {
+      const tasks = await request('tasks')
+      list.replaceChildren(...tasks.map(row))
+      if(!tasks.length) list.textContent = 'No tasks yet.'
+      if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    } catch {
+      const retry = document.createElement('button')
+      retry.textContent = 'Try again'
+      retry.onclick = load
+      list.replaceChildren('Tasks unavailable. Saved work remains on this device. ',retry)
+    } finally { add.disabled=false }
+  }
+  dialog.querySelector('form').onsubmit = async event=>{
+    event.preventDefault()
+    const title = input.value.trim()
+    if(!title){ error.textContent='Enter a value for task.'; input.focus(); return }
+    const submit = event.submitter
+    submit.disabled = true
+    error.textContent = ''
+    try {
+      const task = await request('tasks','POST',{title})
+      input.value=''
+      dialog.close()
+      if(!list.querySelector('label')) list.replaceChildren()
+      list.prepend(row(task))
+      notify('Task added','success',{label:'View task',href:'/today#task-'+task.id})
+    } catch { error.textContent='Could not save. Try again.' }
+    finally { submit.disabled=false }
+  }
+  load()
+}
