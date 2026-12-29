@@ -4,7 +4,13 @@ stack.setAttribute('aria-label','Notifications')
 document.body.append(stack)
 
 export function notify(message,kind='info',action,persistent=false){
+  if(!action && !persistent){
+    for(const old of stack.children){
+      if(old.dataset.summary===message && old.classList.contains('toast--'+kind)) old.remove()
+    }
+  }
   const toast = document.createElement('div')
+  if(!action && !persistent) toast.dataset.summary=message
   toast.className = 'toast toast--'+kind
   toast.setAttribute('role',['warning','danger'].includes(kind)?'alert':'status')
   const text = document.createElement('div')
@@ -26,7 +32,7 @@ export function notify(message,kind='info',action,persistent=false){
   close.onclick = ()=>toast.remove()
   toast.append(text,close)
   stack.prepend(toast)
-  if(!persistent && !action && kind==='info') setTimeout(()=>{
+  if(!persistent && !action && ['info','success'].includes(kind)) setTimeout(()=>{
     if(!toast.matches(':focus-within,:hover')) toast.remove()
   },7000)
 }

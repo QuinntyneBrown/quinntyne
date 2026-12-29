@@ -19,7 +19,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 - Completed · [009 — Household family overview (`/family`)](009-household-family-overview-family.md)
 - Completed · [010 — Individual member routines (`/member`)](010-individual-member-routines-member.md)
-- Open · [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
+- Completed · [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
 - Open · [012 — Personal business and consulting overview (`/business`)](012-personal-business-and-consulting-overview-business.md)
 
 ## [104 — Documents and knowledge management](104-documents-and-knowledge-management.md) · Open

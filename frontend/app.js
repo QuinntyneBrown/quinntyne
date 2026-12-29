@@ -58,3 +58,5 @@ if(['today','calendar'].includes(current)) calendar(document.querySelector('#con
 import './search.js'
 import { family } from './family.js'
 if(['family','member'].includes(current)) family(document.querySelector('#content'),current==='member')
+import { life } from './life.js'
+if(current==='life-records') life(document.querySelector('#content'))

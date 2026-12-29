@@ -32,3 +32,5 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .actions a { max-width:100%; overflow-wrap:anywhere; padding:var(--space-2); background:var(--color-bg-subtle); border-radius:var(--radius-md) }
 .actions [aria-current] { color:var(--color-fg-default); font-weight:bold }
 .stack { grid-template-columns:minmax(0,1fr) }
+.actions [aria-pressed=true] { background:var(--color-bg-inverse); color:var(--color-fg-inverse) }
+article p { white-space:pre-wrap; min-width:0 }

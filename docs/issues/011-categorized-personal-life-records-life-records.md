@@ -1,6 +1,6 @@
 # 011 — Categorized personal life records (`/life-records`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J09 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Browse categories and add or edit private records. Apply the linked criteria wit
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](103-family-health-and-personal-records.md) · [Completion rules](../definition-of-done.md)
+
+tests/life.test.js verifies seven categories, failed edits, retry and Windows protected persistence.

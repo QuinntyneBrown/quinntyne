@@ -8,7 +8,7 @@
 | J06 | Schedule an event | Choose a day, validate event times and save the event. | 100% | 0 |
 | J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |
 | J08 | Manage family routines | Review and update a family member’s daily routines. | 100% | 0 |
-| J09 | Maintain personal records | Browse categories and add or edit private records. | 0% | 5 |
+| J09 | Maintain personal records | Browse categories and add or edit private records. | 100% | 0 |
 | J10 | Review consulting engagements | Check business activity and open related studio assignments or estimates. | 0% | 4 |
 | J11 | Manage reference documents | Add, read and edit local documents for later reference. | 0% | 5 |
 | J12 | Watch a reference video | Add a local video and jump to relevant chapters. | 0% | 4 |

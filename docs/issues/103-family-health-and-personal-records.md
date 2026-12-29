@@ -6,5 +6,5 @@
 
 - [x] [009 — Household family overview (`/family`)](009-household-family-overview-family.md)
 - [x] [010 — Individual member routines (`/member`)](010-individual-member-routines-member.md)
-- [ ] [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
+- [x] [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
 - [ ] [012 — Personal business and consulting overview (`/business`)](012-personal-business-and-consulting-overview-business.md)

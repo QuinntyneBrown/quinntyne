@@ -83,3 +83,7 @@ Selecting any of the seven area tabs (`Health` through `People`) fetches only en
 Submitting `add-to-<area>` or `edit-record` validates nonblank `Entry` input (blocking blank text with `Enter a value for entry.`), commits locally with `entry-saved`, and preserves typed input with `Try again` if the local service disconnects.
 
 ![Sequence diagram for creating or editing a life record](diagrams/sequence-save-life-record.png)
+
+## Local private entries (011)
+
+Use AES-256-GCM for the entry text, a fresh nonce per write and the category as authenticated data. Protect the database key with Windows CurrentUser DPAPI. Only the wrapped key is stored beside the entries, inside SQLite. Use standard input and output pipes for key transfer. Fail closed when key protection is unavailable. In-memory tests use an ephemeral key. Private entries are excluded from search and prompts.

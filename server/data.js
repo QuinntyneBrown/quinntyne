@@ -1,7 +1,9 @@
 import { DatabaseSync } from 'node:sqlite'
+import { protect,reveal } from './private.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS life (id INTEGER PRIMARY KEY, area TEXT NOT NULL, entry BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS routines (id INTEGER PRIMARY KEY, member INTEGER NOT NULL REFERENCES members(id), title TEXT NOT NULL, completed TEXT)')
   db.exec(`CREATE TABLE IF NOT EXISTS events (
@@ -32,6 +34,23 @@ export async function api(req,res,db,path){
     return send(db.prepare('SELECT * FROM events ORDER BY day,time,id').all())
   if(path==='/api/members' && req.method==='GET')
     return send(db.prepare('SELECT * FROM members ORDER BY id').all())
+  const life=path.match(/^\/api\/life\/(Health|Nutrition|Shopping|Finance|Outings|Consulting|People)(?:\/(\d+))?$/)
+  if(life){
+    const [,area,id]=life
+    if(!id && req.method==='GET')
+      return send(db.prepare('SELECT * FROM life WHERE area=? ORDER BY id DESC').all(area)
+        .map(row=>({id:row.id,entry:reveal(db,area,row.entry)})))
+    const entry=(await read(req))?.entry
+    if(typeof entry!=='string'||!entry.trim()||entry.length>4000) return res.writeHead(400).end()
+    const data=protect(db,area,entry.trim())
+    if(!id && req.method==='POST')
+      return send(db.prepare('INSERT INTO life(area,entry) VALUES (?,?) RETURNING id').get(area,data))
+    if(id && req.method==='PATCH'){
+      const row=db.prepare('UPDATE life SET entry=? WHERE area=? AND id=? RETURNING id').get(data,area,id)
+      if(row) return send(row)
+    }
+    return res.writeHead(404).end()
+  }
   const match = path.match(/^\/api\/members\/(\d+)\/routines(?:\/(\d+))?$/)
   if(match){
     const [,member,id]=match
