@@ -421,10 +421,11 @@ def write_index(root: Path, coverage: dict, manifest: dict) -> None:
   body {{ margin: 0; font: var(--text-body); color: var(--color-fg-default); background: var(--color-bg-canvas); }}
   header {{ padding: var(--space-6) var(--layout-margin); border-bottom: 1px solid var(--color-border-default); display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }}
   header h1 {{ font: var(--text-h2); margin: 0; flex: 1; }}
-  header nav a {{ margin-right: var(--space-4); color: var(--color-fg-link); }}
+  header nav {{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }}
+  header nav a {{ color: var(--color-fg-link); }}
   main {{ padding: var(--space-6) var(--layout-margin); max-width: var(--layout-container-max); margin-inline: auto; }}
   h2 {{ font: var(--text-h3); margin: var(--space-8) 0 var(--space-4); }}
-  .grid {{ display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }}
+  .grid {{ display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }}
   .card {{ background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-1); display: flex; flex-direction: column; }}
   .preview {{ aspect-ratio: 16 / 10; background: var(--color-bg-surface-sunken); overflow: hidden; position: relative; }}
   .preview iframe {{ width: 400%; height: 400%; transform: scale(0.25); transform-origin: top left; border: 0; pointer-events: none; }}
