@@ -1,6 +1,6 @@
 # 008 — Weekly calendar and cross-domain task scheduling (`/calendar`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Choose a day, validate event times and save the event. Apply the linked criteria
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 005. [Parent epic](102-calendar-scheduling-and-task-management.md) · [Completion rules](../definition-of-done.md)
+
+tests/calendar.test.js covers all seven days, validation, reload and both destination links. Meeting and shoot details are separate slices.

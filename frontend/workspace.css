@@ -20,3 +20,8 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .task input { width:1.15rem; height:1.15rem; accent-color:var(--color-accent); flex:none }
 .task:has(:checked) { text-decoration:line-through; color:var(--color-fg-muted) }
 .task:target { background:var(--color-accent-subtle) }
+.week { display:flex; flex-wrap:wrap; gap:var(--space-1) }
+.week button { flex:1 }
+.week [aria-pressed=true] { background:var(--color-bg-inverse); color:var(--color-fg-inverse) }
+.agenda > * { display:block; padding:var(--space-3); border-top:1px solid var(--color-border-default); white-space:pre-wrap }
+.agenda :target { background:var(--color-accent-subtle) }

@@ -11,9 +11,9 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
 - Open · [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
 
-## [102 — Calendar, scheduling and task management](102-calendar-scheduling-and-task-management.md) · Open
+## [102 — Calendar, scheduling and task management](102-calendar-scheduling-and-task-management.md) · Completed
 
-- Open · [008 — Weekly calendar and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
+- Completed · [008 — Weekly calendar and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
 
 ## [103 — Family, health and personal records](103-family-health-and-personal-records.md) · Open
 

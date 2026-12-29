@@ -83,3 +83,7 @@ Loading `/calendar` populates seven day buckets and weekly cross-domain tasks (s
 Opening `new-event` validates required `Event` and `Time` fields, blocks blank `Event` submission in `Invalid` (`Enter a value for event.`) with zero state changes, locks duplicate submits in `Busy`, persists locally with `event-saved`, and preserves inputs on disconnect in `Failed`.
 
 ![Sequence diagram for creating a validated local calendar event](diagrams/sequence-create-calendar-event.png)
+
+## Local events (008)
+
+Use a local ISO calendar date and 24-hour wall time in SQLite. The selected date travels in the URL so reload and search preserve it. Each event has an optional meeting or shoot destination. Both Today and Calendar read the same events. Reject malformed dates and times before inserting.
