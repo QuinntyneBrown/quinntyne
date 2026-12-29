@@ -83,3 +83,7 @@ Loading `/business` fetches consulting and photography feeds independently, rend
 Opening `new-engagement` validates nonblank `Name` (blocking blank input in `Invalid` with `Enter a value for name.`), locks duplicate submissions in `Busy`, persists the engagement locally, and preserves input in `Failed` on disconnect.
 
 ![Sequence diagram for creating a consulting engagement](diagrams/sequence-create-engagement.png)
+
+## Independent feeds (012)
+
+Load consulting engagements and studio assignments in separate panels. Isolate network failures to the affected panel. Store engagement names as protected local entries. Derive the photography summary from assignment stages and estimate versions.

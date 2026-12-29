@@ -62,3 +62,5 @@ import { life } from './life.js'
 if(current==='life-records') life(document.querySelector('#content'))
 import { studio } from './studio.js'
 if(['studio','shoot','clients','estimates'].includes(current)) studio(document.querySelector('#content'),current)
+import { business } from './business.js'
+if(current==='business') business(document.querySelector('#content'))

@@ -1,6 +1,6 @@
 # 012 — Personal business and consulting overview (`/business`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J10 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Check business activity and open related studio assignments or estimates. Apply 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](103-family-health-and-personal-records.md) · [Completion rules](../definition-of-done.md)
+
+tests/business.test.js verifies engagement validation and persistence, isolated failure recovery, studio counts and destination links.

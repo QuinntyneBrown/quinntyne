@@ -4,6 +4,7 @@ import { studio } from './studio.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS engagements (id INTEGER PRIMARY KEY, name BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS assignments (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL DEFAULT 0, body BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS life (id INTEGER PRIMARY KEY, area TEXT NOT NULL, entry BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')
@@ -37,6 +38,13 @@ export async function api(req,res,db,path){
     return send(db.prepare('SELECT * FROM events ORDER BY day,time,id').all())
   if(path==='/api/members' && req.method==='GET')
     return send(db.prepare('SELECT * FROM members ORDER BY id').all())
+  if(path==='/api/engagements'){
+    if(req.method==='GET') return send(db.prepare('SELECT * FROM engagements ORDER BY id DESC').all()
+      .map(row=>({id:row.id,name:reveal(db,'engagement',row.name)})))
+    const name=(await read(req))?.name
+    if(req.method!=='POST'||typeof name!=='string'||!name.trim()||name.length>300) return res.writeHead(400).end()
+    return send(db.prepare('INSERT INTO engagements(name) VALUES (?) RETURNING id').get(protect(db,'engagement',name.trim())))
+  }
   const life=path.match(/^\/api\/life\/(Health|Nutrition|Shopping|Finance|Outings|Consulting|People)(?:\/(\d+))?$/)
   if(life){
     const [,area,id]=life

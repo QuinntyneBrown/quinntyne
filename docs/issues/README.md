@@ -15,12 +15,12 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 - Completed · [008 — Weekly calendar and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
 
-## [103 — Family, health and personal records](103-family-health-and-personal-records.md) · Open
+## [103 — Family, health and personal records](103-family-health-and-personal-records.md) · Completed
 
 - Completed · [009 — Household family overview (`/family`)](009-household-family-overview-family.md)
 - Completed · [010 — Individual member routines (`/member`)](010-individual-member-routines-member.md)
 - Completed · [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
-- Open · [012 — Personal business and consulting overview (`/business`)](012-personal-business-and-consulting-overview-business.md)
+- Completed · [012 — Personal business and consulting overview (`/business`)](012-personal-business-and-consulting-overview-business.md)
 
 ## [104 — Documents and knowledge management](104-documents-and-knowledge-management.md) · Open
 
