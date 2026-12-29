@@ -1,93 +1,51 @@
 # Quinntyne Life OS
 
-This independent repository started from the tracked files of [Bozza](https://github.com/QuinntyneBrown/bozza) at commit [`d6debce607076352c992c91d060141ded97d91d1`](https://github.com/QuinntyneBrown/bozza/commit/d6debce607076352c992c91d060141ded97d91d1), imported from `bozza-d6debce.zip` with a fresh Git history.
+Quinntyne Life OS is a responsive HTML prototype for managing a personal calendar, software projects, and a photography studio in one workspace. Start with **Today** to see the day's schedule, tasks, and approvals, or use the gallery to compare how each screen handles loading, errors, and empty results.
 
-## Original Bozza documentation
+The prototype runs offline in a browser. It uses sample data. Actions such as sending messages, accepting estimates, and publishing sites are simulated.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
-  </picture>
-</p>
+![Today in Life OS, showing the calendar, task list, and a photography collection awaiting review](docs/assets/life-os-today.png)
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+## Get started
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
-
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
-
-## Overview
-
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
-
-## Table of contents
-
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Usage](#usage)
-- [Repository layout](#repository-layout)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
-
-## Features
-
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
-
-## Getting started
-
-### Prerequisites
-
-[List the tools, versions and accounts needed to run the project.]
-
-### Install and test
+[Download the ZIP](https://github.com/QuinntyneBrown/quinntyne/archive/refs/heads/main.zip) and extract it, or clone the repository with Git.
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+git clone https://github.com/QuinntyneBrown/quinntyne.git
+cd quinntyne
 ```
 
-## Usage
+Open one of these files in a browser. No build, server, or account is required.
 
-[Show one complete example, including the result a new user should expect.]
-
-## Repository layout
-
-| Path | Purpose |
+| File | What you'll see |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+| `docs/mocks/pages/today/default.html` | The starting point for exploring the workspace |
+| `docs/mocks/index.html` | An inventory of pages, dialogs, and notifications |
 
-## Documentation
+## Explore the prototype
 
-[Link to the project guides, requirements and design decisions.]
+- **Plan a day.** Open **Today**, review the calendar, and select **Add task**.
+- **Review a collection.** Open **Photography**, select **Northern light**, and choose a photograph. Use the arrow keys to move between frames.
+- **Run a meeting.** Open **Meetings**, select **Weekly planning**, and follow the meeting through to saved minutes.
 
-## Contributing
+Press **Ctrl+K** on Windows or Linux, or **Command+K** on macOS, to search the workspace. Press **Esc** to dismiss a dialog. Press **T** outside a text field to switch between light and dark themes.
 
-[Describe how to propose a change and which checks to run before submitting it.]
+Use the toolbar at the bottom of a mock to switch states. To review a screen without the toolbar, append `?chrome=0` to its URL.
 
-## Security
+## Contribute
 
-[Provide a private channel for reporting vulnerabilities.]
+The [mock guide](docs/mocks/README.md) documents the sample data, walkthroughs, and coverage for 39 pages, 63 dialogs, and 39 notification groups.
 
-## License
+1. Edit the relevant HTML under [docs/mocks](docs/mocks/) and shared styles under [assets](docs/mocks/assets/).
+2. Update the [manifest](docs/mocks/manifest.json) when adding a screen or state.
+3. From the repository root, use Python 3 to regenerate the gallery and check the HTML, links, and state coverage.
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
+```sh
+python .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks --write
+```
 
-[Specify the license for your project.]
+Review your changes at phone, tablet, and desktop widths in both themes. Include the affected screen names and screenshots in your pull request.
+
+## License and credits
+
+This project is licensed under the [MIT License](LICENSE). It started from [Bozza](https://github.com/QuinntyneBrown/bozza). See the [asset notes](docs/mocks/README.md#scope-and-open-questions) for photography sources and font and icon licenses.
