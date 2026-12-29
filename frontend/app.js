@@ -1,3 +1,4 @@
+import { notify } from './feedback.js'
 import { groups,title } from './pages.js'
 
 const current = location.pathname.slice(1)
@@ -42,8 +43,10 @@ theme(localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches?
 $('#theme').onclick = ()=>{
   theme(document.documentElement.dataset.theme === 'dark'?'light':'dark')
   localStorage.theme = document.documentElement.dataset.theme
+  notify('Theme changed', 'info', {label:'Open workspace',href:'/today'})
 }
 document.addEventListener('keydown',event=>{
   if(event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,textarea,select,[contenteditable]')) return
   if(event.key.toLowerCase()==='t') $('#theme').click()
 })
+

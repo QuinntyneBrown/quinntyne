@@ -12,3 +12,6 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 .topbar { flex-wrap:wrap }
 @media(min-width:64rem){ #menu {display:none} }
 @media(max-width:63.999rem){ aside {display:none} }
+.toast-region { max-height:45dvh; overflow:auto; overflow-wrap:anywhere }
+.toast__body { min-width:0 }
+.toast--danger, .toast--warning, .toast--success { border-inline-start:4px solid var(--color-accent) }
