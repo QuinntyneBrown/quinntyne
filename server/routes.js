@@ -1,5 +1,24 @@
+import { readFileSync } from 'node:fs'
+import { pages } from '../frontend/pages.js'
+
+const files = new Map()
+function asset(path,source,type) {
+  files.set(path,{type,body:readFileSync(new URL('../'+source,import.meta.url))})
+}
+for(const page of pages) asset('/'+page,'frontend/index.html','text/html; charset=utf-8')
+for(const name of ['pages','app']) asset('/'+name+'.js','frontend/'+name+'.js','text/javascript')
+asset('/workspace.css','frontend/workspace.css','text/css')
+asset('/components.css','frontend/projects/components/components.css','text/css')
+asset('/tokens/tokens.css','docs/design-system/tokens/tokens.css','text/css')
+for (const name of ['dm-sans-latin-wght-normal','dm-serif-display-latin-400-normal']) {
+  const path = '/assets/'+name+'.woff2'
+  asset(path,'docs/design-system'+path,'font/woff2')
+}
 export function route(req,res) {
-  if (req.url === '/today' && req.method === 'GET')
-    return res.writeHead(200,{'Content-Type':'text/html'}).end('<title>Life OS</title><main>Today</main>')
+  const path = req.url.split('?')[0]
+  if(path === '/') return res.writeHead(302,{location:'/today'}).end()
+  const file = files.get(path)
+  if(file && ['GET','HEAD'].includes(req.method))
+    return res.writeHead(200,{'Content-Type':file.type}).end(file.body)
   res.writeHead(404).end()
 }

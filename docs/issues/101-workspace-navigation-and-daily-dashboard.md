@@ -4,7 +4,7 @@
 
 [Capability L1-001](../specs/L1.md#l1-001)
 
-- [ ] [002 — Navigate the workspace](002-navigate-the-workspace.md)
+- [x] [002 — Navigate the workspace](002-navigate-the-workspace.md)
 - [ ] [003 — Search the workspace](003-search-the-workspace.md)
 - [ ] [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - [ ] [005 — Capture a task](005-capture-a-task.md)

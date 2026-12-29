@@ -1,0 +1,14 @@
+body { margin:0; background:var(--color-bg-canvas); color:var(--color-fg-default); font-family:var(--font-family-sans) }
+main { margin:auto; max-width:78rem; padding:clamp(1rem,4vw,3rem); overflow-wrap:anywhere }
+h1,h2 { font-family:var(--font-family-display); font-weight:400; line-height:1.15 }
+h1 { font-size:clamp(2rem,4vw,3rem); margin:0 0 var(--space-6) }
+h2 { margin:0 }
+dialog { color:inherit; border:0; background:var(--color-bg-surface); border-radius:var(--radius-lg); width:min(90vw,32rem); padding:var(--space-5) }
+dialog::backdrop { background:var(--color-bg-backdrop) }
+#drawer { margin:0; height:100dvh; max-height:none; width:min(90vw,20rem); border-radius:0; background:var(--color-bg-sidebar) }
+#drawer nav { display:flex; border:none }
+.sidebar__brand { font: 1.65rem var(--font-family-display); color:var(--color-accent) }
+.sidebar .nav-link { flex-shrink:0 }
+.topbar { flex-wrap:wrap }
+@media(min-width:64rem){ #menu {display:none} }
+@media(max-width:63.999rem){ aside {display:none} }

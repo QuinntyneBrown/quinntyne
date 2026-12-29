@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinntyne Life OS</title>
+<link rel="stylesheet" href="/tokens/tokens.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/workspace.css">
+<script type="module" src="/app.js"></script>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sidebar-layout">
+  <aside></aside>
+  <div>
+    <header class="topbar">
+      <button class="btn btn--ghost" id="menu">Open menu</button>
+      <span class="topbar__spacer"></span>
+      <button class="btn btn--ghost" id="theme">Dark theme</button>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1></h1>
+      <div id="content"></div>
+    </main>
+  </div>
+</div>
+<dialog id="drawer" aria-label="Workspace menu">
+  <button class="btn" autofocus>Close menu</button>
+</dialog>
+</body>
+</html>

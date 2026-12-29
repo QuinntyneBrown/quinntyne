@@ -4,7 +4,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 ## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Open
 
-- Open · [002 — Navigate the workspace](002-navigate-the-workspace.md)
+- Completed · [002 — Navigate the workspace](002-navigate-the-workspace.md)
 - Open · [003 — Search the workspace](003-search-the-workspace.md)
 - Open · [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - Open · [005 — Capture a task](005-capture-a-task.md)

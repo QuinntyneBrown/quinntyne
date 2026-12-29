@@ -1,0 +1,49 @@
+import { groups,title } from './pages.js'
+
+const current = location.pathname.slice(1)
+const $ = selector => document.querySelector(selector)
+document.title = title(current)+' · Quinntyne Life OS'
+$('h1').textContent = title(current)
+const nav = document.createElement('nav')
+nav.className = 'sidebar'
+nav.innerHTML = '<div class="sidebar__brand">Quinntyne</div>'
+for (const [group, routes] of Object.entries(groups)) {
+  const heading = document.createElement('div')
+  heading.className = 'sidebar__group'
+  heading.textContent = group
+  nav.append(heading)
+  for (const route of routes) {
+    const link = document.createElement('a')
+    link.className = 'nav-link'
+    link.href = '/'+route
+    link.textContent = title(route)
+    if (current === route) link.setAttribute('aria-current','page')
+    nav.append(link)
+  }
+}
+const drawer = $('#drawer')
+const desktop = matchMedia('(min-width:64rem)')
+function placeNavigation(){
+  drawer.close()
+  const parent = desktop.matches ? $('aside') : drawer
+  parent.append(nav)
+  if(desktop.matches) nav.querySelector('[aria-current]').scrollIntoView({block:'nearest'})
+}
+placeNavigation()
+desktop.onchange = placeNavigation
+$('#menu').onclick = ()=>drawer.showModal()
+$('#drawer button').onclick = ()=>drawer.close()
+
+function theme(value){
+  document.documentElement.dataset.theme = value
+  $('#theme').textContent = value === 'dark' ? 'Light theme' : 'Dark theme'
+}
+theme(localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))
+$('#theme').onclick = ()=>{
+  theme(document.documentElement.dataset.theme === 'dark'?'light':'dark')
+  localStorage.theme = document.documentElement.dataset.theme
+}
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,textarea,select,[contenteditable]')) return
+  if(event.key.toLowerCase()==='t') $('#theme').click()
+})

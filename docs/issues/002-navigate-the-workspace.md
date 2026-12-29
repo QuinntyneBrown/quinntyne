@@ -1,6 +1,6 @@
 # 002 — Navigate the workspace
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Reach all 39 destinations, switch themes and skip to main content. Verify criter
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 001. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
+
+Verified the Life OS frame, existing mock inventory and tests/navigation.test.js across 39 routes at five widths. Domain content is tracked separately.

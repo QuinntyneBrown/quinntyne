@@ -1,6 +1,6 @@
 | ID | Name | Description | Completion % | Effort (days) |
 | --- | --- | --- | --- | --- |
-| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. | 0% | 5 |
+| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. | 100% | 0 |
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 0% | 4 |
 | J03 | Review notifications | Open a notification and act on the related item. | 0% | 3 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. | 0% | 2 |

@@ -91,3 +91,7 @@ Submitting a blank search input transitions the dialog to `Invalid` without call
 Pressing `T` outside an editable field toggles light and dark themes and persists the preference locally; at `< 576px` the shell toggles the mobile navigation drawer, and `NotificationCenterComponent` displays and dismisses notifications across all 39 groups.
 
 ![Sequence diagram for theme toggle, responsive drawer, and notifications](diagrams/sequence-toggle-theme-and-notifications.png)
+
+## Browser implementation (002–004)
+
+A shared ES module declares grouped destinations. The server accepts only these paths. Native anchors preserve history and deep links. Below desktop width the same navigation moves into a modal drawer. Native dialogs contain focus. Theme preference stays in the browser. Search combines destinations with saved workspace records. Feedback uses a live region with dismissible links.
