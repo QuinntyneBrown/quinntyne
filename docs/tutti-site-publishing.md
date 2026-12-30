@@ -4,6 +4,26 @@
 
 **Delivery** — Unattended workers deliver tested changes to [GitHub main](https://github.com/QuinntyneBrown/quinntyne/tree/main) across two or three computers.
 
+## Reusable Tutti exports
+
+In Tutti job templates, choose **Public Site · Start publishing workflows** and enter one site slug, such as `portfolio`.
+
+[Download the kickoff job](tutti-site-publishing/start.job.json). On another installation, import the seven workflows first, then import the job under job templates.
+
+| Stage | Portable JSON | Saved workflow |
+| --- | --- | --- |
+| A | [a-discover-and-specify.workflow.json](tutti-site-publishing/a-discover-and-specify.workflow.json) | [Open template](https://tutti.local/workflows/new?template=7b3bd19f-4e57-5b1e-befc-3414ac6b1458) |
+| P | [p-prepare-development-and-generate-jobs.workflow.json](tutti-site-publishing/p-prepare-development-and-generate-jobs.workflow.json) | [Open template](https://tutti.local/workflows/new?template=457475ae-dbcf-5b4b-aee5-052d165dd192) |
+| B | [b-implement-one-issue.workflow.json](tutti-site-publishing/b-implement-one-issue.workflow.json) | [Open template](https://tutti.local/workflows/new?template=f22e2fc2-ddab-583c-9fe4-2d19513a65ae) |
+| C | [c-visual-parity.workflow.json](tutti-site-publishing/c-visual-parity.workflow.json) | [Open template](https://tutti.local/workflows/new?template=a26c3ffb-de75-49ba-8871-8ed67c87d7fd) |
+| D | [d-verify-independently.workflow.json](tutti-site-publishing/d-verify-independently.workflow.json) | [Open template](https://tutti.local/workflows/new?template=8fb2f4ad-6c0d-598b-b539-55d6b0f1371f) |
+| E | [e-publish-an-approved-revision.workflow.json](tutti-site-publishing/e-publish-an-approved-revision.workflow.json) | [Open template](https://tutti.local/workflows/new?template=ce501cc1-223d-5c76-99ef-961c18515b58) |
+| F | [f-recover-and-report-bugs.workflow.json](tutti-site-publishing/f-recover-and-report-bugs.workflow.json) | [Open template](https://tutti.local/workflows/new?template=8e1dfe9c-9586-58ef-a253-40517f7ba920) |
+
+The kickoff job needs authorized access to the originating Tutti API and capacity for child jobs while monitoring.
+
+P11 generates issue jobs automatically. Use standalone B only for remaining issues. Its seventh card performs implementation in one checkout.
+
 ## Single-site kickoff prompt
 
 Give this prompt to a coordinator with authenticated Tutti access. Replace `{{slug}}` once, for example with `portfolio`.
