@@ -416,3 +416,40 @@ test("L2-089: events delivers readable HTML before hydration with strict CSP and
   }
   assert.equal([...violations].join("\n"), "");
 });
+
+test("L2-087 / L2-089 (Issue 125): search input placeholder adapts to light and dark themes matching Magic Patterns design", async (t) => {
+  const page = await openEventsSite(t, "index");
+  const colors = {};
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    const result = await page.evaluate(() => {
+      const input = document.querySelector("#ev-search");
+      const ph = getComputedStyle(input, "::placeholder");
+      const probe = document.createElement("span");
+      probe.style.color = getComputedStyle(input).color;
+      const inner = document.createElement("span");
+      inner.style.color = "color-mix(in oklab, currentcolor 50%, transparent)";
+      probe.appendChild(inner);
+      document.body.appendChild(probe);
+      const expectedColor = getComputedStyle(inner).color;
+      probe.remove();
+      return {
+        color: ph.color,
+        opacity: ph.opacity,
+        expectedColor,
+      };
+    });
+    assert.equal(result.opacity, "1", `expected placeholder opacity 1 in ${colorScheme}`);
+    assert.equal(
+      result.color,
+      result.expectedColor,
+      `expected #ev-search::placeholder color to match design (${result.expectedColor}) in ${colorScheme}, got ${result.color}`,
+    );
+    colors[colorScheme] = result.color;
+  }
+  assert.notEqual(
+    colors.light,
+    colors.dark,
+    "placeholder color must adapt between light and dark themes",
+  );
+});

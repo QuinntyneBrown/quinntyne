@@ -90,3 +90,7 @@ Events whose official box office lists dynamic tiers without a single published 
 ## Theme changes
 
 Apply foreground, background and border colours in the same frame. Interpolating button colours while the page background switches immediately makes controls hard to read. Keep transforms independent of theme colours.
+
+## Search input placeholder parity (Issue 125)
+
+`.ev-input::placeholder` explicitly declares `opacity: 1` and `color: color-mix(in oklab, currentcolor 50%, transparent)` to match the approved Magic Patterns design (`k4a2GTP29x8mJ3UXtTp9gB` / `ea2GjajqAHJ33eyiNtwXFP`) rather than relying on Chromium's non-adaptive default `#757575` placeholder colour in dark and light themes.

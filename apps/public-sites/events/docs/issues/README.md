@@ -5,3 +5,4 @@ Independent issue backlog for `apps/public-sites/events`. New issues use this ap
 See [journeys](../journeys.md) and repo-level completion rules (`docs/definition-of-done.md`).
 
 - Completed · [124 — Toronto Events public website (`public-sites/events`)](124-toronto-events-public-website.md)
+- Completed · [125 — Match search input placeholder styling to Magic Patterns design](125-events-search-placeholder-parity.md)

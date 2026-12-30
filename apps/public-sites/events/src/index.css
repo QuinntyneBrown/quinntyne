@@ -477,6 +477,11 @@ body {
   font-size: 15px;
 }
 
+.ev-input::placeholder {
+  opacity: 1;
+  color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
 .ev-input--search {
   padding-left: 42px;
   padding-right: 42px;
