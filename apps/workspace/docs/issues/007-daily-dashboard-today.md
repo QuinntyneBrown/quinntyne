@@ -32,3 +32,5 @@ Dependencies — 005, 008, 023, 030, 072. [Parent epic](101-workspace-navigation
 tests/dashboard.test.js verifies empty recovery and populated dashboard navigation.
 
 The Today frame `sfRFouruLXRFqXPJZNrUL3` and [default mock](../mocks/pages/today/default.html) place the agenda and tasks in the wider planning column, with the collection, approvals and health in the second column. Both columns stack in reading order at 660 px and below. The dashboard layout regression test covers the desktop, tablet and phone widths and both sides of the 660 px and 1020 px boundaries. This layout change covers J04 and preserves the existing J05 task controls.
+
+The Today date is removed on in-app navigation. Calendar frame `kETijZcrndAQUp57uGTAyq` and its [default mock](../mocks/pages/calendar/default.html) show the Calendar heading without Today's date. The J01 regression visits both routes twice and checks that Today renders a single date each time.

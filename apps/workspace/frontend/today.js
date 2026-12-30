@@ -24,9 +24,11 @@ export function dashboard(content, readOnly) {
   );
   const heading = document.querySelector("h1");
   heading.before(day);
+  content.cleanup = () => day.remove();
   request("preferences")
     .then((settings) => {
-      heading.textContent = greeting + ", " + settings.name + ".";
+      if (content.isConnected)
+        heading.textContent = greeting + ", " + settings.name + ".";
     })
     .catch(() => {});
   panel(side, async (card) => {

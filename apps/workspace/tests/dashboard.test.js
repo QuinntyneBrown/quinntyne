@@ -58,3 +58,17 @@ test("Today keeps the agenda and tasks together across layout breakpoints", asyn
     }
   }
 });
+
+test("the Today date and greeting follow the active route", async (t) => {
+  const p = await browser(t);
+  const navigation = p.locator("aside");
+  const date = p.locator("main .date");
+  for (let visit = 0; visit < 2; visit++) {
+    await p.getByRole("heading", { name: /Quinntyne/ }).waitFor();
+    assert.equal(await date.count(), 1);
+    await navigation.getByRole("link", { name: "Calendar", exact: true }).click();
+    await p.getByRole("heading", { name: "Calendar", exact: true }).waitFor();
+    assert.equal(await date.count(), 0);
+    await navigation.getByRole("link", { name: "Today", exact: true }).click();
+  }
+});

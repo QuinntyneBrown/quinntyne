@@ -155,6 +155,7 @@ function switchPage() {
   drawer.close();
   document.onkeydown = null;
   const old = $("#content");
+  old.cleanup?.();
   for (const panel of old.querySelectorAll("section")) panel.cleanup?.();
   const content = document.createElement("div");
   content.id = "content";
