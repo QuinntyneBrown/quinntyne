@@ -4,6 +4,29 @@
 
 **Delivery** — Unattended workers deliver tested changes to [GitHub main](https://github.com/QuinntyneBrown/quinntyne/tree/main) across two or three computers.
 
+## Run the external implementation loop
+
+From the repository root on the origin, use Python 3.9 or later on macOS with Git, curl and Tutti.
+
+```sh
+python3 -B tests/site_loop_test.py
+python3 -B scripts/site_loop.py
+```
+
+Use `python3 -B scripts/site_loop.py --status` in another terminal. Stop the controller with Ctrl+C. Existing remote jobs remain scheduled.
+
+Restart the same command to reconcile saved UUIDs. Keep private state in `.life-os/site-loop/`. Never commit runtime files.
+
+The controller adapts the kickoff job into an external read-only card. The origin handles owner API requests and artifact transfers.
+
+Each site progresses through discovery, preparation, implementation, both parity audits and independent verification. Live delivery stays disabled.
+
+The controller retries failed jobs after recovery and parks unresolved failures. Check the recorded blocker before retrying.
+
+After stopping the controller and resolving a blocker, use `python3 -B scripts/site_loop.py --retry <slug>` to restart.
+
+Completion requires passing evidence for every site at the same GitHub main commit. A moving branch triggers revalidation.
+
 ## Reusable Tutti exports
 
 In Tutti job templates, choose **Public Site · Start publishing workflows** and enter one site slug, such as `portfolio`.
