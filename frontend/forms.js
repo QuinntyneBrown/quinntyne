@@ -22,7 +22,11 @@ export function editor(title,fields,save,caption='Save',secondary){
   form.append(element('h2',title))
   for(const [key,label,value='',type='text'] of fields){
     const field=element('label',label,'field')
-    const input=element(type==='textarea'?'textarea':'input','','input')
+    const input=element(Array.isArray(type)?'select':type==='textarea'?'textarea':'input','','input')
+    if(Array.isArray(type)){
+      input.setAttribute('aria-label',label)
+      for(const option of type) input.add(new Option(option,option))
+    }
     if(input.tagName==='INPUT') input.type=type
     input.name=key
     input.maxLength=type==='textarea'?4000:300
@@ -50,6 +54,7 @@ export function editor(title,fields,save,caption='Save',secondary){
     if(submit.disabled) return
     const values=Object.fromEntries(new FormData(form))
     for(const [key,label] of fields){
+      if(form.elements.namedItem(key).disabled) continue
       values[key]=values[key].trim()
       if(!values[key]){
         error.textContent='Enter a value for '+label.toLowerCase()+'.'
@@ -68,6 +73,7 @@ export function editor(title,fields,save,caption='Save',secondary){
   }
   dialog.showModal()
   form.elements[0].focus()
+  return dialog
 }
 export async function panel(parent,load){
   const card=element('section','Loading…','card stack')

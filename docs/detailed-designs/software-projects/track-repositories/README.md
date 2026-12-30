@@ -83,3 +83,7 @@ Switching visibility tabs (`Starred`, `All`, `Public`, `Private`, `Local only`) 
 Submitting `add-repository` enforces conditional `GitHub URL` validation for `linked` (`Private` or `Public`) visibility versus `Local only`, checks local folder confinement without modifying external remotes, emits `repository-added`, and preserves input on `invalid` or `failed` outcomes.
 
 ![Sequence diagram for registering a software repository](diagrams/sequence-register-repository.png)
+
+## Registration (015)
+
+Store name, approved path, visibility, optional GitHub URL and star state. A registration changes tracking metadata only. Revalidate the directory against the trusted root on every path change. No GitHub calls are made on registration.

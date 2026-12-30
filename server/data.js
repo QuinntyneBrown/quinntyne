@@ -2,10 +2,12 @@ import { DatabaseSync } from 'node:sqlite'
 import { protect,reveal } from './private.js'
 import { initializeAudit,activity,log } from './audit.js'
 import { studio } from './studio.js'
-import { stage,approve,FolderDenied } from './roots.js'
+import { stage,approve,FolderDenied,confine } from './roots.js'
+import { statSync } from 'node:fs'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS repositories (id INTEGER PRIMARY KEY, name TEXT, path TEXT, visibility TEXT, url TEXT, starred INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS roots (id INTEGER PRIMARY KEY, path TEXT UNIQUE, approved INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS engagements (id INTEGER PRIMARY KEY, name BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS assignments (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL DEFAULT 0, body BLOB NOT NULL)')
@@ -56,6 +58,24 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path==='/api/repositories' && req.method==='GET') return send(db.prepare('SELECT * FROM repositories ORDER BY id DESC').all())
+  if(path==='/api/repositories' && req.method==='POST'){
+    const {name,visibility,url}=body||{}
+    if(typeof name!=='string'||!name.trim()||name.length>300||!['Private','Public','Local only'].includes(visibility)||
+       (visibility!=='Local only' && (typeof url!=='string'||!/^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(url)))) return res.writeHead(400).end()
+    const folder=confine(db,body.path)
+    if(!statSync(folder).isDirectory()) return res.writeHead(400).end()
+    return send(db.prepare('INSERT INTO repositories(name,path,visibility,url) VALUES (?,?,?,?) RETURNING id')
+      .get(name.trim(),folder,visibility,visibility==='Local only'?null:url))
+  }
+  if(/^\/api\/repositories\/\d+$/.test(path) && req.method==='PATCH'){
+    const id=path.split('/').at(-1)
+    if(!db.prepare('SELECT id FROM repositories WHERE id=?').get(id)) return res.writeHead(404).end()
+    if(typeof body?.starred==='boolean') return send(db.prepare('UPDATE repositories SET starred=? WHERE id=? RETURNING id').get(+body.starred,id))
+    const folder=confine(db,body?.path)
+    if(!statSync(folder).isDirectory()) return res.writeHead(400).end()
+    return send(db.prepare('UPDATE repositories SET path=? WHERE id=? RETURNING id').get(folder,id))
+  }
   if(path==='/api/roots' && req.method==='GET') return send(db.prepare('SELECT * FROM roots').all())
   if(path==='/api/roots' && req.method==='POST') return send(stage(db,body?.path))
   if(/^\/api\/roots\/\d+$/.test(path) && req.method==='POST') return send(approve(db,path.split('/').at(-1)))
@@ -136,3 +156,4 @@ function dispatch(req,res,db,path,body,send){
   }
   res.writeHead(404).end()
 }
+

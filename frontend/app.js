@@ -68,3 +68,5 @@ import { activity } from './activity.js'
 if(current==='activity') activity(document.querySelector('#content'))
 import { settings } from './settings.js'
 if(current==='settings') settings(document.querySelector('#content'))
+import { repositories } from './repositories.js'
+if(['repositories','project'].includes(current)) repositories(document.querySelector('#content'),current==='project')
