@@ -362,6 +362,11 @@ body {
   font: 400 15px/1.4 var(--mp-sans);
 }
 
+.mp-input--search,
+.mp-select {
+  font-size: 16px;
+}
+
 .mp-input--search {
   padding-left: 38px;
   padding-right: 40px;

@@ -218,6 +218,16 @@ test("L2-081: catalog hero uses the approved regular serif", async (t) => {
   });
 });
 
+test("L2-081: catalog filters use the approved control text size", async (t) => {
+  const page = await openMarketplace(t);
+  const controls = page.locator(".mp-filter-panel :is(.mp-input, .mp-select)");
+  assert.equal(await controls.count(), 4);
+  assert.deepEqual(
+    await controls.evaluateAll((fields) => fields.map((field) => getComputedStyle(field).fontSize)),
+    ["16px", "16px", "16px", "16px"],
+  );
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
