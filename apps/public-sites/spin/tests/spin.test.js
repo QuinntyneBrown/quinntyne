@@ -144,6 +144,44 @@ test("L2-082–085 monospace metadata matches the approved Spin frame", async (t
   ]);
   assert.deepEqual(rideMono, ["monospace", "monospace", "monospace"]);
 });
+test("L2-083 and L2-084 file input button and intensity slider match approved layout", async (t) => {
+  const p = await open(t);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const [width, height] of [
+      [390, 844],
+      [1280, 900],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await p.goto(url);
+      await click(p, "Use simulator");
+      const controls = await p.evaluate(() => {
+        const fileInput = document.querySelector(".file input");
+        const sliderInput = document.querySelector(".slider input");
+        const sliderStyle = getComputedStyle(sliderInput);
+        return {
+          fileHeight: Math.round(fileInput.getBoundingClientRect().height),
+          sliderMargins: [
+            sliderStyle.marginTop,
+            sliderStyle.marginRight,
+            sliderStyle.marginBottom,
+            sliderStyle.marginLeft,
+          ],
+        };
+      });
+      assert.deepEqual(controls, {
+        fileHeight: 41,
+        sliderMargins: ["0px", "0px", "0px", "0px"],
+      });
+    }
+  }
+  await click(p, "Start ride");
+  const rideSliderMargins = await p.evaluate(() => {
+    const s = getComputedStyle(document.querySelector(".slider input"));
+    return [s.marginTop, s.marginRight, s.marginBottom, s.marginLeft];
+  });
+  assert.deepEqual(rideSliderMargins, ["0px", "0px", "0px", "0px"]);
+});
 test("L2-082–085 responsive mock and app", async (t) => {
   const p = await open(t);
   for (const colorScheme of ["dark", "light"])

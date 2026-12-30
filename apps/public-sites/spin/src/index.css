@@ -222,6 +222,7 @@ body {
 .spin input {
   accent-color: var(--ember);
   max-width: 100%;
+  margin: 0;
 }
 .file {
   display: grid;
@@ -234,6 +235,7 @@ body {
   min-width: 0;
 }
 .file input::file-selector-button {
+  font: inherit;
   border: none;
   border-radius: 6px;
   padding: 10px;

@@ -8,3 +8,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [124 — Match the Connect Bike headline](124-connect-bike-headline.md)
 - Implemented · [125 — Match Spin’s class and results typography](125-class-screen-typography.md)
 - Implemented · [126 — Match Spin’s monospace metadata typography](126-monospace-metadata-typography.md)
+- Implemented · [127 — Match Spin’s file selector button and intensity slider layout](127-form-control-layout-parity.md)
