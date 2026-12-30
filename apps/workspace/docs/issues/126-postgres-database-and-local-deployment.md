@@ -27,3 +27,7 @@ Switch the `apps/workspace` backend cleanly from `node:sqlite` to local PostgreS
 - [x] Each app declares its own `localHost` manifest (`workspace.json` or `site.json`) with zero hardcoded site slugs in gateway or deploy scripts.
 - [x] `npm run test:isolation`, `npm run test:workspace`, `npm run test:sites`, `node --test tests/local-deploy.test.js`, and `npm test` pass.
 - [x] `npm run deploy:local` and `npm run status:local` deploy and verify the local gateway and background services.
+
+### M5 test prerequisites
+
+Marketplace audit 9192eb88 reported 59 PostgreSQL refusals and a startup failure. Verify with TEST_DATABASE_URL pointing at a running disposable PostgreSQL 16 database and OpenSSL on PATH.
