@@ -1247,3 +1247,16 @@ body {
     max-width: 12em;
   }
 }
+
+@media (max-width: 1020px) {
+  .mp-shell:has(.mp-detail-grid) .mp-footer,
+  .mp-detail-card .mp-helper-text {
+    line-height: 1.25rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .mp-detail-card .mp-payment-box__note {
+    line-height: 1.25rem;
+  }
+}

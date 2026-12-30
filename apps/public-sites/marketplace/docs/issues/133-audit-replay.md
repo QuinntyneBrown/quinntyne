@@ -15,3 +15,7 @@ See [134](134-reference-provenance.md) and [135](135-capture-stability.md) for e
 ### M5 desktop follow-up
 
 The light introduction wrapped after "in" instead of "pickup". The keyboard, kettle and shelf titles also ran past the reference breaks. A browser test reproduced the lead failure. Limit the light desktop lead to 39.5em and product titles to 12em. The new test passes in both themes. At 1280px the default light difference fell from 115,543 to 114,380 pixels and Include sold from 135,145 to 133,806. Dark remained at 124,676. All three page dimensions match. Other pixel differences remain open.
+
+### M5 detail follow-up
+
+The first available listing measured 1754px at both 390px and 768px. The regression failed at 390px before the change. With consistent helper and footer line boxes the heights match the three SHA-256 verified references. Against cases 11, 10 and 9 respectively, phone RGB differences fell from 64520 to 57261, tablet from 59389 to 58578, and desktop stayed at 61199. Counts include unmatched rows. Full parity remains open.

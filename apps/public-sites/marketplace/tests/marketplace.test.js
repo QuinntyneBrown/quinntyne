@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { capturePreview } from "./capture-preview.js";
 import { pathToFileURL } from "node:url";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import {
@@ -670,3 +671,49 @@ test("L2-081: desktop catalog line breaks follow the light and dark previews", a
     }
   }
 });
+
+test("L2-081: first available item detail matches the archived light page heights", async (t) => {
+  const page = await openMarketplace(t);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.locator(".mp-card__trigger").first().click();
+  await page.locator(".mp-detail-card").waitFor();
+  for (const [width, height, expected] of [[390, 844, 1752], [768, 1024, 1753], [1280, 900, 1200]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollHeight), expected, String(width));
+  }
+});
+
+for (const [state, width, height, theme] of [
+  ["drawer", 390, 844, "light"],
+  ["hover", 1280, 900, "light"],
+  ["inquiry", 1280, 900, "light"],
+  ["invalid", 1280, 900, "light"],
+  ["inquiry", 768, 1024, "light"],
+  ["inquiry", 390, 844, "light"],
+  ["inquiry", 1280, 900, "dark"],
+]) {
+  test(`L2-081: repeatable ${state} captures at ${width} in ${theme}`, async (t) => {
+    const page = await openMarketplace(t);
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: theme });
+    if (state === "drawer") {
+      await page.locator(".mp-menu-btn").click();
+    } else if (state === "hover") {
+      await page.locator(".mp-card").first().hover();
+    } else {
+      await page.locator(".mp-card__trigger").first().click();
+      await page.locator("[data-contact-seller]").click();
+      if (state === "invalid") await page.locator('button[type="submit"]').click();
+    }
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(document.getAnimations().filter(a =>
+        Number.isFinite(a.effect.getComputedTiming().endTime)
+      ).map(a => a.finished));
+    });
+    const capture = () => capturePreview(page);
+    const first = await capture();
+    assert.ok(first.equals(await capture()), "consecutive screenshots changed");
+  });
+}

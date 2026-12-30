@@ -116,3 +116,7 @@ Inquiry Back must restore Contact seller. Detail Back must restore the selected 
 Issue 133. The archived dWn5LbmswyENLf6G5yek67 screen at revision d074bdb7 has different wrapping across themes. Scope the narrow title and stat rules to light where required, allow a taller dark phone heading line and release the summary width after draft creation. Existing mock content differs from the six-item catalog. Reuse the current tokens.
 
 Issue 133 desktop catalog. The light preview ends the first lead line at pickup and uses shorter product lines than dark. Limit text measure in font-relative units in the light three-column grid. Keep prices intrinsic and leave phone, tablet and dark rules alone. The legacy three-item mock lacks these titles. No new tokens.
+
+Issue 133 detail height. The archived light detail references (d074bdb7) use a shorter stacked layout. Give the 13px footer and helper copy a 1.25rem line box on stacked details, including the wrapping payment note on phones. Preserve natural flow, desktop, catalog and inquiry. Reuse existing type and colors. Phone and desktop mock checks passed in both themes.
+
+Issue 135. Preserve the pointer, focus and rendered input styles during capture. Wait for local fonts and finite animations, then compare consecutive native PNGs without masks, cropping, retries or tolerance. Only capture tooling changes. No UI, mock or token changes.

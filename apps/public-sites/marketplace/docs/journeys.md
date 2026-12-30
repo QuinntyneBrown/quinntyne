@@ -17,3 +17,7 @@ J61 keyboard follow-up 132 verified (0 days remaining). Visual replay tracked se
 J61 dark catalog and inquiry wrapping verified. Remaining pixel differences and repeatability are open in 133.
 
 J61 issue 133. Desktop catalog line breaks verified (0 days remaining for this change). Other visual differences remain open.
+
+J61 issue 133. Detail height correction verified at three widths (100%, zero remaining). Full visual parity remains open.
+
+J61 issue 135. Seven repeatability checks verified (100%, zero remaining).
