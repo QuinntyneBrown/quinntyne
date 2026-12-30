@@ -24,3 +24,5 @@ For issue 133 compare cases 1, 4 and 18 from audit 9192eb88 at 1280 by 900 after
 For issue 135 run node --test --test-name-pattern=repeatable apps/public-sites/marketplace/tests/marketplace.test.js after building. Use tests/capture-preview.js for the tested states where no text caret is active. Wait for fonts and finite animations. Compare consecutive native PNGs without moving the pointer, resetting focus or masking pixels.
 
 Issue 133. Build Marketplace and run node --test --test-name-pattern='mobile catalog' apps/public-sites/marketplace/tests/marketplace.test.js. All four checks passed on M5. See [mobile comparisons](issues/133-audit-replay.md) for residual differences.
+
+Issue 133. Run node --test --test-name-pattern=compact apps/public-sites/marketplace/tests/marketplace.test.js after building. At 390×844, capture the light drawer viewport and both closed catalog full pages with native caret styling after fonts load. Verify the archived SHA-256 values from audit 9192eb88 before comparing RGB channels at native size. See [compact mobile results](issues/133-audit-replay.md).

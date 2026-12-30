@@ -739,3 +739,40 @@ test("L2-081: mobile catalog heading, introduction and highlights match navigati
   await page.emulateMedia({ colorScheme: "dark" });
   assert.deepEqual(await layout(), [2, 4, 1]);
 });
+
+test("L2-081: compact catalog typography follows navigation and theme", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const typography = () => page.evaluate(() => {
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    return [
+      style(".mp-hero__lead").fontFamily.split(",")[0],
+      style(".mp-hero h1").fontFamily.split(",")[0],
+      style(".mp-stat__num").fontFamily.split(",")[0],
+      style(".mp-input--search").fontSize,
+      style(".mp-select").fontSize,
+    ];
+  });
+  const closed = await typography();
+  const compact = ["system-ui", "Georgia", "Consolas", "15px", "15px"];
+  await page.click(".mp-menu-btn");
+  assert.deepEqual(await typography(), compact);
+  await page.click(".mp-menu-btn");
+  assert.deepEqual(await typography(), closed);
+  await page.emulateMedia({ colorScheme: "dark" });
+  assert.deepEqual(await typography(), compact);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  assert.deepEqual(await typography(), closed);
+});
+
+test("L2-081: compact Include sold control preserves spacing", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "dark" });
+  const spacing = await page.locator(".mp-toggle").evaluate(toggle => {
+    const style = getComputedStyle(toggle);
+    return [style.paddingInline, style.gap, style.minHeight, getComputedStyle(toggle.querySelector("input")).margin];
+  });
+  assert.deepEqual(spacing, ["12px", "10px", "44px", "0px"]);
+});

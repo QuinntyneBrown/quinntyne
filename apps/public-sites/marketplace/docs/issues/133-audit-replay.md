@@ -25,3 +25,9 @@ The first available listing measured 1754px at both 390px and 768px. The regress
 Verified the 21 PNG hashes in the retained audit against the original matrix. The dark phone heading occupied one tall line and the introduction five lines. The open drawer kept the closed light layout, pushing search 67px too low. The new L2-081 test failed with 1/5/2 heading lines, introduction lines and highlight rows before the fix. All four mobile catalog checks passed after the change.
 
 At 390x844, comparing native RGB without tolerance, the 4189px dark full page improved from 184,015 differing pixels to 107,844. The open light viewport improved from 116,818 to 33,253. Closed light stayed at 105,724 over 4278px. The remaining differences and issue 134 are open.
+
+### Compact mobile typography and filters on M5
+
+The archived d074bdb7 same-browser renders use the system fallbacks and 15px controls. The light closed catalog is a separate preview. Applying the compact stack to that preview increased the number of differing pixels, so the change is limited to compact catalog states.
+
+The new browser checks failed on the font families, filter size, toggle spacing and native checkbox margins. After the repair both passed. With SHA-256 verified references, the 390×844 light drawer viewport went from 33,253 different pixels to zero. The 390×4189 dark full page went from 107,844 to zero. Closed light stayed at 105,724. No images were replaced and no tolerance was used. Full parity and [source provenance](134-reference-provenance.md) remain open.

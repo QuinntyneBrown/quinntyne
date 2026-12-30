@@ -122,3 +122,9 @@ Issue 133 detail height. The archived light detail references (d074bdb7) use a s
 Issue 135. Preserve the pointer, focus and rendered input styles during capture. Wait for local fonts and finite animations, then compare consecutive native PNGs without masks, cropping, retries or tolerance. Only capture tooling changes. No UI, mock or token changes.
 
 Issue 133 mobile catalog. The d074bdb7 dark and open navigation images show the same compact highlights, shorter heading measure and tighter introduction. Use natural wrapping and existing fonts with the original line boxes. Remove the dark heading line-height compensation. Keep closed light styles. The earlier mock catalog has different content and passed phone and desktop checks in both themes.
+
+Issue 133 compact catalog. The d074bdb7 open mobile drawer and dark catalog renders match system fallbacks in the archived stylesheet. Scope the type tokens to the catalog shell at the existing 680px breakpoint, inherit body text there and remove artificial heading and lead constraints. Preserve light closed, detail and inquiry typography. The earlier mock fixtures passed both themes at 360px and 1280px.
+
+The archived .mp-toggle uses 12px inline padding and 10px gap. Restore these in compact layouts only. Keep the 44px hit area and tablet row.
+
+Use zero checkbox margin in compact layouts to match the archived reset. Keep native margins on the tablet filter row.

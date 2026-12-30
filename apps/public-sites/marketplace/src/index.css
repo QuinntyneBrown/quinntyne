@@ -360,7 +360,7 @@ body {
 
 .mp-input--search,
 .mp-select {
-  font-size: 16px;
+  font-size: var(--mp-filter-size, 16px);
 }
 
 .mp-input--search {
@@ -422,9 +422,9 @@ body {
 .mp-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--mp-toggle-gap, 8px);
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--mp-toggle-padding, 10px);
   border-radius: 8px;
   border: 1px solid var(--mp-border);
   background: var(--mp-sunken);
@@ -435,6 +435,7 @@ body {
 }
 
 .mp-toggle input {
+  margin: var(--mp-checkbox-margin, revert);
   width: 18px;
   height: 18px;
   accent-color: var(--mp-accent);
@@ -1223,20 +1224,21 @@ body {
   }
 }
 
-/* The open drawer and dark catalog share the compact mobile introduction. */
+/* Compact catalog typography follows the phone drawer and dark theme. */
 @media (max-width: 680px) {
-  .mp-shell:has(.mp-drawer) {
-    --mp-heading-width: 10em;
-    --mp-lead-spacing: -0.02em;
+  .mp-shell:has(.mp-hero):has(.mp-drawer) {
+    --mp-sans: system-ui, sans-serif;
+    --mp-serif: Georgia, serif;
+    --mp-mono: Consolas, monospace;
+    --mp-filter-size: 15px;
+    --mp-toggle-gap: 10px;
+    --mp-toggle-padding: 12px;
+    --mp-checkbox-margin: 0;
     --mp-stat-width: 108px;
   }
 
-  .mp-hero__copy h1 {
-    max-width: var(--mp-heading-width, none);
-  }
-
-  .mp-hero__lead {
-    letter-spacing: var(--mp-lead-spacing, normal);
+  .mp-shell:has(.mp-hero) {
+    font-family: var(--mp-sans);
   }
 
   .mp-stat {
@@ -1245,9 +1247,14 @@ body {
 }
 
 @media (max-width: 680px) and (prefers-color-scheme: dark) {
-  .mp-shell {
-    --mp-heading-width: 10em;
-    --mp-lead-spacing: -0.02em;
+  .mp-shell:has(.mp-hero) {
+    --mp-sans: system-ui, sans-serif;
+    --mp-serif: Georgia, serif;
+    --mp-mono: Consolas, monospace;
+    --mp-filter-size: 15px;
+    --mp-toggle-gap: 10px;
+    --mp-toggle-padding: 12px;
+    --mp-checkbox-margin: 0;
     --mp-stat-width: 108px;
   }
 
