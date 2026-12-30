@@ -5,3 +5,4 @@ Independent issue backlog for `apps/public-sites/marketplace`. New issues use th
 See [journeys](../journeys.md) and repo-level completion rules (`docs/definition-of-done.md`).
 
 - Completed · [122 — Marketplace public website (`public-sites/marketplace`)](122-marketplace-public-website.md)
+- Implemented · [123 — Match the Marketplace catalog heading](123-catalog-hero-typography.md)

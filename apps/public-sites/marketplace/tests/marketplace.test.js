@@ -203,6 +203,21 @@ test("L2-081: defense-in-depth sold guard and strict item-bound mailto inquiry e
   assert.ok(body.includes(validForm.buyerEmail));
 });
 
+test("L2-081: catalog hero uses the approved regular serif", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const heading = page.getByRole("heading", { name: "Personal gear & studio items" });
+  const typography = await heading.evaluate((element) => {
+    const { fontFamily, fontSize, fontWeight } = getComputedStyle(element);
+    return { fontFamily, fontSize, fontWeight };
+  });
+  assert.deepEqual(typography, {
+    fontFamily: '"Times New Roman", serif',
+    fontSize: "48px",
+    fontWeight: "400",
+  });
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
