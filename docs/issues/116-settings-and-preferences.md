@@ -1,7 +1,7 @@
 # 116 — Settings and preferences
 
-**Status:** Open · **Type:** Epic · **Journey:** J42 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J42 · **Effort:** 3 days
 
 [Capability L1-016](../specs/L1.md#l1-016)
 
-- [ ] [061 — Workspace settings, policy, credentials and trusted folders (`/settings`)](061-workspace-settings-policy-credentials-and-trusted-folde.md)
+- [x] [061 — Workspace settings, policy, credentials and trusted folders (`/settings`)](061-workspace-settings-policy-credentials-and-trusted-folde.md)

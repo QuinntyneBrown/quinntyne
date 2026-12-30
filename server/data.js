@@ -8,7 +8,9 @@ import { metadata } from './github.js'
 import { localIssues } from './issues.js'
 import { library,stream } from './library.js'
 import { initSites,sites } from './sites.js'
-import { initStore } from './store.js'
+import { initStore,store } from './store.js'
+import { backups,snapshot,restore } from './backup.js'
+import { health,settings } from './settings.js'
 import { bots } from './bots.js'
 import { work } from './jobs.js'
 import { meetings } from './meetings.js'
@@ -16,6 +18,7 @@ import { initPhotos,preparePhotos,photoBytes,editPhoto,photos } from './photos.j
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, body TEXT NOT NULL); CREATE TABLE IF NOT EXISTS protection (id INTEGER PRIMARY KEY CHECK(id=1), wrapped BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS packages (id INTEGER PRIMARY KEY, archive BLOB NOT NULL)')
   initPhotos(db)
   initSites(db)
@@ -35,6 +38,11 @@ export function open(file) {
     db.exec('ALTER TABLE events ADD COLUMN member INTEGER REFERENCES members(id)')
   db.exec('CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)')
   initializeAudit(db)
+  const jobs=store(db,'jobs')
+  for(const job of jobs.all().filter(j=>j.status==='running')){
+    jobs.save({...job,status:'failed',result:'Interrupted. Queue again to retry.'})
+    log(db,'Interrupted job recovered')
+  }
   return db
 }
 
@@ -55,6 +63,15 @@ export async function api(req,res,db,path){
   if(frame && req.method==='GET') return photoBytes(db,frame,res)
   if(/^\/api\/play\/\d+$/.test(path) && req.method==='GET') return stream(db,path.split('/').at(-1),req,res)
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
+  if(req.method==='GET'&&path==='/api/health')return send(health(db))
+  if(req.method==='GET'&&path==='/api/backups')return send(backups(db))
+  if(req.method==='POST'&&path==='/api/backups')return send({id:snapshot(db)})
+  if(req.method==='POST'&&path==='/api/restore'){
+    const body=await read(req)
+    if(body?.confirm!==true)return res.writeHead(400).end()
+    restore(db,body.id)
+    return send({restored:true})
+  }
   const remote=path.match(/^\/api\/github\/(\d+)\/(pulls|issues|commits)$/)
   if(remote && req.method==='GET'){
     if(req.headers['x-owner-request']!=='load') return res.writeHead(403).end()
@@ -96,6 +113,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path==='/api/preferences'||path.startsWith('/api/credential/'))return settings(db,req.method,path,body,send,res)
   if(path.startsWith('/api/meetings'))return meetings(db,req.method,path,body,send,res)
   if(/^\/api\/(schedules|jobs|review)(\/|$)/.test(path))return work(db,req.method,path,body,send,res)
   if(path.startsWith('/api/bots')) return bots(db,req.method,path,body,send,res)

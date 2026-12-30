@@ -66,7 +66,8 @@ import { business } from './business.js'
 if(current==='business') business(document.querySelector('#content'))
 import { activity } from './activity.js'
 if(current==='activity') activity(document.querySelector('#content'))
-import { settings } from './settings.js'
+import { settings,health } from './settings.js'
+if(current==='health') health(document.querySelector('#content'))
 if(current==='settings') settings(document.querySelector('#content'))
 import { repositories } from './repositories.js'
 if(['repositories','project'].includes(current)) repositories(document.querySelector('#content'),current==='project')
@@ -85,3 +86,5 @@ import { work } from './jobs.js'
 if(['automations','work-queue','review'].includes(current)) work(document.querySelector('#content'),current)
 import { meetings } from './meetings.js'
 if(['meetings','meeting-room','schedule'].includes(current)) meetings(document.querySelector('#content'),current)
+import { dashboard } from './today.js'
+if(current==='today')dashboard(document.querySelector('#content'))

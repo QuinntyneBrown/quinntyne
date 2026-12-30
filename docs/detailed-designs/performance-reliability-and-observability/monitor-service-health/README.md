@@ -87,3 +87,7 @@ When a single subsystem degrades or the `Recovery` panel fails (`partial`), heal
 Every workspace service event passes through `RedactionFilter` to strip credentials and private payloads before `StructuredLogWriter` writes a structured JSON line, rotates files at `10 MB`, prunes files past `5` retained copies (`<= 50 MB` total), and performs zero external telemetry transmission (`L2-073`).
 
 ![Sequence diagram for redacted structured local logging and rotation](diagrams/sequence-redacted-structured-logging.png)
+
+## Local probes (072, 077)
+
+Use independent health and recovery requests. Check SQLite, approved roots, queue and backup freshness. Write metadata-only logs with a fixed schema and rotation. Never record request URLs, headers, input values or error bodies.

@@ -3,7 +3,8 @@ import { randomBytes,createCipheriv,createDecipheriv } from 'node:crypto'
 import { join } from 'node:path'
 
 const keys=new WeakMap()
-function dpapi(data,operation){
+export const forgetKey=db=>keys.delete(db)
+export function dpapi(data,operation){
   if(process.platform!=='win32') throw Error('Windows account protection required')
   const exe=join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe')
   const command=[

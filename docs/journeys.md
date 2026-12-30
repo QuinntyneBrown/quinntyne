@@ -3,7 +3,7 @@
 | J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. | 100% | 0 |
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
-| J04 | Plan the day | Review today’s agenda, priorities and pending approvals. | 0% | 2 |
+| J04 | Plan the day | Review today’s agenda, priorities and pending approvals. | 100% | 0 |
 | J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
 | J06 | Schedule an event | Choose a day, validate event times and save the event. | 100% | 0 |
 | J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |
@@ -41,10 +41,10 @@
 | J39 | Preview a website | Check draft pages at different screen sizes. | 100% | 0 |
 | J40 | Export a website | Build a static release and export its files locally. | 100% | 0 |
 | J41 | Restore a website draft | Review build history and restore a previous version for editing. | 100% | 0 |
-| J42 | Configure the workspace | Update workspace preferences, policies and protected credentials. | 0% | 4 |
+| J42 | Configure the workspace | Update workspace preferences, policies and protected credentials. | 100% | 0 |
 | J43 | Authorize local folders | Validate folder paths and restrict access to trusted locations. | 100% | 0 |
-| J44 | Diagnose service problems | Check service health, inspect diagnostics and retry unavailable operations. | 0% | 4 |
-| J45 | Restore workspace data | Verify a backup and recover local records safely. | 0% | 5 |
+| J44 | Diagnose service problems | Check service health, inspect diagnostics and retry unavailable operations. | 100% | 0 |
+| J45 | Restore workspace data | Verify a backup and recover local records safely. | 100% | 0 |
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 0% | 6 |
 | J47 | Browse with limited permissions | View permitted records and recover from denied access. | 0% | 4 |
 | J48 | Explore the personal website | Discover Quinntyne’s work and choose a section to explore. | 100% | 0 |

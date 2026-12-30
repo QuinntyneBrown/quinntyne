@@ -1,6 +1,6 @@
 # 007 — Daily dashboard (`/today`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Review the daily agenda, collection, approvals and health. Verify criteria 1 and
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 005, 008, 023, 030, 072. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
+
+tests/dashboard.test.js verifies empty recovery and populated dashboard navigation.

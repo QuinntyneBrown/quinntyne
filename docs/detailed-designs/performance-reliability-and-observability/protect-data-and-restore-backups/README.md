@@ -85,3 +85,7 @@ A committed write such as a payment in `/estimates` or permission in `/rights` f
 From `Backup settings` (`/health` -> `/settings` `Storage`), creating a backup produces an encrypted `SHA-256`-manifested local archive, and restoring a valid `<= 1 GB` archive completes within `<= 5 min` (`RTO <= 5 min`); if even one byte is modified, `ArchiveIntegrityVerifier` detects the checksum mismatch and aborts without modifying live data (`L2-072`).
 
 ![Sequence diagram for encrypted backup creation and verified restore](diagrams/sequence-encrypted-backup-and-verified-restore.png)
+
+## Recovery (076)
+
+Create a consistent SQLite snapshot in the local workspace directory. Encrypt with a fresh AES-GCM key wrapped by Windows DPAPI and verify the SHA-256 digest before attaching the snapshot. Restore application tables inside one transaction while preserving audit evidence. Discard credentials from backup scope. Reconcile running jobs on startup.

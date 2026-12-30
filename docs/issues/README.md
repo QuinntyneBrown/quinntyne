@@ -9,7 +9,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - Completed · [005 — Capture a task](005-capture-a-task.md)
 - Open · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
-- Open · [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
+- Completed · [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
 
 ## [102 — Calendar, scheduling and task management](102-calendar-scheduling-and-task-management.md) · Completed
 
@@ -106,9 +106,9 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [059 — Brand Identity Marks, Clear Space and Theme Specimens (`2Identity`)](059-brand-identity-marks-clear-space-and-theme-specimens-2i.md)
 - Open · [060 — Cross-Property Typography Pairings and Design Token Consistency](060-cross-property-typography-pairings-and-design-token-con.md)
 
-## [116 — Settings and preferences](116-settings-and-preferences.md) · Open
+## [116 — Settings and preferences](116-settings-and-preferences.md) · Completed
 
-- Open · [061 — Workspace settings, policy, credentials and trusted folders (`/settings`)](061-workspace-settings-policy-credentials-and-trusted-folde.md)
+- Completed · [061 — Workspace settings, policy, credentials and trusted folders (`/settings`)](061-workspace-settings-policy-credentials-and-trusted-folde.md)
 
 ## [117 — Security, authorization and privacy](117-security-authorization-and-privacy.md) · Open
 
@@ -129,7 +129,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 ## [119 — Performance, reliability and observability](119-performance-reliability-and-observability.md) · Open
 
-- Open · [072 — Local service health and backup recovery panel (`/health`)](072-local-service-health-and-backup-recovery-panel-health.md)
+- Completed · [072 — Local service health and backup recovery panel (`/health`)](072-local-service-health-and-backup-recovery-panel-health.md)
 - Open · [073 — Local UI Responsiveness, Query Latency, and Public Asset Performance Budgets](073-local-ui-responsiveness-query-latency-and-public-asset.md)
 - Open · [074 — Scale, Concurrency, and Resource Budgets Under Load](074-scale-concurrency-and-resource-budgets-under-load.md)
 - Open · [075 — Standardized Degraded, Offline, Error, and Form-Resilience States](075-standardized-degraded-offline-error-and-form-resilience.md)

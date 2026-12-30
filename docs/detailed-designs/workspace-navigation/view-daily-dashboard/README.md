@@ -89,3 +89,7 @@ Submitting `add-a-task` validates nonblank `Task` input, persists a new `Persona
 ## Task persistence (005)
 
 The dashboard loads tasks from GET /api/tasks. POST validates a trimmed title and returns a new SQLite row. PATCH accepts an explicit completion flag for an existing ID. Keep the dialog open on failure and restore a checkbox if its update fails. The owner database lives outside the repository. Tests use isolated databases.
+
+## Dashboard summary (007)
+
+Use Toronto local dates and owner preferences. Combine the existing tasks and agenda with the latest collection, pending decisions and health links. Independent requests isolate failures. Empty workspaces contain no synthetic client or household data.

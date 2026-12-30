@@ -3,15 +3,23 @@ import { once } from 'node:events'
 import { open } from './data.js'
 import { route } from './routes.js'
 import { tick } from './jobs.js'
+import { maintain,diagnostic } from './settings.js'
+import { databaseFile } from './backup.js'
 
 export async function start(port = 4280, file = ':memory:', {readOnly=false}={}) {
   const db = open(file)
+  const storage=databaseFile(db)
   const servers = []
   const close = () => Promise.all(servers.map(server =>
     new Promise(resolve => server.close(resolve)))).finally(()=>db.close())
   try {
     for (const address of ['127.0.0.1', '::1']) {
       const server = createServer(async (req, res) => {
+        const started=performance.now()
+        res.once('finish',()=>{
+          try {diagnostic(storage,req.url.startsWith('/api/')?'api':'web',res.statusCode<400?'ok':'error',performance.now()-started)}catch{}
+        })
+        res.setHeader('Referrer-Policy','no-referrer')
         const authority = req.headers.host
         const allowed = ['127.0.0.1', '[::1]', 'localhost'].map(name => name + ':' + port)
         const origin = req.headers.origin
@@ -40,7 +48,10 @@ export async function start(port = 4280, file = ':memory:', {readOnly=false}={})
     const timer=readOnly?null:setInterval(()=>{
       try {tick(db)} catch {console.error('Local work queue unavailable')}
     },1000)
-    return { port, close:()=>{clearInterval(timer);return close()} }
+    const maintenance=readOnly?null:setInterval(()=>{
+      try{maintain(db)}catch{console.error('Check local backup settings')}
+    },60000)
+    return { port, close:()=>{clearInterval(maintenance);clearInterval(timer);return close()} }
   } catch (error) {
     await close()
     throw error

@@ -9,4 +9,4 @@
 - [x] [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - [x] [005 — Capture a task](005-capture-a-task.md)
 - [ ] [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
-- [ ] [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
+- [x] [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)

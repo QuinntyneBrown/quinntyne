@@ -1,6 +1,6 @@
 # 061 — Workspace settings, policy, credentials and trusted folders (`/settings`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J42 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J42 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Update workspace preferences, policies and protected credentials. Apply the link
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](116-settings-and-preferences.md) · [Completion rules](../definition-of-done.md)
+
+tests/recovery.test.js and tests/roots.test.js cover settings, storage and recovery. Credentials use the operating system keyring.

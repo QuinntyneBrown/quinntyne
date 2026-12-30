@@ -45,3 +45,8 @@ video { width:100%; max-height:55vh }
 .monochrome{filter:grayscale(1)}
 .proof { width:100%; max-height:60vh; object-fit:contain }
 .viewport { overflow:auto;max-width:100% } .viewport iframe { border:1px solid var(--color-border-default);max-width:none }
+.dashboard img{display:block;width:100%;max-height:19rem;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-3)}
+.dashboard>section,.dashboard>.stack{min-width:0}
+.dashboard .card{align-content:start}
+.date{color:var(--color-fg-muted);letter-spacing:.08em;text-transform:uppercase;font-size:var(--font-size-xs)}
+@media(min-width:52rem){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}

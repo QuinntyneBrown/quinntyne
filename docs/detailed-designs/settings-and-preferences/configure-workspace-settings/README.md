@@ -81,3 +81,7 @@ When the workspace owner updates section toggles or provider and channel credent
 On the `Storage` tab, submitting `add-a-trusted-folder` rejects blank `Local root` values with `Enter a value for local root.`, preserves typed input on `failed` service disconnection, stages valid roots as `StagedForValidation` emitting `folder-staged-for-validation` without immediate access, and keeps configuration tabs interactive when local worker status enters `partial` state (`L2-057` AC2, AC3).
 
 ![Sequence diagram for staging a trusted folder and handling degraded states](diagrams/sequence-stage-trusted-folder-and-degraded-states.png)
+
+## Local preferences (061)
+
+Store workspace preferences in SQLite. Use operating system keyring entries per workspace for provider and channel secrets. Only return configured status. Keep mandatory approval and private-record restrictions in effect regardless of preferences.
