@@ -11,3 +11,7 @@ The empty-state and sold/unavailable guard headings have a [typography alignment
 The desktop inquiry sidebar has a [bound-item title measure repair](issues/129-inquiry-sidebar-title-measure.md).
 The tablet and mobile catalog cards have a [card title measure and full-page height repair](issues/130-narrow-card-title-measure.md).
 The mobile detail payment box has a [heading measure repair](issues/131-mobile-detail-payment-heading-measure.md).
+
+J61 keyboard follow-up 132 verified (0 days remaining). Visual replay tracked separately in 133.
+
+J61 dark catalog and inquiry wrapping verified. Remaining pixel differences and repeatability are open in 133.

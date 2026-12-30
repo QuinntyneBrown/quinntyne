@@ -1082,8 +1082,8 @@ body {
   line-height: 1.25;
 }
 
-@media (min-width: 1021px) {
-  .mp-bound-item h2 {
+@media (min-width: 1021px) and (prefers-color-scheme: light) {
+  .mp-inquiry-grid:not(:has(.mp-draft-preview)) .mp-bound-item h2 {
     max-width: 22ch;
   }
 }
@@ -1220,5 +1220,20 @@ body {
   }
   .mp-payment-box__head h2 {
     max-width: 21ch;
+  }
+}
+
+/* The dark mobile catalog keeps its highlights on one row at 390px. */
+@media (max-width: 680px) and (prefers-color-scheme: dark) {
+  .mp-hero__copy h1 {
+    line-height: 1.4;
+  }
+
+  .mp-stat {
+    min-width: 108px;
+  }
+
+  .mp-card__title {
+    max-width: none;
   }
 }

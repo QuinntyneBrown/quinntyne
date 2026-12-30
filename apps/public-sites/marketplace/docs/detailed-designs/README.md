@@ -108,3 +108,9 @@ Sold items disable `Contact seller` in `ItemDetailView` and are independently re
 ## Public runtime
 
 The marketplace compiles as an isolated, client-only static site with local fonts and local SVG artwork under `public-sites/build.js` (`export default App({ start })`, `export const pages = { home: "home", ... }`). Navigation and filter states live strictly in React memory with zero browser persistence, zero external network calls, and zero checkout or card processing.
+
+### Issue 132 - Keyboard return
+
+Inquiry Back must restore Contact seller. Detail Back must restore the selected card even after sorting. Store a stable control identifier across unmounts and focus after React commits the destination. Direct loads have no opener. Reuse existing focus rings and layouts. No new visual state or token.
+
+Issue 133. The archived dWn5LbmswyENLf6G5yek67 screen at revision d074bdb7 has different wrapping across themes. Scope the narrow title and stat rules to light where required, allow a taller dark phone heading line and release the summary width after draft creation. Existing mock content differs from the six-item catalog. Reuse the current tokens.

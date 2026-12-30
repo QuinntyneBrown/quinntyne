@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import defaultCatalogData from "./catalog.json";
 import { validateCatalog, DEFAULT_CRITERIA } from "./marketplace.js";
 import MarketplaceShell, { type MarketplacePage } from "./MarketplaceShell";
@@ -55,6 +55,19 @@ export default function Marketplace({
     items.find((entry) => entry.id === selectedItemId) || null;
   const availableCount = items.filter((i) => i.status === "available").length;
   const soldCount = items.filter((i) => i.status === "sold").length;
+
+  const previousView = useRef(view);
+  useEffect(() => {
+    const previous = previousView.current;
+    previousView.current = view;
+    if (view === "home" && previous !== "home" && selectedItemId) {
+      document.querySelector<HTMLElement>(
+        `[data-item-id="${CSS.escape(selectedItemId)}"] .mp-card__trigger`,
+      )?.focus();
+    } else if (view === "detail" && previous === "inquiry") {
+      document.querySelector<HTMLElement>("[data-contact-seller]")?.focus();
+    }
+  }, [view, selectedItemId]);
 
   const scrollTop = () => {
     if (typeof window !== "undefined") window.scrollTo(0, 0);

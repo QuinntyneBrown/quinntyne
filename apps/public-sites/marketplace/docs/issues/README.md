@@ -14,3 +14,9 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [129 — Match Marketplace desktop inquiry sidebar item-title measure](129-inquiry-sidebar-title-measure.md)
 - Implemented · [130 — Match Marketplace tablet and mobile card title measure and full-page height](130-narrow-card-title-measure.md)
 - Implemented · [131 — Match Marketplace mobile detail payment heading measure](131-mobile-detail-payment-heading-measure.md)
+
+- Completed · [132 - Restore keyboard focus on return](132-return-focus.md)
+
+- Open · [133 - Reconcile visual audit evidence](133-audit-replay.md)
+- Open · [134 - Verify archived render provenance](134-reference-provenance.md)
+- Open · [135 - Stabilize repeated Marketplace captures](135-capture-stability.md)

@@ -599,3 +599,39 @@ test("L2-081: marketplace delivers readable HTML before hydration with strict CS
   assert.ok((await page.locator("main").innerText()).trim());
   assert.ok(await page.evaluate(() => document.querySelector('meta[name="description"]')?.content?.trim()));
 });
+
+test("L2-081: Back restores inquiry and catalog focus", async (t) => {
+  const page = await openMarketplace(t);
+  const card = page.locator('.mp-card__trigger').first();
+  const contact = page.locator('[data-contact-seller]');
+  const back = page.locator('.mp-back-link');
+  await card.press("Enter");
+  await contact.press("Enter");
+  await back.press("Enter");
+  assert.ok(await contact.evaluate(el => el === document.activeElement));
+  await back.press("Enter");
+  assert.ok(await card.evaluate(el => el === document.activeElement));
+});
+
+test("L2-081: dark mobile catalog and desktop inquiry preserve reference wrapping", async (t) => {
+  const page = await openMarketplace(t);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollHeight), 4189);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator(".mp-card__trigger").first().click();
+  await page.locator("[data-contact-seller]").click();
+  assert.ok((await page.locator(".mp-bound-item h2").boundingBox()).height < 30);
+});
+
+test("L2-081: prepared desktop draft releases the default item title width", async (t) => {
+  const page = await openMarketplace(t, "inquiry");
+  await page.getByLabel("Your name").fill("Jordan Lee");
+  await page.getByLabel("Email address").fill("jordan@example.org");
+  await page.getByLabel("Preferred pickup window").fill("Sunday 14:00 near subway");
+  await page.getByLabel("Message to seller").fill("Is this still available this weekend?");
+  await page.locator('button[type="submit"]').click();
+  await page.locator(".mp-draft-preview").waitFor();
+  assert.ok((await page.locator(".mp-bound-item h2").boundingBox()).height < 30);
+});
