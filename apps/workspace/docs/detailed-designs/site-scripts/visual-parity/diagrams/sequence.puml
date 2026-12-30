@@ -1,0 +1,18 @@
+@startuml
+Mapper -> MCP : List, preview and read frame source
+alt Access or coverage missing
+ Mapper -> Tutti : Stop with checkpoint
+else Complete
+ Mapper -> Comparator : Frozen cases
+ Comparator -> Repair : Measurements and defects
+ Repair -> Verifier : Candidate or no-op
+ loop While fixable and progressing
+  Verifier -> Verifier : Test, repair separately and retest
+ end
+ alt Stable and exact
+  Verifier -> Audit : Patch and evidence
+ else Blocked
+  Verifier -> Tutti : Incomplete evidence
+ end
+end
+@enduml

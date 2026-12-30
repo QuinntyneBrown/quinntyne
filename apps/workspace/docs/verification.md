@@ -37,3 +37,9 @@ Use Windows with Node 22.23.2, run `npm ci`, install the Playwright Chromium bui
 - `npm run db:setup` initializes `quinntyne_workspace` and `quinntyne_workspace_test` schemas.
 - `npm test` (111 tests, 0 failures, 0 skipped) exercises isolated per-test PostgreSQL schemas, append-only audit triggers, immutable photo masters, encrypted `.life` backups/restore, crash recovery, all six public sites, `tests/local-deploy.test.js`, and `tests/repo-isolation.test.js`.
 - `node scripts/deploy-local.js deploy --no-sudo` starts both macOS LaunchAgents (`local.quinntyne.workspace` on `:4280` and `local.quinntyne.gateway` on `:4290`/`:4291`); run `npm run deploy:local` interactively once to apply `/etc/hosts`, `lo0` (`127.0.0.72` / `fd71:7569:6e6e::1`), and `pf` forwarding.
+
+## Issue 127 · External visual parity
+
+Run `node --test apps/workspace/tests/visual-parity.test.js` to check the Tutti definition. Both tests failed on revision 3 and passed on revision 4. The checks cover worker placement, mandatory MCP instructions, per-app coverage, artifact dependencies and verification policy. They do not certify rendered pages.
+
+Revision 5 updated only the setup wizard and design discovery default. The [saved template](https://tutti.local/api/workflows/templates/a26c3ffb-de75-49ba-8871-8ed67c87d7fd) matched [the versioned definition](../tools/visual-parity.json) on readback after normalizing Tutti's omitted false flag. Supply the Git URL and commit, one relative app directory and its approved Magic Patterns link. Check the worker's checkpoint and matrix before accepting comparison results. A live preview and source read succeeded for the Events entry frame. Seven external runs were accepted against 5e2dc5f. The external worker logs for Marketplace and Portfolio recorded magic_patterns.list_files, magic_patterns.preview_design and magic_patterns.read_file. Final parity remains a per-run result.

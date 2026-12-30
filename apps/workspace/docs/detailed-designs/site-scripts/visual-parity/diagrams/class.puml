@@ -1,0 +1,14 @@
+@startuml
+class Matrix
+class Case {
+  id
+  governingTarget
+}
+class Reference {
+  frameId
+  designRevision
+  sha256
+}
+Matrix "1" *-- "1..*" Case
+Case "*" --> "1..*" Reference
+@enduml

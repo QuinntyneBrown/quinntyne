@@ -1,0 +1,37 @@
+## Overview
+
+A Tutti run evaluates one application at one Git commit. A frame is a Magic Patterns design entry. A case is a reproducible state at a particular size and theme. One frame can supply many cases.
+
+## Description
+
+The [Tutti definition](../../../../tools/visual-parity.json) accepts a repository with a pinned revision, an application directory and a design locator. The worker uses the Magic Patterns Model Context Protocol (MCP) connection to read live designs. The matrix binds cases to frame IDs and hashes. Later workers consume the frozen evidence through Tutti so a design change cannot silently alter the comparison.
+
+A placeholder mock supplies route information only. When HTML conflicts with the approved design, the matrix records the discrepancy and selects Magic Patterns for visual comparison. Functional and accessibility requirements still apply. Missing designs prevent certification. A complete baseline with differences proceeds to repair in a disposable checkout.
+
+## Requirements
+
+| L2 ID | Refines (L1) | Requirement |
+|---|---|---|
+| L2-091 | L1-025 | The visual parity workflow shall require Magic Patterns MCP evidence for the selected application and preserve the same reference set through verification. |
+
+## Diagrams
+
+The developer selects the application and design project.
+
+![Context](diagrams/context.png)
+
+Tutti dispatches work outside the submitting computer.
+
+![Containers](diagrams/container.png)
+
+The comparison uses the frozen reference bundle.
+
+![Components](diagrams/component.png)
+
+Each case identifies its governing references.
+
+![Evidence](diagrams/class.png)
+
+Only a verified patch can reach the final audit.
+
+![Execution](diagrams/sequence.png)

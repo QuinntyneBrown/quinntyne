@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Container>
+Container(t,"Tutti","Scheduler","Enforces placement")
+Container(w,"External worker","Agent","Runs one step")
+ContainerDb(a,"Artifacts","Tutti","Frozen evidence")
+Rel(t,w,"Dispatches")
+Rel(w,a,"Publishes and reads")
+@enduml

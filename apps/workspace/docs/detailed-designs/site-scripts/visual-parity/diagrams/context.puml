@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+Person(dev,"Developer")
+System(t,"Tutti","Visual verification")
+System_Ext(mp,"Magic Patterns","Approved designs")
+Rel(dev,t,"Selects app and revision")
+Rel(t,mp,"Reads frames via MCP")
+@enduml

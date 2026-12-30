@@ -48,3 +48,4 @@
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 100% | 0 |
 | J47 | Browse with limited permissions | View permitted records and recover from denied access. | 100% | 0 |
 | J64 | Build, launch and verify sites locally | Build and start any individual site or all sites together via package.json scripts and capture Playwright CLI screenshots in docs. | 100% | 0 |
+| J65 | Verify visual parity externally | Map one app through Magic Patterns MCP, compare, repair and audit. | 100% | 0 |

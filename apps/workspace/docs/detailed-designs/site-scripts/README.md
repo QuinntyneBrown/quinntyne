@@ -52,3 +52,5 @@
 - `tests/scripts.test.js` verifies script declarations, selective/invalid builds, single-site isolation, redirects, `_headers` application, path-traversal blocking, combined startup, workspace CLI flags, and PNG validity for all 7 screenshots.
 - `npm run screenshots` re-captures all 7 running sites using the Playwright CLI.
 - `npm test` verifies all acceptance suites across the repository.
+
+[Visual parity on external workers](visual-parity/README.md)
