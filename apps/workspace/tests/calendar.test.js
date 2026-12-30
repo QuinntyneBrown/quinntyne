@@ -37,6 +37,25 @@ test("select each day, validate and persist calendar events with handoffs", asyn
     await p.goBack();
   }
   assert.equal(await p.locator(".agenda a").count(), 2);
+  const dayHeading = p.locator(".agenda").locator("..").getByRole("heading", { level: 2 });
+  const selectedDate = await p.getByLabel("Selected day").inputValue();
+  const weekday = new Date(selectedDate + "T12:00:00Z").toLocaleDateString("en-CA", {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+  assert.equal(await dayHeading.textContent(), weekday);
+  const meeting = p.locator(".agenda a").filter({ hasText: "Monday Meeting" });
+  assert.equal(await meeting.locator("time").textContent(), "09:30");
+  assert.equal(await meeting.locator("small").textContent(), "Meeting room");
+  for (const width of [1280, 390]) {
+    await p.setViewportSize({ width, height: 900 });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      const time = await meeting.locator("time").boundingBox();
+      const description = await meeting.locator("strong").boundingBox();
+      assert.ok(time.x + time.width < description.x, `${width}px, ${colorScheme}`);
+    }
+  }
   await days.first().click();
   await p.getByText("No events scheduled.").waitFor();
 });

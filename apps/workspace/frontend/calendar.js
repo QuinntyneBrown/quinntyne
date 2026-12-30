@@ -40,16 +40,12 @@ export function calendar(content, weekly, readOnly) {
       const row = document.createElement(
         weekly && event.kind === "personal" ? "div" : "a",
       );
+      row.className = "agenda__event";
       row.id = "event-" + event.id;
       if (event.kind !== "personal")
         row.href = "/" + event.kind + "?event=" + event.id;
       else if (!weekly)
         row.href = "/calendar?day=" + encodeURIComponent(event.day) + "#event-" + event.id;
-      if (weekly) {
-        row.textContent = event.time + "  " + event.title;
-        agenda.append(row);
-        continue;
-      }
       const time = document.createElement("time");
       time.textContent = event.time;
       const description = document.createElement("span");
@@ -86,7 +82,10 @@ export function calendar(content, weekly, readOnly) {
   load();
   if (!weekly) return;
   card.classList.remove("card");
-  agenda.classList.add("card");
+  const dayCard = element("section", "", "card calendar-agenda");
+  const dayHeading = element("h2");
+  agenda.before(dayCard);
+  dayCard.append(dayHeading, agenda);
   card.querySelector(".page-header").outerHTML =
     `<label class="field calendar-date">Selected day<input type="date" class="input"></label>`;
   const heading = document.querySelector("main h1");
@@ -101,10 +100,11 @@ export function calendar(content, weekly, readOnly) {
   week.className = "card week";
   week.setAttribute("role", "group");
   week.setAttribute("aria-label", "Days of the selected week");
-  agenda.before(week);
+  dayCard.before(week);
   function select(value, initial = false) {
     day = value || today;
     date.value = day;
+    dayHeading.textContent = format(day, { weekday: "long" });
     if (!initial && new URLSearchParams(location.search).get("day") !== day)
       history.replaceState(null, "", "/calendar?day=" + day);
     const start = (new Date(day + "T12:00:00Z").getUTCDay() + 6) % 7;

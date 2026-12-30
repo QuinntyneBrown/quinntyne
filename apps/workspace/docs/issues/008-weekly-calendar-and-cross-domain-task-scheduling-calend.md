@@ -34,3 +34,5 @@ tests/calendar.test.js covers all seven days, validation, reload and both destin
 The Calendar frame `kETijZcrndAQUp57uGTAyq` and [default mock](../mocks/pages/calendar/default.html) show a separate week strip with seven equally sized controls and the date below each weekday. The regression checks the strip at 320, 390, 768 and 1280 px and uses full date labels to select a day by keyboard or pointer. The date input remains available for direct navigation.
 
 The frame and mock place the event action beside the heading. The Calendar regression covers that placement at desktop width, keeps the action above the date input on narrow screens and checks keyboard focus after dismissal.
+
+The Calendar frame and mock label the agenda with the selected weekday and place the time, timeline marker, event title and category in each populated row. The implementation reuses Today's timeline presentation while retaining the direct date input, personal event deep links, and meeting and shoot destinations. The J06 test covers the selected day's heading and timeline at phone and desktop sizes in both themes.
