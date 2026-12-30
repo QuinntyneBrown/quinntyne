@@ -6,10 +6,29 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "start": "node server/main.js",
-    "test": "node --test --test-concurrency=4",
-    "build": "node public-sites/build.js",
-    "pretest": "npm run build"
+    "start": "node apps/workspace/server/main.js",
+    "start:workspace": "node apps/workspace/server/main.js",
+    "start:personal": "node scripts/dev.js start personal",
+    "start:portfolio": "node scripts/dev.js start portfolio",
+    "start:coaching": "node scripts/dev.js start coaching",
+    "start:marketplace": "node scripts/dev.js start marketplace",
+    "start:spin": "node scripts/dev.js start spin",
+    "start:events": "node scripts/dev.js start events",
+    "start:sites": "node scripts/dev.js start sites",
+    "start:all": "node scripts/dev.js start all",
+    "build": "node scripts/dev.js build all",
+    "build:all": "node scripts/dev.js build all",
+    "build:workspace": "node scripts/dev.js build workspace",
+    "build:sites": "node scripts/build-public-sites.js",
+    "build:personal": "node scripts/build-public-sites.js personal",
+    "build:portfolio": "node scripts/build-public-sites.js portfolio",
+    "build:coaching": "node scripts/build-public-sites.js coaching",
+    "build:marketplace": "node scripts/build-public-sites.js marketplace",
+    "build:spin": "node scripts/build-public-sites.js spin",
+    "build:events": "node scripts/build-public-sites.js events",
+    "screenshots": "node scripts/screenshots.js",
+    "pretest": "npm run build",
+    "test": "node --test --test-concurrency=4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

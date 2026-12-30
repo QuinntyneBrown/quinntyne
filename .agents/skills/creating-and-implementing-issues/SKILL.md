@@ -3,6 +3,8 @@ name: creating-and-implementing-issues
 description: Take a feature request, bug or change from description to shipped in one go — file it as a new numbered issue in docs/issues/, then implement it through the full definition of done (requirements, journeys, UI design/mocks/design system when visible, detailed design, ATDD, npm test) and push to main. Use whenever the user asks for new work to be built and no issue exists yet — "add X", "build a feature that…", "fix this bug", "create an issue and implement it", "file and do", "make it so that…" — in this repo every software change needs an issue, so use this rather than coding directly.
 ---
 
+> **Per-app isolation (`AGENTS.md`):** In this repository, resolve all `docs/` (`specs/`, `design-system/`, `detailed-designs/`, `issues/`, `mocks/`, `journeys.md`, `verification.md`) and `tests/` paths strictly inside the target application (`apps/workspace/` or `apps/public-sites/<slug>/`). Never modify another application's files or create shared registries/indexes.
+
 # Creating and implementing an issue
 
 Every software change in this repo is tracked by an issue in `docs/issues/` and delivered through `docs/definition-of-done.md`. This skill chains the two.

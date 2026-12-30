@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace catalog · include-sold — Quinntyne Marketplace</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="marketplace-catalog">
+<meta name="mock:state" content="include-sold">
+<meta name="mock:requirements" content="L2-078 L2-079 L2-081">
+<link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../design-system/assets/components.css">
+<link rel="stylesheet" href="../../../../src/components/marketplace-components.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="topbar__brand" href="../marketplace-catalog/default.html">
+    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+      <path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"/>
+      <path fill="currentColor" d="M30 30H40L62 52V62H52L30 40Z"/>
+    </svg>
+    <span>Quinntyne Brown · Marketplace</span>
+  </a>
+  <nav class="cluster cluster--sm" aria-label="Marketplace navigation" style="margin-left:auto">
+    <a class="btn btn--ghost btn--sm" href="../marketplace-catalog/default.html" aria-current="page">Catalog</a>
+    <a class="btn btn--ghost btn--sm" href="../marketplace-item/default.html">Featured item</a>
+    <a class="btn btn--ghost btn--sm" href="../marketplace-inquiry/default.html">Contact seller</a>
+  </nav>
+</header>
+<main id="main" class="container section" tabindex="-1">
+<div class="stack stack--lg">  <div class="page-header">
+    <div>
+      <h1>Local Marketplace</h1>
+      <p class="subtitle">New and gently used personal items in Canadian dollars (CAD). Local pickup in Toronto — no online checkout.</p>
+    </div>
+    <div class="cluster cluster--sm">
+      <span class="mp-status-badge mp-status-badge--available">3 available</span>
+      <span class="mp-status-badge mp-status-badge--condition">Cash or e-Transfer (CAD)</span>
+    </div>
+  </div>  <section class="mp-filter-bar" aria-label="Filter and sort catalog">
+    <div class="mp-filter-bar__row">
+      <div class="field mp-filter-bar__search">
+        <label class="field__label" for="mp-search">Search items</label>
+        <input class="input" id="mp-search" type="search" placeholder="Search camera, keyboard, desk shelf, neighbourhood…">
+      </div>
+      <div class="field">
+        <span class="field__label">Condition</span>
+        <div class="mp-segmented" role="group" aria-label="Filter by condition">
+          <button class="mp-segmented__btn" type="button" aria-pressed="true">All</button>
+          <button class="mp-segmented__btn" type="button" aria-pressed="false">New</button>
+          <button class="mp-segmented__btn" type="button" aria-pressed="false">Used</button>
+        </div>
+      </div>
+    </div>
+    <div class="mp-filter-bar__row">
+      <div class="field">
+        <label class="field__label" for="mp-category">Category</label>
+        <select class="select select--sm" id="mp-category">
+          <option selected>All categories</option>
+          <option>Photography</option>
+          <option>Workspace</option>
+          <option>Kitchen</option>
+          <option>Audio</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="mp-price">CAD price tier</label>
+        <select class="select select--sm" id="mp-price">
+          <option selected>All prices</option>
+          <option>Under $50 CAD</option>
+          <option>$50–$200 CAD</option>
+          <option>$200+ CAD</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="mp-sort">Sort by</label>
+        <select class="select select--sm" id="mp-sort">
+          <option selected>Featured / Newest</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+      <label class="switch" style="margin-top:var(--space-4)">
+        <input type="checkbox" id="mp-sold-toggle" checked>
+        <span>Include sold</span>
+      </label>
+    </div>
+  </section><p class="text-sm text-muted" role="status">Showing 4 items (including 1 sold)</p><section class="grid grid--3" aria-label="Catalog items including sold">
+    <article class="mp-listing-card" data-status="available">
+      <div class="mp-listing-card__media">
+        <img src="../../assets/camera.svg" alt="Fujifilm X100V Silver rangefinder camera front view" width="800" height="600">
+        <span class="mp-status-badge mp-status-badge--available mp-status-badge--overlay">Available</span>
+      </div>
+      <div class="mp-listing-card__body">
+        <div class="mp-listing-card__head">
+          <h2 class="mp-listing-card__title"><a href="../marketplace-item/default.html">Fujifilm X100V Silver</a></h2>
+          <span class="mp-price-tag">$1,450 CAD</span>
+        </div>
+        <div class="mp-listing-card__meta">
+          <span class="mp-status-badge mp-status-badge--condition">Like New</span>
+          <span>Photography</span>
+          <span>Trinity Bellwoods</span>
+        </div>
+        <p class="text-sm text-muted">Compact fixed-lens APS-C rangefinder with weather-sealed filter adapter and two OEM batteries.</p>
+      </div>
+    </article>
+    <article class="mp-listing-card" data-status="available">
+      <div class="mp-listing-card__media">
+        <img src="../../assets/keyboard.svg" alt="Keychron Q1 Pro CNC aluminum mechanical keyboard" width="800" height="600">
+        <span class="mp-status-badge mp-status-badge--available mp-status-badge--overlay">Available</span>
+      </div>
+      <div class="mp-listing-card__body">
+        <div class="mp-listing-card__head">
+          <h2 class="mp-listing-card__title"><a href="../marketplace-item/default.html">Keychron Q1 Pro Mechanical Keyboard</a></h2>
+          <span class="mp-price-tag">$185 CAD</span>
+        </div>
+        <div class="mp-listing-card__meta">
+          <span class="mp-status-badge mp-status-badge--condition">Like New</span>
+          <span>Workspace</span>
+          <span>Leslieville</span>
+        </div>
+        <p class="text-sm text-muted">75% gasket-mounted aluminum keyboard with tactile banana switches and PBT keycaps.</p>
+      </div>
+    </article>
+    <article class="mp-listing-card" data-status="available">
+      <div class="mp-listing-card__media">
+        <img src="../../assets/kettle.svg" alt="Fellow Stagg EKG matte black electric gooseneck kettle" width="800" height="600">
+        <span class="mp-status-badge mp-status-badge--available mp-status-badge--overlay">Available</span>
+      </div>
+      <div class="mp-listing-card__body">
+        <div class="mp-listing-card__head">
+          <h2 class="mp-listing-card__title"><a href="../marketplace-item/default.html">Fellow Stagg EKG Pour-Over Kettle</a></h2>
+          <span class="mp-price-tag">$165 CAD</span>
+        </div>
+        <div class="mp-listing-card__meta">
+          <span class="mp-status-badge mp-status-badge--condition">New</span>
+          <span>Kitchen</span>
+          <span>The Annex</span>
+        </div>
+        <p class="text-sm text-muted">Unopened 0.9 L variable-temperature gooseneck kettle in matte black with walnut accents.</p>
+      </div>
+    </article>
+      <article class="mp-listing-card" data-status="sold">
+      <div class="mp-listing-card__media">
+        <img src="../../assets/headphones.svg" alt="Sennheiser HD 650 open-back studio headphones" width="800" height="600">
+        <span class="mp-status-badge mp-status-badge--sold mp-status-badge--overlay">Sold</span>
+      </div>
+      <div class="mp-listing-card__body">
+        <div class="mp-listing-card__head">
+          <h2 class="mp-listing-card__title"><a href="../marketplace-item/sold.html">Sennheiser HD 650 Studio Headphones</a></h2>
+          <span class="mp-price-tag">$290 CAD</span>
+        </div>
+        <div class="mp-listing-card__meta">
+          <span class="mp-status-badge mp-status-badge--condition">Good</span>
+          <span>Audio</span>
+          <span>Roncesvalles</span>
+        </div>
+        <p class="text-sm text-muted">Open-back reference headphones with replacement velour pads. Sold via local pickup.</p>
+      </div>
+    </article></section></div>
+</main>
+<footer class="container section text-muted text-sm" style="border-top:var(--border-width-hairline) solid var(--color-border-default);padding-top:var(--space-6);padding-bottom:var(--space-16)">
+  <div class="cluster cluster--between">
+    <span>Quinntyne Brown · Local Pickup in Toronto (CAD)</span>
+    <span>No online checkout · Cash (CAD) or Interac e-Transfer (CAD) in person</span>
+  </div>
+</footer>
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All marketplace mocks">&#8962;</a>
+  <div class="mock-bar__states"><a href="default.html">default</a><a aria-current="page" href="include-sold.html">include-sold</a><a href="no-results.html">no-results</a><a href="loading.html">loading</a><a href="empty.html">empty</a><a href="error.html">error</a></div>
+  <button type="button" data-theme-toggle>Theme</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

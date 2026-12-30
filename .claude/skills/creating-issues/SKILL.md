@@ -3,6 +3,8 @@ name: creating-issues
 description: Create a new numbered Markdown issue in docs/issues/ from docs/issues/TEMPLATE.md, with the next free number, a correct meta line (Status, Type, Journey, Effort), linked L2 requirements and design, the definition-of-done checklist, and an entry in docs/issues/README.md and any parent epic. Use whenever the user asks to create, file, open, log, add or write up an issue, ticket, task, bug, story, slice or epic, or says "track this", "make an issue for X" or "add this to the backlog" — in this repo issues are never GitHub Issues. If they also want it built now, use creating-and-implementing-issues instead.
 ---
 
+> **Per-app isolation (`AGENTS.md`):** In this repository, resolve all `docs/` (`specs/`, `design-system/`, `detailed-designs/`, `issues/`, `mocks/`, `journeys.md`, `verification.md`) and `tests/` paths strictly inside the target application (`apps/workspace/` or `apps/public-sites/<slug>/`). Never modify another application's files or create shared registries/indexes.
+
 # Creating an issue
 
 Issues are Markdown files in `docs/issues/`, read by the Issues Viewer (see the `creating-issues-viewer` skill if `tools/issues-viewer` is missing). Don't use GitHub Issues.

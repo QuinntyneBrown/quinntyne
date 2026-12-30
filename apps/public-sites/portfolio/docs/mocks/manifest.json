@@ -1,0 +1,11 @@
+{
+  "app": "portfolio",
+  "pages": [
+    "pages/home.html",
+    "pages/collections.html",
+    "pages/gallery.html",
+    "pages/lightbox.html",
+    "pages/about.html",
+    "pages/inquiry.html"
+  ]
+}

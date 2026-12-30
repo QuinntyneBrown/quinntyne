@@ -1,0 +1,20 @@
+{
+  "title": "Spin App",
+  "pageTitlePrefix": "Quinntyne Brown · spin",
+  "description": "Ride a 20-minute interval class with a Bluetooth bike or simulator and track your personal best on this device.",
+  "cspExtra": "; media-src 'self' blob:",
+  "rootHeaders": false,
+  "devPort": 4286,
+  "fonts": {
+    "display": "docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
+    "sans": "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",
+    "serif": "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+    "italic": "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+    "mono": "@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2"
+  },
+  "css": [
+    "src/base.css",
+    "src/index.css",
+    "src/theme.css"
+  ]
+}

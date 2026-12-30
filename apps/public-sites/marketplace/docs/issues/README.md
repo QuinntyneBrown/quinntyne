@@ -1,0 +1,7 @@
+# Local CAD Marketplace backlog
+
+Independent issue backlog for `apps/public-sites/marketplace`. New issues use this app's own numbering and never touch other apps' backlogs.
+
+See [journeys](../journeys.md) and repo-level completion rules (`docs/definition-of-done.md`).
+
+- Completed · [122 — Marketplace public website (`public-sites/marketplace`)](122-marketplace-public-website.md)

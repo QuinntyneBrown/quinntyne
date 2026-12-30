@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toronto Events · filtered — Quinntyne</title>
+  <meta name="mock:kind" content="page">
+  <meta name="mock:screen" content="events">
+  <meta name="mock:state" content="filtered">
+  <meta name="mock:requirements" content="L1-023, L2-086, L2-087">
+  <meta name="description" content="Toronto Events filtered state showing Exhibitions & Museums under $35 CAD.">
+  <link rel="stylesheet" href="../design-system/tokens/tokens.css">
+  <link rel="stylesheet" href="../../src/components/events.css">
+  <link rel="stylesheet" href="./assets/mock.css">
+</head>
+<body class="ev-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="ev-header">
+    <div class="ev-container ev-header__inner">
+      <a class="ev-brand" href="default.html">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="34" height="34">
+          <path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"/>
+          <path fill="var(--ev-accent)" d="M30 30H40L62 52V62H52L30 40Z"/>
+        </svg>
+        <span class="ev-brand__text">
+          <strong class="ev-brand__name">Toronto Events</strong>
+          <span class="ev-brand__sub">Quinntyne · City Guide</span>
+        </span>
+      </a>
+      <nav class="ev-nav" aria-label="Toronto Events navigation">
+        <a class="ev-nav__link" href="default.html" aria-current="page">Discover</a>
+        <a class="ev-nav__link" href="saved.html">Saved <span class="ev-count-badge">2</span></a>
+        <a class="ev-nav__link" href="about.html">About</a>
+      </nav>
+      <button class="ev-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="ev-container">
+    <section class="ev-hero">
+      <p class="ev-eyebrow">Filtered view · America/Toronto</p>
+      <h1 class="ev-hero__title">Exhibitions under $35 CAD.</h1>
+    </section>
+
+    <section aria-label="Active filters">
+      <div class="ev-toolbar">
+        <div class="ev-toolbar__row">
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-search-f">Search</label>
+            <input id="mock-search-f" class="ev-input" type="search" value="AGO">
+          </div>
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-date-f">Date (America/Toronto)</label>
+            <select id="mock-date-f" class="ev-select"><option selected>Upcoming</option></select>
+          </div>
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-price-f">Price (CAD)</label>
+            <select id="mock-price-f" class="ev-select"><option selected>Under $35 CAD</option></select>
+          </div>
+        </div>
+        <div class="ev-pills" role="group" aria-label="Event categories">
+          <button type="button" class="ev-pill" aria-pressed="false">All <span class="ev-pill__count">12</span></button>
+          <button type="button" class="ev-pill" aria-pressed="true">Exhibitions &amp; Museums <span class="ev-pill__count">2</span></button>
+        </div>
+      </div>
+
+      <div class="ev-results-bar">
+        <p class="ev-results-count">Showing 2 matching events · Active: "AGO", Exhibitions &amp; Museums, Under $35 CAD</p>
+        <a class="ev-btn ev-btn--secondary" href="default.html">Clear all filters</a>
+      </div>
+
+      <div class="ev-grid">
+        <article class="ev-card">
+          <div class="ev-card__body">
+            <div><span class="ev-badge ev-badge--free">Free</span> <span class="ev-badge">Exhibitions &amp; Museums</span></div>
+            <h2 class="ev-card__title">First Wednesday Night Free</h2>
+            <p class="ev-card__meta">Jan 6, Feb 3, Mar 3, 2027 · 6:00 PM – 9:00 PM EST</p>
+            <p class="ev-card__meta">Art Gallery of Ontario (AGO) · 317 Dundas St W</p>
+            <div class="ev-card__footer">
+              <span class="ev-price">Free ($0 advance ticket)</span>
+              <a class="ev-btn ev-btn--secondary" href="detail.html">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <div class="ev-card__body">
+            <div><span class="ev-badge">Exhibitions &amp; Museums</span></div>
+            <h2 class="ev-card__title">Future Geographies: Art in the Century of Climate Change</h2>
+            <p class="ev-card__meta">Mar 3 – Sep 6, 2027</p>
+            <p class="ev-card__meta">Art Gallery of Ontario (AGO) · 317 Dundas St W</p>
+            <div class="ev-card__footer">
+              <span class="ev-price">$30 CAD adult</span>
+              <a class="ev-btn ev-btn--secondary" href="detail.html">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ev-footer">
+    <div class="ev-container ev-footer__inner">
+      <span>© Quinntyne · Toronto Events</span>
+      <span>events@example.org</span>
+    </div>
+  </footer>
+
+  <nav class="mock-bar" aria-label="Mock navigation">
+    <a class="mock-bar__home" href="README.md" aria-label="Events mocks notes">⌂</a>
+    <div class="mock-bar__states">
+      <a href="default.html">default</a>
+      <a aria-current="page" href="filtered.html">filtered</a>
+      <a href="empty.html">empty</a>
+      <a href="detail.html">detail</a>
+      <a href="saved.html">saved</a>
+      <a href="about.html">about</a>
+    </div>
+    <button data-theme-toggle type="button">Theme</button>
+  </nav>
+  <script src="./assets/mock.js"></script>
+</body>
+</html>

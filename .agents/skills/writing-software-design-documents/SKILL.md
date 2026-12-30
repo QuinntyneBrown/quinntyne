@@ -14,6 +14,8 @@ description: >-
   house style, plus rendered C4, class, and sequence diagrams shown inline.
 ---
 
+> **Per-app isolation (`AGENTS.md`):** In this repository, resolve all `docs/` (`specs/`, `design-system/`, `detailed-designs/`, `issues/`, `mocks/`, `journeys.md`, `verification.md`) and `tests/` paths strictly inside the target application (`apps/workspace/` or `apps/public-sites/<slug>/`). Never modify another application's files or create shared registries/indexes.
+
 # Writing software design documents
 
 This skill turns a set of requirements into a browsable tree of detailed feature

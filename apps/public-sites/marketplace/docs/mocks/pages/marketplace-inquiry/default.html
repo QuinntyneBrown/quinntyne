@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact seller inquiry · default — Quinntyne Marketplace</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="marketplace-inquiry">
+<meta name="mock:state" content="default">
+<meta name="mock:requirements" content="L2-081">
+<link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../design-system/assets/components.css">
+<link rel="stylesheet" href="../../../../src/components/marketplace-components.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="topbar__brand" href="../marketplace-catalog/default.html">
+    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+      <path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"/>
+      <path fill="currentColor" d="M30 30H40L62 52V62H52L30 40Z"/>
+    </svg>
+    <span>Quinntyne Brown · Marketplace</span>
+  </a>
+  <nav class="cluster cluster--sm" aria-label="Marketplace navigation" style="margin-left:auto">
+    <a class="btn btn--ghost btn--sm" href="../marketplace-catalog/default.html">Catalog</a>
+    <a class="btn btn--ghost btn--sm" href="../marketplace-item/default.html">Featured item</a>
+    <a class="btn btn--ghost btn--sm" href="../marketplace-inquiry/default.html" aria-current="page">Contact seller</a>
+  </nav>
+</header>
+<main id="main" class="container section" tabindex="-1">
+<div class="stack stack--lg">
+  <a class="link--standalone" href="../marketplace-item/default.html">Back to item</a>
+  <h1>Contact seller</h1>
+  <div class="grid grid--split">
+    <form class="form mp-inquiry-panel" novalidate>
+      <div class="field">
+        <label class="field__label" for="inq-name">Your name</label>
+        <input class="input" id="inq-name" name="buyerName" placeholder="Full name" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="inq-email">Email address</label>
+        <input class="input" id="inq-email" name="buyerEmail" type="email" placeholder="buyer@example.org" required>
+      </div>
+      <fieldset class="choice-group">
+        <legend>Preferred in-person payment (CAD)</legend>
+        <label class="choice choice--card">
+          <input type="radio" name="paymentMethod" value="Cash (CAD)" checked>
+          <span class="choice__text"><span>Cash (CAD)</span><small>Exact Canadian cash on pickup</small></span>
+        </label>
+        <label class="choice choice--card">
+          <input type="radio" name="paymentMethod" value="Interac e-Transfer (CAD)">
+          <span class="choice__text"><span>Interac e-Transfer (CAD)</span><small>Sent in person once inspected</small></span>
+        </label>
+      </fieldset>
+      <div class="field">
+        <label class="field__label" for="inq-window">Preferred pickup window</label>
+        <input class="input" id="inq-window" name="pickupWindow" placeholder="e.g. Saturday 10:00–13:00 near Trinity Bellwoods" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="inq-message">Message to seller</label>
+        <textarea class="textarea" id="inq-message" name="message" placeholder="Ask a question or confirm pickup details (up to 380 characters)"></textarea>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit">Open email draft</button>
+    </form>
+    <aside class="mp-inquiry-panel" aria-label="Selected item summary">
+      <div class="mp-inquiry-panel__item">
+        <div class="mp-inquiry-panel__thumb">
+          <img src="../../assets/camera.svg" alt="Fujifilm X100V Silver thumbnail" width="800" height="600">
+        </div>
+        <div>
+          <h2>Fujifilm X100V Silver</h2>
+          <div class="mp-price-tag">$1,450 CAD</div>
+          <p class="text-caption">Like New · Trinity Bellwoods</p>
+        </div>
+      </div>
+      <div class="mp-payment-note">
+        <div class="mp-payment-note__title">In-person CAD payment only</div>
+        <p class="text-sm text-muted">Arrange inspection and pay in person via Cash (CAD) or Interac e-Transfer (CAD). No online checkout.</p>
+      </div>
+      <div class="mp-inquiry-panel__fallback">
+        <div>
+          <div class="text-caption">Direct fallback email</div>
+          <a href="mailto:marketplace@example.org">marketplace@example.org</a>
+        </div>
+        <button class="btn btn--sm" type="button">Copy</button>
+      </div>
+      <p class="text-caption">This site saves zero form entries, cookies, or browser storage.</p>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="container section text-muted text-sm" style="border-top:var(--border-width-hairline) solid var(--color-border-default);padding-top:var(--space-6);padding-bottom:var(--space-16)">
+  <div class="cluster cluster--between">
+    <span>Quinntyne Brown · Local Pickup in Toronto (CAD)</span>
+    <span>No online checkout · Cash (CAD) or Interac e-Transfer (CAD) in person</span>
+  </div>
+</footer>
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All marketplace mocks">&#8962;</a>
+  <div class="mock-bar__states"><a aria-current="page" href="default.html">default</a><a href="invalid.html">invalid</a><a href="success.html">success</a><a href="sold-blocked.html">sold-blocked</a><a href="loading.html">loading</a><a href="error.html">error</a></div>
+  <button type="button" data-theme-toggle>Theme</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

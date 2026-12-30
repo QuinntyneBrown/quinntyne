@@ -1,0 +1,7 @@
+# Spin App backlog
+
+Independent issue backlog for `apps/public-sites/spin`. New issues use this app's own numbering and never touch other apps' backlogs.
+
+See [journeys](../journeys.md) and repo-level completion rules (`docs/definition-of-done.md`).
+
+- Completed · [123 — Spin App public website (`public-sites/spin`)](123-spin-app-public-website.md)

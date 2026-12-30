@@ -3,6 +3,8 @@ name: implementing-issues
 description: Implement an existing numbered issue from docs/issues/ end to end, following docs/definition-of-done.md in order — L1/L2 requirements, journeys, Magic Patterns design, HTML mocks and design system for UI work, detailed design, then ATDD in thin slices starting from a failing acceptance test — and close it out by updating statuses, ticking the checklist, running npm test, committing "NNN: ..." and pushing straight to main. Use whenever the user says "implement issue 42", "do 129", "work on the next issue", "pick up an open issue", "finish NNN" or points at a docs/issues file and wants it built.
 ---
 
+> **Per-app isolation (`AGENTS.md`):** In this repository, resolve all `docs/` (`specs/`, `design-system/`, `detailed-designs/`, `issues/`, `mocks/`, `journeys.md`, `verification.md`) and `tests/` paths strictly inside the target application (`apps/workspace/` or `apps/public-sites/<slug>/`). Never modify another application's files or create shared registries/indexes.
+
 # Implementing an issue
 
 The issue is done only when every applicable step of `docs/definition-of-done.md` is complete, in order. Read that file and `AGENTS.md` first; they are the authority and this skill is the route through them.

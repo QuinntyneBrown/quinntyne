@@ -1,0 +1,110 @@
+# Local Marketplace (`public-sites/marketplace`)
+
+## Overview
+
+The local marketplace public site (`public-sites/marketplace`, slice `122`, journey `J61`) enables Quinntyne Brown to list new and gently used personal items priced in Canadian dollars (`CAD`) for local in-person pickup in Toronto. Visitors browse, search, filter, sort, inspect item specifications and photographs, and compose an item-bound buyer inquiry for arranging inspection, in-person payment, and pickup.
+
+Key terms used in this slice:
+
+- **editable catalog** — a single standalone JSON data file (`src/catalog.json`) decoupled from React UI components so listings, prices, pickup areas, and `available`/`sold` statuses can be maintained without modifying presentation code
+- **defense-in-depth sold guard** — dual enforcement that disables buyer inquiries for `sold` items in the UI and independently rejects `sold` or unknown `itemId` values inside the pure inquiry builder helper (`buildSellerInquiry`)
+- **item-bound client-side inquiry** — zero-storage form workflow that validates buyer fields in memory, binds the inquiry to one available catalog item, builds a strictly percent-encoded `mailto:` URI, and exposes a visible `example.org` fallback email with clipboard copy
+- **no-checkout guarantee** — architectural invariant prohibiting shopping carts, checkout flows, card entry fields, payment processor SDKs, or outbound HTTP form transmission
+
+This feature belongs to the `public-sites` subsystem (`L1-021`). The site compiles to static HTML, CSS, and client-side JavaScript via React 18 and `esbuild` under the existing portfolio build contract (`export default App({ start })`, `export const pages = { home: "home", ... }`). No workspace backend, no HTTP `POST` endpoint, and no writes to `localStorage`, `sessionStorage`, `IndexedDB`, or cookies occur at any stage.
+
+## Description
+
+The slice is structured into decoupled data, pure domain helpers, local artwork assets, and React 18 UI views inside `src/`, backed by reusable token-driven component styles under `src/components/`.
+
+**Design and mock assets:**
+- `src/components/marketplace-components.css` — token-driven component primitives (`.mp-listing-card`, `.mp-price-tag`, `.mp-status-badge`, `.mp-filter-bar`, `.mp-payment-note`, `.mp-sold-banner`, `.mp-gallery`, `.mp-inquiry-panel`) consuming `docs/design-system/tokens/tokens.css`.
+- `docs/mocks/marketplace/` — self-contained static HTML mock suite covering `marketplace-catalog`, `marketplace-item`, and `marketplace-inquiry` across all states (`default`, `include-sold`, `no-results`, `sold`, `invalid`, `success`, `sold-blocked`, `loading`, `empty`, `error`) in light and dark themes at phone and desktop widths.
+
+**Runtime modules (`src/`):**
+- **`catalog.json`** — standalone editable catalog defining `seller` metadata (`name`, `city`, `contactEmail` using `example.org`, `acceptedPayments`) and `items[]`. Each item carries `id`, `title`, `priceCad` (`>= 0` finite number), `condition` (`"New" | "Like New" | "Good" | "Fair"`), `category`, `status` (`"available" | "sold"`), `pickupArea`, `description`, `specs` (string array), `images` (`[{ ref, alt }]` local references with non-empty alt text), and `listedDate` (ISO `YYYY-MM-DD`).
+- **`marketplace.js`** — pure ES module (zero DOM or React dependencies, importable by both Node tests and the esbuild client bundle) exporting:
+  - `validateCatalogItem(item)` and `validateCatalog(raw)` — validates every required field, finite non-negative `priceCad`, closed enums (`condition`, `status`), local-only image refs (rejecting `http://`, `https://`, `javascript:` URLs), non-empty `alt` text, valid ISO calendar dates (`YYYY-MM-DD`), and unique `id` values.
+  - `formatCad(priceCad)` — formats Canadian dollar values deterministically (`$0 CAD`, `$185 CAD`, `$1,450 CAD`).
+  - `filterAndSortItems(items, criteria)` — applies live keyword search (`title`, `description`, `category`, `pickupArea`, `specs`, `condition`), condition filter (`All`, `New`, `Used`), category filter, CAD price tier (`All`, `under-50` `< 50`, `50-200` `50..200`, `200-plus` `> 200`), availability filter (`includeSold` false/true), and deterministic sort (`featured` newest-first with available prioritized, `price-asc`, `price-desc`).
+  - `buildSellerInquiry(input, catalogItems, sellerAddress)` — enforces the defense-in-depth sold guard (rejecting missing/unknown `itemId` and `item.status === "sold"`), validates `buyerName` (`1..70` trimmed), `buyerEmail` (`<= 120`, valid email syntax, no `\r`/`\n`), `paymentMethod` strictly in `["Cash (CAD)", "Interac e-Transfer (CAD)"]`, `pickupWindow` (`1..120` trimmed, no `\r`/`\n`), and `message` (`1..380` trimmed), and builds a strictly percent-encoded `mailto:` URI containing only `subject` and `body` query parameters to block `mailto:` header injection (`cc`, `bcc`, `subject`, `body`).
+- **`artwork.js`** — pure local artwork resolver mapping local `catalog.json` image refs (`local://...`) to original studio-styled SVG data URIs (`data:image/svg+xml;charset=utf-8,...`), satisfying strict CSP (`img-src 'self' data:`) with zero external network requests and zero layout shift.
+- **`index.tsx`** — entry point fulfilling the existing portfolio build contract:
+  - `export const pages = { home: "home", detail: "detail", inquiry: "inquiry", sold: "sold" }` so SSR renders `index.html`, `home.html`, `detail.html`, `inquiry.html`, and `sold.html`.
+  - `export default function Marketplace({ start, catalog, contactEmail })` accepting optional `catalog` and `contactEmail` overrides for configurable sample content while defaulting to `catalog.json`.
+- **`MarketplaceShell.tsx`**, **`CatalogView.tsx`**, **`ItemDetailView.tsx`**, **`InquiryView.tsx`** — React 18 views implementing keyboard navigation (`Tab`, `Enter`, `Escape`, gallery `ArrowLeft`/`ArrowRight`), live announcements (`aria-live="polite"`), accessible error bindings (`aria-invalid`, `aria-describedby`), clipboard copy with DOM selection fallback (`Copied` / `Selected` + 2500 ms timer reset), and responsive layouts across XS–XL (`320px`–`1280px+`) in light and dark themes.
+- **`index.css`** — responsive light and dark theme stylesheet harmonized with `src/base.css` and `src/theme.css`.
+
+**Domain state transitions and failure handling:**
+- Loading the catalog parses and validates `catalog.json` via `validateCatalog`; invalid items are reported cleanly rather than crashing rendering.
+- Adjusting search, condition, category, price tier, sold toggle, or sort recomputes visible listings synchronously in memory; zero matches render a recoverable `No matching items` panel with a `Clear filters` button that resets all active filters.
+- Selecting an item opens `ItemDetailView` with multi-image keyboard gallery, specs, pickup neighborhood, and accepted in-person CAD payment notes (`Cash (CAD)`, `Interac e-Transfer (CAD)`).
+- For `sold` items, the UI displays a prominent `Sold` badge and disables `Contact seller`; even if `InquiryView` or `buildSellerInquiry` is invoked directly for a `sold` or unknown `itemId`, the guard blocks form submission and generates no `mailto:` URI.
+- For `available` items, submitting valid fields in `InquiryView` generates the strictly percent-encoded `mailto:` draft, displays a copyable draft summary and visible `example.org` fallback address, and performs zero browser storage writes or network requests.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines level-1 capability `L1-021`.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-078` | `L1-021` | The marketplace shall load item listings from a single standalone editable catalog file decoupled from UI components and validated by a pure helper enforcing required schema fields, non-negative finite CAD prices, allowed condition and status enums, local image references with alt text, and ISO `YYYY-MM-DD` listed dates. |
+| `L2-079` | `L1-021` | The marketplace catalog view shall provide live keyword search, condition filter (`All`, `New`, `Used`), category filter, CAD price tiers (`All`, `Under $50 CAD`, `$50–$200 CAD`, `$200+ CAD`), availability toggle (`Available only` vs `Include sold`), sorting (`Featured / Newest`, `Price: Low to High`, `Price: High to Low`), and a recoverable `No matching items` state with `Clear filters`. |
+| `L2-080` | `L1-021` | The marketplace item detail view shall display item imagery, specifications, condition, CAD price, pickup neighbourhood, and accepted in-person CAD payment notes (`Cash (CAD)`, `Interac e-Transfer (CAD)`) with strictly no online checkout, cart, or payment processing. |
+| `L2-081` | `L1-021` | The marketplace shall enforce a defense-in-depth sold guard blocking inquiries on sold or unknown items in both UI and pure inquiry helper, validate item-bound buyer inquiries (`buyerName` `1..70`, `buyerEmail` `<=120`, `paymentMethod` in `{Cash (CAD), Interac e-Transfer (CAD)}`, `pickupWindow` `1..120`, `message` `1..380`) to build strictly percent-encoded `mailto:` drafts with visible `example.org` fallback email and clipboard copy, enforce zero storage and zero external requests, and satisfy responsive XS–XL layouts and WCAG 2.2 AA contrast in light and dark themes. |
+
+## Diagrams
+
+PlantUML diagram sources live in `diagrams/` and follow the C4, UML class, and UML sequence conventions.
+
+### System context
+
+A visitor browses the static local marketplace in the browser, filters CAD listings, inspects pickup details, and hands off an item-bound `mailto:` inquiry to their own local email application; zero workspace backend, checkout service, or payment gateway exists.
+
+- Source: [c4-context.puml](diagrams/c4-context.puml)
+
+![c4-context](diagrams/c4-context.png)
+
+### Containers
+
+The static marketplace web app bundles the editable catalog, pure domain helpers, local SVG artwork, and React 18 views into client-only HTML/CSS/JS with zero cookies, zero browser storage writes, and zero HTTP form posts.
+
+- Source: [c4-container.puml](diagrams/c4-container.puml)
+
+![c4-container](diagrams/c4-container.png)
+
+### Components
+
+Inside the static marketplace runtime, `Marketplace` routes between `CatalogView`, `ItemDetailView`, and `InquiryView`, delegating schema checks, discovery filtering/sorting, and defense-in-depth inquiry building to pure helpers in `marketplace.js` and local imagery resolution to `artwork.js`.
+
+- Source: [c4-component.puml](diagrams/c4-component.puml)
+
+![c4-component](diagrams/c4-component.png)
+
+### Class structure
+
+`CatalogData`, `CatalogItem`, `DiscoveryCriteria`, `BuyerInquiryInput`, and `InquiryResult` model the static domain contract enforced by `validateCatalog`, `filterAndSortItems`, and `buildSellerInquiry`.
+
+- Source: [class-structure.puml](diagrams/class-structure.puml)
+
+![class-structure](diagrams/class-structure.png)
+
+### Behaviour — catalog validation, discovery filtering, and empty-state recovery
+
+The catalog loads and validates on initialization, filters and sorts listings synchronously in memory across search, condition, category, CAD price tier, availability toggle, and sort options, and recovers from zero matches via `Clear filters` (`L2-078`, `L2-079`).
+
+- Source: [sequence-discover-and-filter.puml](diagrams/sequence-discover-and-filter.puml)
+
+![sequence-discover-and-filter](diagrams/sequence-discover-and-filter.png)
+
+### Behaviour — sold guard and item-bound inquiry builder
+
+Sold items disable `Contact seller` in `ItemDetailView` and are independently rejected by `buildSellerInquiry`; available items validate every field boundary, percent-encode all query parameters against header injection, and expose both `mailto:` handoff and visible fallback email with clipboard copy (`L2-080`, `L2-081`).
+
+- Source: [sequence-sold-guard-and-inquiry.puml](diagrams/sequence-sold-guard-and-inquiry.puml)
+
+![sequence-sold-guard-and-inquiry](diagrams/sequence-sold-guard-and-inquiry.png)
+
+## Public runtime
+
+The marketplace compiles as an isolated, client-only static site with local fonts and local SVG artwork under `public-sites/build.js` (`export default App({ start })`, `export const pages = { home: "home", ... }`). Navigation and filter states live strictly in React memory with zero browser persistence, zero external network calls, and zero checkout or card processing.

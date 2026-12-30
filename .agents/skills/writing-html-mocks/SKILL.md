@@ -16,6 +16,8 @@ description: >-
   extracting-design-systems to turn finished mocks into docs/design-system/.
 ---
 
+> **Per-app isolation (`AGENTS.md`):** In this repository, resolve all `docs/` (`specs/`, `design-system/`, `detailed-designs/`, `issues/`, `mocks/`, `journeys.md`, `verification.md`) and `tests/` paths strictly inside the target application (`apps/workspace/` or `apps/public-sites/<slug>/`). Never modify another application's files or create shared registries/indexes.
+
 # Writing HTML mocks
 
 A mock set is the product on disk before the product exists: one real HTML

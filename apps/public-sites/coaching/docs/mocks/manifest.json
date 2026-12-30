@@ -1,0 +1,10 @@
+{
+  "app": "coaching",
+  "pages": [
+    "default.html",
+    "inquiry-copied.html",
+    "inquiry-invalid.html",
+    "inquiry.html",
+    "sessions.html"
+  ]
+}

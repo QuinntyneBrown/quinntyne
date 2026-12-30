@@ -1,0 +1,11 @@
+{
+  "app": "events",
+  "pages": [
+    "about.html",
+    "default.html",
+    "detail.html",
+    "empty.html",
+    "filtered.html",
+    "saved.html"
+  ]
+}

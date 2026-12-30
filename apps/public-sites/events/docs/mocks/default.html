@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toronto Events · default — Quinntyne</title>
+  <meta name="mock:kind" content="page">
+  <meta name="mock:screen" content="events">
+  <meta name="mock:state" content="default">
+  <meta name="mock:requirements" content="L1-023, L2-086, L2-087, L2-088, L2-089">
+  <meta name="description" content="Curated Toronto event discovery home state with featured showcase, search, category pills, America/Toronto date filter, and CAD price filter.">
+  <link rel="stylesheet" href="../design-system/tokens/tokens.css">
+  <link rel="stylesheet" href="../../src/components/events.css">
+  <link rel="stylesheet" href="./assets/mock.css">
+</head>
+<body class="ev-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="ev-header">
+    <div class="ev-container ev-header__inner">
+      <a class="ev-brand" href="default.html">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="34" height="34">
+          <path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"/>
+          <path fill="var(--ev-accent)" d="M30 30H40L62 52V62H52L30 40Z"/>
+        </svg>
+        <span class="ev-brand__text">
+          <strong class="ev-brand__name">Toronto Events</strong>
+          <span class="ev-brand__sub">Quinntyne · City Guide</span>
+        </span>
+      </a>
+      <nav class="ev-nav" aria-label="Toronto Events navigation">
+        <a class="ev-nav__link" href="default.html" aria-current="page">Discover</a>
+        <a class="ev-nav__link" href="saved.html">Saved <span class="ev-count-badge">2</span></a>
+        <a class="ev-nav__link" href="about.html">About</a>
+      </nav>
+      <button class="ev-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="ev-container">
+    <section class="ev-hero" aria-labelledby="hero-heading">
+      <div class="ev-hero__top">
+        <div>
+          <p class="ev-eyebrow">Curated · Toronto, Ontario</p>
+          <h1 id="hero-heading" class="ev-hero__title">What's on across Toronto.</h1>
+          <p class="ev-hero__lead">Verified concerts, museum exhibitions, festivals, theatre, and waterfront nights — with direct links to official box offices.</p>
+        </div>
+        <div class="ev-tz-pill">America/Toronto · Tue, Dec 29, 2026</div>
+      </div>
+
+      <article class="ev-featured" aria-label="Featured Toronto event">
+        <div class="ev-featured__media">
+          <img src="../../assets/images/1517935706615-2717063c2225.jpg" alt="Toronto city skyline under an evening sky above the waterfront">
+        </div>
+        <div class="ev-featured__body">
+          <div>
+            <div class="ev-featured__meta">
+              <span class="ev-badge ev-badge--accent">Featured · 01 / 04</span>
+              <span class="ev-badge">Concerts &amp; Music</span>
+            </div>
+            <h2 class="ev-featured__title">Star Wars: A New Hope in Concert</h2>
+            <p class="ev-featured__desc">Toronto Symphony Orchestra performs John Williams's iconic score live-to-picture under conductor Sarah Hicks.</p>
+          </div>
+          <div class="ev-featured__facts">
+            <div class="ev-fact"><strong>When:</strong> Jan 28 – 31, 2027 · 7:30 PM EST</div>
+            <div class="ev-fact"><strong>Where:</strong> Roy Thomson Hall, 60 Simcoe St · Entertainment District</div>
+            <div class="ev-fact"><strong>Pricing:</strong> $57–$167 CAD (TSO box office)</div>
+          </div>
+          <div class="ev-featured__footer">
+            <a class="ev-btn ev-btn--primary" href="detail.html">View details &amp; tickets</a>
+            <a class="ev-btn ev-btn--secondary" href="saved.html">Save event</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="Filter Toronto events">
+      <div class="ev-toolbar">
+        <div class="ev-toolbar__row">
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-search">Search events, venues, neighbourhoods</label>
+            <div class="ev-search-wrap">
+              <input id="mock-search" class="ev-input" type="search" placeholder="Try ROM, Massey Hall, Waterfront, free...">
+            </div>
+          </div>
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-date">Date (America/Toronto)</label>
+            <select id="mock-date" class="ev-select">
+              <option selected>All dates</option>
+              <option>Today</option>
+              <option>This week</option>
+              <option>This weekend</option>
+              <option>This month</option>
+              <option>Upcoming</option>
+            </select>
+          </div>
+          <div class="ev-field">
+            <label class="ev-field__label" for="mock-price">Price (CAD)</label>
+            <select id="mock-price" class="ev-select">
+              <option selected>All prices</option>
+              <option>Free</option>
+              <option>Under $35 CAD</option>
+              <option>$35–$75 CAD</option>
+              <option>$75+ CAD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ev-pills" role="group" aria-label="Event categories">
+          <button type="button" class="ev-pill" aria-pressed="true">All <span class="ev-pill__count">12</span></button>
+          <button type="button" class="ev-pill" aria-pressed="false">Concerts &amp; Music <span class="ev-pill__count">3</span></button>
+          <button type="button" class="ev-pill" aria-pressed="false">Exhibitions &amp; Museums <span class="ev-pill__count">4</span></button>
+          <button type="button" class="ev-pill" aria-pressed="false">Film &amp; Festivals <span class="ev-pill__count">2</span></button>
+          <button type="button" class="ev-pill" aria-pressed="false">Theatre &amp; Comedy <span class="ev-pill__count">2</span></button>
+          <button type="button" class="ev-pill" aria-pressed="false">Outdoor &amp; Seasonal <span class="ev-pill__count">1</span></button>
+        </div>
+      </div>
+
+      <div class="ev-results-bar">
+        <p class="ev-results-count">Showing 12 verified Toronto events</p>
+        <a class="ev-btn ev-btn--secondary" href="filtered.html">Preview filtered state</a>
+      </div>
+
+      <div class="ev-grid">
+        <article class="ev-card">
+          <div class="ev-card__media">
+            <img src="../../assets/images/1517935706615-2717063c2225.jpg" alt="Harbourfront waterfront evening skyline for DJ Skate Nights">
+            <button type="button" class="ev-card__save" aria-label="Save DJ Skate Nights" aria-pressed="true">♥</button>
+          </div>
+          <div class="ev-card__body">
+            <div><span class="ev-badge ev-badge--free">Free</span> <span class="ev-badge">Outdoor &amp; Seasonal</span></div>
+            <h2 class="ev-card__title">DJ Skate Nights</h2>
+            <p class="ev-card__meta">Saturdays Jan 2 – Feb 13, 2027 · 8:00 PM EST</p>
+            <p class="ev-card__meta">Harbourfront Centre · Waterfront</p>
+            <div class="ev-card__footer">
+              <span class="ev-price">Free (free rentals)</span>
+              <a class="ev-btn ev-btn--secondary" href="detail.html">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ev-card">
+          <div class="ev-card__media">
+            <img src="./assets/1480714378408-67cf0d13bc1b.jpg" alt="Toronto cultural district at twilight for AGO First Wednesday Night Free">
+            <button type="button" class="ev-card__save" aria-label="Save First Wednesday Night Free" aria-pressed="false">♡</button>
+          </div>
+          <div class="ev-card__body">
+            <div><span class="ev-badge ev-badge--free">Free</span> <span class="ev-badge">Exhibitions &amp; Museums</span></div>
+            <h2 class="ev-card__title">First Wednesday Night Free</h2>
+            <p class="ev-card__meta">Jan 6, Feb 3, Mar 3, 2027 · 6:00 PM EST</p>
+            <p class="ev-card__meta">Art Gallery of Ontario · Grange Park</p>
+            <div class="ev-card__footer">
+              <span class="ev-price">Free ($0 ticket)</span>
+              <a class="ev-btn ev-btn--secondary" href="detail.html">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ev-card">
+          <div class="ev-card__media">
+            <img src="./assets/1486406146926-c627a92ad1ab.jpg" alt="Downtown Toronto architecture near Royal Ontario Museum">
+            <button type="button" class="ev-card__save" aria-label="Save This Land at ROM" aria-pressed="false">♡</button>
+          </div>
+          <div class="ev-card__body">
+            <div><span class="ev-badge">Exhibitions &amp; Museums</span></div>
+            <h2 class="ev-card__title">This Land: The Group of Seven</h2>
+            <p class="ev-card__meta">Jan 24, 2027 – Sep 4, 2028</p>
+            <p class="ev-card__meta">Royal Ontario Museum · Bloor-Yorkville</p>
+            <div class="ev-card__footer">
+              <span class="ev-price">~$35–$44 CAD</span>
+              <a class="ev-btn ev-btn--secondary" href="detail.html">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ev-footer">
+    <div class="ev-container ev-footer__inner">
+      <span>© Quinntyne · Toronto Events</span>
+      <span>All dates in America/Toronto · Direct organizer links · events@example.org</span>
+    </div>
+  </footer>
+
+  <nav class="mock-bar" aria-label="Mock navigation">
+    <a class="mock-bar__home" href="README.md" aria-label="Events mocks notes">⌂</a>
+    <div class="mock-bar__states">
+      <a aria-current="page" href="default.html">default</a>
+      <a href="filtered.html">filtered</a>
+      <a href="empty.html">empty</a>
+      <a href="detail.html">detail</a>
+      <a href="saved.html">saved</a>
+      <a href="about.html">about</a>
+    </div>
+    <button data-theme-toggle type="button">Theme</button>
+  </nav>
+  <script src="./assets/mock.js"></script>
+</body>
+</html>
