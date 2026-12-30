@@ -29,3 +29,11 @@ Use Windows with Node 22.23.2, run `npm ci`, install the Playwright Chromium bui
 ## Site build and start scripts
 
 [Issue 125](issues/125-site-build-start-scripts-and-browser-screenshots.md) covers `J64` ([L2-090](specs/L2.md#l2-090)). `tests/scripts.test.js` verifies all `package.json` build/start/screenshot scripts, selective and invalid builds, loopback redirects, single-site isolation, `_headers` security header enforcement, path-traversal confinement, `start:all` startup, `apps/workspace/server/main.js` `--port`/`--db` flags, and PNG validity for all seven Playwright CLI captures in `docs/screenshots/README.md`.
+
+## PostgreSQL 16 and local `.local` deployment
+
+[Issue 126](issues/126-postgres-database-and-local-deployment.md) migrated `apps/workspace/server/` from `node:sqlite` to PostgreSQL 16 (`pg`), replaced Windows-only DPAPI with cross-platform OS Keychain KEK wrapping via `@napi-rs/keyring`, and added `scripts/local-gateway.js` and `scripts/deploy-local.js` to serve all seven applications over HTTPS/HTTP `.local` hostnames declared in each app's manifest (`workspace.json` / `site.json`).
+
+- `npm run db:setup` initializes `quinntyne_workspace` and `quinntyne_workspace_test` schemas.
+- `npm test` (111 tests, 0 failures, 0 skipped) exercises isolated per-test PostgreSQL schemas, append-only audit triggers, immutable photo masters, encrypted `.life` backups/restore, crash recovery, all six public sites, `tests/local-deploy.test.js`, and `tests/repo-isolation.test.js`.
+- `node scripts/deploy-local.js deploy --no-sudo` starts both macOS LaunchAgents (`local.quinntyne.workspace` on `:4280` and `local.quinntyne.gateway` on `:4290`/`:4291`); run `npm run deploy:local` interactively once to apply `/etc/hosts`, `lo0` (`127.0.0.72` / `fd71:7569:6e6e::1`), and `pf` forwarding.

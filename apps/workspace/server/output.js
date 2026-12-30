@@ -3,40 +3,46 @@ import { log } from "./audit.js";
 import { randomUUID, createHash } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import { availableParallelism } from "node:os";
+
 export const maxRunning = Math.max(1, Math.floor(availableParallelism() / 2));
 
 export function checksum(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
-export function verifyOutput(db, kind, id, archive) {
-  const expected = db
-    .prepare("SELECT hash FROM checksums WHERE kind=? AND id=?")
-    .get(kind, id);
+
+export async function verifyOutput(db, kind, id, archive) {
+  const expected = await db.one(
+    "SELECT hash FROM checksums WHERE kind = $1 AND id = $2",
+    [kind, Number(id)],
+  );
   if (!expected || expected.hash !== checksum(archive))
     throw Error("Archive verification failed");
 }
-export function registerOutput(db, kind, id, archive) {
-  db.prepare("INSERT OR REPLACE INTO checksums VALUES (?,?,?)").run(
-    kind,
-    id,
-    checksum(archive),
+
+export async function registerOutput(db, kind, id, archive) {
+  const numId = Number(id);
+  await db.query(
+    "INSERT INTO checksums(kind, id, hash) VALUES ($1, $2, $3) ON CONFLICT (kind, id) DO UPDATE SET hash = EXCLUDED.hash",
+    [kind, numId, checksum(archive)],
   );
   const table = kind === "build" ? "builds" : "packages";
-  verifyOutput(
-    db,
-    kind,
-    id,
-    db.prepare("SELECT archive FROM " + table + " WHERE id=?").get(id).archive,
+  const row = await db.one(
+    `SELECT archive FROM ${table} WHERE id = $1`,
+    [numId],
   );
+  await verifyOutput(db, kind, numId, row.archive);
 }
+
 // Serialize archive creation per workspace to bound image buffers. The queue stores no file contents.
 const queues = new WeakMap();
+
 export async function output(db, purpose, href, res, run) {
+  const root = db.root || db;
   const jobs = store(db, "jobs");
-  const queue = queues.get(db) || [];
-  queues.set(db, queue);
+  const queue = queues.get(root) || [];
+  queues.set(root, queue);
   const token = randomUUID();
-  const { id } = jobs.add({
+  const { id } = await jobs.add({
     purpose,
     href,
     token,
@@ -44,39 +50,45 @@ export async function output(db, purpose, href, res, run) {
     status: "queued",
   });
   queue.push(token);
-  function active() {
-    const current = jobs.get(id);
+
+  async function active() {
+    const current = await jobs.get(id);
     return current?.token === token &&
       ["queued", "running"].includes(current.status)
       ? current
       : null;
   }
-  function transition(status) {
-    const job = active();
+
+  async function transition(status) {
+    const job = await active();
     if (!job) return;
-    jobs.save({ ...job, status });
-    log(db, purpose + " " + status);
+    await jobs.save({ ...job, status });
+    await log(db, purpose + " " + status);
   }
-  const check = () => {
-    if (!active() || res.destroyed) throw Error("Interrupted output");
+
+  const check = async () => {
+    if (!(await active()) || res.destroyed) throw Error("Interrupted output");
   };
+
   try {
-    log(db, purpose + " queued");
+    await log(db, purpose + " queued");
     while (
       queue[0] !== token ||
-      jobs.all().filter((j) => j.status === "running").length >= maxRunning
+      (await jobs.all()).filter((j) => j.status === "running").length >=
+        maxRunning
     ) {
-      check();
+      await check();
       await wait(50);
     }
-    check();
-    transition("running");
+    await check();
+    await transition("running");
     await run(check);
-    transition(res.statusCode === 200 ? "completed" : "failed");
+    await transition(res.statusCode === 200 ? "completed" : "failed");
   } catch {
-    transition(res.destroyed ? "cancelled" : "failed");
+    await transition(res.destroyed ? "cancelled" : "failed");
     if (!res.headersSent) res.writeHead(409).end();
   } finally {
-    queue.splice(queue.indexOf(token), 1);
+    const index = queue.indexOf(token);
+    if (index !== -1) queue.splice(index, 1);
   }
 }

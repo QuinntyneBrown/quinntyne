@@ -54,7 +54,7 @@ for (const name of [
   const path = "/assets/" + name + ".woff2";
   asset(path, "docs/design-system" + path, "font/woff2");
 }
-export function route(req, res, db, access) {
+export async function route(req, res, db, access) {
   const path = req.url.split("?")[0];
   if (path.startsWith("/api/")) return api(req, res, db, path);
   if (path === "/") return res.writeHead(302, { location: "/today" }).end();

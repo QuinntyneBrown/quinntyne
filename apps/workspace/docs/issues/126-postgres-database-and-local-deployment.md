@@ -1,0 +1,29 @@
+# 126 — Migrate workspace to PostgreSQL and deploy all apps locally over HTTPS `.local` domains
+
+**Status:** Completed
+**Type:** Infrastructure / Enhancement
+**Effort:** L
+
+## Summary
+
+Switch the `apps/workspace` backend cleanly from `node:sqlite` to local PostgreSQL 16 (`pg`), replace Windows-only DPAPI key wrapping with cross-platform OS Keychain wrapping via `@napi-rs/keyring`, deploy all seven applications locally over HTTPS/HTTP `.local` hostnames via a dedicated loopback alias (`127.0.0.72` / `fd71:7569:6e6e::1`), `pf` port forwarding, trusted local CA, and macOS LaunchAgents, and update `npm` scripts to manage the full lifecycle.
+
+## Local hostnames
+
+| Hostname | App |
+| --- | --- |
+| `https://quinntyne.local` | Personal public site |
+| `https://coaching.quinntyne.local` | Coaching public site |
+| `https://events.quinntyne.local` | Events public site |
+| `https://marketplace.quinntyne.local` | Marketplace public site |
+| `https://photography.quinntyne.local` | Portfolio public site |
+| `https://spin.quinntyne.local` | Spin app |
+| `https://os.quinntyne.local` | Life OS workspace |
+
+## Verification
+
+- [x] `apps/workspace/server/` uses PostgreSQL (`pg`) with zero `node:sqlite` remnants.
+- [x] Workspace field encryption, append-only audit triggers, immutable photo masters, encrypted `.life` backups, and crash recovery pass on macOS against PostgreSQL 16.
+- [x] Each app declares its own `localHost` manifest (`workspace.json` or `site.json`) with zero hardcoded site slugs in gateway or deploy scripts.
+- [x] `npm run test:isolation`, `npm run test:workspace`, `npm run test:sites`, `node --test tests/local-deploy.test.js`, and `npm test` pass.
+- [x] `npm run deploy:local` and `npm run status:local` deploy and verify the local gateway and background services.

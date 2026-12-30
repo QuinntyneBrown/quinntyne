@@ -6,6 +6,8 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "db:setup": "node scripts/db-setup.js",
+    "db:reset": "node scripts/db-setup.js --reset",
     "start": "node apps/workspace/server/main.js",
     "start:workspace": "node apps/workspace/server/main.js",
     "start:personal": "node scripts/dev.js start personal",
@@ -15,6 +17,7 @@
     "start:spin": "node scripts/dev.js start spin",
     "start:events": "node scripts/dev.js start events",
     "start:sites": "node scripts/dev.js start sites",
+    "start:gateway": "node scripts/local-gateway.js",
     "start:all": "node scripts/dev.js start all",
     "build": "node scripts/dev.js build all",
     "build:all": "node scripts/dev.js build all",
@@ -26,9 +29,17 @@
     "build:marketplace": "node scripts/build-public-sites.js marketplace",
     "build:spin": "node scripts/build-public-sites.js spin",
     "build:events": "node scripts/build-public-sites.js events",
+    "deploy:local": "node scripts/deploy-local.js deploy",
+    "redeploy:local": "node scripts/deploy-local.js redeploy",
+    "undeploy:local": "node scripts/deploy-local.js undeploy",
+    "status:local": "node scripts/deploy-local.js status",
+    "logs:local": "node scripts/deploy-local.js logs",
     "screenshots": "node scripts/screenshots.js",
     "pretest": "npm run build",
-    "test": "node --test --test-concurrency=4"
+    "test": "node --test --test-concurrency=4",
+    "test:workspace": "node --test --test-concurrency=4 apps/workspace/tests/*.test.js",
+    "test:sites": "node --test --test-concurrency=4 apps/public-sites/*/tests/*.test.js",
+    "test:isolation": "node --test tests/repo-isolation.test.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -47,6 +58,7 @@
     "@node-rs/argon2": "^2.2.2",
     "fflate": "^0.8.3",
     "otpauth": "^9.6.0",
+    "pg": "^8.16.0",
     "sharp": "^0.34.5"
   }
 }

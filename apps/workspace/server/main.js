@@ -1,7 +1,8 @@
 import { start } from "./host.js";
+import { DEFAULT_DATABASE_URL } from "./db.js";
 import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { configuration, enroll } from "./remote.js";
 
 function parsePort(value) {
@@ -34,20 +35,15 @@ const remote = args.includes("--remote")
 const rawPort = optionValue(args, "--port") ?? process.env.PORT;
 const requestedPort = rawPort !== undefined ? parsePort(rawPort) : 4280;
 
-const rawDb = optionValue(args, "--db");
-let dbPath;
-if (rawDb === ":memory:") {
-  dbPath = ":memory:";
-} else if (rawDb) {
-  mkdirSync(dirname(rawDb), { recursive: true, mode: 0o700 });
-  dbPath = rawDb;
-} else {
-  const directory = join(homedir(), ".life-os");
+const dbTarget =
+  optionValue(args, "--db") ?? process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL;
+
+if (dbTarget !== ":memory:") {
+  const directory = process.env.LIFE_OS_DIR || join(homedir(), ".life-os");
   mkdirSync(directory, { recursive: true, mode: 0o700 });
-  dbPath = join(directory, "workspace.sqlite");
 }
 
-const { port, close } = await start(requestedPort, dbPath, {
+const { port, close } = await start(requestedPort, dbTarget, {
   readOnly: args.includes("--read-only"),
   viewer: args.includes("--viewer"),
   remote,

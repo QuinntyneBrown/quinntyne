@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createServer as secureServer } from "node:https";
 import { authenticate } from "./remote.js";
@@ -7,18 +8,39 @@ import { open } from "./data.js";
 import { route } from "./routes.js";
 import { tick } from "./jobs.js";
 import { maintain, diagnostic } from "./settings.js";
-import { databaseFile } from "./backup.js";
+import { storageDir } from "./backup.js";
+
+function readWorkspaceLocalHosts() {
+  try {
+    const configUrl = new URL("../workspace.json", import.meta.url);
+    if (!existsSync(configUrl)) return [];
+    const config = JSON.parse(readFileSync(configUrl, "utf8"));
+    return config.localHost ? [config.localHost] : [];
+  } catch {
+    return [];
+  }
+}
 
 export async function start(
   port = 4280,
   file = ":memory:",
-  { readOnly = false, viewer = false, remote } = {},
+  { readOnly = false, viewer = false, remote, localHosts } = {},
 ) {
   readOnly = readOnly || viewer;
   const authorize = remote && authenticate(remote);
-  const db = open(file);
-  const storage = databaseFile(db);
+  const effectiveLocalHosts = remote
+    ? []
+    : localHosts ??
+      (process.env.LOCAL_HOSTS
+        ? process.env.LOCAL_HOSTS.split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter(Boolean)
+        : readWorkspaceLocalHosts().map((s) => s.toLowerCase()));
+  const db = await open(file);
+  const storage = storageDir(db);
   const servers = [];
+  let ticking = false;
+  let maintaining = false;
   const close = () =>
     Promise.all(
       servers.map((server) => new Promise((resolve) => server.close(resolve))),
@@ -48,9 +70,30 @@ export async function start(
         res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
         res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
         const authority = req.headers.host;
-        const allowed = (
+        const directAllowed = (
           remote ? [remote.hostname] : ["127.0.0.1", "[::1]", "localhost"]
         ).map((name) => name + ":" + port);
+        const fromLoopback = [
+          "127.0.0.1",
+          "::1",
+          "::ffff:127.0.0.1",
+        ].includes(req.socket.remoteAddress);
+        const localAllowed =
+          !remote && fromLoopback
+            ? effectiveLocalHosts.flatMap((name) => [
+                name,
+                name + ":443",
+                name + ":80",
+                name + ":" + port,
+              ])
+            : [];
+        const isDirect = directAllowed.includes(authority);
+        const isLocalHost = localAllowed.includes(authority?.toLowerCase());
+        const expectedScheme = remote
+          ? "https://"
+          : isLocalHost && req.headers["x-forwarded-proto"] === "https"
+            ? "https://"
+            : "http://";
         const origin = req.headers.origin;
         const read = ["GET", "HEAD"].includes(req.method);
         res.setHeader("Cache-Control", "no-store");
@@ -60,9 +103,9 @@ export async function start(
           "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
         );
         if (
-          !allowed.includes(authority) ||
+          (!isDirect && !isLocalHost) ||
           ((!read || origin !== undefined) &&
-            origin !== (remote ? "https://" : "http://") + authority) ||
+            origin !== expectedScheme + authority) ||
           req.headers["sec-fetch-site"] === "cross-site"
         ) {
           return res.writeHead(403).end();
@@ -119,20 +162,28 @@ export async function start(
     }
     const timer = readOnly
       ? null
-      : setInterval(() => {
+      : setInterval(async () => {
+          if (ticking) return;
+          ticking = true;
           try {
-            tick(db);
+            await tick(db);
           } catch {
             console.error("Local work queue unavailable");
+          } finally {
+            ticking = false;
           }
         }, 1000);
     const maintenance = readOnly
       ? null
-      : setInterval(() => {
+      : setInterval(async () => {
+          if (maintaining) return;
+          maintaining = true;
           try {
-            maintain(db);
+            await maintain(db);
           } catch {
             console.error("Check local backup settings");
+          } finally {
+            maintaining = false;
           }
         }, 60000);
     return {

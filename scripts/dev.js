@@ -11,6 +11,7 @@ import {
   readSiteConfig,
 } from "./build-public-sites.js";
 import { start as startWorkspaceServer } from "../apps/workspace/server/host.js";
+import { DEFAULT_DATABASE_URL } from "../apps/workspace/server/db.js";
 
 function computeDefaultPorts() {
   const ports = { workspace: 4280, sites: 4281 };
@@ -304,12 +305,13 @@ export async function startAll({
   if (dbFile === ":memory:") {
     resolvedDb = ":memory:";
   } else if (dbFile) {
-    mkdirSync(dirname(dbFile), { recursive: true, mode: 0o700 });
     resolvedDb = dbFile;
   } else {
-    const directory = join(homedir(), ".life-os");
+    resolvedDb = process.env.DATABASE_URL || DEFAULT_DATABASE_URL;
+  }
+  if (resolvedDb !== ":memory:") {
+    const directory = process.env.LIFE_OS_DIR || join(homedir(), ".life-os");
     mkdirSync(directory, { recursive: true, mode: 0o700 });
-    resolvedDb = join(directory, "workspace.sqlite");
   }
 
   const workspace = await startWorkspaceServer(workspacePort, resolvedDb);

@@ -1,6 +1,6 @@
 import { Entry } from "@napi-rs/keyring";
 import { createHash, randomUUID } from "node:crypto";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import {
   appendFileSync,
   existsSync,
@@ -9,11 +9,11 @@ import {
   rmSync,
   realpathSync,
 } from "node:fs";
-import { backups, databaseFile, snapshot } from "./backup.js";
+import { backups, storageDir, snapshot } from "./backup.js";
 import { store } from "./store.js";
 
-export function preferences(db) {
-  const item = db.prepare("SELECT body FROM settings WHERE id=1").get();
+export async function preferences(db) {
+  const item = await db.one("SELECT body FROM settings WHERE id = 1");
   return item
     ? JSON.parse(item.body)
     : {
@@ -25,17 +25,20 @@ export function preferences(db) {
         private: true,
       };
 }
+
 function credential(db, name) {
-  const file = databaseFile(db);
-  if (!file) throw Error("Persistent workspace required");
+  const root = db.root || db;
+  if (!root.persistent) throw Error("Persistent workspace required");
+  const id = root.identity || root.storageDir;
   return new Entry(
-    "Quinntyne Life OS " + createHash("sha256").update(file).digest("hex"),
+    "Quinntyne Life OS " + createHash("sha256").update(id).digest("hex"),
     name,
   );
 }
-export function settings(db, method, path, data, send, res) {
+
+export async function settings(db, method, path, data, send, res) {
   if (path === "/api/preferences") {
-    if (method === "GET") return send(preferences(db));
+    if (method === "GET") return send(await preferences(db));
     if (
       method === "POST" &&
       typeof data?.name === "string" &&
@@ -47,15 +50,18 @@ export function settings(db, method, path, data, send, res) {
       )
     ) {
       const { name, theme, scheduled, watch, review } = data;
-      db.prepare("INSERT OR REPLACE INTO settings VALUES (1,?)").run(
-        JSON.stringify({
-          name,
-          theme,
-          scheduled,
-          watch,
-          review,
-          private: data.private,
-        }),
+      await db.query(
+        "INSERT INTO settings(id, body) VALUES (1, $1) ON CONFLICT (id) DO UPDATE SET body = EXCLUDED.body",
+        [
+          JSON.stringify({
+            name,
+            theme,
+            scheduled,
+            watch,
+            review,
+            private: data.private,
+          }),
+        ],
       );
       return send({ saved: true });
     }
@@ -64,7 +70,9 @@ export function settings(db, method, path, data, send, res) {
   if (key) {
     if (method === "GET")
       return send({
-        configured: !!databaseFile(db) && !!credential(db, key).getPassword(),
+        configured:
+          Boolean((db.root || db).persistent) &&
+          !!credential(db, key).getPassword(),
       });
     if (
       method === "POST" &&
@@ -78,8 +86,9 @@ export function settings(db, method, path, data, send, res) {
   }
   return res.writeHead(400).end();
 }
-export function health(db) {
-  const roots = db.prepare("SELECT path FROM roots WHERE approved=1").all();
+
+export async function health(db) {
+  const roots = await db.all("SELECT path FROM roots WHERE approved = 1");
   const available = roots.every((r) => {
     try {
       return realpathSync.native(r.path) === r.path;
@@ -88,11 +97,13 @@ export function health(db) {
     }
   });
   const backup = backups(db)[0];
-  const jobs = store(db, "jobs").all();
+  const jobs = await store(db, "jobs").all();
   const checked = new Date().toISOString();
   const services = {
     "Private host": "Ready",
-    "Local database": db.prepare("SELECT 1").get() ? "Ready" : "Unavailable",
+    "Local database": (await db.one("SELECT 1 AS ok"))
+      ? "Ready"
+      : "Unavailable",
     "Tutti worker": "Disconnected",
     "Static renderer": "Idle",
     "Mail channel": "External sending disabled · Off",
@@ -121,21 +132,23 @@ export function health(db) {
   );
   return { checked, services, checks };
 }
-export function maintain(db) {
-  if (!databaseFile(db)) return;
-  const config = preferences(db);
+
+export async function maintain(db) {
+  if (!storageDir(db)) return;
+  const config = await preferences(db);
   if (config.scheduled) {
     const last = backups(db)[0];
     if (!last || Date.now() - Number(last.slice(0, 13)) >= 86400000)
-      snapshot(db);
+      await snapshot(db);
   }
-  if (config.watch) health(db);
+  if (config.watch) await health(db);
 }
-export function diagnostic(file, subsystem, outcome, duration) {
-  if (!file) return;
+
+export function diagnostic(dir, subsystem, outcome, duration) {
+  if (!dir) return;
   if (!["web", "api"].includes(subsystem)) subsystem = "service";
   if (outcome !== "ok") outcome = "error";
-  const base = join(dirname(file), "service.log");
+  const base = join(dir, "service.log");
   const line =
     JSON.stringify({
       timestamp: new Date().toISOString(),

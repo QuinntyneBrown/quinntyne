@@ -2,14 +2,14 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { confine, FolderDenied } from "./roots.js";
 
-export function localIssues(db, repo) {
+export async function localIssues(db, repo) {
   try {
-    const root = confine(db, repo.path);
-    const directory = confine(db, join(root, "docs", "issues"));
+    const root = await confine(db, repo.path);
+    const directory = await confine(db, join(root, "docs", "issues"));
     const rows = [];
     for (const name of readdirSync(directory)) {
       if (!/^\d+[-_].+\.md$/i.test(name)) continue;
-      const file = confine(db, join(directory, name));
+      const file = await confine(db, join(directory, name));
       const info = statSync(file);
       if (!info.isFile() || info.size > 1024 * 1024) continue;
       const body = readFileSync(file, "utf8");

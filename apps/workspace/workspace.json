@@ -1,0 +1,6 @@
+{
+  "title": "Quinntyne Life OS",
+  "localHost": "os.quinntyne.local",
+  "devPort": 4280,
+  "database": "quinntyne_workspace"
+}

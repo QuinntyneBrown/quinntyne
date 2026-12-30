@@ -4,27 +4,31 @@ import { protect, reveal } from "./private.js";
 import { zipSync } from "fflate";
 import sharp from "sharp";
 
-export function assignment(db, id) {
-  const row = db.prepare("SELECT * FROM assignments WHERE id=?").get(id);
+export async function assignment(db, id) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId)) return undefined;
+  const row = await db.one("SELECT * FROM assignments WHERE id = $1", [numId]);
   return (
     row && {
-      ...JSON.parse(reveal(db, "studio", row.body)),
+      ...JSON.parse(await reveal(db, "studio", row.body)),
       id: row.id,
       revision: row.revision,
     }
   );
 }
+
 export async function makePackage(db, id, check = () => {}) {
-  const row = assignment(db, id);
+  const row = await assignment(db, id);
   if (!row?.rights?.["Private proofs"] || !row.proofs.length)
     throw Error("No permission");
   const files = {};
   let size = 0;
   for (const frame of row.proofs) {
-    check();
-    const photo = db
-      .prepare("SELECT preview FROM photos WHERE id=? AND collection=?")
-      .get(frame, row.collection);
+    await check();
+    const photo = await db.one(
+      "SELECT preview FROM photos WHERE id = $1 AND collection = $2",
+      [frame, row.collection],
+    );
     const stamp = Buffer.from(
       '<svg width="500" height="120"><text x="12" y="80" font-family="sans-serif" font-size="54" fill="#ffffff" stroke="#151515" opacity=".74">PRIVATE PROOF</text></svg>',
     );
@@ -36,16 +40,22 @@ export async function makePackage(db, id, check = () => {}) {
     size += files["proof-" + frame + ".jpg"].length;
     if (size > 96000000) throw Error("Split the package");
   }
-  check();
-  return { revision: row.revision, archive: zipSync(files, { level: 0 }) };
+  await check();
+  return {
+    revision: row.revision,
+    archive: Buffer.from(zipSync(files, { level: 0 })),
+  };
 }
-export function download(db, id, res) {
-  const row = assignment(db, id);
+
+export async function download(db, id, res) {
+  const row = await assignment(db, id);
   if (!row?.rights?.["Private proofs"] || !row.ready)
     return res.writeHead(403).end();
-  const file = db.prepare("SELECT archive FROM packages WHERE id=?").get(id);
+  const file = await db.one("SELECT archive FROM packages WHERE id = $1", [
+    Number(id),
+  ]);
   if (!file) return res.writeHead(404).end();
-  verifyOutput(db, "package", id, file.archive);
+  await verifyOutput(db, "package", id, file.archive);
   return res
     .writeHead(200, {
       "Content-Type": "application/zip",
@@ -66,20 +76,24 @@ export function fields(data, names) {
     return null;
   return Object.fromEntries(names.map((k) => [k, data[k].trim()]));
 }
+
 const email = (value) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value);
+
 function cents(value) {
   if (typeof value !== "string" || !/^\d{1,9}(\.\d{1,2})?$/.test(value))
     return NaN;
   const [whole, fraction = ""] = value.split(".");
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
 }
+
 const commands = {
-  collection(row, data, db) {
+  async collection(row, data, db) {
     if (!fields(data, ["collection"])) return false;
-    const ids = db
-      .prepare("SELECT id FROM photos WHERE collection=?")
-      .all(data.collection)
-      .map((p) => p.id);
+    const ids = (
+      await db.all("SELECT id FROM photos WHERE collection = $1", [
+        data.collection,
+      ])
+    ).map((p) => p.id);
     if (!ids.length) return false;
     row.collection = data.collection;
     row.proofs = ids;
@@ -124,17 +138,18 @@ const commands = {
     row.ready = false;
     return true;
   },
-  prepare(row, data, db) {
+  async prepare(row, data, db) {
     if (
       !row.rights?.["Private proofs"] ||
       !(data.archive instanceof Uint8Array)
     )
       return false;
-    db.prepare("INSERT OR REPLACE INTO packages VALUES (?,?)").run(
-      row.id,
-      data.archive,
+    const archive = Buffer.from(data.archive);
+    await db.query(
+      "INSERT INTO packages(id, archive) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET archive = EXCLUDED.archive",
+      [row.id, archive],
     );
-    registerOutput(db, "package", row.id, data.archive);
+    await registerOutput(db, "package", row.id, archive);
     row.ready = true;
     return true;
   },
@@ -260,22 +275,19 @@ const commands = {
   },
 };
 
-export function studio(db, method, path, data, send, res) {
+export async function studio(db, method, path, data, send, res) {
   const invalid = () => res.writeHead(400).end();
-  const encode = (row) => protect(db, "studio", JSON.stringify(row));
-  const decode = (row) => ({
-    ...JSON.parse(reveal(db, "studio", row.body)),
+  const encode = async (row) => protect(db, "studio", JSON.stringify(row));
+  const decode = async (row) => ({
+    ...JSON.parse(await reveal(db, "studio", row.body)),
     id: row.id,
     revision: row.revision,
   });
   if (path === "/api/studio") {
-    if (method === "GET")
-      return send(
-        db
-          .prepare("SELECT * FROM assignments ORDER BY id DESC")
-          .all()
-          .map(decode),
-      );
+    if (method === "GET") {
+      const rows = await db.all("SELECT * FROM assignments ORDER BY id DESC");
+      return send(await Promise.all(rows.map(decode)));
+    }
     const client = fields(data, [
       "client",
       "contact",
@@ -284,7 +296,7 @@ export function studio(db, method, path, data, send, res) {
       "brief",
     ]);
     if (method !== "POST" || !client || !email(client.email)) return invalid();
-    const body = encode({
+    const body = await encode({
       ...client,
       stage: "Enquiry",
       versions: [],
@@ -293,25 +305,26 @@ export function studio(db, method, path, data, send, res) {
       tasks: [],
     });
     return send(
-      db
-        .prepare("INSERT INTO assignments(body) VALUES (?) RETURNING id")
-        .get(body),
+      await db.one(
+        "INSERT INTO assignments(body) VALUES ($1) RETURNING id",
+        [body],
+      ),
     );
   }
   const match = path.match(/^\/api\/studio\/(\d+)\/([a-z-]+)$/);
   if (method !== "POST" || !match || !Object.hasOwn(commands, match[2]))
     return invalid();
-  const record = db
-    .prepare("SELECT * FROM assignments WHERE id=?")
-    .get(match[1]);
+  const record = await db.one("SELECT * FROM assignments WHERE id = $1", [
+    Number(match[1]),
+  ]);
   if (!record) return res.writeHead(404).end();
   if (data?.revision !== record.revision) return res.writeHead(409).end();
-  const row = decode(record);
-  if (!commands[match[2]](row, data, db)) return invalid();
+  const row = await decode(record);
+  if (!(await commands[match[2]](row, data, db))) return invalid();
   if (match[2] === "queue" || (match[2] === "draft" && data.queue === true)) {
     const index = match[2] === "queue" ? data.index : row.messages.length - 1;
     const message = row.messages[index];
-    store(db, "review").add({
+    await store(db, "review").add({
       assignment: row.id,
       index,
       title: message.subject,
@@ -320,10 +333,9 @@ export function studio(db, method, path, data, send, res) {
       status: "pending",
     });
   }
-  const result = db
-    .prepare(
-      "UPDATE assignments SET body=?, revision=revision+1 WHERE id=? AND revision=? RETURNING revision",
-    )
-    .get(encode(row), row.id, record.revision);
+  const result = await db.one(
+    "UPDATE assignments SET body = $1, revision = revision + 1 WHERE id = $2 AND revision = $3 RETURNING revision",
+    [await encode(row), row.id, record.revision],
+  );
   return result ? send(result) : res.writeHead(409).end();
 }

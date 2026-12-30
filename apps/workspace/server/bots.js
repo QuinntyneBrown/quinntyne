@@ -31,41 +31,47 @@ export function answer(bot, question, context = []) {
     "No matching passage. Attach a reference or try a more specific keyword."
   );
 }
-function references(db, refs) {
+
+async function references(db, refs) {
   if (!Array.isArray(refs) || refs.length > 24) return null;
   const items = [];
   for (const ref of refs) {
     if (!Number.isInteger(ref?.id)) return null;
     if (ref.kind === "photos") {
-      const photo = db
-        .prepare("SELECT name,description FROM photos WHERE id=?")
-        .get(ref.id);
+      const photo = await db.one(
+        "SELECT name, description FROM photos WHERE id = $1",
+        [ref.id],
+      );
       if (!photo) return null;
       items.push([photo.name, photo.description]);
     } else if (["documents", "videos"].includes(ref.kind)) {
-      const row = db
-        .prepare("SELECT body FROM library WHERE kind=? AND id=?")
-        .get(ref.kind, ref.id);
+      const row = await db.one(
+        "SELECT body FROM library WHERE kind = $1 AND id = $2",
+        [ref.kind, ref.id],
+      );
       if (!row) return null;
-      const item = JSON.parse(reveal(db, ref.kind, row.body));
+      const item = JSON.parse(await reveal(db, ref.kind, row.body));
       items.push([item.title, item.title + "\n" + item.text]);
     } else return null;
   }
   return items;
 }
-export function bots(db, method, path, data, send, res) {
-  const records = store(db, "bots"),
-    messages = store(db, "messages");
+
+export async function bots(db, method, path, data, send, res) {
+  const records = store(db, "bots");
+  const messages = store(db, "messages");
   const fail = (code = 400) => res.writeHead(code).end();
-  if (method === "GET" && path === "/api/bots") return send(records.all());
+  if (method === "GET" && path === "/api/bots")
+    return send(await records.all());
   if (method === "POST" && path === "/api/bots") {
     if (!fields(data, ["name", "purpose"]) || data.name.length > 100)
       return fail();
     const name = data.name.trim();
-    if (records.all().some((b) => b.name.toLowerCase() === name.toLowerCase()))
+    const allBots = await records.all();
+    if (allBots.some((b) => b.name.toLowerCase() === name.toLowerCase()))
       return fail(409);
     return send(
-      records.add({
+      await records.add({
         name,
         Purpose: data.purpose.trim(),
         paused: false,
@@ -76,12 +82,11 @@ export function bots(db, method, path, data, send, res) {
   }
   const match = path.match(/^\/api\/bots\/(\d+)\/(profile|pause|delete|chat)$/);
   if (!match) return fail(404);
-  const bot = records.get(match[1]);
+  const bot = await records.get(match[1]);
   if (!bot) return fail(404);
   if (method === "GET" && match[2] === "chat")
     return send(
-      messages
-        .all()
+      (await messages.all())
         .filter((m) => m.bot === bot.id)
         .reverse(),
     );
@@ -110,24 +115,25 @@ export function bots(db, method, path, data, send, res) {
       if (data.name !== bot.name || data.confirm !== true) return fail();
       for (const kind of ["jobs", "schedules"]) {
         const collection = store(db, kind);
-        for (const item of collection.all().filter((i) => i.bot === bot.id)) {
-          if (kind === "schedules") collection.remove(item.id);
+        const items = (await collection.all()).filter((i) => i.bot === bot.id);
+        for (const item of items) {
+          if (kind === "schedules") await collection.remove(item.id);
           else if (["queued", "running"].includes(item.status))
-            collection.save({ ...item, status: "cancelled" });
+            await collection.save({ ...item, status: "cancelled" });
         }
       }
-      return send(records.remove(bot.id));
+      return send(await records.remove(bot.id));
     case "chat": {
       if (bot.paused) return fail(403);
       if (!fields(data, ["message"])) return fail();
-      const context = references(db, data.refs || []);
+      const context = await references(db, data.refs || []);
       if (!context) return fail();
       const text = answer(bot, data.message, context);
       const thread =
         typeof data.thread === "string" && /^[a-f0-9-]{36}$/.test(data.thread)
           ? data.thread
           : "default";
-      messages.add({
+      await messages.add({
         bot: bot.id,
         thread,
         author: "You",
@@ -135,9 +141,9 @@ export function bots(db, method, path, data, send, res) {
         refs: context.map((c) => c[0]),
       });
       return send(
-        messages.add({ bot: bot.id, thread, author: bot.name, text }),
+        await messages.add({ bot: bot.id, thread, author: bot.name, text }),
       );
     }
   }
-  return send(records.save(bot));
+  return send(await records.save(bot));
 }

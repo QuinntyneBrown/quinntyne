@@ -11,23 +11,31 @@ import { makePackage } from "../server/studio.js";
 import { protect } from "../server/private.js";
 import { preparePhotos, photos } from "../server/photos.js";
 import { tick, work, maxRunning } from "../server/jobs.js";
-test("bound active work and cancel queued or running jobs", (t) => {
-  const db = open(":memory:");
+
+test("bound active work and cancel queued or running jobs", async (t) => {
+  const db = await open(":memory:");
   t.after(() => db.close());
-  const bot = store(db, "bots").add({ name: "Demo" }).id;
+  const bot = (await store(db, "bots").add({ name: "Demo" })).id;
   const jobs = store(db, "jobs");
   for (let i = 0; i < 100; i++)
-    jobs.add({ bot, purpose: "Review", created: 0, status: "queued" });
-  tick(db);
-  const running = jobs.all().filter((r) => r.status === "running");
+    await jobs.add({ bot, purpose: "Review", created: 0, status: "queued" });
+  await tick(db);
+  const running = (await jobs.all()).filter((r) => r.status === "running");
   assert.equal(running.length, Math.min(100, maxRunning));
   const start = performance.now();
-  work(db, "POST", "/api/jobs/" + running[0].id + "/cancel", {}, () => {});
-  assert.equal(jobs.get(running[0].id).status, "cancelled");
+  await work(
+    db,
+    "POST",
+    "/api/jobs/" + running[0].id + "/cancel",
+    {},
+    () => {},
+  );
+  assert.equal((await jobs.get(running[0].id)).status, "cancelled");
   assert.ok(performance.now() - start < 2000);
 });
+
 test("cancel an active proof while archive requests are queued", async (t) => {
-  const db = open(":memory:");
+  const db = await open(":memory:");
   t.after(() => db.close());
   const source = readFileSync(
     "apps/workspace/docs/mocks/assets/1500648767791-00dcc994a43e.jpg",
@@ -36,15 +44,15 @@ test("cancel an active proof while archive requests are queued", async (t) => {
     collection: "Proofs",
     files: [{ name: "Photo", bytes: source.toString("base64") }],
   });
-  photos(db, "POST", "/api/photos", data, () => {});
+  await photos(db, "POST", "/api/photos", data, () => {});
   const row = {
     collection: "Proofs",
     proofs: [1],
     rights: { "Private proofs": { frames: [1] } },
   };
-  db.prepare("INSERT INTO assignments(body) VALUES (?)").run(
-    protect(db, "studio", JSON.stringify(row)),
-  );
+  await db.query("INSERT INTO assignments(body) VALUES ($1)", [
+    await protect(db, "studio", JSON.stringify(row)),
+  ]);
   const jobs = store(db, "jobs");
   const response = () => ({
     statusCode: 200,
@@ -64,28 +72,43 @@ test("cancel an active proof while archive requests are queued", async (t) => {
       throw Error("Cancellation check missed");
     },
   );
-  const id = jobs.all()[0].id;
-  assert.equal(jobs.get(id).status, "running");
+  let id;
+  for (let i = 0; i < 40; i++) {
+    const all = await jobs.all();
+    if (all[0]?.status === "running") {
+      id = all[0].id;
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 25));
+  }
+  assert.ok(id, "expected proof job to start running");
   let active = 0,
     peak = 0;
   const pending = Array.from({ length: 99 }, () =>
     output(db, "Build static site", "/release", response(), async (check) => {
-      check();
+      await check();
       peak = Math.max(peak, ++active);
       await Promise.resolve();
       active--;
     }),
   );
   const start = performance.now();
-  work(db, "POST", "/api/jobs/" + id + "/cancel", {}, () => {});
+  await work(db, "POST", "/api/jobs/" + id + "/cancel", {}, () => {});
   await first;
   assert.ok(performance.now() - start < 2000);
-  assert.equal(jobs.get(id).status, "cancelled");
-  assert.equal(db.prepare("SELECT count(*) n FROM packages").get().n, 0);
+  assert.equal((await jobs.get(id)).status, "cancelled");
+  assert.equal(
+    Number((await db.one("SELECT count(*) AS n FROM packages")).n),
+    0,
+  );
   await Promise.all(pending);
   assert.equal(peak, 1);
-  assert.equal(jobs.all().filter((j) => j.status === "completed").length, 99);
+  assert.equal(
+    (await jobs.all()).filter((j) => j.status === "completed").length,
+    99,
+  );
 });
+
 test("paginate large collections and measure local filter latency and heap", async (t) => {
   const p = await browser(t);
   const rows = (n, fn) => Array.from({ length: n }, (_, i) => fn(i + 1));
@@ -143,6 +166,7 @@ test("paginate large collections and measure local filter latency and heap", asy
   console.log("Heap bytes", usedSize);
   assert.ok(usedSize < 512e6);
 });
+
 test("offline sidebar renders all route shells without waiting for data", async (t) => {
   const p = await browser(t);
   await p.context().setOffline(true);

@@ -120,3 +120,4 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## Developer tooling and local site orchestration
 
 - Completed · [125 — Add site build and start scripts with Playwright CLI screenshots](125-site-build-start-scripts-and-browser-screenshots.md)
+- Completed · [126 — Migrate workspace to PostgreSQL and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)

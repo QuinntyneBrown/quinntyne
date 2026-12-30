@@ -10,17 +10,16 @@ function nextDate(row) {
     row.day = date.toISOString().slice(0, 10);
   } while (!occurs(row, row.day));
 }
-export function meetings(db, method, path, data, send, res) {
+
+export async function meetings(db, method, path, data, send, res) {
   const records = store(db, "meetings");
-  const bots = store(db, "bots")
-    .all()
-    .filter((b) => !b.paused);
+  const allBots = (await store(db, "bots").all()).filter((b) => !b.paused);
   const invalid = () => res.writeHead(400).end();
   if (path === "/api/meetings" && method === "GET")
     return send(
-      records
-        .all()
-        .sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time)),
+      (await records.all()).sort((a, b) =>
+        (a.day + a.time).localeCompare(b.day + b.time),
+      ),
     );
   if (method !== "POST" || !data) return invalid();
   if (path === "/api/meetings") {
@@ -39,15 +38,17 @@ export function meetings(db, method, path, data, send, res) {
     )
       return invalid();
     if (
-      records.all().some((m) => m.name.toLowerCase() === row.name.toLowerCase())
+      (await records.all()).some(
+        (m) => m.name.toLowerCase() === row.name.toLowerCase(),
+      )
     )
       return res.writeHead(409).end();
-    const participants = bots
+    const participants = allBots
       .filter((b) => data.participants.includes(b.id))
       .map((b) => b.id);
     if (participants.length < 2) return invalid();
     return send(
-      records.add({
+      await records.add({
         ...row,
         participants,
         start: row.day,
@@ -60,9 +61,9 @@ export function meetings(db, method, path, data, send, res) {
   }
   const match = path.match(/^\/api\/meetings\/(\d+)\/(start|note|end)$/);
   if (!match) return invalid();
-  const row = records.get(match[1]);
+  const row = await records.get(match[1]);
   if (!row) return invalid();
-  const ready = bots.filter((b) => row.participants.includes(b.id));
+  const ready = allBots.filter((b) => row.participants.includes(b.id));
   switch (match[2]) {
     case "start":
       if (row.status !== "scheduled" || ready.length < 2) return invalid();
@@ -96,5 +97,5 @@ export function meetings(db, method, path, data, send, res) {
       if (row.status === "scheduled") nextDate(row);
       break;
   }
-  return send(records.save(row));
+  return send(await records.save(row));
 }

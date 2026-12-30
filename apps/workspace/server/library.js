@@ -3,12 +3,18 @@ import { confine } from "./roots.js";
 import { createReadStream, statSync } from "node:fs";
 import { pipeline } from "node:stream/promises";
 
-export function stream(db, id, req, res) {
-  const row = db
-    .prepare("SELECT body FROM library WHERE id=? AND kind='videos'")
-    .get(id);
+export async function stream(db, id, req, res) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId)) return res.writeHead(404).end();
+  const row = await db.one(
+    "SELECT body FROM library WHERE id = $1 AND kind = 'videos'",
+    [numId],
+  );
   if (!row) return res.writeHead(404).end();
-  const file = confine(db, JSON.parse(reveal(db, "videos", row.body)).path);
+  const file = await confine(
+    db,
+    JSON.parse(await reveal(db, "videos", row.body)).path,
+  );
   const size = statSync(file).size;
   const range = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
   const start = range ? Number(range[1]) : 0;
@@ -25,23 +31,23 @@ export function stream(db, id, req, res) {
   return pipeline(createReadStream(file, { start, end }), res);
 }
 
-export function library(db, method, path, data, send, res) {
+export async function library(db, method, path, data, send, res) {
   const match = path.match(/^\/api\/(documents|videos)(?:\/(\d+))?$/);
   if (!match) return res.writeHead(404).end();
   const [, kind, id] = match;
-  const decode = (r) => ({
-    ...JSON.parse(reveal(db, kind, r.body)),
+  const decode = async (r) => ({
+    ...JSON.parse(await reveal(db, kind, r.body)),
     id: r.id,
     revision: r.revision,
   });
-  const encode = (row) => protect(db, kind, JSON.stringify(row));
-  if (method === "GET" && !id)
-    return send(
-      db
-        .prepare("SELECT * FROM library WHERE kind=? ORDER BY id DESC")
-        .all(kind)
-        .map(decode),
+  const encode = async (row) => protect(db, kind, JSON.stringify(row));
+  if (method === "GET" && !id) {
+    const rows = await db.all(
+      "SELECT * FROM library WHERE kind = $1 ORDER BY id DESC",
+      [kind],
     );
+    return send(await Promise.all(rows.map(decode)));
+  }
   if (
     method === "POST" &&
     !id &&
@@ -50,22 +56,25 @@ export function library(db, method, path, data, send, res) {
     data.title.length <= 300
   )
     return send(
-      db
-        .prepare("INSERT INTO library(kind,body) VALUES (?,?) RETURNING id")
-        .get(kind, encode({ title: data.title.trim(), text: "" })),
+      await db.one(
+        "INSERT INTO library(kind, body) VALUES ($1, $2) RETURNING id",
+        [kind, await encode({ title: data.title.trim(), text: "" })],
+      ),
     );
   if (method === "PATCH" && id) {
-    const record = db
-      .prepare("SELECT * FROM library WHERE kind=? AND id=?")
-      .get(kind, id);
+    const numId = Number(id);
+    const record = await db.one(
+      "SELECT * FROM library WHERE kind = $1 AND id = $2",
+      [kind, numId],
+    );
     if (!record || record.revision !== data?.revision)
       return res.writeHead(409).end();
-    const row = decode(record);
+    const row = await decode(record);
     if (kind === "videos" && data.path !== undefined) {
-      const path = confine(db, data.path);
-      if (!/\.(webm|mp4)$/i.test(path) || !statSync(path).isFile())
+      const targetPath = await confine(db, data.path);
+      if (!/\.(webm|mp4)$/i.test(targetPath) || !statSync(targetPath).isFile())
         return res.writeHead(400).end();
-      row.path = path;
+      row.path = targetPath;
     } else {
       if (
         typeof data.text !== "string" ||
@@ -76,11 +85,10 @@ export function library(db, method, path, data, send, res) {
       row.text = data.text;
     }
     return send(
-      db
-        .prepare(
-          "UPDATE library SET body=?,revision=revision+1 WHERE id=? RETURNING revision",
-        )
-        .get(encode(row), id),
+      await db.one(
+        "UPDATE library SET body = $1, revision = revision + 1 WHERE id = $2 RETURNING revision",
+        [await encode(row), numId],
+      ),
     );
   }
   res.writeHead(400).end();

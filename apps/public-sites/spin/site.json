@@ -5,6 +5,7 @@
   "cspExtra": "; media-src 'self' blob:",
   "rootHeaders": false,
   "devPort": 4286,
+  "localHost": "spin.quinntyne.local",
   "fonts": {
     "display": "docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
     "sans": "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",

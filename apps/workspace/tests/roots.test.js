@@ -9,11 +9,11 @@ import { browser } from "./browser.js";
 import { open } from "../server/data.js";
 import { stage, approve, confine } from "../server/roots.js";
 
-test("reject unapproved, sensitive, traversal and linked outside paths", (t) => {
+test("reject unapproved, sensitive, traversal and linked outside paths", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "life-roots-"));
-  const db = open(":memory:");
-  t.after(() => {
-    db.close();
+  const db = await open(":memory:");
+  t.after(async () => {
+    await db.close();
     rmSync(dir, { recursive: true, force: true });
   });
   const root = join(dir, "root");
@@ -25,17 +25,17 @@ test("reject unapproved, sensitive, traversal and linked outside paths", (t) => 
     "../",
     "bad\0path",
   ])
-    assert.throws(() => stage(db, path));
-  const { id } = stage(db, root);
-  assert.throws(() => confine(db, root));
-  approve(db, id);
-  assert.ok(confine(db, root));
+    await assert.rejects(() => stage(db, path));
+  const { id } = await stage(db, root);
+  await assert.rejects(() => confine(db, root));
+  await approve(db, id);
+  assert.ok(await confine(db, root));
   for (const path of [root + "/../root", join(root, "escape"), dir])
-    assert.throws(() => confine(db, path));
+    await assert.rejects(() => confine(db, path));
   assert.ok(
-    db
-      .prepare("SELECT id FROM activity WHERE operation='Folder access denied'")
-      .get(),
+    await db.one(
+      "SELECT id FROM activity WHERE operation = 'Folder access denied'",
+    ),
   );
 });
 

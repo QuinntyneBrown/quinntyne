@@ -28,3 +28,66 @@ test("private listeners and origin checks before routing", async (t) => {
     assert.equal(status, 403);
   }
 });
+
+test("configured localHost works over loopback with matching HTTPS origin", async (t) => {
+  const host = await start(0, ":memory:", {
+    localHosts: ["os.quinntyne.local"],
+  });
+  t.after(host.close);
+
+  const send = (path, method, headers, body) =>
+    new Promise((resolve, reject) => {
+      const req = request(
+        {
+          hostname: "127.0.0.1",
+          port: host.port,
+          path,
+          method,
+          headers,
+        },
+        (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        },
+      );
+      req.on("error", reject);
+      if (body) req.write(body);
+      req.end();
+    });
+
+  assert.equal(
+    await send("/today", "GET", {
+      host: "os.quinntyne.local",
+      "x-forwarded-proto": "https",
+    }),
+    200,
+  );
+  assert.equal(
+    await send(
+      "/api/tasks",
+      "POST",
+      {
+        host: "os.quinntyne.local",
+        origin: "https://os.quinntyne.local",
+        "x-forwarded-proto": "https",
+        "content-type": "application/json",
+      },
+      JSON.stringify({ title: "Local host task" }),
+    ),
+    200,
+  );
+  assert.equal(
+    await send(
+      "/api/tasks",
+      "POST",
+      {
+        host: "os.quinntyne.local",
+        origin: "https://evil.example",
+        "x-forwarded-proto": "https",
+        "content-type": "application/json",
+      },
+      JSON.stringify({ title: "Blocked" }),
+    ),
+    403,
+  );
+});

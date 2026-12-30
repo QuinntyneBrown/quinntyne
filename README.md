@@ -4,26 +4,53 @@ This repository hosts independent applications under `apps/`: the local Life OS 
 
 Each application owns completely independent specs, design system, detailed designs, issues, mocks, journeys, verification docs, components, assets, and E2E tests. See [`AGENTS.md`](AGENTS.md) for the independence rules and the drop-in pattern for adding a new public site.
 
-## Run locally
+## Prerequisites
 
-Use Node.js 22.13 or later. Run `npm ci` and `npx playwright install chromium` once, then:
+- Node.js 22.13 or later
+- Local PostgreSQL 16 (e.g. `brew services start postgresql@16`)
+- `npm ci` and `npx playwright install chromium` once
 
-| Command | Purpose | Default URL(s) |
-| --- | --- | --- |
-| `npm start` / `npm run start:workspace` | Start the local Life OS workspace | `http://127.0.0.1:4280/today` |
-| `npm run start:sites` | Serve all discovered public sites with a hub index | `http://127.0.0.1:4281/` |
-| `npm run start:all` | Build and run the workspace and all public sites together | `4280/today` and `4281/` |
-| `npm run build` / `npm run build:all` | Check workspace and build all discovered public sites into `dist/<slug>/` | — |
-| `npm run build -- <slug>` | Build a single public site | — |
-| `npm run build:workspace` | Syntax-check workspace server/frontend and required assets | — |
-| `npm run screenshots` | Capture Playwright CLI screenshots of all running apps | Saved in `docs/screenshots/` |
-| `npm test` | Build all apps and run every app's tests plus the repo isolation guard | — |
+## Run & deploy locally
 
-Run one application's tests in isolation with `node --test <app>/tests/*.test.js`.
+All applications declare their own `"localHost"` in `apps/workspace/workspace.json` or `apps/public-sites/<slug>/site.json`.
+
+| URL | Application |
+| --- | --- |
+| `https://quinntyne.local` | Personal public site |
+| `https://coaching.quinntyne.local` | Coaching public site |
+| `https://events.quinntyne.local` | Events public site |
+| `https://marketplace.quinntyne.local` | Marketplace public site |
+| `https://photography.quinntyne.local` | Photography portfolio |
+| `https://spin.quinntyne.local` | Spin app |
+| `https://os.quinntyne.local` | Life OS workspace |
+
+### Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run db:setup` | Create `quinntyne_workspace` and `quinntyne_workspace_test` databases and initialize schema |
+| `npm run db:reset` | Drop and recreate `quinntyne_workspace` |
+| `npm run deploy:local` | Build all apps, configure PostgreSQL, local CA/TLS, `/etc/hosts`, `pf` forwarding, and LaunchAgents |
+| `npm run redeploy:local` | Rebuild, refresh DB/TLS if needed, and restart LaunchAgents (no `sudo` required) |
+| `npm run status:local` | Check PostgreSQL, LaunchAgents, network config, TLS trust, and live HTTPS status for all 7 apps |
+| `npm run logs:local` | Show recent workspace and gateway logs |
+| `npm run undeploy:local` | Stop/remove LaunchAgents, `pf` daemon, loopback alias, and managed `/etc/hosts` block |
+| `npm start` / `npm run start:workspace` | Start the workspace in the foreground (`http://127.0.0.1:4280/today`) |
+| `npm run start:gateway` | Start the local HTTPS/HTTP host-routing gateway in the foreground (`:4290` / `:4291`) |
+| `npm run start:sites` | Serve all discovered public sites with a hub index (`http://127.0.0.1:4281/`) |
+| `npm run start:all` | Build and run the workspace and all public sites together |
+| `npm run build` / `npm run build:all` | Check workspace and build all discovered public sites into `dist/<slug>/` |
+| `npm run build -- <slug>` | Build a single public site |
+| `npm run build:workspace` | Syntax-check workspace server/frontend and required assets |
+| `npm run screenshots` | Capture Playwright CLI screenshots of all running apps (`docs/screenshots/`) |
+| `npm test` | Build all apps and run every app's tests, local-deploy tests, and the repo isolation guard |
+| `npm run test:workspace` | Run workspace acceptance tests against isolated PostgreSQL schemas |
+| `npm run test:sites` | Run all public-site acceptance test suites |
+| `npm run test:isolation` | Run repository isolation guard |
 
 ## Explore the workspace
 
-The workspace binds to loopback and stores SQLite records in `~/.life-os/workspace.sqlite`. Pass `-- --read-only` to block API writes or `-- --viewer` for a limited read-only session.
+The workspace stores data in PostgreSQL (`DATABASE_URL`, defaulting to `postgres://127.0.0.1:5432/quinntyne_workspace`), with encrypted `.life` backups and logs stored in `~/.life-os/`. Pass `-- --read-only` to block API writes or `-- --viewer` for a limited read-only session.
 
 - Offline HTML prototype: open [`apps/workspace/docs/mocks/pages/today/default.html`](apps/workspace/docs/mocks/pages/today/default.html) or [`apps/workspace/docs/mocks/index.html`](apps/workspace/docs/mocks/index.html) directly in a browser.
 - Design system: open [`apps/workspace/docs/design-system/index.html`](apps/workspace/docs/design-system/index.html).

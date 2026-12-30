@@ -12,6 +12,7 @@ Every public site lives in its own self-contained folder under `apps/public-site
   "cspExtra": "",
   "rootHeaders": false,
   "devPort": 4288,
+  "localHost": "my-site.quinntyne.local",
   "fonts": {
     "display": "docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
     "sans": "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",

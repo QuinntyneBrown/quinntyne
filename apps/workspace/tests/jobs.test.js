@@ -8,29 +8,34 @@ import { open } from "../server/data.js";
 import { store } from "../server/store.js";
 import { tick } from "../server/jobs.js";
 
-test("Toronto schedule dispatches once and respects paused bots", () => {
-  const db = open(":memory:");
+test("Toronto schedule dispatches once and respects paused bots", async () => {
+  const db = await open(":memory:");
   try {
-    const bot = store(db, "bots").add({
+    const bot = await store(db, "bots").add({
       name: "Test",
       paused: false,
       Purpose: "Notes",
     });
-    store(db, "schedules").add({
+    await store(db, "schedules").add({
       bot: bot.id,
       time: "09:30",
       repeat: "Daily",
       purpose: "Notes",
     });
     const when = new Date("2026-01-05T14:30:00Z");
-    tick(db, when);
-    tick(db, when);
-    assert.equal(store(db, "jobs").all().length, 1);
-    store(db, "bots").save({ ...bot, paused: true });
-    tick(db, new Date("2026-01-06T14:30:00Z"));
-    assert.equal(store(db, "jobs").all().length, 1);
+    await tick(db, when);
+    await tick(db, when);
+    assert.equal((await store(db, "jobs").all()).length, 1);
+    await store(db, "bots").save({
+      id: bot.id,
+      name: "Test",
+      Purpose: "Notes",
+      paused: true,
+    });
+    await tick(db, new Date("2026-01-06T14:30:00Z"));
+    assert.equal((await store(db, "jobs").all()).length, 1);
   } finally {
-    db.close();
+    await db.close();
   }
 });
 

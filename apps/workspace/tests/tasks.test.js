@@ -2,11 +2,10 @@
 // Traces to: L2-003, L2-071, L2-072
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { randomBytes } from "node:crypto";
 import { browser } from "./browser.js";
 import { start } from "../server/host.js";
+import { DEFAULT_TEST_DATABASE_URL, dropSchema } from "../server/db.js";
 
 test("validate, retry and complete a task", async (t) => {
   const p = await browser(t);
@@ -37,11 +36,17 @@ test("validate, retry and complete a task", async (t) => {
 });
 
 test("saved tasks survive service restart", async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), "life-os-"));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const file = join(dir, "test.sqlite");
+  const schema = `t_restart_${randomBytes(6).toString("hex")}`;
+  const target = {
+    connectionString: DEFAULT_TEST_DATABASE_URL,
+    schema,
+    persistent: true,
+    storageDir: null,
+  };
+  t.after(() => dropSchema(DEFAULT_TEST_DATABASE_URL, schema).catch(() => {}));
+
   for (const method of ["POST", "GET"]) {
-    const host = await start(0, file);
+    const host = await start(0, target);
     try {
       const origin = "http://127.0.0.1:" + host.port;
       const response = await fetch(origin + "/api/tasks", {

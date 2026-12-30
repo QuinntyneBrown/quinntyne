@@ -6,21 +6,24 @@ import { browser } from "./browser.js";
 import { open } from "../server/data.js";
 import { activity, log } from "../server/audit.js";
 
-test("activity is append only", () => {
-  const db = open(":memory:");
+test("activity is append only", async () => {
+  const db = await open(":memory:");
   try {
-    log(db, "Test");
-    assert.throws(() => db.exec("DELETE FROM activity"), /Append only/);
-    assert.throws(
+    await log(db, "Test");
+    await assert.rejects(
+      () => db.exec("DELETE FROM activity"),
+      /Append only/,
+    );
+    await assert.rejects(
       () => db.exec("UPDATE activity SET operation='Changed'"),
       /Append only/,
     );
-    db.exec(
-      "DROP TRIGGER no_activity_update; UPDATE activity SET operation='Changed'",
+    await db.exec(
+      "DROP TRIGGER no_activity_update ON activity; UPDATE activity SET operation='Changed'",
     );
-    assert.throws(() => activity(db), /integrity/);
+    await assert.rejects(() => activity(db), /integrity/);
   } finally {
-    db.close();
+    await db.close();
   }
 });
 
