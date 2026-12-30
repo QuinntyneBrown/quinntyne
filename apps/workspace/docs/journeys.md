@@ -3,7 +3,7 @@
 | J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. | 100% | 0 |
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
-| J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop. | 100% | 0 |
+| J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop, empty recovery and the populated collection cover. | 100% | 0 |
 | J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
 | J06 | Schedule an event | Choose a day, validate event times and save the event. [Week strip checks](issues/008-weekly-calendar-and-cross-domain-task-scheduling-calend.md) cover phone through desktop. | 100% | 0 |
 | J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |

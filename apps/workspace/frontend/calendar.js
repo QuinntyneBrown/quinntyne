@@ -21,8 +21,8 @@ export function calendar(content, weekly, readOnly) {
   const card = document.createElement("section");
   card.className = "card stack";
   content.prepend(card);
-  card.innerHTML = `<div class="page-header"><h2>Schedule</h2>
-    <a href="/calendar">Open calendar</a></div>
+  card.innerHTML = `<div class="page-header"><h2>${weekly ? "Schedule" : "On the calendar"}</h2>
+    <a href="/calendar">${weekly ? "Open calendar" : "Full week →"}</a></div>
     <div class="agenda">Loading…</div>`;
   const agenda = card.querySelector(".agenda");
   const param = new URLSearchParams(location.search).get("day");
@@ -42,7 +42,24 @@ export function calendar(content, weekly, readOnly) {
       row.id = "event-" + event.id;
       if (event.kind !== "personal")
         row.href = "/" + event.kind + "?event=" + event.id;
-      row.textContent = event.time + "  " + event.title;
+      if (weekly) {
+        row.textContent = event.time + "  " + event.title;
+        agenda.append(row);
+        continue;
+      }
+      const time = document.createElement("time");
+      time.textContent = event.time;
+      const description = document.createElement("span");
+      description.className = "agenda__description";
+      const title = document.createElement("strong");
+      title.textContent = event.title;
+      description.append(title);
+      if (event.kind !== "personal") {
+        const category = document.createElement("small");
+        category.textContent = { "meeting-room": "Meeting room", shoot: "Photography", family: "Family" }[event.kind] || event.kind;
+        description.append(category);
+      }
+      row.append(time, " ", description);
       agenda.append(row);
     }
     if (!agenda.childElementCount) agenda.textContent = "No events scheduled.";

@@ -26,7 +26,7 @@ export async function request(path, method = "GET", data) {
   return response.json();
 }
 
-export function taskList(content, readOnly) {
+export function taskList(content, readOnly, actionBar) {
   const card = document.createElement("section");
   card.className = "card";
   card.innerHTML = `<div class="page-header"><h2>My tasks</h2>
@@ -47,6 +47,17 @@ export function taskList(content, readOnly) {
   const input = dialog.querySelector("input");
   const list = card.querySelector(".tasks");
   const add = card.querySelector("button");
+  const count = document.createElement("span");
+  if (actionBar) {
+    add.classList.add("today-add");
+    card.querySelector(".page-header").append(count);
+    actionBar.append(add);
+  }
+  function updateCount() {
+    if (!actionBar) return;
+    const boxes = list.querySelectorAll("input");
+    count.textContent = list.querySelectorAll(":checked").length + " of " + boxes.length + " done";
+  }
   add.onclick = () => dialog.showModal();
   dialog.querySelector("button").onclick = () => dialog.close();
   function row(task) {
@@ -66,6 +77,7 @@ export function taskList(content, readOnly) {
         notify("Could not save task. Try again.", "danger");
       } finally {
         box.disabled = false;
+        updateCount();
       }
     };
     label.append(box, task.title);
@@ -77,6 +89,7 @@ export function taskList(content, readOnly) {
       const tasks = await request("tasks");
       list.replaceChildren(...tasks.map(row));
       if (!tasks.length) list.textContent = "No tasks yet.";
+      updateCount();
       if (location.hash && document.getElementById(location.hash.slice(1)))
         location.replace(location.hash);
     } catch {
@@ -107,6 +120,7 @@ export function taskList(content, readOnly) {
       dialog.close();
       if (!list.querySelector("label")) list.replaceChildren();
       list.prepend(row(task));
+      updateCount();
       notify("Task added", "success", {
         label: "View task",
         href: "/today#task-" + task.id,

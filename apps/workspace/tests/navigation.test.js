@@ -8,9 +8,10 @@ import { browser } from "./browser.js";
 test("navigate all workspace destinations and switch themes", async (t) => {
   const p = await browser(t);
   const routes = readdirSync("apps/workspace/docs/mocks/pages");
-  assert.equal(await p.locator("nav a").count(), 39);
+  const sidebar = p.locator("nav.sidebar");
+  assert.equal(await sidebar.locator("a").count(), 39);
   for (const route of routes) {
-    await p.locator('nav a[href="/' + route + '"]').click();
+    await sidebar.locator('a[href="/' + route + '"]').click();
     await p.waitForURL("**/" + route);
     assert.ok(await p.locator("main h1").innerText());
     for (const width of [320, 360, 576, 768, 992, 1200, 1280]) {
@@ -27,7 +28,7 @@ test("navigate all workspace destinations and switch themes", async (t) => {
   await p.getByText("Open menu").click();
   await p.getByText("Close menu").click();
   await p.getByText("Open menu").click();
-  await p.locator('nav a[href="/today"]').click();
+  await sidebar.locator('a[href="/today"]').click();
   await p.waitForURL("**/today");
   await p.keyboard.press("t");
   assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");

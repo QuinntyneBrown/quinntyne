@@ -255,14 +255,6 @@ video {
   border: 1px solid var(--color-border-default);
   max-width: none;
 }
-.dashboard img {
-  display: block;
-  width: 100%;
-  max-height: 19rem;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  margin-bottom: var(--space-3);
-}
 #content.dashboard {
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -273,12 +265,219 @@ video {
 }
 .dashboard .card {
   align-content: start;
+  border-radius: 13px;
+  padding: 22px;
+  gap: 10px;
+  box-shadow: none;
 }
-.date {
+.today-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.today-intro h1 {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.today-intro .date {
+  margin: 0 0 9px;
   color: var(--color-fg-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  font-size: var(--font-size-xs);
+  font: 500 11px/1.4 var(--font-family-mono);
+}
+.today-add::before {
+  content: "+" / "";
+  font-size: 16px;
+}
+.today-intro .today-add {
+  border-color: var(--color-fg-default);
+  background: var(--color-fg-default);
+  color: var(--color-bg-canvas);
+  font-size: 13px;
+}
+.today-intro .today-add:hover {
+  opacity: 0.84;
+}
+.today-tabs a,
+.dashboard a {
+  text-decoration: none;
+}
+.dashboard a:not(.today-feature a) {
+  color: var(--color-fg-default);
+}
+.today-tabs a:hover,
+.dashboard a:not(.today-feature a):hover {
+  color: var(--color-accent);
+}
+.today-tabs {
+  display: flex;
+  gap: 22px;
+  overflow: auto;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.today-tabs a {
+  padding: 0 0 12px;
+  flex-shrink: 0;
+  color: var(--color-fg-muted);
+  font-size: 13px;
+}
+.today-tabs [aria-current] {
+  border-bottom: 2px solid var(--color-accent);
+  color: var(--color-fg-default);
+  font-weight: 650;
+}
+.dashboard .card h2 {
+  font: 650 19px/1.25 var(--font-family-sans);
+  letter-spacing: -0.045em;
+}
+.dashboard .page-header {
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+}
+.dashboard .agenda > *,
+.dashboard .task,
+.today-approvals a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 55px;
+  padding: 15px 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-default);
+  border-radius: 0;
+  background: transparent;
+}
+.dashboard .agenda > :last-child,
+.dashboard .task:last-child,
+.today-approvals a:last-child {
+  border-bottom: 0;
+}
+.dashboard .agenda time {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.dashboard .agenda__description {
+  position: relative;
+  display: grid;
+  padding-left: 20px;
+  border-left: 1px solid var(--color-border-default);
+}
+.dashboard .agenda__description::before,
+.today-health a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success-icon);
+}
+.dashboard .agenda__description::before {
+  position: absolute;
+  left: -4px;
+  top: 5px;
+}
+.dashboard small {
+  font-size: 12px;
+}
+.dashboard .today-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 273px;
+  border: 0;
+  background: #19221c;
+  color: white;
+}
+.today-feature img,
+.today-feature::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.today-feature::before {
+  content: "";
+  background: linear-gradient(180deg, #10181072, transparent 48%, #101810e6);
+  z-index: -1;
+}
+.today-feature a {
+  color: white;
+}
+.today-feature__chat {
+  align-self: flex-start;
+  font-weight: 650;
+}
+.today-feature__caption a {
+  display: inline-block;
+  margin-top: 7px;
+  font: 400 31px/1.1 var(--font-family-display);
+}
+.today-feature__title::after {
+  content: " ↗" / "";
+  font: 20px var(--font-family-sans);
+}
+.dashboard .today-feature h2 {
+  font: 500 11px/1.4 var(--font-family-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.today-approvals a {
+  display: grid;
+  gap: 0;
+  font-weight: 650;
+}
+.today-approvals small {
+  color: var(--color-fg-muted);
+  font-weight: 400;
+}
+.dashboard .today-health {
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-bg-sidebar);
+}
+.today-health a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--color-fg-default);
+}
+.today-health small {
+  margin-left: auto;
+  color: var(--color-fg-muted);
+}
+main:has(.dashboard) {
+  max-width: 1360px;
+  padding: 35px clamp(16px, 3.6vw, 58px) 64px;
+  font-size: 14px;
+}
+@media (width <= 660px) {
+  main:has(.dashboard) {
+    padding-top: 24px;
+  }
+  .today-intro {
+    margin-bottom: 22px;
+  }
+  .today-tabs {
+    gap: 18px;
+  }
+  .dashboard .card:not(.today-feature, .today-health) {
+    padding: 16px;
+  }
 }
 @media (width > 660px) {
   #content.dashboard {

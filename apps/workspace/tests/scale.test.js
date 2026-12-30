@@ -173,7 +173,7 @@ test("offline sidebar renders all route shells without waiting for data", async 
   await p.getByText("Offline · Saved copy").waitFor();
   const times = await p.evaluate(() => {
     const samples = [];
-    for (const link of document.querySelectorAll("nav a")) {
+    for (const link of document.querySelectorAll("nav.sidebar a")) {
       const start = performance.now();
       link.click();
       if (!document.querySelector("#content").innerText.includes("Reconnect"))

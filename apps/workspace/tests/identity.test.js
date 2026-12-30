@@ -50,3 +50,26 @@ test("keyboard focus stays in search and validation errors identify their input"
   await p.keyboard.type("tp");
   assert.equal(await input.inputValue(), "tp");
 });
+
+test("search keeps keyboard focus when its record results arrive", async (t) => {
+  const p = await browser(t);
+  let resume;
+  const pending = new Promise((resolve) => {
+    resume = resolve;
+  });
+  await p.route("**/api/members", async (route) => {
+    await pending;
+    await route.fulfill({ json: [{ id: 1, name: "Synthetic member" }] });
+  });
+  try {
+    await p.keyboard.press("Control+k");
+    const dialog = p.getByRole("dialog", { name: "Search workspace" });
+    const result = dialog.locator('a[href="/today"]');
+    await result.focus();
+    resume();
+    await dialog.getByRole("link", { name: /Synthetic member/ }).waitFor();
+    assert.ok(await result.evaluate((anchor) => anchor === document.activeElement));
+  } finally {
+    resume();
+  }
+});

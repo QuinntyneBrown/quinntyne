@@ -8,7 +8,7 @@ import { importPhotos } from "./photos.js";
 test("Today summarizes real records and recovers from empty data", async (t) => {
   const p = await browser(t);
   await p.getByText("No tasks yet.").waitFor();
-  await p.getByText("Open calendar").waitFor();
+  await p.getByRole("link", { name: /Full week/ }).waitFor();
   await importPhotos(p);
   await p.evaluate(async () => {
     const { request } = await import("/records.js");
@@ -32,6 +32,10 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
       .locator('main a[href^="/' + target + '"]')
       .first()
       .waitFor();
+  const feature = p.locator(".today-feature");
+  await feature.locator("img").waitFor();
+  assert.equal(await feature.locator("img").evaluate((img) => getComputedStyle(img).position), "absolute");
+  assert.equal(await p.getByRole("navigation", { name: "Personal" }).getByRole("link", { name: "Today" }).getAttribute("aria-current"), "page");
 });
 
 test("Today keeps the agenda and tasks together across layout breakpoints", async (t) => {
@@ -40,7 +44,7 @@ test("Today keeps the agenda and tasks together across layout breakpoints", asyn
   const card = (name) => p.locator("section").filter({
     has: p.getByRole("heading", { name }),
   });
-  const cards = ["Schedule", "My tasks", "Collection of the day", "Pending approvals"].map(card);
+  const cards = ["On the calendar", "My tasks", "Collection of the day", "Needs your attention"].map(card);
   for (const width of [1280, 1021, 1020, 768, 661, 660, 390]) {
     await p.setViewportSize({ width, height: 900 });
     const [schedule, list, feature, review] = await Promise.all(

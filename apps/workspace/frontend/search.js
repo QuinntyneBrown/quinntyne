@@ -24,6 +24,9 @@ const pageLinks = pages
 let links, loading, failed;
 function render() {
   const query = input.value.trim().toLowerCase();
+  const focused = results.contains(document.activeElement)
+    ? document.activeElement
+    : null;
   results.replaceChildren();
   status.replaceChildren();
   if (input.value.length > 120) {
@@ -61,6 +64,12 @@ function render() {
     const empty = document.createElement("p");
     empty.textContent = "No matches";
     status.append(empty, clear);
+  }
+  if (focused) {
+    const replacement = Array.from(results.querySelectorAll("a")).find(
+      (anchor) => anchor.href === focused.href,
+    );
+    (replacement || input).focus({ preventScroll: true });
   }
 }
 input.oninput = render;
