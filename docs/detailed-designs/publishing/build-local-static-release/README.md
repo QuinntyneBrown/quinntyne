@@ -87,3 +87,7 @@ After inspecting included HTML pages and private exclusions, completing all thre
 Unchecked owner checklist items trigger `Complete this check before building.`, `read-only` disables builds and returns `403`, `[Proposed production policy]` missing rights block compilation, and filesystem failures leave prior releases untouched.
 
 ![Sequence diagram for blocking incomplete, unauthorized, or unverified release builds](diagrams/sequence-block-incomplete-or-unverified-release.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

@@ -77,3 +77,5 @@ if(['documents','videos'].includes(current)) library(document.querySelector('#co
 if(current==='chat') reference(document.querySelector('#content'))
 import { photography } from './photos.js'
 if(['photography','collection','photograph'].includes(current)) photography(document.querySelector('#content'),current)
+import { websites } from './sites.js'
+if(['sites','new-site','page-editor','preview','release','history'].includes(current)) websites(document.querySelector('#content'),current)

@@ -36,11 +36,11 @@
 | J34 | Prepare client correspondence | Draft client emails and queue them locally for review. | 100% | 0 |
 | J35 | Prepare an estimate | Create a quote, compare revisions and record client acceptance. | 100% | 0 |
 | J36 | Record a payment | Log a manual payment against a client estimate. | 100% | 0 |
-| J37 | Create a website | Browse local sites and create one from a template. | 0% | 3 |
-| J38 | Edit website pages | Revise page copy and select photographs for publication. | 0% | 5 |
-| J39 | Preview a website | Check draft pages at different screen sizes. | 0% | 2 |
-| J40 | Export a website | Build a static release and export its files locally. | 0% | 5 |
-| J41 | Restore a website draft | Review build history and restore a previous version for editing. | 0% | 3 |
+| J37 | Create a website | Browse local sites and create one from a template. | 100% | 0 |
+| J38 | Edit website pages | Revise page copy and select photographs for publication. | 100% | 0 |
+| J39 | Preview a website | Check draft pages at different screen sizes. | 100% | 0 |
+| J40 | Export a website | Build a static release and export its files locally. | 100% | 0 |
+| J41 | Restore a website draft | Review build history and restore a previous version for editing. | 100% | 0 |
 | J42 | Configure the workspace | Update workspace preferences, policies and protected credentials. | 0% | 4 |
 | J43 | Authorize local folders | Validate folder paths and restrict access to trusted locations. | 100% | 0 |
 | J44 | Diagnose service problems | Check service health, inspect diagnostics and retry unavailable operations. | 0% | 4 |

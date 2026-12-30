@@ -1,6 +1,6 @@
 # 040 — Local website page editor (`/page-editor`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J38 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J38 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Revise page copy and select photographs for publication. Apply the linked criter
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 039. [Parent epic](112-website-creation-editing-and-publishing.md) · [Completion rules](../definition-of-done.md)
+
+tests/sites.test.js covers authoring, mobile preview, review, deterministic local ZIP builds, permission denial and restoration.

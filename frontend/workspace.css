@@ -44,3 +44,4 @@ video { width:100%; max-height:55vh }
 .frames.zoomed img{width:auto;max-width:none;max-height:none}
 .monochrome{filter:grayscale(1)}
 .proof { width:100%; max-height:60vh; object-fit:contain }
+.viewport { overflow:auto;max-width:100% } .viewport iframe { border:1px solid var(--color-border-default);max-width:none }

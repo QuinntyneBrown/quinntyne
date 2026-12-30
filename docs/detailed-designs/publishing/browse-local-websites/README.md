@@ -85,3 +85,7 @@ Inside `Local Workspace API`, `SitesController` separates primary site listing (
 When secondary site details fail (`partial`), `SitesPage` keeps available site cards operational and offers inline `Retry`, while also handling `offline` and `forbidden` states cleanly.
 
 ![Sequence diagram for recovering from partial failure and degraded states on sites](diagrams/sequence-recover-partial-or-offline.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

@@ -84,3 +84,7 @@ Selecting `Portfolio`, `Catalog`, or `Personal` updates the preview immediately 
 Duplicate hostnames, protocol/path inputs, and `read-only` sessions block site creation without mutating local storage and preserve typed inputs on validation or persistence failure.
 
 ![Sequence diagram for rejecting duplicate or invalid hostnames and enforcing read-only mode](diagrams/sequence-handle-duplicate-and-invalid-hostname.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

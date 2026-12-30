@@ -85,3 +85,7 @@ Inside `Local Workspace API`, `SitePagesController` routes page loads and draft 
 Blank `Public title` triggers `invalid` (`Enter a value for public title.`), `read-only` disables editing and returns `403` on direct writes, and local write failures preserve unsaved form changes.
 
 ![Sequence diagram for validation, read-only, and failure guards in page editor](diagrams/sequence-validation-and-readonly-guards.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

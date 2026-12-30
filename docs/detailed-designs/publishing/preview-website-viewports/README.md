@@ -85,3 +85,7 @@ Inside `Local Workspace API`, `SitePreviewController` dispatches `RenderSitePage
 `PreviewPage` handles missing drafts (`empty`), local renderer failures (`error` with `Try again`), cached local reads (`offline`), and unauthorized access (`forbidden` returning `403`).
 
 ![Sequence diagram for handling degraded states in website preview](diagrams/sequence-handle-preview-degraded-states.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

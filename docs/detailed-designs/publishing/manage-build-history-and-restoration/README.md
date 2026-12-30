@@ -85,3 +85,7 @@ Inside `Local Workspace API`, `SiteHistoryController` routes history listing, st
 Activating `Restore as draft` opens `restore-an-earlier-draft`, requires explicit owner acceptance on the `confirm` step stating any public copy stays unchanged, replaces local workspace drafts transactionally (`draft-restored`), and leaves drafts intact on cancellation or failure.
 
 ![Sequence diagram for confirmation-gated draft restoration](diagrams/sequence-restore-earlier-draft.png)
+
+## Local publishing runtime (038–043)
+
+Store template pages and revisions in SQLite. Use a sandboxed preview. Require owner checks, enforce public permission for every frame, and render escaped HTML and metadata-free JPEGs to a reproducible ZIP with fixed entry timestamps. Store the archive and draft snapshot together. Recheck permissions on download. Restore only local draft content after confirmation.

@@ -71,14 +71,14 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [036 — Client contacts and local email outbox (`/clients`)](036-client-contacts-and-local-email-outbox-clients.md)
 - Completed · [037 — Client estimates, versions, acceptance and payment ledger (`/estimates`)](037-client-estimates-versions-acceptance-and-payment-ledger.md)
 
-## [112 — Website creation, editing and publishing](112-website-creation-editing-and-publishing.md) · Open
+## [112 — Website creation, editing and publishing](112-website-creation-editing-and-publishing.md) · Completed
 
-- Open · [038 — Local websites directory (`/sites`)](038-local-websites-directory-sites.md)
-- Open · [039 — Website creation from templates (`/new-site`)](039-website-creation-from-templates-new-site.md)
-- Open · [040 — Local website page editor (`/page-editor`)](040-local-website-page-editor-page-editor.md)
-- Open · [041 — Responsive website preview (`/preview`)](041-responsive-website-preview-preview.md)
-- Open · [042 — Owner-reviewed local static release (`/release`)](042-owner-reviewed-local-static-release-release.md)
-- Open · [043 — Build history, static export and draft restoration (`/history`)](043-build-history-static-export-and-draft-restoration-histo.md)
+- Completed · [038 — Local websites directory (`/sites`)](038-local-websites-directory-sites.md)
+- Completed · [039 — Website creation from templates (`/new-site`)](039-website-creation-from-templates-new-site.md)
+- Completed · [040 — Local website page editor (`/page-editor`)](040-local-website-page-editor-page-editor.md)
+- Completed · [041 — Responsive website preview (`/preview`)](041-responsive-website-preview-preview.md)
+- Completed · [042 — Owner-reviewed local static release (`/release`)](042-owner-reviewed-local-static-release-release.md)
+- Completed · [043 — Build history, static export and draft restoration (`/history`)](043-build-history-static-export-and-draft-restoration-histo.md)
 
 ## [113 — Personal public website](113-personal-public-website.md) · Completed
 
