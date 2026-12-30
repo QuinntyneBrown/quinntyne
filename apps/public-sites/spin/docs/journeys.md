@@ -4,3 +4,4 @@
 
 [Issue 124](issues/124-connect-bike-headline.md) tracks the Connect Bike headline against the approved Spin frame.
 [Issue 125](issues/125-class-screen-typography.md) tracks typography across the class and results screens.
+[Issue 126](issues/126-monospace-metadata-typography.md) tracks monospace metadata typography parity across all four Spin screens.

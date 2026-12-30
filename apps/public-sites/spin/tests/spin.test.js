@@ -114,6 +114,36 @@ test("L2-083 and L2-085 use the approved class and result typography", async (t)
     assert.equal(await result.evaluate((el) => getComputedStyle(el).fontFamily), "serif");
   }
 });
+test("L2-082–085 monospace metadata matches the approved Spin frame", async (t) => {
+  const p = await open(t);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const width of [390, 1280]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.goto(url);
+      const homeMono = await p.evaluate(async () => {
+        await document.fonts.ready;
+        return [
+          getComputedStyle(document.querySelector("header small")).fontFamily,
+          getComputedStyle(document.querySelector(".step small")).fontFamily,
+          getComputedStyle(document.querySelector(".poster span")).fontFamily,
+        ];
+      });
+      assert.deepEqual(homeMono, ["monospace", "monospace", "monospace"]);
+    }
+  }
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await p.goto(url);
+  await click(p, "Use simulator");
+  await click(p, "Start ride");
+  const rideMono = await p.evaluate(() => [
+    getComputedStyle(document.querySelector(".cue")).fontFamily,
+    getComputedStyle(document.querySelector("time")).fontFamily,
+    getComputedStyle(document.querySelector(".metrics")).fontFamily,
+  ]);
+  assert.deepEqual(rideMono, ["monospace", "monospace", "monospace"]);
+});
 test("L2-082–085 responsive mock and app", async (t) => {
   const p = await open(t);
   for (const colorScheme of ["dark", "light"])

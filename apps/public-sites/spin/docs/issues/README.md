@@ -7,3 +7,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Completed · [123 — Spin App public website (`public-sites/spin`)](123-spin-app-public-website.md)
 - Implemented · [124 — Match the Connect Bike headline](124-connect-bike-headline.md)
 - Implemented · [125 — Match Spin’s class and results typography](125-class-screen-typography.md)
+- Implemented · [126 — Match Spin’s monospace metadata typography](126-monospace-metadata-typography.md)
