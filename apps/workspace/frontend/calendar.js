@@ -37,11 +37,13 @@ export function calendar(content, weekly, readOnly) {
     agenda.replaceChildren();
     for (const event of events.filter((e) => e.day === day)) {
       const row = document.createElement(
-        event.kind === "personal" ? "div" : "a",
+        weekly && event.kind === "personal" ? "div" : "a",
       );
       row.id = "event-" + event.id;
       if (event.kind !== "personal")
         row.href = "/" + event.kind + "?event=" + event.id;
+      else if (!weekly)
+        row.href = "/calendar?day=" + encodeURIComponent(event.day) + "#event-" + event.id;
       if (weekly) {
         row.textContent = event.time + "  " + event.title;
         agenda.append(row);
@@ -54,11 +56,14 @@ export function calendar(content, weekly, readOnly) {
       const title = document.createElement("strong");
       title.textContent = event.title;
       description.append(title);
-      if (event.kind !== "personal") {
-        const category = document.createElement("small");
-        category.textContent = { "meeting-room": "Meeting room", shoot: "Photography", family: "Family" }[event.kind] || event.kind;
-        description.append(category);
-      }
+      const category = document.createElement("small");
+      category.textContent = {
+        personal: "Personal",
+        "meeting-room": "Meeting room",
+        shoot: "Photography",
+        family: "Family",
+      }[event.kind] || event.kind;
+      description.append(category);
       row.append(time, " ", description);
       agenda.append(row);
     }

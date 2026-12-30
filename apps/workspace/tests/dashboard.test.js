@@ -34,6 +34,11 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
       .waitFor();
   const feature = p.locator(".today-feature");
   await feature.locator("img").waitFor();
+  await feature.getByRole("link", { name: "Chat with Shutter" }).waitFor();
+  await feature.getByText(/\d+ photographs?/).waitFor();
+  const event = p.locator(".agenda > *").filter({ hasText: "Weekly planning" });
+  assert.ok(await event.getByText("Personal", { exact: true }).isVisible());
+  assert.ok((await event.boundingBox()).height >= 70);
   assert.equal(await feature.locator("img").evaluate((img) => getComputedStyle(img).position), "absolute");
   assert.equal(await p.getByRole("navigation", { name: "Personal" }).getByRole("link", { name: "Today" }).getAttribute("aria-current"), "page");
 });
@@ -70,9 +75,28 @@ test("the Today date and greeting follow the active route", async (t) => {
   for (let visit = 0; visit < 2; visit++) {
     await p.getByRole("heading", { name: /Quinntyne/ }).waitFor();
     assert.equal(await date.count(), 1);
+    await navigation.getByText("All pages", { exact: true }).click();
     await navigation.getByRole("link", { name: "Calendar", exact: true }).click();
     await p.getByRole("heading", { name: "Calendar", exact: true }).waitFor();
     assert.equal(await date.count(), 0);
     await navigation.getByRole("link", { name: "Today", exact: true }).click();
   }
+});
+
+test("Today keeps branded shortcuts and full navigation reachable at the rail breakpoint", async (t) => {
+  const p = await browser(t);
+  await p.setViewportSize({ width: 851, height: 900 });
+  const shortcuts = p.getByRole("navigation", { name: "Workspace shortcuts" });
+  assert.ok(await shortcuts.isVisible());
+  await shortcuts.getByText("All pages", { exact: true }).click();
+  assert.ok(await shortcuts.getByRole("link", { name: "Calendar", exact: true }).isVisible());
+  await p.setViewportSize({ width: 850, height: 900 });
+  assert.equal(await shortcuts.isVisible(), false);
+  await p.getByRole("button", { name: "Open menu" }).click();
+  const drawer = p.getByRole("dialog", { name: "Workspace menu" });
+  assert.ok(await drawer.getByRole("link", { name: "Calendar", exact: true }).isVisible());
+  await p.keyboard.press("Escape");
+  assert.ok(await p.getByRole("link", { name: "Review approvals" }).isVisible());
+  await p.getByRole("button", { name: "Search workspace" }).click();
+  await p.getByRole("searchbox").waitFor();
 });

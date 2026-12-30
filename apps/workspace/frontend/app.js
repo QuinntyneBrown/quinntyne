@@ -40,15 +40,25 @@ for (const [group, routes] of Object.entries(groups)) {
 }
 const drawer = $("#drawer");
 const desktop = matchMedia("(min-width:62rem)");
+const todayDesktop = matchMedia("(width > 850px)");
+const destinations = !access.viewer && todayChrome(
+  nav.firstElementChild, $("aside"), $(".topbar"), $("#menu"),
+);
 function placeNavigation() {
   drawer.close();
-  const parent = desktop.matches ? $("aside") : drawer;
+  const compact = current === "today" && destinations;
+  document.body.toggleAttribute("data-today-chrome", Boolean(compact));
+  let parent = drawer;
+  if (compact && todayDesktop.matches) parent = destinations;
+  if (!compact && desktop.matches) parent = $("aside");
+  if (destinations && parent !== destinations) destinations.open = false;
   parent.append(nav);
-  if (desktop.matches)
+  if (!compact && desktop.matches)
     nav.querySelector("[aria-current]").scrollIntoView({ block: "nearest" });
 }
 placeNavigation();
 desktop.onchange = placeNavigation;
+todayDesktop.onchange = placeNavigation;
 $("#menu").onclick = () => drawer.showModal();
 $("#drawer button").onclick = () => drawer.close();
 
@@ -93,7 +103,7 @@ import { websites } from "./sites.js";
 import { bots } from "./bots.js";
 import { work } from "./jobs.js";
 import { meetings } from "./meetings.js";
-import { dashboard } from "./today.js";
+import { dashboard, todayChrome } from "./today.js";
 import { offline } from "./connection.js";
 function display(content) {
   if (current === "today" && !access.viewer) {
@@ -152,7 +162,7 @@ function switchPage() {
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
-  drawer.close();
+  placeNavigation();
   document.onkeydown = null;
   const old = $("#content");
   old.cleanup?.();

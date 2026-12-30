@@ -36,3 +36,7 @@ The Today frame `sfRFouruLXRFqXPJZNrUL3` and [default mock](../mocks/pages/today
 The Today date is removed on in-app navigation. Calendar frame `kETijZcrndAQUp57uGTAyq` and its [default mock](../mocks/pages/calendar/default.html) show the Calendar heading without Today's date. The J01 regression visits both routes twice and checks that Today renders a single date each time.
 
 The populated Today frame and its default mock agree on the personal tabs, top-level Add task action, calendar timeline, full-bleed collection cover, approvals and health strip. The dashboard uses the existing workspace fonts and theme tokens, task dialog and live feeds for these surfaces. The browser regression covers the photo overlay and selected Today tab alongside empty recovery. The shared navigation and remaining pixel differences are tracked separately from these dashboard changes.
+
+Today uses a compact branded rail above 850 px and the workspace menu at narrower widths, as in the approved frame. All pages remain available through the rail disclosure and the menu. The header retains the theme switch and adds the Personal breadcrumb and the approvals shortcut. The dashboard test exercises navigation and search on either side of the rail breakpoint.
+
+Populated agenda rows display the event category and link to the related route or the dated calendar entry. The feature cover shows the photo count from the current collection and retains the Shutter shortcut. Pending approvals use the inbox icon, a secondary status line and a chevron.

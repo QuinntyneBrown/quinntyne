@@ -4,7 +4,11 @@ import { request } from "./records.js";
 const trigger = document.createElement("button");
 const viewer = JSON.parse(document.body.dataset.access).viewer;
 trigger.className = "btn btn--ghost";
-trigger.textContent = "Search workspace";
+trigger.classList.add("workspace-search-trigger");
+trigger.setAttribute("aria-label", "Search workspace");
+trigger.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+  <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
+</svg><span class="today-search-label">Search</span><span class="search-label">Search workspace</span><kbd aria-hidden="true">⌘ K</kbd>`;
 trigger.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
 document.querySelector(".topbar__spacer").after(trigger);
 const dialog = document.createElement("dialog");

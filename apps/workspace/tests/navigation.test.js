@@ -11,6 +11,8 @@ test("navigate all workspace destinations and switch themes", async (t) => {
   const sidebar = p.locator("nav.sidebar");
   assert.equal(await sidebar.locator("a").count(), 39);
   for (const route of routes) {
+    if (await p.locator(".today-destinations:not([open]) summary").isVisible())
+      await p.locator(".today-destinations summary").click();
     await sidebar.locator('a[href="/' + route + '"]').click();
     await p.waitForURL("**/" + route);
     assert.ok(await p.locator("main h1").innerText());
