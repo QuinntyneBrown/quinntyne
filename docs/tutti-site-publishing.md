@@ -32,7 +32,11 @@ Plan each discovered site independently. Run recovery only on failure. Derive ed
 
 ## Running on [Tutti](https://tutti.local)
 
-Use factory mode with `localOnly: false`. Eligible computers receive jobs and sanitized artifacts. Preserve parity's external worker restrictions.
+Select **Run on → Externally** for every template. Set `"externalOnly": true` and `"localOnly": false` on each workflow definition.
+
+The originating computer coordinates only. Eligible peers execute all work, including generated issues, nested parity runs, retries and repairs.
+
+Verify placement before dispatch and after recovery. If no peer qualifies, report Tutti's waiting reason and preserve external placement.
 
 Each ID table defines a workflow. P11 generates B jobs. Each row defines one card. Letters identify separate runs.
 
@@ -43,19 +47,25 @@ Each ID table defines a workflow. P11 generates B jobs. Each row defines one car
 - Read validated producer files under `$TUTTI_INPUT_DIR`. Write verified regular files directly under `$TUTTI_ARTIFACTS_DIR`.
 - Limit outputs to 32 files per card, each within `$TUTTI_ARTIFACT_MAX_BYTES`. Exclude credentials, private drafts and customer data.
 - Between runs, pass verified commit SHAs and authorized evidence links explicitly. Never assume shared disks or automatic cross-run dependencies.
-- Use the [factory runner](../.agents/skills/tutti/scripts/run.py) with a rendered definition. Keep the same UUID for polling.
+- Use the authenticated owner session with TLS and CSRF protection. Preserve the UUID and exact definition through polling.
 
-```sh
-python3 .agents/skills/tutti/scripts/run.py factory start "$ID" "$DEFINITION"
-python3 .agents/skills/tutti/scripts/run.py factory watch "$ID"
-```
+| Operation | Tutti API |
+| --- | --- |
+| Start | `POST /api/workflows` with `{"id":"<UUID>","definition":<rendered JSON>}` |
+| Monitor | `GET /api/workflows/{id}` every ten seconds. Verify external placement and inspect active jobs. |
+| Evidence | `GET /api/workflows/{id}/artifacts` after each checkpoint and before recovery. |
 
 ### Dispatch policy
 
+For two or three computers including the origin, schedule one or two workers. Count the coordinator separately.
+
+If two or three external computers are available, fill those slots using the corresponding rows below.
+
 Target 100% useful occupancy while eligible work exists. Count productive computer-minutes divided by available computer-minutes across the participating pool.
 
-| Computers | First available | Second available | Third available |
+| External workers | First available | Second available | Third available |
 | --- | --- | --- | --- |
+| 1 | Alternate ready issues and independent checks sequentially | — | — |
 | 2 | Workspace implementation | Site implementation, then independent verification | — |
 | 3 | Workspace implementation | Site implementation | Next site discovery, verification or eligible parity |
 
@@ -237,10 +247,9 @@ Recover failed work without duplicating commits or releases. Preserve reproducib
 
 Resume only failed job IDs from Tutti's resume plan. Stop after two automatic attempts or one repeated unresolved cause.
 
-```sh
-python3 .agents/skills/tutti/scripts/run.py factory artifacts "$ID"
-python3 .agents/skills/tutti/scripts/run.py factory resume "$ID" "$CHOICES"
-```
+Read `GET /api/workflows/{id}/resume`. Select failed jobs only. Send `{"steps":[{"jobId":"<failed UUID>"}]}` to `POST /api/workflows/{id}/resume`.
+
+Verify `externalOnly` remains true. Check the executing computer differs from the origin for every job.
 
 Use the owning application's `docs/issues/TEMPLATE.md`. Include severity, environment, reproduction, expected and actual behavior, run links, SHA and owner.
 
