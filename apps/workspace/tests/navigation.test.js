@@ -5,6 +5,23 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { browser } from "./browser.js";
 
+test("desktop navigation uses the approved rail width across workspace pages", async (t) => {
+  const p = await browser(t);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    for (const route of ["calendar", "family"]) {
+      await p.goto("/" + route);
+      const rail = p.locator("aside");
+      await p.setViewportSize({ width: 991, height: 900 });
+      assert.equal(await rail.isVisible(), false);
+      for (const width of [992, 1280]) {
+        await p.setViewportSize({ width, height: 900 });
+        assert.equal((await rail.boundingBox())?.width, 220, route + " " + colorScheme + " " + width);
+      }
+    }
+  }
+});
+
 test("navigate all workspace destinations and switch themes", async (t) => {
   const p = await browser(t);
   const routes = readdirSync("apps/workspace/docs/mocks/pages");

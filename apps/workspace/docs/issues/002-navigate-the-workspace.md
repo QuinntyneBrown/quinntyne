@@ -30,3 +30,5 @@ Reach all 39 destinations, switch themes and skip to main content. Verify criter
 Dependencies — 001. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · Completion rules (`docs/definition-of-done.md`)
 
 Verified the Life OS frame, existing mock inventory and tests/navigation.test.js across 39 routes at five widths. Domain content is tracked separately.
+
+The workspace frame and Calendar and Family mocks use a 220 px desktop navigation rail. Apply that width to the workspace shell and verify it in both themes at the existing desktop breakpoint. The mobile drawer keeps its own dimensions.
