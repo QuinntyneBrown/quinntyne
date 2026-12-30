@@ -1285,7 +1285,7 @@ body {
 }
 
 @media (min-width: 1021px) and (prefers-color-scheme: light) {
-  .mp-hero__lead {
+  .mp-hero .mp-hero__lead {
     max-width: 39.5em;
   }
 
@@ -1304,5 +1304,16 @@ body {
 @media (max-width: 680px) {
   .mp-detail-card .mp-payment-box__note {
     line-height: 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .mp-inquiry-header .mp-hero__lead {
+    max-width: 41em;
+  }
+
+  .mp-form-card .mp-input,
+  .mp-form-card .mp-textarea {
+    font-family: system-ui, sans-serif;
   }
 }

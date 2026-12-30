@@ -53,3 +53,9 @@ The archived hover viewport can be matched by changing the whole page to the dar
 The archived success case selects Interac e-Transfer. The local title test used Cash, a different message and a different pickup window. It also opened the inquiry directly. The new draft content assertion failed on Cash. Entering through the first item and reproducing the recorded buyer inputs exercises the actual 1280×900 light workflow.
 
 In two M5 matrix runs with the recorded text, correcting only the payment choice reduced the success discrepancy from 72,665 to 71,514 pixels. All other counts were unchanged between runs. All 21 corrected capture pairs repeated exactly against SHA-256 checked references, five screens matched and 1,096,042 pixels differed across the matrix. All seven crops remain open. This corrects the comparison, with no change to the product or its default payment.
+
+### M5 inquiry typography
+
+The desktop catalog width also constrained the inquiry introduction, separating CAD from payment. The new browser test failed at 1280px. A separate inquiry width keeps the phrase together on desktop and tablet. Buyer inputs and the message use the system sans face in light mode. The test now passes at 1280, 768 and 390px.
+
+All 21 pairs repeated exactly against the original SHA-256 checked images. Differences fell from 1,096,042 to 1,087,560 pixels. The light desktop default, validation and prepared draft improved by 636, 636 and 6,551 pixels. Tablet improved by 445 and phone by 214. All other cases were unchanged. Five screens match. Sixteen screens and all seven crops remain open, including the conflicting header references in issue 134.

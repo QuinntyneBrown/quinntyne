@@ -835,3 +835,27 @@ test("L2-081: light specifications and payment controls align at all reference w
     ...widths.map(() => ["0px", "3px 0px 0px"]),
   ]);
 });
+
+test("L2-081: light inquiry keeps payment together and uses system text for buyer entries", async (t) => {
+  const page = await openMarketplace(t);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.locator(".mp-card__trigger").first().click();
+  await page.locator("[data-contact-seller]").click();
+  for (const width of [1280, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    if (width >= 768) {
+      const lines = await page.locator(".mp-inquiry-header p").evaluate(el => {
+        const range = document.createRange();
+        range.setStart(el.firstChild, 0);
+        range.setEnd(el.firstChild, el.textContent.indexOf(", and a local"));
+        return range.getClientRects().length;
+      });
+      assert.equal(lines, 1, "keep CAD payment on the first line at " + width);
+    }
+    const families = await page.locator(".mp-form-card .mp-input, .mp-form-card textarea")
+      .evaluateAll(fields => fields.map(field => getComputedStyle(field).fontFamily));
+    assert.equal(families.length, 4);
+    for (const family of families) assert.match(family, /^system-ui/);
+  }
+});
