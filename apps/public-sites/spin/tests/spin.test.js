@@ -62,6 +62,29 @@ test("L2-082–085 simulator, interval boundary, pause and local result", async 
     record.best,
   );
 });
+test("L2-082 Connect Bike uses one serif for both headline lines", async (t) => {
+  const p = await open(t);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const width of [390, 768, 1280]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.goto(url);
+      const heading = p.getByRole("heading", { name: "Ride into sunset." });
+      const typography = await heading.evaluate((element) => {
+        const title = getComputedStyle(element);
+        const accent = getComputedStyle(element.querySelector("em"));
+        return [
+          title.fontFamily,
+          title.fontWeight,
+          accent.fontFamily,
+          accent.fontStyle,
+          accent.display,
+        ];
+      });
+      assert.deepEqual(typography, ["serif", "400", "serif", "italic", "block"]);
+    }
+  }
+});
 test("L2-082–085 responsive mock and app", async (t) => {
   const p = await open(t);
   for (const colorScheme of ["dark", "light"])

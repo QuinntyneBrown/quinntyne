@@ -10,5 +10,6 @@ node --test apps/public-sites/spin/tests/*.test.js
 - Journeys: J62 (see [journeys.md](journeys.md))
 - Specs: [L1](specs/L1.md) · [L2](specs/L2.md)
 - Detailed design: [detailed-designs](detailed-designs/README.md)
+- Connect Bike headline: [issue 124](issues/124-connect-bike-headline.md) and the L2-082 browser regression.
 - Mocks: [mocks](mocks/README.md)
 - Build contract: repo-level `docs/public-sites-build.md`
