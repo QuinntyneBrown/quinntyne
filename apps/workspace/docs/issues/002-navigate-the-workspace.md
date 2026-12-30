@@ -32,3 +32,5 @@ Dependencies — 001. [Parent epic](101-workspace-navigation-and-daily-dashboard
 Verified the Life OS frame, existing mock inventory and tests/navigation.test.js across 39 routes at five widths. Domain content is tracked separately.
 
 The workspace frame and Calendar and Family mocks use a 220 px desktop navigation rail. Apply that width to the workspace shell and verify it in both themes at the existing desktop breakpoint. The mobile drawer keeps its own dimensions.
+
+The Today, Calendar and Family frames reuse the workspace mark and outlined wordmark. The shared workspace template uses those approved paths. The L2-001 regression verifies the single-line mark and wordmark geometry on Calendar and Family at desktop widths in both themes and checks the accessible Today home link.

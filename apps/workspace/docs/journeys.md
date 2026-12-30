@@ -1,6 +1,6 @@
 | ID | Name | Description | Completion % | Effort (days) |
 | --- | --- | --- | --- | --- |
-| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. [Navigation checks](issues/002-navigate-the-workspace.md) cover the desktop rail and mobile drawer. | 100% | 0 |
+| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. [Navigation checks](issues/002-navigate-the-workspace.md) cover the desktop rail, shared wordmark and mobile drawer. | 100% | 0 |
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop, empty recovery, populated planning card spacing and the collection cover. | 100% | 0 |

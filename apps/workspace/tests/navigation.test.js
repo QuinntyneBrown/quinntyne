@@ -17,9 +17,17 @@ test("desktop navigation uses the approved rail width across workspace pages", a
       for (const width of [992, 1280]) {
         await p.setViewportSize({ width, height: 900 });
         assert.equal((await rail.boundingBox())?.width, 220, route + " " + colorScheme + " " + width);
+        const mark = rail.locator(".sidebar__brand svg[aria-hidden=true]");
+        const wordmark = rail.getByRole("img", { name: "Quinntyne", exact: true });
+        const [symbol, word] = await Promise.all([mark.boundingBox(), wordmark.boundingBox()]);
+        assert.deepEqual(symbol, { x: 26, y: 27, width: 31, height: 31 });
+        assert.deepEqual(word, { x: 62.8125, y: 27, width: 108.5, height: 31 });
       }
     }
   }
+  await p.goto("/today");
+  const brand = p.getByRole("link", { name: "Quinntyne", exact: true });
+  assert.ok(await brand.getByRole("img", { name: "Quinntyne", exact: true }).isVisible());
 });
 
 test("navigate all workspace destinations and switch themes", async (t) => {
