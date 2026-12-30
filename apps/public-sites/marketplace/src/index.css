@@ -254,7 +254,7 @@ body {
   border-radius: 10px;
   border: 1px solid var(--mp-border);
   background: var(--mp-surface);
-  min-width: 108px;
+  min-width: 111px;
 }
 
 .mp-stat__num {

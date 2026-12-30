@@ -6,3 +6,4 @@ The populated catalog entry point has a separate [visual repair record](issues/1
 The catalog search and selects have a [control typography repair](issues/124-marketplace-control-typography.md) with before and after measurements.
 The detail, inquiry and no-results screens have a [shared heading typography repair](issues/125-secondary-heading-typography.md).
 The tablet catalog has a [filter-row spacing repair](issues/126-tablet-filter-row.md).
+The catalog highlight stat cards have a [width and mobile wrapping repair](issues/127-mobile-catalog-stat-wrapping.md).

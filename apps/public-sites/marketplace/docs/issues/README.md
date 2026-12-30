@@ -9,3 +9,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [124 — Match Marketplace catalog filter text size](124-marketplace-control-typography.md)
 - Implemented · [125 — Match Marketplace detail, inquiry and no-results headings](125-secondary-heading-typography.md)
 - Implemented · [126 — Keep the Marketplace tablet filter controls in one row](126-tablet-filter-row.md)
+- Implemented · [127 — Match Marketplace catalog stat card width and mobile wrapping](127-mobile-catalog-stat-wrapping.md)

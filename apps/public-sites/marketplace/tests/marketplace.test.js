@@ -242,6 +242,32 @@ test("L2-081: tablet catalog keeps the availability toggle on the filter row", a
   assert.ok(toggle.height >= 44);
 });
 
+test("L2-081: mobile catalog wraps the third highlight stat card to match the approved layout", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.fonts.ready);
+
+  const stats = page.locator(".mp-hero__stats .mp-stat");
+  assert.equal(await stats.count(), 3);
+  const [first, second, third] = await Promise.all([
+    stats.nth(0).boundingBox(),
+    stats.nth(1).boundingBox(),
+    stats.nth(2).boundingBox(),
+  ]);
+  assert.ok(first && second && third);
+  assert.equal(first.y, second.y);
+  assert.ok(third.y > first.y + first.height, "expected third stat card on second row at 390px");
+  assert.equal(third.x, first.x);
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  const tabletBoxes = await Promise.all([
+    stats.nth(0).boundingBox(),
+    stats.nth(1).boundingBox(),
+    stats.nth(2).boundingBox(),
+  ]);
+  assert.equal(tabletBoxes[0].y, tabletBoxes[2].y, "expected all three stat cards in one row at 768px");
+});
+
 test("L2-079, L2-081: detail, inquiry and no-results use the approved regular serif", async (t) => {
   const page = await openMarketplace(t);
   const font = (locator) => locator.evaluate((element) => getComputedStyle(element).fontFamily);
