@@ -1,6 +1,6 @@
 # 013 — Local documents library (`/documents`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J11 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Add, read and edit local documents for later reference. Apply the linked criteri
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](104-documents-and-knowledge-management.md) · [Completion rules](../definition-of-done.md)
+
+tests/documents.test.js verifies creation, blank text validation, editing, reload and chat reference transfer.

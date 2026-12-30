@@ -6,9 +6,11 @@ import { stage,approve,FolderDenied,confine } from './roots.js'
 import { statSync } from 'node:fs'
 import { metadata } from './github.js'
 import { localIssues } from './issues.js'
+import { library } from './library.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body BLOB NOT NULL, revision INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS repositories (id INTEGER PRIMARY KEY, name TEXT, path TEXT, visibility TEXT, url TEXT, starred INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS roots (id INTEGER PRIMARY KEY, path TEXT UNIQUE, approved INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS engagements (id INTEGER PRIMARY KEY, name BLOB NOT NULL)')
@@ -32,7 +34,7 @@ async function read(req) {
   const chunks = []
   for await(const chunk of req){
     bytes += chunk.length
-    if(bytes>16384) return null
+    if(bytes>512000) return null
     chunks.push(chunk)
   }
   try { return JSON.parse(Buffer.concat(chunks).toString()) } catch { return null }
@@ -68,6 +70,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path.startsWith('/api/documents')) return library(db,req.method,path,body,send,res)
   if(/^\/api\/issues\/\d+$/.test(path) && req.method==='GET'){
     const row=db.prepare('SELECT path FROM repositories WHERE id=?').get(path.split('/').at(-1))
     if(!row) return res.writeHead(404).end()

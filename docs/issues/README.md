@@ -24,7 +24,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 ## [104 — Documents and knowledge management](104-documents-and-knowledge-management.md) · Open
 
-- Open · [013 — Local documents library (`/documents`)](013-local-documents-library-documents.md)
+- Completed · [013 — Local documents library (`/documents`)](013-local-documents-library-documents.md)
 - Open · [014 — Chaptered videos library (`/videos`)](014-chaptered-videos-library-videos.md)
 
 ## [105 — Software projects, repositories and issues](105-software-projects-repositories-and-issues.md) · Completed

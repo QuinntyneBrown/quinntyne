@@ -90,3 +90,7 @@ Saving inline edits rejects blank document text in `Invalid` (`Enter a value for
 Opening `add-document` blocks blank `Title` input in `Invalid` (`Enter a value for title.`), locks duplicate submissions in `Busy`, persists the new `LibraryDocument` locally with `added-to-library`, and preserves typed input in `Failed` on disconnect.
 
 ![Sequence diagram for adding a document to the local library](diagrams/sequence-add-document.png)
+
+## Local reference storage (013)
+
+Use protected SQLite records for titles and text, keyed by stable ID. Keep the selected reference in the URL. Require a matching revision to save. Render a read-only view when the service disallows edits. Pass only the reference ID to Chat.
