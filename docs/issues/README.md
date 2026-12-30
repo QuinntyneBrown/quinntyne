@@ -117,7 +117,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [063 — Permissions, `forbidden` and `read-only` Enforcement, and Bot Capability Limits](063-permissions-forbidden-and-read-only-enforcement-and-bot.md)
 - Open · [064 — Explicit Owner Confirmation Gates and Zero-Silent-Outbound Guarantee](064-explicit-owner-confirmation-gates-and-zero-silent-outbo.md)
 - Open · [065 — Public Form Privacy, Zero Storage, and Input/Output Hygiene (OWASP Top 10)](065-public-form-privacy-zero-storage-and-input-output-hygie.md)
-- Open · [066 — Trusted Local Folder Validation and Path-Traversal Confinement](066-trusted-local-folder-validation-and-path-traversal-conf.md)
+- Completed · [066 — Trusted Local Folder Validation and Path-Traversal Confinement](066-trusted-local-folder-validation-and-path-traversal-conf.md)
 - Open · [067 — Privacy at Rest, Secret Storage, EXIF Scrubbing, and Immutable Masters & Audit Log](067-privacy-at-rest-secret-storage-exif-scrubbing-and-immut.md)
 
 ## [118 — Responsive design and accessibility](118-responsive-design-and-accessibility.md) · Open

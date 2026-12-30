@@ -74,3 +74,7 @@ Submitting `/` or `~/.ssh` in `add-a-trusted-folder` fails denylist validation (
 When any workspace service (photo import, document read, repository inspection, backup, or static export) requests a file path under `[Proposed production policy]`, `ConfinedFilesystemGateway` rejects `..` segments, NUL bytes, `StagedForValidation` roots, and symlinks resolving outside `ValidatedActive` roots, logging an auditable denial in `/activity` before returning an error (`L2-062` AC1, AC2).
 
 ![Sequence diagram for enforcing real-path confinement and rejecting symlink or traversal escapes](diagrams/sequence-confine-filesystem-access.png)
+
+## Staging and validation (066)
+
+Canonicalize an existing absolute directory, reject sensitive paths, stage it in SQLite, then require explicit validation. Resolve both lexical and canonical names against the same approved root before access. Record denied access in activity without including user-supplied paths.

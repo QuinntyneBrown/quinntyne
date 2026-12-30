@@ -42,7 +42,7 @@
 | J40 | Export a website | Build a static release and export its files locally. | 0% | 5 |
 | J41 | Restore a website draft | Review build history and restore a previous version for editing. | 0% | 3 |
 | J42 | Configure the workspace | Update workspace preferences, policies and protected credentials. | 0% | 4 |
-| J43 | Authorize local folders | Validate folder paths and restrict access to trusted locations. | 0% | 3 |
+| J43 | Authorize local folders | Validate folder paths and restrict access to trusted locations. | 100% | 0 |
 | J44 | Diagnose service problems | Check service health, inspect diagnostics and retry unavailable operations. | 0% | 4 |
 | J45 | Restore workspace data | Verify a backup and recover local records safely. | 0% | 5 |
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 0% | 6 |

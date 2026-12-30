@@ -66,3 +66,5 @@ import { business } from './business.js'
 if(current==='business') business(document.querySelector('#content'))
 import { activity } from './activity.js'
 if(current==='activity') activity(document.querySelector('#content'))
+import { settings } from './settings.js'
+if(current==='settings') settings(document.querySelector('#content'))

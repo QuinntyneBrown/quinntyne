@@ -2,9 +2,11 @@ import { DatabaseSync } from 'node:sqlite'
 import { protect,reveal } from './private.js'
 import { initializeAudit,activity,log } from './audit.js'
 import { studio } from './studio.js'
+import { stage,approve,FolderDenied } from './roots.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS roots (id INTEGER PRIMARY KEY, path TEXT UNIQUE, approved INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS engagements (id INTEGER PRIMARY KEY, name BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS assignments (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL DEFAULT 0, body BLOB NOT NULL)')
   db.exec('CREATE TABLE IF NOT EXISTS life (id INTEGER PRIMARY KEY, area TEXT NOT NULL, entry BLOB NOT NULL)')
@@ -46,10 +48,17 @@ export async function api(req,res,db,path){
     return send(result.value)
   } catch(error){
     if(db.isTransaction) db.exec('ROLLBACK')
+    if(error instanceof FolderDenied){
+      log(db,'Folder access denied')
+      return res.writeHead(403).end()
+    }
     throw error
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path==='/api/roots' && req.method==='GET') return send(db.prepare('SELECT * FROM roots').all())
+  if(path==='/api/roots' && req.method==='POST') return send(stage(db,body?.path))
+  if(/^\/api\/roots\/\d+$/.test(path) && req.method==='POST') return send(approve(db,path.split('/').at(-1)))
   if(path==='/api/activity' && req.method==='GET') return send(activity(db))
   if(path.startsWith('/api/studio')) return studio(db,req.method,path,body,send,res)
   if(path==='/api/tasks' && req.method==='GET')
