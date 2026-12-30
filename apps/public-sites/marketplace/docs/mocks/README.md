@@ -14,8 +14,10 @@ Open [index.html](index.html) or any state file directly in a browser. Use the b
 
 ## Verification
 
-```text
-python .claude/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks/marketplace
+From the repository root, run the mock checker with Python 3.
+
+```sh
+python -B .claude/skills/writing-html-mocks/scripts/check_mocks.py apps/public-sites/marketplace/docs/mocks
 ```
 
 ## Coverage

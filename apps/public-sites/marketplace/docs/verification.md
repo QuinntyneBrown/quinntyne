@@ -1,17 +1,26 @@
 # Local CAD Marketplace verification
 
-Run this application's tests independently with:
+From the repository root, use Node.js 22.13 or later and install the locked dependencies and Playwright Chromium.
 
 ```sh
-npm run build -- marketplace
+npm ci
+npx playwright install chromium
+```
+
+Build and test Marketplace independently.
+
+```sh
+npm run build:marketplace
 node --test apps/public-sites/marketplace/tests/*.test.js
 ```
+
+Run `npm run start:marketplace` to build and serve the site locally at `http://127.0.0.1:4285/marketplace/`. The Marketplace build and app tests run without PostgreSQL. For the full repository suite, follow the [repository prerequisites](../../../../README.md#prerequisites) and make `openssl` available on PATH for the gateway tests.
 
 - Journeys: J61 (see [journeys.md](journeys.md))
 - Specs: [L1](specs/L1.md) · [L2](specs/L2.md)
 - Detailed design: [detailed-designs](detailed-designs/README.md)
 - Mocks: [mocks](mocks/README.md)
-- Build contract: repo-level `docs/public-sites-build.md`
+- [Public-site build contract](../../../../docs/public-sites-build.md)
 
 ### M5 keyboard regression 132
 

@@ -19,7 +19,7 @@ The slice is structured into decoupled data, pure domain helpers, local artwork 
 
 **Design and mock assets:**
 - `src/components/marketplace-components.css` — token-driven component primitives (`.mp-listing-card`, `.mp-price-tag`, `.mp-status-badge`, `.mp-filter-bar`, `.mp-payment-note`, `.mp-sold-banner`, `.mp-gallery`, `.mp-inquiry-panel`) consuming `docs/design-system/tokens/tokens.css`.
-- `docs/mocks/marketplace/` — self-contained static HTML mock suite covering `marketplace-catalog`, `marketplace-item`, and `marketplace-inquiry` across all states (`default`, `include-sold`, `no-results`, `sold`, `invalid`, `success`, `sold-blocked`, `loading`, `empty`, `error`) in light and dark themes at phone and desktop widths.
+- [`docs/mocks/`](../mocks/README.md) — self-contained static HTML mock suite covering `marketplace-catalog`, `marketplace-item`, and `marketplace-inquiry` across all states (`default`, `include-sold`, `no-results`, `sold`, `invalid`, `success`, `sold-blocked`, `loading`, `empty`, `error`) in light and dark themes at phone and desktop widths.
 
 **Runtime modules (`src/`):**
 - **`catalog.json`** — standalone editable catalog defining `seller` metadata (`name`, `city`, `contactEmail` using `example.org`, `acceptedPayments`) and `items[]`. Each item carries `id`, `title`, `priceCad` (`>= 0` finite number), `condition` (`"New" | "Like New" | "Good" | "Fair"`), `category`, `status` (`"available" | "sold"`), `pickupArea`, `description`, `specs` (string array), `images` (`[{ ref, alt }]` local references with non-empty alt text), and `listedDate` (ISO `YYYY-MM-DD`).
