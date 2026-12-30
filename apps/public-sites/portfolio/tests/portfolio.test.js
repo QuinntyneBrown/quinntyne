@@ -112,14 +112,17 @@ test("L2-048: selected work keeps the larger image source for the wide hero", as
 
   await p.setViewportSize({ width: 1280, height: 900 });
   await p.reload();
-  const sources = await images.evaluateAll((elements) =>
+  const photos = await images.evaluateAll((elements) =>
     Promise.all(elements.map(async (img) => {
       await img.decode();
-      return img.currentSrc;
+      return { source: img.currentSrc, width: img.naturalWidth };
     })),
   );
-  assert.equal(sources.length, 2);
-  for (const source of sources) assert.match(source, /-2000\.webp$/);
+  assert.equal(photos.length, 2);
+  for (const { source, width } of photos) {
+    assert.match(source, /-2000\.webp$/);
+    assert.ok(width >= 1200, `Desktop hero source is only ${width}px wide`);
+  }
 });
 
 test("portfolio responsive screens in both themes", async (t) => {
