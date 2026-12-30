@@ -102,3 +102,5 @@ Apply foreground, background and border colours in the same frame. Interpolating
 ### Issue 127 - Keyboard return
 
 Escape and Back must restore the original event button after the list remounts, including the featured action. Store a stable control identifier across unmounts and focus after React commits the destination. Direct loads have no opener. Reuse existing focus rings and layouts. No new visual state or token.
+
+Issue 128. Capture without injecting caret styles on an unfocused search field. Compare consecutive PNGs and compare the viewport against the same rectangle of the full page. Keep both original archives immutable. No changes to app, design, mock or tokens.

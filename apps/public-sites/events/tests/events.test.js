@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { capturePreview } from "./capture-preview.js";
 import AxeBuilder from "@axe-core/playwright";
 import { pathToFileURL } from "node:url";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -514,3 +515,21 @@ test("L2-089 (Issue 126): events HTML mocks pass phone/desktop layout, WCAG AA c
     assert.equal(check.color, check.expected, `mock placeholder mismatch in ${colorScheme}`);
   }
 });
+
+for (const colorScheme of ["light", "dark"]) {
+  test("L2-089: repeatable drawer captures in " + colorScheme, async (t) => {
+    const sharp = require("sharp");
+    const page = await openEventsSite(t);
+    const viewport = { width: 390, height: 844 };
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ colorScheme });
+    await page.locator(".ev-menu-toggle").click();
+    await page.locator(".ev-drawer").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const capture = fullPage => capturePreview(page, { fullPage });
+    const first = await capture(true);
+    assert.ok(first.equals(await capture(true)), "full-page drawer changed");
+    const visible = await sharp(first).extract({ left: 0, top: 0, ...viewport }).raw().toBuffer();
+    assert.ok(visible.equals(await sharp(await capture(false)).raw().toBuffer()), "viewport differs");
+  });
+}

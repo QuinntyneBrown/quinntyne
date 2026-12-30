@@ -18,3 +18,5 @@ node --test apps/public-sites/events/tests/*.test.js
 ### M5 keyboard regression 127
 
 Escape previously left focus on BODY. Restore the exact card action or featured action by ID after returning to its source list. Run the app test file after building the site. The assertion checks document.activeElement on the remounted control.
+
+For issue 128 run node --test --test-name-pattern=repeatable apps/public-sites/events/tests/events.test.js after building. Use tests/capture-preview.js for unfocused drawer captures. Keep the native caret style, compare full PNGs in sequence and compare the visible rectangle to the viewport without tolerance. Do not replace the archived images.
