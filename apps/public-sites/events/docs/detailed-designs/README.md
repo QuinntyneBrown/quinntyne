@@ -98,3 +98,7 @@ Apply foreground, background and border colours in the same frame. Interpolating
 ## HTML mock component parity and WCAG AA contrast (Issue 126)
 
 `src/components/events.css` removes `opacity: 0.85` from `.ev-pill__count` (restoring full `>= 4.5:1` WCAG AA contrast on active vermilion category pills in light mode) and applies the same theme-adaptive `.ev-input::placeholder` rule, covered across all 6 mocks in `tests/events.test.js`.
+
+### Issue 127 - Keyboard return
+
+Escape and Back must restore the original event button after the list remounts, including the featured action. Store a stable control identifier across unmounts and focus after React commits the destination. Direct loads have no opener. Reuse existing focus rings and layouts. No new visual state or token.

@@ -7,3 +7,9 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Completed · [124 — Toronto Events public website (`public-sites/events`)](124-toronto-events-public-website.md)
 - Completed · [125 — Match search input placeholder styling to Magic Patterns design](125-events-search-placeholder-parity.md)
 - Completed · [126 — Fix events HTML mock pill contrast and search placeholder parity](126-events-mock-pill-contrast-and-placeholder-parity.md)
+
+- Completed · [127 - Restore keyboard focus on return](127-return-focus.md)
+
+- Open · [128 - Reconcile visual audit evidence](128-audit-replay.md)
+
+- Open · [129 - Resolve light placeholder contrast](129-placeholder-contrast.md)

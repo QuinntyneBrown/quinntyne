@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -96,6 +96,16 @@ export default function TorontoEvents(props: TorontoEventsProps) {
       catalog[0]?.id ||
       "",
   );
+  const opener = useRef<{ page: EventsPage; id: string } | null>(null);
+  useEffect(() => {
+    if (page === "detail" || !opener.current) return;
+    if (page === opener.current.page) {
+      const button = document.getElementById(opener.current.id);
+      (button ?? document.querySelector<HTMLElement>(".ev-nav__btn[aria-current]"))?.focus();
+    }
+    opener.current = null;
+  }, [page]);
+
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<EventCategory>("All");
@@ -130,7 +140,7 @@ export default function TorontoEvents(props: TorontoEventsProps) {
         return;
       }
       if (page === "detail") {
-        setPage("home");
+        setPage(opener.current?.page ?? "home");
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -200,7 +210,8 @@ export default function TorontoEvents(props: TorontoEventsProps) {
     if (typeof window !== "undefined") window.scrollTo(0, 0);
   };
 
-  const openDetail = (eventId: string) => {
+  const openDetail = (eventId: string, button: HTMLButtonElement) => {
+    opener.current = { page, id: button.id };
     setSelectedEventId(eventId);
     navigate("detail");
   };
@@ -251,7 +262,8 @@ export default function TorontoEvents(props: TorontoEventsProps) {
             type="button"
             className="ev-card__media-btn"
             aria-label={`Inspect ${event.title}`}
-            onClick={() => openDetail(event.id)}
+            id={`ev-inspect-${event.id}`}
+            onClick={(e) => openDetail(event.id, e.currentTarget)}
           >
             <img
               src={createEventPosterUri(event.artworkId)}
@@ -306,7 +318,8 @@ export default function TorontoEvents(props: TorontoEventsProps) {
             <button
               type="button"
               className="ev-btn ev-btn--secondary"
-              onClick={() => openDetail(event.id)}
+              id={`ev-details-${event.id}`}
+              onClick={(e) => openDetail(event.id, e.currentTarget)}
             >
               View details
             </button>
@@ -520,7 +533,8 @@ export default function TorontoEvents(props: TorontoEventsProps) {
                       <button
                         type="button"
                         className="ev-btn ev-btn--primary"
-                        onClick={() => openDetail(activeFeatured.id)}
+                        id={`ev-featured-${activeFeatured.id}`}
+                        onClick={(e) => openDetail(activeFeatured.id, e.currentTarget)}
                       >
                         View details &amp; tickets
                       </button>
@@ -702,7 +716,7 @@ export default function TorontoEvents(props: TorontoEventsProps) {
               <button
                 type="button"
                 className="ev-btn ev-btn--secondary"
-                onClick={() => navigate("home")}
+                onClick={() => navigate(opener.current?.page ?? "home")}
               >
                 <ArrowLeft size={16} aria-hidden="true" />
                 Back to Toronto events

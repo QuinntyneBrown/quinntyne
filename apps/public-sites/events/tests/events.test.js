@@ -228,6 +228,7 @@ test("L2-088: event detail view, validated https organizer booking link, zero ch
   await page
     .getByRole("heading", { level: 1, name: /What's on across Toronto/i })
     .waitFor();
+  assert.ok(await card.getByRole("button", { name: /View details/i }).evaluate(el => el === document.activeElement));
 });
 
 test("L2-089: saved events persistence in localStorage and resilient fallback when storage throws", async (t) => {
