@@ -1,6 +1,6 @@
 # NNN — Title
 
-**Status:** Open · **Type:** Slice · **Journey:** Jxx · **Effort:** 1 days
+**Status:** Open · **Type:** Slice · **Journey:** Jxx · **Effort:** 1 day
 
 ## Goal
 
@@ -19,4 +19,6 @@
 
 ## Notes
 
-Dependencies —
+Dependencies — None
+
+If another Marketplace issue must finish first, replace `None` with a relative Markdown link to that issue.

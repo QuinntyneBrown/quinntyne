@@ -22,6 +22,10 @@ Run `npm run start:marketplace` to build and serve the site locally at `http://1
 - Mocks: [mocks](mocks/README.md)
 - [Public-site build contract](../../../../docs/public-sites-build.md)
 
+### Local issue viewer 137
+
+Run `node --test apps/public-sites/marketplace/tests/issues-viewer.test.js`. The tests check the actual index and IDs, then use disposable Markdown fixtures to check template exclusion, checklist counts, dependency links, the empty state and the completion filter.
+
 ### M5 keyboard regression 132
 
 Both Back actions left focus on BODY. Restore Contact seller and then the card matching the selected item ID. Run the app test file after building the site. The assertion checks document.activeElement on the remounted control.
