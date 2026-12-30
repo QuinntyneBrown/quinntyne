@@ -120,3 +120,5 @@ Issue 133 desktop catalog. The light preview ends the first lead line at pickup 
 Issue 133 detail height. The archived light detail references (d074bdb7) use a shorter stacked layout. Give the 13px footer and helper copy a 1.25rem line box on stacked details, including the wrapping payment note on phones. Preserve natural flow, desktop, catalog and inquiry. Reuse existing type and colors. Phone and desktop mock checks passed in both themes.
 
 Issue 135. Preserve the pointer, focus and rendered input styles during capture. Wait for local fonts and finite animations, then compare consecutive native PNGs without masks, cropping, retries or tolerance. Only capture tooling changes. No UI, mock or token changes.
+
+Issue 133 mobile catalog. The d074bdb7 dark and open navigation images show the same compact highlights, shorter heading measure and tighter introduction. Use natural wrapping and existing fonts with the original line boxes. Remove the dark heading line-height compensation. Keep closed light styles. The earlier mock catalog has different content and passed phone and desktop checks in both themes.

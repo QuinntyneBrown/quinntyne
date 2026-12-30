@@ -22,3 +22,5 @@ See [133](issues/133-audit-replay.md) for native screenshot measurements. The 39
 For issue 133 compare cases 1, 4 and 18 from audit 9192eb88 at 1280 by 900 after document.fonts.ready. Check the SHA-256 of each archived reference against the recorded case, then compare native full-page RGB pixels without tolerance. Toggle Include sold in case 4 and use dark mode in case 18. See the issue for measurements.
 
 For issue 135 run node --test --test-name-pattern=repeatable apps/public-sites/marketplace/tests/marketplace.test.js after building. Use tests/capture-preview.js for the tested states where no text caret is active. Wait for fonts and finite animations. Compare consecutive native PNGs without moving the pointer, resetting focus or masking pixels.
+
+Issue 133. Build Marketplace and run node --test --test-name-pattern='mobile catalog' apps/public-sites/marketplace/tests/marketplace.test.js. All four checks passed on M5. See [mobile comparisons](issues/133-audit-replay.md) for residual differences.

@@ -717,3 +717,25 @@ for (const [state, width, height, theme] of [
     assert.ok(first.equals(await capture()), "consecutive screenshots changed");
   });
 }
+
+test("L2-081: mobile catalog heading, introduction and highlights match navigation states", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.fonts.ready);
+  const layout = () => page.evaluate(() => {
+    const lines = selector => {
+      const element = document.querySelector(selector);
+      return Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight));
+    };
+    const rows = new Set([...document.querySelectorAll(".mp-stat")].map(stat => stat.offsetTop));
+    return [lines(".mp-hero h1"), lines(".mp-hero__lead"), rows.size];
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  assert.deepEqual(await layout(), [1, 5, 2]);
+  await page.click(".mp-menu-btn");
+  assert.deepEqual(await layout(), [2, 4, 1]);
+  await page.click(".mp-menu-btn");
+  assert.deepEqual(await layout(), [1, 5, 2]);
+  await page.emulateMedia({ colorScheme: "dark" });
+  assert.deepEqual(await layout(), [2, 4, 1]);
+});

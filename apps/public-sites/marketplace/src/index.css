@@ -1223,14 +1223,32 @@ body {
   }
 }
 
-/* The dark mobile catalog keeps its highlights on one row at 390px. */
-@media (max-width: 680px) and (prefers-color-scheme: dark) {
+/* The open drawer and dark catalog share the compact mobile introduction. */
+@media (max-width: 680px) {
+  .mp-shell:has(.mp-drawer) {
+    --mp-heading-width: 10em;
+    --mp-lead-spacing: -0.02em;
+    --mp-stat-width: 108px;
+  }
+
   .mp-hero__copy h1 {
-    line-height: 1.4;
+    max-width: var(--mp-heading-width, none);
+  }
+
+  .mp-hero__lead {
+    letter-spacing: var(--mp-lead-spacing, normal);
   }
 
   .mp-stat {
-    min-width: 108px;
+    min-width: var(--mp-stat-width, 111px);
+  }
+}
+
+@media (max-width: 680px) and (prefers-color-scheme: dark) {
+  .mp-shell {
+    --mp-heading-width: 10em;
+    --mp-lead-spacing: -0.02em;
+    --mp-stat-width: 108px;
   }
 
   .mp-card__title {

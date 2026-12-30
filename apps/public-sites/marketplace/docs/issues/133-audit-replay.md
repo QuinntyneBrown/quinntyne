@@ -19,3 +19,9 @@ The light introduction wrapped after "in" instead of "pickup". The keyboard, ket
 ### M5 detail follow-up
 
 The first available listing measured 1754px at both 390px and 768px. The regression failed at 390px before the change. With consistent helper and footer line boxes the heights match the three SHA-256 verified references. Against cases 11, 10 and 9 respectively, phone RGB differences fell from 64520 to 57261, tablet from 59389 to 58578, and desktop stayed at 61199. Counts include unmatched rows. Full parity remains open.
+
+### Mobile catalog and navigation on M5
+
+Verified the 21 PNG hashes in the retained audit against the original matrix. The dark phone heading occupied one tall line and the introduction five lines. The open drawer kept the closed light layout, pushing search 67px too low. The new L2-081 test failed with 1/5/2 heading lines, introduction lines and highlight rows before the fix. All four mobile catalog checks passed after the change.
+
+At 390x844, comparing native RGB without tolerance, the 4189px dark full page improved from 184,015 differing pixels to 107,844. The open light viewport improved from 116,818 to 33,253. Closed light stayed at 105,724 over 4278px. The remaining differences and issue 134 are open.
