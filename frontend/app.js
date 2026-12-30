@@ -73,5 +73,5 @@ if(['repositories','project'].includes(current)) repositories(document.querySele
 import { issues } from './issues.js'
 if(current==='issues') issues(document.querySelector('#content'))
 import { library,reference } from './library.js'
-if(current==='documents') library(document.querySelector('#content'),current)
+if(['documents','videos'].includes(current)) library(document.querySelector('#content'),current)
 if(current==='chat') reference(document.querySelector('#content'))

@@ -6,7 +6,7 @@ import { stage,approve,FolderDenied,confine } from './roots.js'
 import { statSync } from 'node:fs'
 import { metadata } from './github.js'
 import { localIssues } from './issues.js'
-import { library } from './library.js'
+import { library,stream } from './library.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
@@ -40,6 +40,7 @@ async function read(req) {
   try { return JSON.parse(Buffer.concat(chunks).toString()) } catch { return null }
 }
 export async function api(req,res,db,path){
+  if(/^\/api\/play\/\d+$/.test(path) && req.method==='GET') return stream(db,path.split('/').at(-1),req,res)
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
   const remote=path.match(/^\/api\/github\/(\d+)\/(pulls|issues|commits)$/)
   if(remote && req.method==='GET'){
@@ -70,7 +71,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
-  if(path.startsWith('/api/documents')) return library(db,req.method,path,body,send,res)
+  if(/^\/api\/(documents|videos)/.test(path)) return library(db,req.method,path,body,send,res)
   if(/^\/api\/issues\/\d+$/.test(path) && req.method==='GET'){
     const row=db.prepare('SELECT path FROM repositories WHERE id=?').get(path.split('/').at(-1))
     if(!row) return res.writeHead(404).end()

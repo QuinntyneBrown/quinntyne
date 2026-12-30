@@ -22,10 +22,10 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [011 — Categorized personal life records (`/life-records`)](011-categorized-personal-life-records-life-records.md)
 - Completed · [012 — Personal business and consulting overview (`/business`)](012-personal-business-and-consulting-overview-business.md)
 
-## [104 — Documents and knowledge management](104-documents-and-knowledge-management.md) · Open
+## [104 — Documents and knowledge management](104-documents-and-knowledge-management.md) · Completed
 
 - Completed · [013 — Local documents library (`/documents`)](013-local-documents-library-documents.md)
-- Open · [014 — Chaptered videos library (`/videos`)](014-chaptered-videos-library-videos.md)
+- Completed · [014 — Chaptered videos library (`/videos`)](014-chaptered-videos-library-videos.md)
 
 ## [105 — Software projects, repositories and issues](105-software-projects-repositories-and-issues.md) · Completed
 

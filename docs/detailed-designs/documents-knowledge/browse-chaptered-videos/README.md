@@ -85,3 +85,7 @@ Selecting a video loads its chapter markers, activating `Next chapter` advances 
 Opening `add-video` blocks blank `Title` submission in `Invalid` (`Enter a value for title.`), locks duplicate submissions in `Busy`, persists the new `LibraryVideo` locally with `added-to-library`, and preserves typed input in `Failed` on disconnect.
 
 ![Sequence diagram for adding a video to the local library](diagrams/sequence-add-video.png)
+
+## Playback (014)
+
+Store reference titles separately from source files. Attach a trusted MP4 or WebM path, then recheck the approved directory on every byte-range request. Use three equal sections as initial chapter markers for unchaptered files. Pass the video ID to Chat.

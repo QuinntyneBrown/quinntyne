@@ -11,7 +11,7 @@
 | J09 | Maintain personal records | Browse categories and add or edit private records. | 100% | 0 |
 | J10 | Review consulting engagements | Check business activity and open related studio assignments or estimates. | 100% | 0 |
 | J11 | Manage reference documents | Add, read and edit local documents for later reference. | 100% | 0 |
-| J12 | Watch a reference video | Add a local video and jump to relevant chapters. | 0% | 4 |
+| J12 | Watch a reference video | Add a local video and jump to relevant chapters. | 100% | 0 |
 | J13 | Track a repository | Register a repository, update its local path and find it again. | 100% | 0 |
 | J14 | Inspect a software project | Review repository activity, issues and pull requests. | 100% | 0 |
 | J15 | Triage issues | Filter issues across repositories and turn selected issues into tasks. | 100% | 0 |
