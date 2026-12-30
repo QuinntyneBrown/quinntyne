@@ -4,15 +4,16 @@ A Tutti run evaluates one application at one Git commit. A frame is a Magic Patt
 
 ## Description
 
-The [Tutti definition](../../../../tools/visual-parity.json) accepts a repository with a pinned revision, an application directory and a design locator. The worker uses the Magic Patterns Model Context Protocol (MCP) connection to read live designs. The matrix binds cases to frame IDs and hashes. Later workers consume the frozen evidence through Tutti so a design change cannot silently alter the comparison.
+The [Tutti definition](../../../../tools/visual-parity.json) accepts a GitHub repository on main, an application directory and a design locator. The worker uses the Magic Patterns Model Context Protocol (MCP) connection to read live designs. The matrix binds cases to frame IDs and hashes. Later workers consume the frozen evidence through Tutti so a design change cannot silently alter the comparison.
 
-A placeholder mock supplies route information only. When HTML conflicts with the approved design, the matrix records the discrepancy and selects Magic Patterns for visual comparison. Functional and accessibility requirements still apply. Missing designs prevent certification. A complete baseline with differences proceeds to repair in a disposable checkout.
+A placeholder mock supplies route information only. When HTML conflicts with the approved design, the matrix records the discrepancy and selects Magic Patterns for visual comparison. Functional and accessibility requirements still apply. Missing designs prevent certification of affected cases. The first external job maps, compares, repairs and verifies one case at a time. It uses Tutti's GitHub checkpoints to publish each tested improvement immediately. Each checkpoint records the base, resulting commit, checks and remote verification. Later fixes start from the updated branch. The audit checks the recorded commits against the remote and reruns the comparisons independently.
 
 ## Requirements
 
 | L2 ID | Refines (L1) | Requirement |
 |---|---|---|
 | L2-091 | L1-025 | The visual parity workflow shall require Magic Patterns MCP evidence for the selected application and preserve the same reference set through verification. |
+| L2-092 | L1-025 | The first workflow job shall publish tested visual corrections directly to the selected repository's main branch and provide verifiable GitHub checkpoints. |
 
 ## Diagrams
 
@@ -32,6 +33,6 @@ Each case identifies its governing references.
 
 ![Evidence](diagrams/class.png)
 
-Only a verified patch can reach the final audit.
+The audit checks published commits after incremental delivery.
 
 ![Execution](diagrams/sequence.png)

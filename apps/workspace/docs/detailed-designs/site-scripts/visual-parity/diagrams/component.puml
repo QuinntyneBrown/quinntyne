@@ -2,11 +2,11 @@
 !include <C4/C4_Component>
 Component(m,"Mapper","MCP","Pins references")
 Component(c,"Comparator","Browser","Measures deltas")
-Component(r,"Repair","Git","Produces patch")
-Component(v,"Verifier","Browser","Checks patch")
+Component(r,"Repair","Git","Implements fixes")
+Component(v,"Verifier","Browser","Tests and pushes")
 Component(a,"Audit","Report","Reconciles cases")
 Rel(m,c,"Matrix")
 Rel(c,r,"Defects")
 Rel(r,v,"Candidate")
-Rel(v,a,"Verified evidence")
+Rel(v,a,"Commit and evidence")
 @enduml

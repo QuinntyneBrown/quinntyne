@@ -1,6 +1,6 @@
 # Implementation backlog
 
-The workspace backlog tracks 64 slices across 17 epics. Public sites maintain independent backlogs under `apps/public-sites/<slug>/docs/issues/`. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
+The workspace backlog tracks 65 slices across 17 epics. Public sites maintain independent backlogs under `apps/public-sites/<slug>/docs/issues/`. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
 
 Journey estimates include shared work. Slice estimates are separate planning allowances. See the [journeys](../journeys.md) and definition of done (`docs/definition-of-done.md`).
 
@@ -122,3 +122,4 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [125 — Add site build and start scripts with Playwright CLI screenshots](125-site-build-start-scripts-and-browser-screenshots.md)
 - Completed · [126 — Migrate workspace to PostgreSQL and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
 - Completed · [127 — Scope visual parity to the selected app through Magic Patterns MCP](127-visual-parity-mcp.md)
+- Completed · [128 — Publish tested visual repairs directly to main](128-publish-visual-repairs.md)
