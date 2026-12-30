@@ -6,4 +6,4 @@
 
 - [ ] [023 — Owner approval inbox (`/review`)](023-owner-approval-inbox-review.md)
 - [ ] [024 — Background work queue (`/work-queue`)](024-background-work-queue-work-queue.md)
-- [ ] [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)
+- [x] [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)

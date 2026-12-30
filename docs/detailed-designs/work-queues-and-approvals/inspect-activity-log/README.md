@@ -83,3 +83,7 @@ Filtering `/activity` returns chronological entries or `no-results` with `Clear 
 Under the proposed production policy for `L1-007` and `L2-021`, committing any state-changing workspace, bot, approval, rights, or release operation appends a `SHA-256` hash-chained `ActivityEvent`, while any edit or delete attempt against `/activity` is rejected.
 
 ![Sequence diagram for appending tamper-evident audit entries and rejecting mutations under proposed production policy](diagrams/sequence-append-tamper-evident-audit-entry.png)
+
+## Activity persistence (025)
+
+Read request bodies before opening a SQLite transaction. Dispatch synchronous writes and insert their metadata in the same transaction. Record only a controlled operation name, timestamp, sequence and chain digest. Verify the chain when reading and reject updates and deletes through triggers. No message, record content or directory path appears in activity.

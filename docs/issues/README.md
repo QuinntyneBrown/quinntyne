@@ -45,7 +45,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 - Open · [023 — Owner approval inbox (`/review`)](023-owner-approval-inbox-review.md)
 - Open · [024 — Background work queue (`/work-queue`)](024-background-work-queue-work-queue.md)
-- Open · [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)
+- Completed · [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)
 
 ## [108 — Meetings and minutes](108-meetings-and-minutes.md) · Open
 

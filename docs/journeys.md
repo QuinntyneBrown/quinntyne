@@ -21,7 +21,7 @@
 | J19 | Automate bot work | Schedule recurring jobs, pause schedules or start a manual run. | 0% | 6 |
 | J20 | Review approval requests | Inspect a proposed action and approve or decline it. | 0% | 5 |
 | J21 | Manage background jobs | Track progress, cancel running jobs and retry failed work. | 0% | 7 |
-| J22 | Investigate workspace activity | Filter the audit log and inspect individual event details. | 0% | 5 |
+| J22 | Investigate workspace activity | Filter the audit log and inspect individual event details. | 100% | 0 |
 | J23 | Schedule a meeting | Review upcoming meetings and schedule recurring sessions with active bots. | 0% | 5 |
 | J24 | Run a meeting | Guide bot discussions, save minutes and convert decisions into tasks. | 0% | 7 |
 | J25 | Import photographs | Add local photographs to collections while preserving original files. | 0% | 7 |

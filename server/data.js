@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { protect,reveal } from './private.js'
+import { initializeAudit,activity,log } from './audit.js'
 import { studio } from './studio.js'
 
 export function open(file) {
@@ -15,6 +16,7 @@ export function open(file) {
   if(!db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='member'))
     db.exec('ALTER TABLE events ADD COLUMN member INTEGER REFERENCES members(id)')
   db.exec('CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)')
+  initializeAudit(db)
   return db
 }
 
@@ -31,7 +33,25 @@ async function read(req) {
 }
 export async function api(req,res,db,path){
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
-  if(path.startsWith('/api/studio')) return studio(db,req.method,path,req.method==='POST'?await read(req):null,send,res)
+  if(req.method==='GET') return dispatch(req,res,db,path,null,send)
+  const body=await read(req)
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    const result=dispatch(req,res,db,path,body,value=>({value}))
+    if(res.headersSent){ db.exec('ROLLBACK'); return }
+    const parts=path.split('/')
+    const command=parts[2]==='studio' && parts[4]?' '+parts[4]:''
+    log(db,req.method+' '+parts[2]+command)
+    db.exec('COMMIT')
+    return send(result.value)
+  } catch(error){
+    if(db.isTransaction) db.exec('ROLLBACK')
+    throw error
+  }
+}
+function dispatch(req,res,db,path,body,send){
+  if(path==='/api/activity' && req.method==='GET') return send(activity(db))
+  if(path.startsWith('/api/studio')) return studio(db,req.method,path,body,send,res)
   if(path==='/api/tasks' && req.method==='GET')
     return send(db.prepare('SELECT * FROM tasks ORDER BY id DESC').all())
   if(path==='/api/events' && req.method==='GET')
@@ -41,7 +61,7 @@ export async function api(req,res,db,path){
   if(path==='/api/engagements'){
     if(req.method==='GET') return send(db.prepare('SELECT * FROM engagements ORDER BY id DESC').all()
       .map(row=>({id:row.id,name:reveal(db,'engagement',row.name)})))
-    const name=(await read(req))?.name
+    const name=(body)?.name
     if(req.method!=='POST'||typeof name!=='string'||!name.trim()||name.length>300) return res.writeHead(400).end()
     return send(db.prepare('INSERT INTO engagements(name) VALUES (?) RETURNING id').get(protect(db,'engagement',name.trim())))
   }
@@ -51,7 +71,7 @@ export async function api(req,res,db,path){
     if(!id && req.method==='GET')
       return send(db.prepare('SELECT * FROM life WHERE area=? ORDER BY id DESC').all(area)
         .map(row=>({id:row.id,entry:reveal(db,area,row.entry)})))
-    const entry=(await read(req))?.entry
+    const entry=(body)?.entry
     if(typeof entry!=='string'||!entry.trim()||entry.length>4000) return res.writeHead(400).end()
     const data=protect(db,area,entry.trim())
     if(!id && req.method==='POST')
@@ -69,7 +89,7 @@ export async function api(req,res,db,path){
     if(!db.prepare('SELECT id FROM members WHERE id=?').get(member)) return res.writeHead(404).end()
     if(req.method==='GET' && !id)
       return send(db.prepare('SELECT id,title,completed IS ? AS done FROM routines WHERE member=?').all(today,member))
-    const input=await read(req)
+    const input=body
     if(req.method==='POST' && !id && typeof input?.title==='string' && input.title.trim() && input.title.length<=300)
       return send(db.prepare('INSERT INTO routines (title,member) VALUES (?,?) RETURNING id').get(input.title.trim(),member))
     if(req.method==='PATCH' && id && typeof input?.done==='boolean'){
@@ -78,7 +98,7 @@ export async function api(req,res,db,path){
     }
     return res.writeHead(400).end()
   }
-  const data = await read(req)
+  const data = body
   if(path==='/api/members' && req.method==='POST'){
     if(typeof data?.name!=='string' || !data.name.trim() || data.name.length>300) return res.writeHead(400).end()
     return send(db.prepare('INSERT INTO members(name) VALUES (?) RETURNING *').get(data.name.trim()))

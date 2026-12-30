@@ -64,3 +64,5 @@ import { studio } from './studio.js'
 if(['studio','shoot','clients','estimates'].includes(current)) studio(document.querySelector('#content'),current)
 import { business } from './business.js'
 if(current==='business') business(document.querySelector('#content'))
+import { activity } from './activity.js'
+if(current==='activity') activity(document.querySelector('#content'))
