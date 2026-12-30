@@ -77,3 +77,7 @@ When a caller requests a `forbidden` resource across any of the `39` routes, `Au
 When a chat prompt or scheduled automation targets a `paused` bot, `BotExecutionDispatcher` halts execution immediately; for an active bot under `[Proposed production policy]`, `BotCapabilityPolicyEvaluator` blocks unlisted or out-of-limit actions with an `/activity` refusal record and routes external or destructive actions to `/review` pending explicit owner approval (`L2-059` AC3, AC4).
 
 ![Sequence diagram for enforcing bot pause status, capability limits, and review escalation](diagrams/sequence-bot-capability-and-pause-enforcement.png)
+
+## Restricted sessions (063)
+
+Apply read-only mode before API dispatch and expose it through the access endpoint. A limited viewer can access only explicitly allowed pages and feeds. Return a recovery link without embedding any restricted record in forbidden responses.

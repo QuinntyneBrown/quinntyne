@@ -33,9 +33,9 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [016 — Repository overview, local path and pull requests (`/project`)](016-repository-overview-local-path-and-pull-requests-projec.md)
 - Completed · [017 — Unified issue tracking and task promotion (`/issues`)](017-unified-issue-tracking-and-task-promotion-issues.md)
 
-## [106 — AI bots, conversations and automation](106-ai-bots-conversations-and-automation.md) · Open
+## [106 — AI bots, conversations and automation](106-ai-bots-conversations-and-automation.md) · Completed
 
-- Open · [018 — Local AI bot conversations (`/chat`)](018-local-ai-bot-conversations-chat.md)
+- Completed · [018 — Local AI bot conversations (`/chat`)](018-local-ai-bot-conversations-chat.md)
 - Completed · [019 — Configured bots directory (`/bots`)](019-configured-bots-directory-bots.md)
 - Completed · [020 — Bot profile, capability limits, pause/resume and deletion (`/bot-profile`)](020-bot-profile-capability-limits-pause-resume-and-deletion.md)
 - Completed · [021 — Bot creation and duplicate prevention (`/new-bot`)](021-bot-creation-and-duplicate-prevention-new-bot.md)
@@ -113,8 +113,8 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## [117 — Security, authorization and privacy](117-security-authorization-and-privacy.md) · Open
 
 - Completed · [001 — Serve the workspace on loopback](001-serve-the-workspace-on-loopback.md)
-- Open · [062 — Local Accountless Host vs. Public Static Runtime Isolation](062-local-accountless-host-vs-public-static-runtime-isolati.md)
-- Open · [063 — Permissions, `forbidden` and `read-only` Enforcement, and Bot Capability Limits](063-permissions-forbidden-and-read-only-enforcement-and-bot.md)
+- Completed · [062 — Local Accountless Host vs. Public Static Runtime Isolation](062-local-accountless-host-vs-public-static-runtime-isolati.md)
+- Completed · [063 — Permissions, `forbidden` and `read-only` Enforcement, and Bot Capability Limits](063-permissions-forbidden-and-read-only-enforcement-and-bot.md)
 - Open · [064 — Explicit Owner Confirmation Gates and Zero-Silent-Outbound Guarantee](064-explicit-owner-confirmation-gates-and-zero-silent-outbo.md)
 - Open · [065 — Public Form Privacy, Zero Storage, and Input/Output Hygiene (OWASP Top 10)](065-public-form-privacy-zero-storage-and-input-output-hygie.md)
 - Completed · [066 — Trusted Local Folder Validation and Path-Traversal Confinement](066-trusted-local-folder-validation-and-path-traversal-conf.md)

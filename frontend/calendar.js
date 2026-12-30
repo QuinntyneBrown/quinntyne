@@ -11,7 +11,7 @@ function offset(day,n){
 function format(day,opts){
   return new Date(day+'T12:00:00Z').toLocaleDateString('en-CA',{timeZone:'UTC',...opts})
 }
-export function calendar(content,weekly){
+export function calendar(content,weekly,readOnly){
   const card = document.createElement('section')
   card.className = 'card stack'
   content.prepend(card)
@@ -93,6 +93,7 @@ export function calendar(content,weekly){
   }).catch(()=>{members.disabled=true})
   card.append(dialog)
   card.querySelector('button').onclick=()=>dialog.showModal()
+  card.querySelector('button').disabled=readOnly
   dialog.querySelector('button').onclick=()=>dialog.close()
   const error=dialog.querySelector('[role=alert]')
   dialog.querySelector('form').onsubmit=async e=>{

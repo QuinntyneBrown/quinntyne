@@ -73,8 +73,9 @@ export function bots(db,method,path,data,send,res){
    const context=references(db,data.refs||[])
    if(!context)return fail()
    const text=answer(bot,data.message,context)
-   messages.add({bot:bot.id,author:'You',text:data.message,refs:context.map(c=>c[0])})
-   return send(messages.add({bot:bot.id,author:bot.name,text}))
+   const thread=typeof data.thread==='string'&&/^[a-f0-9-]{36}$/.test(data.thread)?data.thread:'default'
+   messages.add({bot:bot.id,thread,author:'You',text:data.message,refs:context.map(c=>c[0])})
+   return send(messages.add({bot:bot.id,thread,author:bot.name,text}))
  }
  }
  return send(records.save(bot))

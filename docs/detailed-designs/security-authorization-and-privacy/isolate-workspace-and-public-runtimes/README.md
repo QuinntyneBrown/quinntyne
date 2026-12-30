@@ -83,3 +83,7 @@ When remote/LAN mode is explicitly enabled under `[Proposed production policy]`,
 ## Local host implementation (001)
 
 Node HTTP listeners share one port on the two loopback addresses. Check the exact authority and browser origin before dispatch, require an origin for writes, and refuse cross-site requests. Only explicitly registered assets and routes are served. Close both listeners if startup fails.
+
+## Optional remote mode (062)
+
+An explicit startup command selects one TLS 1.3 endpoint with supplied certificate and key. Provision a random owner password and TOTP seed locally and persist a password hash and seed in the OS keyring. Authorize every request with a strict session cookie. Reject replayed time steps and throttle consecutive failures. No remote listener runs in default mode.

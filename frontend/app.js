@@ -3,6 +3,19 @@ import { groups,title } from './pages.js'
 
 const current = location.pathname.slice(1)
 const $ = selector => document.querySelector(selector)
+const access=JSON.parse(document.body.dataset.access)
+if(access.remote){
+ const logout=document.createElement('form')
+ logout.action='/logout'
+ logout.method='post'
+ logout.innerHTML='<button class="btn">Sign out</button>'
+ $('header').append(logout)
+}
+if(access.readOnly){
+ const status=document.createElement('p')
+ status.textContent='Read only · Only the owner can edit this workspace.'
+ $('h1').after(status)
+}
 document.title = title(current)+' · Quinntyne Life OS'
 $('h1').textContent = title(current)
 const nav = document.createElement('nav')
@@ -14,6 +27,7 @@ for (const [group, routes] of Object.entries(groups)) {
   heading.textContent = group
   nav.append(heading)
   for (const route of routes) {
+    if(access.viewer&&!['today','calendar'].includes(route))continue
     const link = document.createElement('a')
     link.className = 'nav-link'
     link.href = '/'+route
@@ -51,10 +65,10 @@ document.addEventListener('keydown',event=>{
 })
 
 import { taskList } from './records.js'
-if(current==='today') taskList(document.querySelector("#content"))
+if(current==='today') taskList(document.querySelector("#content"),access.readOnly)
 
 import { calendar } from './calendar.js'
-if(['today','calendar'].includes(current)) calendar(document.querySelector('#content'),current==='calendar')
+if(['today','calendar'].includes(current)) calendar(document.querySelector('#content'),current==='calendar',access.readOnly)
 import './search.js'
 import { family } from './family.js'
 if(['family','member'].includes(current)) family(document.querySelector('#content'),current==='member')
@@ -87,4 +101,4 @@ if(['automations','work-queue','review'].includes(current)) work(document.queryS
 import { meetings } from './meetings.js'
 if(['meetings','meeting-room','schedule'].includes(current)) meetings(document.querySelector('#content'),current)
 import { dashboard } from './today.js'
-if(current==='today')dashboard(document.querySelector('#content'))
+if(current==='today'&&!access.viewer)dashboard(document.querySelector('#content'))

@@ -8,7 +8,7 @@ export async function request(path,method='GET',data){
   return response.json()
 }
 
-export function taskList(content){
+export function taskList(content,readOnly){
   const card = document.createElement('section')
   card.className = 'card'
   card.innerHTML = `<div class="page-header"><h2>My tasks</h2>
@@ -37,6 +37,7 @@ export function taskList(content){
     label.id = 'task-'+task.id
     const box = document.createElement('input')
     box.type = 'checkbox'
+    box.disabled=readOnly
     box.checked = !!task.done
     box.onchange = async ()=>{
       box.disabled = true
@@ -59,7 +60,7 @@ export function taskList(content){
       retry.textContent = 'Try again'
       retry.onclick = load
       list.replaceChildren('Tasks unavailable. Saved work remains on this device. ',retry)
-    } finally { add.disabled=false }
+    } finally { add.disabled=readOnly }
   }
   dialog.querySelector('form').onsubmit = async event=>{
     event.preventDefault()

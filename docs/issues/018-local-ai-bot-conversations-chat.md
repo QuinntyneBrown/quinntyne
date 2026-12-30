@@ -1,6 +1,6 @@
 # 018 — Local AI bot conversations (`/chat`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J16 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Ask questions privately using attached documents or video references. Apply the 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 019, 020, 063. [Parent epic](106-ai-bots-conversations-and-automation.md) · [Completion rules](../definition-of-done.md)
+
+tests/bots.test.js verifies retrieval from explicit document and video transcript references, paused controls and separate conversations. This is extractive local search with no generative model.

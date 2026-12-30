@@ -15,7 +15,7 @@
 | J13 | Track a repository | Register a repository, update its local path and find it again. | 100% | 0 |
 | J14 | Inspect a software project | Review repository activity, issues and pull requests. | 100% | 0 |
 | J15 | Triage issues | Filter issues across repositories and turn selected issues into tasks. | 100% | 0 |
-| J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 50% | 4 |
+| J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 100% | 0 |
 | J17 | Create a bot | Choose a unique identity and configure the bot’s initial permissions. | 100% | 0 |
 | J18 | Manage a bot | Adjust limits, pause activity or delete the bot. | 100% | 0 |
 | J19 | Automate bot work | Schedule recurring jobs, pause schedules or start a manual run. | 100% | 0 |
@@ -45,8 +45,8 @@
 | J43 | Authorize local folders | Validate folder paths and restrict access to trusted locations. | 100% | 0 |
 | J44 | Diagnose service problems | Check service health, inspect diagnostics and retry unavailable operations. | 100% | 0 |
 | J45 | Restore workspace data | Verify a backup and recover local records safely. | 100% | 0 |
-| J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 0% | 6 |
-| J47 | Browse with limited permissions | View permitted records and recover from denied access. | 0% | 4 |
+| J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 100% | 0 |
+| J47 | Browse with limited permissions | View permitted records and recover from denied access. | 100% | 0 |
 | J48 | Explore the personal website | Discover Quinntyne’s work and choose a section to explore. | 100% | 0 |
 | J49 | Read Quinntyne’s biography | Learn about Quinntyne’s professional background on the personal site. | 100% | 0 |
 | J50 | Explore open-source projects | Compare projects, inspect details and follow links to GitHub. | 100% | 0 |

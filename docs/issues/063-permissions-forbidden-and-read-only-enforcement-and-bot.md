@@ -1,6 +1,6 @@
 # 063 — Permissions, `forbidden` and `read-only` Enforcement, and Bot Capability Limits
 
-**Status:** Open · **Type:** Slice · **Journey:** J47 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J47 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ View permitted records and recover from denied access. Apply the linked criteria
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](117-security-authorization-and-privacy.md) · [Completion rules](../definition-of-done.md)
+
+tests/access.test.js verifies the limited viewer and denied writes. tests/jobs.test.js verifies paused and out-of-scope work.

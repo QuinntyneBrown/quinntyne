@@ -16,11 +16,13 @@ for (const name of ['dm-sans-latin-wght-normal','dm-serif-display-latin-400-norm
   const path = '/assets/'+name+'.woff2'
   asset(path,'docs/design-system'+path,'font/woff2')
 }
-export function route(req,res,db) {
+export function route(req,res,db,access) {
   const path = req.url.split('?')[0]
   if(path.startsWith('/api/')) return api(req,res,db,path)
   if(path === '/') return res.writeHead(302,{location:'/today'}).end()
   const file = files.get(path)
+  if(file?.type.startsWith('text/html') && req.method==='GET')
+    return res.writeHead(200,{'Content-Type':file.type}).end(file.body.toString().replace('<body>',"<body data-access='"+JSON.stringify(access)+"'>"))
   if(file && ['GET','HEAD'].includes(req.method))
     return res.writeHead(200,{'Content-Type':file.type}).end(file.body)
   res.writeHead(404).end()

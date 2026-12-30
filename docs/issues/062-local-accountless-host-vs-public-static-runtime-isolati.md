@@ -1,6 +1,6 @@
 # 062 — Local Accountless Host vs. Public Static Runtime Isolation
 
-**Status:** Open · **Type:** Slice · **Journey:** J46 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J46 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Verify public bundle isolation and implement authenticated remote opt-in. Local 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 001, 061. [Parent epic](117-security-authorization-and-privacy.md) · [Completion rules](../definition-of-done.md)
+
+tests/access.test.js exercises TLS 1.3, MFA, session cookies and lockout on loopback. Public builds are tested separately. The remote sign-in form is a server-only addition outside the 39 design frames.

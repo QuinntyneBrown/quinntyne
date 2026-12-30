@@ -8,6 +8,14 @@ Use Windows with Node.js 22.13 or later. Run `npm ci`, then `npm start` and open
 
 Run `npm start -- --read-only` to block API writes. Use Settings → Storage to stage and approve a local folder before registering repositories or attaching local videos.
 
+Run `npm start -- --viewer` for a limited session with read access to Today and Calendar. The local bots retrieve matching passages from explicitly attached document text, video transcripts and image descriptions. They do not generate new prose or send messages. GitHub inspection reads publicly accessible metadata on request.
+
+### Optional remote host
+
+Remote hosting is disabled by default. To enroll, run `npm start -- --enroll` from an interactive terminal. Store the random password and add the TOTP secret to an authenticator. The local OS keyring holds the password hash and authenticator secret. Then start with `npm start -- --remote <interface-ipv4> <hostname> <certificate.pem> <private-key.pem>` using a trusted certificate for that hostname. Open the HTTPS hostname on port 4280. This replaces the loopback listener for that process. Stop the process and run plain `npm start` to return to local mode.
+
+Settings → Storage creates encrypted backups under `~/.life-os/backups`. Restores require the same Windows account. Confirming restore replaces application records and requires revalidation of trusted folders. Credentials stay in the OS keyring.
+
 Run `npx playwright install chromium` once, then `npm test` for the acceptance suite. Tests use isolated databases. Run `npm run build` to render the [two public sites](public-sites/README.md) locally.
 
 ## Explore the HTML prototype

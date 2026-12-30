@@ -32,6 +32,12 @@ export function library(content,kind){
     if(!row){card.append('No reference selected.');return}
     card.append(element('h2',row.title),link('Discuss in Chat','/chat?'+kind+'='+row.id))
     if(kind==='videos'){
+      if(!readOnly)card.append(button(row.text?'Edit transcript':'Add transcript',()=>editor('Reference text',[['text','Transcript',row.text,'textarea']],async data=>{
+        await request(kind+'/'+row.id,'PATCH',{...data,revision:row.revision})
+        await reload()
+        notify('Transcript saved','success')
+      })))
+      if(row.text)card.append(element('p',row.text))
       if(!readOnly) card.append(link('Manage trusted folders','/settings'),button('Attach video',()=>editor('Attach MP4 or WebM',[['path','Video path',row.path]],async data=>{
         await request(kind+'/'+row.id,'PATCH',{...data,revision:row.revision})
         await reload()

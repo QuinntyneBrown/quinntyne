@@ -51,7 +51,20 @@ export function bots(content,page){
    card.append(element('h2',bot.name),element('span',bot.paused?'Paused':'Active'),actions)
    if(page==='chat'){
      const messages=await request(path+'chat')
+     const thread=params.get('thread')||'default'
+     if(!readOnly)actions.append(button('New message',()=>editor('Start a conversation',[
+       ['name','Bot',bot.name,rows.map(b=>b.name)]
+     ],async data=>{
+       const target=rows.find(b=>b.name===data.name)
+       location.href='/chat?id='+target.id+'&thread='+crypto.randomUUID()
+     },'Start conversation')))
+     const threads=new Map()
      for(const m of messages){
+       const key=m.thread||'default'
+       if(!threads.has(key)) threads.set(key,m.text.slice(0,50))
+     }
+     for(const [key,text] of threads) if(key!==thread)actions.append(link(text,'/chat?id='+bot.id+'&thread='+key))
+     for(const m of messages.filter(m=>(m.thread||'default')===thread)){
        const article=element('article')
        article.append(element('strong',m.author),element('p',m.text))
        if(m.refs?.length)article.append(m.refs.join(', '))
@@ -91,13 +104,13 @@ export function bots(content,page){
        if(!message.value.trim()){error.textContent='Enter a value for message.';return}
        send.disabled=true
        try{
-         await request(path+'chat','POST',{message:message.value,refs})
+         await request(path+'chat','POST',{message:message.value,refs,thread})
          refs.length=0
          await reload()
        }catch{error.textContent='Could not send. Try again.';send.disabled=false}
      })
      attach.disabled=send.disabled=message.disabled=readOnly||bot.paused
-     card.append('Local keyword search · Uses document text, video titles and photo descriptions.',attach,attached,message,error,send)
+     card.append('Local keyword search · Uses document text, video transcripts and photo descriptions.',attach,attached,message,error,send)
      return
    }
    const tabs=element('div','','actions')

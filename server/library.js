@@ -33,7 +33,7 @@ export function library(db,method,path,data,send,res){
     const record=db.prepare('SELECT * FROM library WHERE kind=? AND id=?').get(kind,id)
     if(!record || record.revision!==data?.revision) return res.writeHead(409).end()
     const row=decode(record)
-    if(kind==='videos'){
+    if(kind==='videos'&&data.path!==undefined){
       const path=confine(db,data.path)
       if(!/\.(webm|mp4)$/i.test(path)||!statSync(path).isFile()) return res.writeHead(400).end()
       row.path=path
