@@ -111,17 +111,41 @@ body {
 .task:target {
   background: var(--color-accent-subtle);
 }
-.week {
-  display: flex;
-  flex-wrap: wrap;
+.card.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--space-1);
+  padding: var(--space-4);
 }
-.week button {
-  flex: 1;
+.week .btn {
+  --btn-height: var(--space-16);
+  --btn-px: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  line-height: var(--line-height-tight);
+}
+.week__weekday {
+  color: var(--color-fg-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+.week__date {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
 .week [aria-pressed="true"] {
   background: var(--color-bg-inverse);
+  border-color: transparent;
   color: var(--color-fg-inverse);
+}
+.week [aria-pressed="true"] .week__weekday {
+  color: inherit;
+}
+@media (width > 660px) {
+  .card.week {
+    gap: calc(var(--space-2) + var(--space-0-5));
+    padding: calc(var(--space-5) + var(--space-0-5));
+  }
 }
 .agenda > * {
   display: block;

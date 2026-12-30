@@ -40,3 +40,30 @@ test("select each day, validate and persist calendar events with handoffs", asyn
   await days.first().click();
   await p.getByText("No events scheduled.").waitFor();
 });
+
+test("the weekly date strip keeps seven stacked date labels in one row", async (t) => {
+  const p = await browser(t);
+  await p.goto("/calendar?day=2026-12-29");
+  const days = p.locator(".week button");
+  assert.equal(await days.count(), 7);
+  for (const width of [1280, 768, 390, 320]) {
+    await p.setViewportSize({ width, height: 900 });
+    const rows = await days.evaluateAll((buttons) => buttons.map((button) => {
+      const [weekday, date] = button.children;
+      return {
+        top: button.getBoundingClientRect().top,
+        label: weekday?.textContent,
+        date: date?.textContent,
+        labelTop: weekday?.getBoundingClientRect().top,
+        dateTop: date?.getBoundingClientRect().top,
+      };
+    }));
+    assert.deepEqual(rows.map((row) => row.date), ["28", "29", "30", "31", "1", "2", "3"]);
+    assert.equal(new Set(rows.map((row) => row.top)).size, 1);
+    assert.ok(rows.every((row) => row.label && row.labelTop < row.dateTop));
+  }
+  await p.getByRole("button", { name: "Tue 29 December 2026" }).focus();
+  assert.equal(await p.locator(".week [aria-pressed=true]").textContent(), "Tue 29");
+  await p.getByRole("button", { name: "Wed 30 December 2026" }).click();
+  assert.match(p.url(), /day=2026-12-30$/);
+});

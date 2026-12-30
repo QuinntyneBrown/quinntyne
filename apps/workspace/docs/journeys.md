@@ -5,7 +5,7 @@
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop. | 100% | 0 |
 | J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
-| J06 | Schedule an event | Choose a day, validate event times and save the event. | 100% | 0 |
+| J06 | Schedule an event | Choose a day, validate event times and save the event. [Week strip checks](issues/008-weekly-calendar-and-cross-domain-task-scheduling-calend.md) cover phone through desktop. | 100% | 0 |
 | J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |
 | J08 | Manage family routines | Review and update a family member’s daily routines. | 100% | 0 |
 | J09 | Maintain personal records | Browse categories and add or edit private records. | 100% | 0 |

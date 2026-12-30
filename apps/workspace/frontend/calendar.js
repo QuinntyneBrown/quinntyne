@@ -62,12 +62,16 @@ export function calendar(content, weekly, readOnly) {
   }
   load();
   if (!weekly) return;
+  card.classList.remove("card");
+  agenda.classList.add("card");
   card.querySelector(".page-header").innerHTML =
     `<label class="field">Selected day<input type="date" class="input"></label>
     <button class="btn btn--primary">New event</button>`;
   const date = card.querySelector("input");
   const week = document.createElement("div");
-  week.className = "week";
+  week.className = "card week";
+  week.setAttribute("role", "group");
+  week.setAttribute("aria-label", "Days of the selected week");
   agenda.before(week);
   function select(value, initial = false) {
     day = value || today;
@@ -79,8 +83,17 @@ export function calendar(content, weekly, readOnly) {
     for (let i = 0; i < 7; i++) {
       const key = offset(day, i - start);
       const button = document.createElement("button");
-      button.className = "btn btn--sm";
-      button.textContent = format(key, { weekday: "short", day: "numeric" });
+      button.type = "button";
+      button.className = "btn btn--ghost";
+      const weekday = document.createElement("span");
+      weekday.className = "week__weekday";
+      weekday.textContent = format(key, { weekday: "short" });
+      const number = document.createElement("span");
+      number.className = "week__date";
+      number.textContent = format(key, { day: "numeric" });
+      button.append(weekday, " ", number);
+      const monthAndYear = format(key, { month: "long", year: "numeric" });
+      button.setAttribute("aria-label", `${button.textContent} ${monthAndYear}`);
       button.setAttribute("aria-pressed", String(day === key));
       button.onclick = () => {
         select(key);
