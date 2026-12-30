@@ -1,6 +1,6 @@
 # 070 — WCAG 2.2 AA Dialog Focus Management and Live-Region Announcements
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Find records across domains and open a matching result. Apply the linked criteri
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](118-responsive-design-and-accessibility.md) · [Completion rules](../definition-of-done.md)
+
+tests/identity.test.js, tests/navigation.test.js, tests/workspace-access.test.js and public browser suites cover the board, routes, keyboard behavior and responsive layouts. Shared contrast audit passed 158 pairs. Automated checks cover representative dialogs and do not certify WCAG conformance.

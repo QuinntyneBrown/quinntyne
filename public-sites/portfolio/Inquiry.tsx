@@ -30,7 +30,7 @@ export default function Inquiry(props: ScreenProps & Partial<typeof args>) {
   }
   return (
     <Shell go={go} active="inquiry">
-      <main className="inquiry-grid">
+      <main id="main" tabIndex={-1} className="inquiry-grid">
         <section className="inquiry-text">
           <div>
             <div className="subtle">Photography inquiries</div>

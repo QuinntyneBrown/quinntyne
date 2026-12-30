@@ -84,3 +84,7 @@ Opening any of the 53 screens resolves the property's `PropertyTypographyProfile
 Under `[Proposed production policy]`, slow or failed webfont loads retain readable fallback stacks without blocking controls; offline, `TokenContrastAuditor` executes `check_contrast.py` across all light and dark token pairs and blocks release on any WCAG AA regression (`L2-056`).
 
 ![Sequence diagram for webfont fallback and contrast audit](diagrams/sequence-webfont-fallback-and-contrast-audit.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

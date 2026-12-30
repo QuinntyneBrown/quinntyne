@@ -102,3 +102,7 @@ On `/photograph`, `ArrowLeft` and `ArrowRight` advance or retreat across `frame-
 Strictly inside the static photography portfolio browser runtime with zero workspace backend, `1Lightbox` clears zoom on the first `Escape` press and returns to `1Gallery` on the second `Escape` press. Selecting arrows or thumbnails while zoomed resets zoom and wraps cyclically `1..N`, while touch swipes advance only when unzoomed with absolute horizontal delta strictly greater than `48px`.
 
 ![Sequence diagram for public lightbox two-stage Escape, zoom reset, and swipe threshold](diagrams/sequence-lightbox-escape-and-swipe.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

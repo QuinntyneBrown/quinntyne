@@ -2,6 +2,7 @@ import { pages,title } from './pages.js'
 import { request } from './records.js'
 
 const trigger=document.createElement('button')
+const viewer=JSON.parse(document.body.dataset.access).viewer
 trigger.className='btn btn--ghost'
 trigger.textContent='Search workspace'
 trigger.setAttribute('aria-keyshortcuts','Control+k Meta+k')
@@ -17,7 +18,7 @@ document.body.append(dialog)
 const input=dialog.querySelector('input')
 const status=dialog.querySelector('[aria-live]')
 const results=dialog.querySelector('.results')
-const pageLinks=pages.map(key=>({name:title(key),href:'/'+key,type:'Page'}))
+const pageLinks=pages.filter(key=>!viewer||['today','calendar'].includes(key)).map(key=>({name:title(key),href:'/'+key,type:'Page'}))
 let links,loading,failed
 function render(){
   const query=input.value.trim().toLowerCase()
@@ -63,7 +64,7 @@ trigger.onclick=async ()=>{
   render()
   dialog.showModal()
   try {
-    const [tasks,events,members]=await Promise.all([request('tasks'),request('events'),request('members')])
+    const [tasks,events,members]=await Promise.all([request('tasks'),request('events'),viewer?[]:request('members')])
     links=[...pageLinks,
       ...members.map(m=>({name:m.name,href:'/member?id='+m.id,type:'Family'})),
       ...tasks.map(t=>({name:t.title,href:'/today#task-'+t.id,type:'Task'})),

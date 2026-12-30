@@ -94,3 +94,7 @@ Applying light or dark theme tokens updates semantic foreground and background v
 When `prefers-reduced-motion: reduce` is enabled in the browser or OS, `MotionPreferenceController` transitions to `MotionMode.Reduced`, capping non-essential transition and animation durations to `0.01ms` (`<= 10ms`) and setting `scroll-behavior: auto` across workspace dialogs, tabs, and static `1Lightbox` switches. When `no-preference` is active, standard durations apply.
 
 ![Sequence diagram for reduced-motion preference enforcement](diagrams/sequence-reduced-motion-enforcement.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

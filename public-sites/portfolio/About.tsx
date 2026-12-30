@@ -13,7 +13,7 @@ export default function About(props: ScreenProps & Partial<typeof args>) {
   const { go, region, buttonText } = { ...args, ...props };
   return (
     <Shell go={go} active="about">
-      <main className="studio-layout">
+      <main id="main" tabIndex={-1} className="studio-layout">
         <div className="studio-photo">
           <Photo
             photo={{

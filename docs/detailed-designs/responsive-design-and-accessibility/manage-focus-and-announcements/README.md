@@ -96,3 +96,7 @@ Workspace operation results from the loopback host route `info`, `success`, and 
 Invalid or duplicate workspace submissions (`add-a-task` or `/new-bot`) and invalid client-side public `1Inquiry` submissions bind `aria-invalid="true"` and `aria-describedby` to each offending field's visible inline error element. On `1Inquiry`, all validation and ARIA binding run purely in the browser with zero workspace backend and zero storage writes.
 
 ![Sequence diagram for form validation ARIA bindings](diagrams/sequence-form-validation-aria-binding.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

@@ -11,7 +11,7 @@ export default function Collections(props: ScreenProps & Partial<typeof args>) {
   const { go, heading, showCounts } = { ...args, ...props };
   return (
     <Shell go={go} active="collections">
-      <main>
+      <main id="main" tabIndex={-1}>
         <div className="collection-head">
           <h1 className="folio-title">{heading}</h1>
           {showCounts && (

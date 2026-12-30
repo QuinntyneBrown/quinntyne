@@ -1,18 +1,22 @@
 @font-face {
+  font-display:swap;
   font-family: "DM Sans";
   src: url(../fonts/sans.woff2);
   font-weight: 100 900;
 }
 @font-face {
+  font-display:swap;
   font-family: "Instrument Serif";
   src: url(../fonts/serif.woff2);
 }
 @font-face {
+  font-display:swap;
   font-family: "Instrument Serif";
   src: url(../fonts/italic.woff2);
   font-style: italic;
 }
 @font-face {
+  font-display:swap;
   font-family: "DM Mono";
   src: url(../fonts/mono.woff2);
 }

@@ -83,3 +83,7 @@ Inside the internal identity specification surface, `IdentityBoardView` composes
 `BrandMarkAuditService` detects any `< 16 px` clear-space clipping or aspect-ratio distortion and verifies that `2Identity` is omitted from every public static site bundle (`L2-055`).
 
 ![Sequence diagram for clear-space audit and route exclusion](diagrams/sequence-clear-space-audit-and-route-exclusion.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

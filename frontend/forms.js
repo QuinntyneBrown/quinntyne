@@ -1,3 +1,4 @@
+import {invalid} from './focus.js'
 export function element(tag,text='',classes=''){
   const node=document.createElement(tag)
   node.textContent=text
@@ -46,7 +47,7 @@ export function editor(title,fields,save,caption='Save',secondary){
     form.append(field)
   }
   const error=element('div')
-  error.id='form-error'
+  error.id='form-error-'+crypto.randomUUID()
   error.setAttribute('role','alert')
   const submit=element('button',caption,'btn btn--primary')
   submit.type='submit'
@@ -56,6 +57,7 @@ export function editor(title,fields,save,caption='Save',secondary){
   const other=element('button',secondary,'btn')
   if(secondary) actions.append(other)
   form.append(error,actions)
+  form.addEventListener('invalid',e=>invalid(e.target,error,e.target.validationMessage),true)
   dialog.append(form)
   document.body.append(dialog)
   dialog.onclose=()=>dialog.remove()
@@ -70,7 +72,7 @@ export function editor(title,fields,save,caption='Save',secondary){
       if(!values[key]){
         error.textContent='Enter a value for '+label.toLowerCase()+'.'
         form.elements.namedItem(key).setAttribute('aria-describedby',error.id)
-        form.elements.namedItem(key).focus()
+        invalid(form.elements.namedItem(key),error,error.textContent)
         return
       }
     }

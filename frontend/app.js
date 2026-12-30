@@ -20,7 +20,7 @@ document.title = title(current)+' · Quinntyne Life OS'
 $('h1').textContent = title(current)
 const nav = document.createElement('nav')
 nav.className = 'sidebar'
-nav.innerHTML = '<div class="sidebar__brand">Quinntyne</div>'
+nav.innerHTML = '<div class="sidebar__brand"><svg viewBox="0 0 64 64" width="32" height="32"  aria-hidden="true"><path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"/><path fill="#E44724" d="M30 30H40L62 52V62H52L30 40Z"/></svg> Quinntyne</div>'
 for (const [group, routes] of Object.entries(groups)) {
   const heading = document.createElement('div')
   heading.className = 'sidebar__group'
@@ -37,7 +37,7 @@ for (const [group, routes] of Object.entries(groups)) {
   }
 }
 const drawer = $('#drawer')
-const desktop = matchMedia('(min-width:64rem)')
+const desktop = matchMedia('(min-width:62rem)')
 function placeNavigation(){
   drawer.close()
   const parent = desktop.matches ? $('aside') : drawer
@@ -102,3 +102,4 @@ import { meetings } from './meetings.js'
 if(['meetings','meeting-room','schedule'].includes(current)) meetings(document.querySelector('#content'),current)
 import { dashboard } from './today.js'
 if(current==='today'&&!access.viewer)dashboard(document.querySelector('#content'))
+

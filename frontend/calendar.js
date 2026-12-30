@@ -1,4 +1,5 @@
 import { request } from './records.js'
+import {invalid} from './focus.js'
 import { notify } from './feedback.js'
 
 const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(new Date())
@@ -99,8 +100,8 @@ export function calendar(content,weekly,readOnly){
   dialog.querySelector('form').onsubmit=async e=>{
     e.preventDefault()
     const data=Object.fromEntries(new FormData(e.target))
-    if(!data.title.trim()){error.textContent='Enter a value for event.';return}
-    if(!data.time){error.textContent='Enter a valid time.';return}
+    if(!data.title.trim()){invalid(e.target.elements.namedItem('title'),error,'Enter a value for event.');return}
+    if(!data.time){invalid(e.target.elements.namedItem('time'),error,'Enter a valid time.');return}
     e.submitter.disabled=true
     try {
       const saved=await request('events','POST',{...data,day})

@@ -89,3 +89,7 @@ On an `XS` viewport (`360px`), activating `Open menu` transitions `MobileNavigat
 Opening a `scroll` dialog (`search-workspace`) adapts modal width and height across `XS` (`>= 92%` sheet), `MD` (`<= 640px`, `<= 80vh`), and `XL` (`<= 760px`) while capping stacked toasts to `3` on `XS`. On the public photography portfolio (`1Gallery`), viewport resize reflows columns purely inside the browser with zero workspace backend traffic, and `OverflowAuditGuard` flags any overflow or proposed touch-target violation.
 
 ![Sequence diagram for responsive dialog, toast bounds, and public static reflow](diagrams/sequence-dialog-and-public-reflow-alternate.png)
+
+## Browser delivery
+
+Use the supplied vector geometry for all three specimens. Keep the internal identity board outside public assets. Bind skip links to focusable main landmarks and trap dialog focus. Check the viewport matrix with Chromium and evaluate contrast against the shared theme tokens.

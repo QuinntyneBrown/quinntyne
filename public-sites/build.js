@@ -14,6 +14,7 @@ const require = createRequire(import.meta.url);
 mkdirSync("dist/fonts", { recursive: true });
 cpSync("public-sites/images", "dist/images", { recursive: true });
 for (const [name, source] of Object.entries({
+  display:"docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
   sans: "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",
   serif:
     "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
@@ -72,7 +73,7 @@ for (const site of ["personal", "portfolio"]) {
       name +
       '</title><link rel="stylesheet" href="./site.css"><body data-start="' +
       start +
-      '"><div id="root">' +
+      '"><a class="skip-link" href="#main">Skip to content</a><div id="root">' +
       renderToString(React.createElement(Component, { start })) +
       '</div><script src="./site.js"></script></body></html>';
     writeFileSync(path + "/" + name + ".html", html);

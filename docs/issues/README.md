@@ -101,10 +101,10 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [057 — Portfolio Client-Side Inquiry Builder (`1Inquiry`)](057-portfolio-client-side-inquiry-builder-1inquiry.md)
 - Completed · [058 — Photography Portfolio Responsive Layout, Accessibility and Performance (`h4TRcp6wwoWg5vNibS1813`)](058-photography-portfolio-responsive-layout-accessibility-a.md)
 
-## [115 — Brand identity and visual consistency](115-brand-identity-and-visual-consistency.md) · Open
+## [115 — Brand identity and visual consistency](115-brand-identity-and-visual-consistency.md) · Completed
 
-- Open · [059 — Brand Identity Marks, Clear Space and Theme Specimens (`2Identity`)](059-brand-identity-marks-clear-space-and-theme-specimens-2i.md)
-- Open · [060 — Cross-Property Typography Pairings and Design Token Consistency](060-cross-property-typography-pairings-and-design-token-con.md)
+- Completed · [059 — Brand Identity Marks, Clear Space and Theme Specimens (`2Identity`)](059-brand-identity-marks-clear-space-and-theme-specimens-2i.md)
+- Completed · [060 — Cross-Property Typography Pairings and Design Token Consistency](060-cross-property-typography-pairings-and-design-token-con.md)
 
 ## [116 — Settings and preferences](116-settings-and-preferences.md) · Completed
 
@@ -120,12 +120,12 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [066 — Trusted Local Folder Validation and Path-Traversal Confinement](066-trusted-local-folder-validation-and-path-traversal-conf.md)
 - Open · [067 — Privacy at Rest, Secret Storage, EXIF Scrubbing, and Immutable Masters & Audit Log](067-privacy-at-rest-secret-storage-exif-scrubbing-and-immut.md)
 
-## [118 — Responsive design and accessibility](118-responsive-design-and-accessibility.md) · Open
+## [118 — Responsive design and accessibility](118-responsive-design-and-accessibility.md) · Completed
 
-- Open · [068 — Universal Responsive Viewport Matrix (XS–XL) Across All 53 Screens](068-universal-responsive-viewport-matrix-xs-xl-across-all-5.md)
-- Open · [069 — Global Keyboard Navigation, Shortcuts, and Media Controls](069-global-keyboard-navigation-shortcuts-and-media-controls.md)
-- Open · [070 — WCAG 2.2 AA Dialog Focus Management and Live-Region Announcements](070-wcag-2-2-aa-dialog-focus-management-and-live-region-ann.md)
-- Open · [071 — WCAG 2.2 AA Contrast, Alternative Text, Typography Scaling, and Reduced Motion](071-wcag-2-2-aa-contrast-alternative-text-typography-scalin.md)
+- Completed · [068 — Universal Responsive Viewport Matrix (XS–XL) Across All 53 Screens](068-universal-responsive-viewport-matrix-xs-xl-across-all-5.md)
+- Completed · [069 — Global Keyboard Navigation, Shortcuts, and Media Controls](069-global-keyboard-navigation-shortcuts-and-media-controls.md)
+- Completed · [070 — WCAG 2.2 AA Dialog Focus Management and Live-Region Announcements](070-wcag-2-2-aa-dialog-focus-management-and-live-region-ann.md)
+- Completed · [071 — WCAG 2.2 AA Contrast, Alternative Text, Typography Scaling, and Reduced Motion](071-wcag-2-2-aa-contrast-alternative-text-typography-scalin.md)
 
 ## [119 — Performance, reliability and observability](119-performance-reliability-and-observability.md) · Open
 

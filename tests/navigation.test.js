@@ -13,7 +13,7 @@ test('navigate all workspace destinations and switch themes',async t=>{
     await p.locator('nav a[href="/'+route+'"]').click()
     await p.waitForURL('**/'+route)
     assert.ok(await p.locator('main h1').innerText())
-    for(const width of [320,576,768,992,1200]){
+    for(const width of [320,360,576,768,992,1200,1280]){
       await p.setViewportSize({width,height:780})
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' '+width)
     }

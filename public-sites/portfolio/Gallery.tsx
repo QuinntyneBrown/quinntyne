@@ -14,7 +14,7 @@ export default function Gallery(props: ScreenProps & Partial<typeof args>) {
     next = (index + 1) % projects.length;
   return (
     <Shell go={go} active="gallery">
-      <main>
+      <main id="main" tabIndex={-1}>
         <div className="story-top">
           <button className="backpath" onClick={() => go?.("collections")}>
             <ArrowLeft size={17} /> All collections

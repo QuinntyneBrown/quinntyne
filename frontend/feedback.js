@@ -13,6 +13,7 @@ export function notify(message,kind='info',action,persistent=false){
   if(!action && !persistent) toast.dataset.summary=message
   toast.className = 'toast toast--'+kind
   toast.setAttribute('role',['warning','danger'].includes(kind)?'alert':'status')
+  toast.setAttribute('aria-live',['warning','danger'].includes(kind)?'assertive':'polite')
   const text = document.createElement('div')
   text.className = 'toast__body'
   const title = document.createElement('span')

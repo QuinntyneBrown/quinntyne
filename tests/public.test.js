@@ -119,7 +119,7 @@ for (const name of ["personal", "portfolio"])
       await p.locator("main").waitFor();
       for (const colorScheme of ["light", "dark"]) {
         await p.emulateMedia({ colorScheme });
-        for (const width of [320, 576, 768, 992, 1200]) {
+        for (const width of [320, 360, 576, 768, 992, 1200, 1280]) {
           await p.setViewportSize({ width, height: 820 });
           assert.ok(
             await p.evaluate(

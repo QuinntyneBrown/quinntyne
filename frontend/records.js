@@ -1,3 +1,4 @@
+import {invalid} from './focus.js'
 import { notify } from './feedback.js'
 
 export async function request(path,method='GET',data){
@@ -65,7 +66,7 @@ export function taskList(content,readOnly){
   dialog.querySelector('form').onsubmit = async event=>{
     event.preventDefault()
     const title = input.value.trim()
-    if(!title){ error.textContent='Enter a value for task.'; input.focus(); return }
+    if(!title){ invalid(input,error,'Enter a value for task.'); return }
     const submit = event.submitter
     submit.disabled = true
     error.textContent = ''

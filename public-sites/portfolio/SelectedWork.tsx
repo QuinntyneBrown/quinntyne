@@ -34,7 +34,7 @@ export default function SelectedWork(
   }, []);
   return (
     <Shell active="home" go={go}>
-      <main>
+      <main id="main" tabIndex={-1}>
         <div className="hero-photos" key={current.name}>
           {current.photos.slice(0, 2).map((photo, i) => (
             <button

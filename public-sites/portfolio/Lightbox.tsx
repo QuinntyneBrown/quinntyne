@@ -42,7 +42,7 @@ export default function Lightbox(props: ScreenProps & Partial<typeof args>) {
     return () => window.removeEventListener("keydown", key);
   });
   return (
-    <main className="viewer" aria-label={current.name + " photo viewer"}>
+    <main id="main" tabIndex={-1} className="viewer" aria-label={current.name + " photo viewer"}>
       <div className="view-top">
         <button className="view-back" onClick={close}>
           <Grid2x2 size={18} />
