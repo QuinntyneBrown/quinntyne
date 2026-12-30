@@ -27,3 +27,5 @@ J61 issue 133. Mobile introduction and open navigation wrapping verified (100%, 
 J61 issue 133. Compact phone catalog typography and checkbox spacing verified (100%, zero remaining for these two states). Full parity remains open.
 
 J61 issue 133. Dark desktop catalog, detail and inquiry verified (100%, zero remaining for these three views). Other states remain open.
+
+J61 issue 133. Light item and inquiry alignment verified (100%, zero remaining for alignment). Full parity remains open.

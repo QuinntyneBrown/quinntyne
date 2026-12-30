@@ -35,3 +35,9 @@ The new browser checks failed on the font families, filter size, toggle spacing 
 ### Dark desktop on M5
 
 The 1280×900 dark catalog, first listing and inquiry renders have the same type stack as the dark phone render. Browser defaults added list bullets, legend padding and horizontal radio margins. The new test reproduced all three differences. After restoring the archived appearance, all three desktop layout tests passed. Against SHA-256 checked full pages the catalog improved from 124,676 different pixels to zero, detail from 71,749 to zero and inquiry from 67,386 to zero. The unchanged light preview and recording cases still require separate reconciliation.
+
+### Light detail and inquiry on M5
+
+The L2-081 light specifications test failed with browser bullets, legend padding and radio margins. Sharing the component reset with light mode kept the list indent and reduced differences in each SHA-256 checked default view. Native detail full pages at 1280, 768 and 390px went from 61,199 to 61,099, 58,578 to 58,478 and 57,261 to 57,161 differing pixels. In the controlled CSS comparison with the pointer stationary, inquiry viewports went from 51,136 to 49,779, 42,957 to 41,617 and 31,133 to 29,819.
+
+Replayed all 21 cases against the M5 preview with the pointer moved off the page and focus cleared except for hover and focus checks. All repeated PNG pairs were identical. The five previously exact cases still matched. The other 16 cases and all seven component crops differed. Across the 21 screens 1,097,537 pixels differed, excluding duplicate crop counts. See [134](134-reference-provenance.md) for the header discrepancies. Keep this issue open.

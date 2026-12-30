@@ -795,3 +795,30 @@ test("L2-081: dark desktop catalog, specifications and payment controls match th
   actual.push(await style("legend.mp-label", "padding"), await style(".mp-radio-card input", "margin"));
   assert.deepEqual(actual, ["Georgia, serif", "108px", "15px", "none", "0px", "3px 0px 0px"]);
 });
+
+test("L2-081: light specifications and payment controls align at all reference widths", async (t) => {
+  const page = await openMarketplace(t);
+  await page.emulateMedia({ colorScheme: "light" });
+  const widths = [390, 768, 1280];
+  const actual = [];
+  await page.locator(".mp-card__trigger").first().click();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    actual.push(await page.locator(".mp-specs__list").evaluate(list => {
+      const style = getComputedStyle(list);
+      return [style.listStyleType, style.paddingLeft];
+    }));
+  }
+  await page.locator("[data-contact-seller]").click();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    actual.push([
+      await page.locator(".mp-fieldset legend").first().evaluate(el => getComputedStyle(el).padding),
+      await page.locator(".mp-radio-card input").first().evaluate(el => getComputedStyle(el).margin),
+    ]);
+  }
+  assert.deepEqual(actual, [
+    ...widths.map(() => ["none", "20px"]),
+    ...widths.map(() => ["0px", "3px 0px 0px"]),
+  ]);
+});

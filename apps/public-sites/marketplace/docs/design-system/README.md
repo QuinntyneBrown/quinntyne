@@ -11,3 +11,5 @@ Independent design system for `apps/public-sites/marketplace`. All tokens, fonts
 The compact phone catalog uses the system fallbacks in the type stacks (system-ui, Georgia and Consolas) and 15px filter controls. This applies in dark mode and with navigation expanded.
 
 Dark desktop catalog, detail and inquiry reuse the compact system type stack. Keep the specifications list semantic while omitting markers, and align payment controls with the form grid.
+
+Light detail and inquiry use the same marker-free list and payment alignment at every width. Keep the 20px list indent and 3px radio top margin.

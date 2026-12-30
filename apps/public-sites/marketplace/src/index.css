@@ -1277,7 +1277,9 @@ body {
   .mp-stat {
     min-width: 108px;
   }
+}
 
+@media (prefers-color-scheme: light), (min-width: 1021px) {
   .mp-specs__list {
     list-style: none;
   }
