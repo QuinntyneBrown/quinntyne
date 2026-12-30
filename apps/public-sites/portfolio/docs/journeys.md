@@ -6,3 +6,5 @@
 | J57 | Inspect a photograph | Zoom, swipe between frames and return to the gallery. | 100% | 0 |
 | J58 | Meet the photographer | Read the photographer’s biography and follow the enquiry link. | 100% | 0 |
 | J59 | Prepare a photography enquiry | Validate project details and open a prefilled email draft. | 100% | 0 |
+
+J54 visual follow-up is tracked in [issue 052](issues/052-portfolio-selected-work-carousel-1selectedwork.md) under L2-048 and L2-054.

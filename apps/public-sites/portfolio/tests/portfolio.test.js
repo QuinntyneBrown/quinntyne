@@ -81,6 +81,25 @@ test("portfolio carousel, series, gallery, viewer and inquiry validation", async
   );
 });
 
+test("L2-054: selected work actions retain readable text on hover", async (t) => {
+  const p = await openSite(t);
+  const actions = [
+    p.getByRole("button", { name: "Selected work" }),
+    p.getByRole("button", { name: "Inquire" }),
+    p.getByRole("button", { name: "View collection" }),
+  ];
+  for (const [colorScheme, expected] of [
+    ["light", "rgb(177, 57, 26)"],
+    ["dark", "rgb(255, 137, 109)"],
+  ]) {
+    await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const action of actions) {
+      await action.hover();
+      assert.equal(await action.evaluate((element) => getComputedStyle(element).color), expected);
+    }
+  }
+});
+
 test("portfolio responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

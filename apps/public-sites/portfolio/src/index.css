@@ -2,6 +2,7 @@
   --paper: #f8f7f2;
   --ink: #1d211e;
   --ember: #e44724;
+  --action-hover: #b1391a;
   --line: #d3d2ca;
   --muted: #5b5c55;
   --serif: "Instrument Serif", Georgia, serif;
@@ -95,7 +96,7 @@ select:focus-visible {
 .photolinks button:hover,
 .inline-action:hover,
 .pf-foot button:hover {
-  color: #b1391a;
+  color: var(--action-hover);
 }
 .photolinks button[aria-current]:before {
   content: "";

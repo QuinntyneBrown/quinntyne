@@ -30,3 +30,5 @@ Browse featured work on the photography portfolio homepage. Apply the linked cri
 Dependencies — none. [Parent epic](114-photography-portfolio-and-inquiries.md) · Completion rules (`docs/definition-of-done.md`)
 
 Verified the Magic Patterns frame and generated static HTML with tests/portfolio.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
+
+The approved Selected Work frame uses a warm accent on hovered actions. The published dark theme applies the frame's light hover color to dark paper, which makes the navigation and collection action hard to read. Use the portfolio's dark accent token for these actions and verify L2-054. The standalone `home.html` mock is a placeholder. Magic Patterns governs the light reference, and the app's dark-theme requirement governs contrast.

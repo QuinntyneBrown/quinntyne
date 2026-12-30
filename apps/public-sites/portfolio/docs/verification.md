@@ -12,3 +12,4 @@ node --test apps/public-sites/portfolio/tests/*.test.js
 - Detailed design: [detailed-designs](detailed-designs/README.md)
 - Mocks: [mocks](mocks/README.md)
 - Build contract: repo-level `docs/public-sites-build.md`
+- L2-054 and J54: the hover regression checks Selected work, Inquire and View collection in both themes. The dark theme uses its existing accent token for these controls.
