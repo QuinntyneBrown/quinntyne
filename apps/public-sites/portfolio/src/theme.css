@@ -49,6 +49,9 @@ body {
   .qb-public :is(button, a):focus-visible {
     outline-color: #ff957f;
   }
+  .qform :is(input, textarea)::placeholder {
+    color: var(--muted);
+  }
 }
 @font-face {font-family:"DM Serif Display";src:url(./fonts/display.woff2);font-display:swap}
 body main h1,body main h2{font-family:"DM Serif Display",Georgia,serif}

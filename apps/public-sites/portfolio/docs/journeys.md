@@ -8,3 +8,5 @@
 | J59 | Prepare a photography enquiry | Validate project details and open a prefilled email draft. | 100% | 0 |
 
 J54 visual follow-up is tracked in [issue 052](issues/052-portfolio-selected-work-carousel-1selectedwork.md) under L2-048 and L2-054.
+
+The contrast follow-up covers the J57 thumbnail strip under L2-051 and the J59 inquiry placeholders under L2-054. See [issue 055](issues/055-portfolio-full-screen-lightbox-viewer-1lightbox.md) and [issue 058](issues/058-photography-portfolio-responsive-layout-accessibility-a.md).

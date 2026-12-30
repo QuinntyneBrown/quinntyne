@@ -125,6 +125,49 @@ test("L2-048: selected work keeps the larger image source for the wide hero", as
   }
 });
 
+test("L2-051: lightbox selection and keyboard focus remain distinct in both themes", async (t) => {
+  const p = await openSite(t);
+  const url = pathToFileURL("dist/portfolio/lightbox.html").href;
+  for (const [colorScheme, focusColor] of [
+    ["light", "rgb(228, 71, 36)"],
+    ["dark", "rgb(255, 137, 109)"],
+  ]) {
+    await p.emulateMedia({ colorScheme });
+    await p.goto(url);
+    const selected = p.locator(".view-strip button[aria-current=true]");
+    assert.equal(
+      await selected.evaluate((button) => getComputedStyle(button).outlineColor),
+      "rgb(248, 247, 242)",
+    );
+    await p.keyboard.press("Tab");
+    await selected.focus();
+    assert.equal(
+      await selected.evaluate((button) => getComputedStyle(button).outlineColor),
+      focusColor,
+    );
+  }
+});
+
+test("L2-054: inquiry placeholders use theme-appropriate contrast", async (t) => {
+  const p = await openSite(t);
+  await p.goto(pathToFileURL("dist/portfolio/inquiry.html").href);
+  for (const [colorScheme, color] of [
+    ["light", "rgb(110, 113, 104)"],
+    ["dark", "rgb(200, 201, 194)"],
+  ]) {
+    await p.emulateMedia({ colorScheme });
+    const fields = [p.getByPlaceholder("Full name"), p.locator("textarea")];
+    for (const field of fields) {
+      assert.equal(
+        await field.evaluate(
+          (input) => getComputedStyle(input, "::placeholder").color,
+        ),
+        color,
+      );
+    }
+  }
+});
+
 test("portfolio responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

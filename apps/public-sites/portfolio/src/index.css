@@ -562,9 +562,11 @@ select:focus-visible {
   opacity: 0.55;
 }
 .view-strip button[aria-current] {
-  outline: 1px solid var(--paper);
-  outline-offset: 3px;
   opacity: 1;
+}
+.view-strip button[aria-current]:not(:focus-visible) {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
 }
 .view-strip button:hover {
   opacity: 1;

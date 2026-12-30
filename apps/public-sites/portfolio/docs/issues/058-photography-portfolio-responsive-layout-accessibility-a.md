@@ -30,3 +30,5 @@ Browse featured work on the photography portfolio homepage. Compare portfolio co
 Dependencies — none. [Parent epic](114-photography-portfolio-and-inquiries.md) · Completion rules (`docs/definition-of-done.md`)
 
 Verified the Magic Patterns frame and generated static HTML with tests/portfolio.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
+
+The dark inquiry form uses its theme's muted text token for placeholders. The approved light frame's placeholder color yields 3.49:1 on the app's dark paper. The dark muted token yields 10.39:1, satisfying L2-054. The light form retains the approved color. [Approved Inquiry frame](https://www.magicpatterns.com/os/uwT8UHtBcehYdA5D3TC411?file=xcq9paTZXXRP9R1G1AGQs2)
