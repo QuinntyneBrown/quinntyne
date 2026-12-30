@@ -146,8 +146,6 @@
   font: var(--text-label);
   color: var(--ev-muted);
   text-decoration: none;
-  transition: background var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .ev-nav__link:hover {
@@ -420,9 +418,6 @@
   background: var(--ev-surface);
   color: var(--ev-fg);
   font: var(--text-label);
-  transition: background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .ev-pill:hover {
@@ -454,9 +449,6 @@
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
   border: var(--border-width-hairline) solid transparent;
-  transition: background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .ev-btn--primary {

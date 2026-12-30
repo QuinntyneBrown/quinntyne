@@ -86,3 +86,7 @@ Events whose official box office lists dynamic tiers without a single published 
 - **Responsive & themes:** Verified across `320px`, `360px`, `576px`, `768px`, `992px`, `1200px`, and `1280px` in both `light` and `dark` color schemes with zero horizontal overflow (`scrollWidth <= innerWidth`) and WCAG AA contrast.
 - **Security & CSP:** Complies strictly with `public-sites/build.js` `_headers` (`connect-src 'none'; img-src 'self' data:; form-action 'none'`). External booking links enforce `https://` protocol validation plus `target="_blank" rel="noopener noreferrer"`.
 - **Contact placeholder:** Uses `events@example.org` exclusively.
+
+## Theme changes
+
+Apply foreground, background and border colours in the same frame. Interpolating button colours while the page background switches immediately makes controls hard to read. Keep transforms independent of theme colours.

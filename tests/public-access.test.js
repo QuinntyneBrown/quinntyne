@@ -1,5 +1,5 @@
 // Acceptance Test
-// Traces to: L2-047, L2-053, L2-054, L2-061
+// Traces to: L2-047, L2-053, L2-054, L2-061, L2-077, L2-081, L2-085, L2-089
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -35,7 +35,14 @@ test("public pages pass automated WCAG A and AA checks", async (t) => {
   t.after(() => b.close());
   const p = await b.newPage();
   const violations = new Set();
-  for (const site of ["personal", "portfolio"])
+  for (const site of [
+    "personal",
+    "portfolio",
+    "coaching",
+    "marketplace",
+    "spin",
+    "events",
+  ])
     for (const screen of readdirSync("dist/" + site).filter(
       (n) => n.endsWith(".html") && n !== "index.html",
     )) {
@@ -61,7 +68,7 @@ test("public pages pass automated WCAG A and AA checks", async (t) => {
           ),
         );
         for (const error of result)
-          violations.add(colorScheme + " " + screen + " " + error);
+          violations.add(site + " " + colorScheme + " " + screen + " " + error);
       }
     }
   assert.equal([...violations].join("\n"), "");

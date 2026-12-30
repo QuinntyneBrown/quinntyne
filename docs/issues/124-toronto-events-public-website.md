@@ -34,3 +34,5 @@ Stack and constraints: React 18 + esbuild with no new npm dependencies; original
 ## Lifecycle evidence
 
 See [verification](../verification.md#additional-public-sites) and the [acceptance tests](../../tests/events.test.js).
+
+The shared [accessibility test](../../tests/public-access.test.js) checks every generated page across the six sites immediately after a theme change. It reproduced a 1.51:1 contrast ratio on the events navigation. The public stylesheet and mock components now switch colours together.
