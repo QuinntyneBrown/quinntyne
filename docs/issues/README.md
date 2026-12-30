@@ -30,7 +30,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## [105 — Software projects, repositories and issues](105-software-projects-repositories-and-issues.md) · Open
 
 - Completed · [015 — Software repositories directory (`/repositories`)](015-software-repositories-directory-repositories.md)
-- Open · [016 — Repository overview, local path and pull requests (`/project`)](016-repository-overview-local-path-and-pull-requests-projec.md)
+- Completed · [016 — Repository overview, local path and pull requests (`/project`)](016-repository-overview-local-path-and-pull-requests-projec.md)
 - Open · [017 — Unified issue tracking and task promotion (`/issues`)](017-unified-issue-tracking-and-task-promotion-issues.md)
 
 ## [106 — AI bots, conversations and automation](106-ai-bots-conversations-and-automation.md) · Open

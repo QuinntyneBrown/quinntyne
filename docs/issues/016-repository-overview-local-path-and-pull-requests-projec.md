@@ -1,6 +1,6 @@
 # 016 — Repository overview, local path and pull requests (`/project`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J14 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Review repository activity, issues and pull requests. Apply the linked criteria 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](105-software-projects-repositories-and-issues.md) · [Completion rules](../definition-of-done.md)
+
+tests/project.test.js uses controlled metadata responses for offline recovery, inspection and Escape. The adapter supports anonymous GitHub reads only.

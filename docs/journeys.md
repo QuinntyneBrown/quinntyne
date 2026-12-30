@@ -13,7 +13,7 @@
 | J11 | Manage reference documents | Add, read and edit local documents for later reference. | 0% | 5 |
 | J12 | Watch a reference video | Add a local video and jump to relevant chapters. | 0% | 4 |
 | J13 | Track a repository | Register a repository, update its local path and find it again. | 100% | 0 |
-| J14 | Inspect a software project | Review repository activity, issues and pull requests. | 0% | 3 |
+| J14 | Inspect a software project | Review repository activity, issues and pull requests. | 100% | 0 |
 | J15 | Triage issues | Filter issues across repositories and turn selected issues into tasks. | 0% | 6 |
 | J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 0% | 8 |
 | J17 | Create a bot | Choose a unique identity and configure the bot’s initial permissions. | 0% | 4 |

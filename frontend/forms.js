@@ -9,6 +9,16 @@ export function link(name,href){
   a.href=href
   return a
 }
+export function inspect(title,body){
+  const dialog=element('dialog')
+  dialog.setAttribute('aria-label',title)
+  const text=element('article')
+  text.append(element('p',body || 'No description.'))
+  dialog.append(element('h2',title),text,button('Close',()=>dialog.close()))
+  dialog.onclose=()=>dialog.remove()
+  document.body.append(dialog)
+  dialog.showModal()
+}
 export function button(name,action){
   const b=element('button',name,'btn')
   b.type='button'

@@ -4,6 +4,7 @@ import { initializeAudit,activity,log } from './audit.js'
 import { studio } from './studio.js'
 import { stage,approve,FolderDenied,confine } from './roots.js'
 import { statSync } from 'node:fs'
+import { metadata } from './github.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
@@ -37,6 +38,14 @@ async function read(req) {
 }
 export async function api(req,res,db,path){
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
+  const remote=path.match(/^\/api\/github\/(\d+)\/(pulls|issues|commits)$/)
+  if(remote && req.method==='GET'){
+    if(req.headers['x-owner-request']!=='load') return res.writeHead(403).end()
+    const row=db.prepare('SELECT url FROM repositories WHERE id=?').get(remote[1])
+    if(!row?.url) return res.writeHead(404).end()
+    try { return send(await metadata(row.url,remote[2])) }
+    catch { return res.writeHead(503).end() }
+  }
   if(req.method==='GET') return dispatch(req,res,db,path,null,send)
   const body=await read(req)
   db.exec('BEGIN IMMEDIATE')

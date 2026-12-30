@@ -1,8 +1,13 @@
-import { element,button,link,editor,panel } from './forms.js'
+import { element,button,link,editor,panel,inspect } from './forms.js'
 import { request } from './records.js'
 import { notify } from './feedback.js'
 
 const visibility=['Local only','Private','Public']
+export async function github(id,resource){
+  const result=await fetch('/api/github/'+id+'/'+resource,{headers:{'X-Owner-Request':'load'}})
+  if(!result.ok) throw Error('GitHub unavailable')
+  return result.json()
+}
 export function repositories(content,project){
   let mode='All',alphabetical=false
   panel(content,async(card,reload)=>{
@@ -18,6 +23,29 @@ export function repositories(content,project){
           await reload()
           notify('Folder updated','success')
         })),link('Issues','/issues?id='+row.id))
+      const tabs=element('div','','actions')
+      const feed=element('div')
+      function show(resource){
+        const heading=resource==='pulls'?'Pull requests':'Recent commits'
+        feed.replaceChildren(element('h2',heading))
+        if(!row.url){feed.append('Local only · No linked repository.');return}
+        const load=button('Load from GitHub',()=>{
+          load.remove()
+          panel(feed,async section=>{
+            const items=await github(row.id,resource)
+            section.replaceChildren()
+            if(!items.length) section.append('No results.')
+            for(const item of items){
+              const name='#'+item.number+' '+item.title
+              section.append(button(name,()=>inspect(name,item.body)))
+            }
+          })
+        })
+        feed.append(element('p',row.url),load)
+      }
+      tabs.append(button('Overview',()=>show('commits')),button('Pull requests',()=>show('pulls')))
+      card.append(tabs,feed)
+      show('commits')
       return
     }
     const controls=element('div','','actions')

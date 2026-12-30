@@ -85,3 +85,7 @@ Loading `/project` combines local repository details with optional remote pull r
 Submitting `local-folder` validates nonblank input and approved local root confinement, persists the updated path without moving or deleting files on disk, emits `folder-updated`, and retains user input on `invalid` or `failed` outcomes.
 
 ![Sequence diagram for updating a repository local working directory](diagrams/sequence-update-local-folder.png)
+
+## GitHub metadata (016)
+
+Load GitHub metadata only on explicit owner action. Use the registered GitHub owner and repository name with a fixed API host. Reject redirects and bound network wait time. Local repository fields remain available when metadata fails. The initial adapter uses anonymous read access.
