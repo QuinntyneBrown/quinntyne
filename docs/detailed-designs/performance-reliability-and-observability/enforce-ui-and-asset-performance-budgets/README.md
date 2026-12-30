@@ -84,3 +84,8 @@ A visitor loads the static photography portfolio (`1Gallery`, `1Lightbox`) from 
 When a static build exceeds `150 KB` gzipped critical JS plus CSS or omits explicit image dimensions, `StaticAssetBudgetEnforcer` rejects the release artifact before export; at runtime, a local query exceeding `300 ms` records a latency breach without stalling shell navigation (`L2-069`).
 
 ![Sequence diagram for asset budget rejection and slow query fallback](diagrams/sequence-budget-breach-and-query-timeout.png)
+
+
+## Local implementation
+
+Use same-document sidebar transitions, paged results and prebuilt public image variants. Measure the offline shell separately from fresh data loads. See [verification results](../../../verification.md).

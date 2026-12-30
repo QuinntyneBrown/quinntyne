@@ -1,6 +1,6 @@
 # 074 — Scale, Concurrency, and Resource Budgets Under Load
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J21 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Track progress, cancel running jobs and retry failed work. Apply the linked crit
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](119-performance-reliability-and-observability.md) · [Completion rules](../definition-of-done.md)
+
+See [load measurements](../verification.md), tests/scale.test.js and benchmarks/scroll.js.

@@ -29,4 +29,4 @@ Filter issues across repositories and turn selected issues into tasks. Apply the
 
 Dependencies — 015, 005. [Parent epic](105-software-projects-repositories-and-issues.md) · [Completion rules](../definition-of-done.md)
 
-tests/issues.test.js verifies Markdown ingestion, filters, read-only details and promotion into Today. GitHub reads use anonymous access, up to 100 results per repository.
+tests/issues.test.js verifies Markdown ingestion, filters, read-only details and promotion into Today. GitHub reads use anonymous access, with pagination tested in tests/integrity.test.js.

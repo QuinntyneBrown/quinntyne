@@ -1,6 +1,6 @@
 # 065 — Public Form Privacy, Zero Storage, and Input/Output Hygiene (OWASP Top 10)
 
-**Status:** Open · **Type:** Slice · **Journey:** J53 J59 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J53 J59 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Open a prefilled email or copy the contact address. Validate project details and
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — none. [Parent epic](117-security-authorization-and-privacy.md) · [Completion rules](../definition-of-done.md)
+
+Public form, contact and workspace validation checks pass. Static hosting must honor the generated headers. See tests/public.test.js and tests/repositories.test.js.

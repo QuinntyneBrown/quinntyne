@@ -1,6 +1,6 @@
 # 064 — Explicit Owner Confirmation Gates and Zero-Silent-Outbound Guarantee
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J20 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Inspect a proposed action and approve or decline it. Apply the linked criteria w
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](117-security-authorization-and-privacy.md) · [Completion rules](../definition-of-done.md)
+
+Verified local review, consent and export gates in tests/clients.test.js, tests/sites.test.js and tests/delivery.test.js.

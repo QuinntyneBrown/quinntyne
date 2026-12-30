@@ -126,7 +126,10 @@ export const projects: {
   },
 ];
 export const source = (photo: Picture, width: number) =>
-  "../images/" + photo.id + ".jpg";
+  "../images/" +
+  photo.id +
+  (width <= 400 ? "-400" : width <= 1200 ? "-960" : "-2000") +
+  ".webp";
 export function Photo({
   photo,
   width = 1200,
@@ -139,6 +142,12 @@ export function Photo({
   return (
     <img
       className="pf-img"
+      srcSet={
+        width > 400 && width <= 1200
+          ? source(photo, 400) + " 400w, " + source(photo, 960) + " 960w"
+          : undefined
+      }
+      sizes="100vw"
       src={source(photo, width)}
       alt={photo.alt}
       style={{

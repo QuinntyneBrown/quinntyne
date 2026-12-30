@@ -1,79 +1,100 @@
-import { request } from './records.js'
-import {invalid} from './focus.js'
-import { notify } from './feedback.js'
+import { request } from "./records.js";
+import { invalid } from "./focus.js";
+import { notify } from "./feedback.js";
 
-const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(new Date())
-const iso = date => date.toISOString().slice(0,10)
-function offset(day,n){
-  const date = new Date(day+'T12:00:00Z')
-  date.setUTCDate(date.getUTCDate()+n)
-  return iso(date)
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto",
+}).format(new Date());
+const iso = (date) => date.toISOString().slice(0, 10);
+function offset(day, n) {
+  const date = new Date(day + "T12:00:00Z");
+  date.setUTCDate(date.getUTCDate() + n);
+  return iso(date);
 }
-function format(day,opts){
-  return new Date(day+'T12:00:00Z').toLocaleDateString('en-CA',{timeZone:'UTC',...opts})
+function format(day, opts) {
+  return new Date(day + "T12:00:00Z").toLocaleDateString("en-CA", {
+    timeZone: "UTC",
+    ...opts,
+  });
 }
-export function calendar(content,weekly,readOnly){
-  const card = document.createElement('section')
-  card.className = 'card stack'
-  content.prepend(card)
+export function calendar(content, weekly, readOnly) {
+  const card = document.createElement("section");
+  card.className = "card stack";
+  content.prepend(card);
   card.innerHTML = `<div class="page-header"><h2>Schedule</h2>
     <a href="/calendar">Open calendar</a></div>
-    <div class="agenda">Loading…</div>`
-  const agenda = card.querySelector('.agenda')
-  const param = new URLSearchParams(location.search).get('day')
-  let day = weekly && /^\d{4}-\d\d-\d\d$/.test(param) && Number.isFinite(Date.parse(param)) ? param : today
-  let events = []
-  function render(){
-    agenda.replaceChildren()
-    for(const event of events.filter(e=>e.day===day)){
-      const row = document.createElement(event.kind==='personal'?'div':'a')
-      row.id = 'event-'+event.id
-      if(event.kind!=='personal') row.href='/'+event.kind+'?event='+event.id
-      row.textContent = event.time+'  '+event.title
-      agenda.append(row)
+    <div class="agenda">Loading…</div>`;
+  const agenda = card.querySelector(".agenda");
+  const param = new URLSearchParams(location.search).get("day");
+  let day =
+    weekly &&
+    /^\d{4}-\d\d-\d\d$/.test(param) &&
+    Number.isFinite(Date.parse(param))
+      ? param
+      : today;
+  let events = [];
+  function render() {
+    agenda.replaceChildren();
+    for (const event of events.filter((e) => e.day === day)) {
+      const row = document.createElement(
+        event.kind === "personal" ? "div" : "a",
+      );
+      row.id = "event-" + event.id;
+      if (event.kind !== "personal")
+        row.href = "/" + event.kind + "?event=" + event.id;
+      row.textContent = event.time + "  " + event.title;
+      agenda.append(row);
     }
-    if(!agenda.childElementCount) agenda.textContent='No events scheduled.'
-    if(location.hash && document.getElementById(location.hash.slice(1))) location.replace(location.hash)
+    if (!agenda.childElementCount) agenda.textContent = "No events scheduled.";
+    if (location.hash && document.getElementById(location.hash.slice(1)))
+      location.replace(location.hash);
   }
-  async function load(){
-    try { events = await request('events'); render() }
-    catch {
-      const retry = document.createElement('button')
-      retry.textContent='Retry'
-      retry.onclick=load
-      agenda.replaceChildren('Schedule unavailable. ',retry)
+  async function load() {
+    try {
+      events = await request("events");
+      render();
+    } catch {
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = load;
+      agenda.replaceChildren("Schedule unavailable. ", retry);
     }
   }
-  load()
-  if(!weekly) return
-  card.querySelector('.page-header').innerHTML = `<label class="field">Selected day<input type="date" class="input"></label>
-    <button class="btn btn--primary">New event</button>`
-  const date = card.querySelector('input')
-  const week = document.createElement('div')
-  week.className='week'
-  agenda.before(week)
-  function select(value){
-    day=value || today
-    date.value=day
-    if(new URLSearchParams(location.search).get('day')!==day) history.replaceState(null,'','/calendar?day='+day)
-    const start = (new Date(day+'T12:00:00Z').getUTCDay()+6)%7
-    week.replaceChildren()
-    for(let i=0;i<7;i++){
-      const key=offset(day,i-start)
-      const button=document.createElement('button')
-      button.className='btn btn--sm'
-      button.textContent=format(key,{weekday:'short',day:'numeric'})
-      button.setAttribute('aria-pressed',String(day===key))
-      button.onclick=()=>{select(key);week.children[i].focus()}
-      week.append(button)
+  load();
+  if (!weekly) return;
+  card.querySelector(".page-header").innerHTML =
+    `<label class="field">Selected day<input type="date" class="input"></label>
+    <button class="btn btn--primary">New event</button>`;
+  const date = card.querySelector("input");
+  const week = document.createElement("div");
+  week.className = "week";
+  agenda.before(week);
+  function select(value, initial = false) {
+    day = value || today;
+    date.value = day;
+    if (!initial && new URLSearchParams(location.search).get("day") !== day)
+      history.replaceState(null, "", "/calendar?day=" + day);
+    const start = (new Date(day + "T12:00:00Z").getUTCDay() + 6) % 7;
+    week.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+      const key = offset(day, i - start);
+      const button = document.createElement("button");
+      button.className = "btn btn--sm";
+      button.textContent = format(key, { weekday: "short", day: "numeric" });
+      button.setAttribute("aria-pressed", String(day === key));
+      button.onclick = () => {
+        select(key);
+        week.children[i].focus();
+      };
+      week.append(button);
     }
-    render()
+    render();
   }
-  date.onchange=()=>select(date.value)
-  select(day)
-  const dialog = document.createElement('dialog')
-  dialog.setAttribute('aria-label','Schedule an event')
-  dialog.innerHTML=`<form class="stack">
+  date.onchange = () => select(date.value);
+  select(day, true);
+  const dialog = document.createElement("dialog");
+  dialog.setAttribute("aria-label", "Schedule an event");
+  dialog.innerHTML = `<form class="stack">
     <h2>Schedule an event</h2>
     <label class="field">Event<input class="input" name="title" maxlength="300" autofocus></label>
     <label class="field">Time<input class="input" type="time" name="time"></label>
@@ -82,38 +103,60 @@ export function calendar(content,weekly,readOnly){
     </select></div>
     <div role="alert"></div>
     <div><button type="button" class="btn">Cancel</button>
-    <button type="submit" class="btn btn--primary">Save event</button></div></form>`
-  const members=document.createElement('select')
-  members.name='member'
-  members.className='select'
-  members.setAttribute('aria-label','Family member')
-  members.add(new Option('No family member',''))
-  dialog.querySelector('[role=alert]').before(members)
-  request('members').then(rows=>{
-    for(const row of rows) members.add(new Option(row.name,row.id))
-  }).catch(()=>{members.disabled=true})
-  card.append(dialog)
-  card.querySelector('button').onclick=()=>dialog.showModal()
-  card.querySelector('button').disabled=readOnly
-  dialog.querySelector('button').onclick=()=>dialog.close()
-  const error=dialog.querySelector('[role=alert]')
-  dialog.querySelector('form').onsubmit=async e=>{
-    e.preventDefault()
-    const data=Object.fromEntries(new FormData(e.target))
-    if(!data.title.trim()){invalid(e.target.elements.namedItem('title'),error,'Enter a value for event.');return}
-    if(!data.time){invalid(e.target.elements.namedItem('time'),error,'Enter a valid time.');return}
-    e.submitter.disabled=true
+    <button type="submit" class="btn btn--primary">Save event</button></div></form>`;
+  const members = document.createElement("select");
+  members.name = "member";
+  members.className = "select";
+  members.setAttribute("aria-label", "Family member");
+  members.add(new Option("No family member", ""));
+  dialog.querySelector("[role=alert]").before(members);
+  request("members")
+    .then((rows) => {
+      for (const row of rows) members.add(new Option(row.name, row.id));
+    })
+    .catch(() => {
+      members.disabled = true;
+    });
+  card.append(dialog);
+  card.querySelector("button").onclick = () => dialog.showModal();
+  card.querySelector("button").disabled = readOnly;
+  dialog.querySelector("button").onclick = () => dialog.close();
+  const error = dialog.querySelector("[role=alert]");
+  dialog.querySelector("form").onsubmit = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    if (!data.title.trim()) {
+      invalid(
+        e.target.elements.namedItem("title"),
+        error,
+        "Enter a value for event.",
+      );
+      return;
+    }
+    if (!data.time) {
+      invalid(
+        e.target.elements.namedItem("time"),
+        error,
+        "Enter a valid time.",
+      );
+      return;
+    }
+    e.submitter.disabled = true;
     try {
-      const saved=await request('events','POST',{...data,day})
-      dialog.close()
-      e.target.reset()
-      error.textContent=''
-      await load()
-      notify('Event saved','success',{label:'View event',href:'/calendar?day='+day+'#event-'+saved.id})
-    }catch{error.textContent='Could not save. Try again.';e.submitter.textContent='Try again'}
-    finally{e.submitter.disabled=false}
-  }
+      const saved = await request("events", "POST", { ...data, day });
+      dialog.close();
+      e.target.reset();
+      error.textContent = "";
+      await load();
+      notify("Event saved", "success", {
+        label: "View event",
+        href: "/calendar?day=" + day + "#event-" + saved.id,
+      });
+    } catch {
+      error.textContent = "Could not save. Try again.";
+      e.submitter.textContent = "Try again";
+    } finally {
+      e.submitter.disabled = false;
+    }
+  };
 }
-
-
-

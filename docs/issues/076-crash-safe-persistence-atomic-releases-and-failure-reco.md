@@ -1,6 +1,6 @@
 # 076 — Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore)
 
-**Status:** Open · **Type:** Slice · **Journey:** J45 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J45 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Verify a backup and recover local records safely. Apply the linked criteria with
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 001. [Parent epic](119-performance-reliability-and-observability.md) · [Completion rules](../definition-of-done.md)
+
+Process termination, corruption rejection and large restore checks passed. See tests/integrity.test.js, tests/recovery.test.js and benchmarks/restore.js.

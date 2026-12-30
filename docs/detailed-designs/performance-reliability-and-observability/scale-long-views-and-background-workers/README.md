@@ -85,3 +85,8 @@ Queueing `100` CPU-heavy jobs (proof generation, derivative rendering, static bu
 Cancelling an active proof-preparation job (`Run 1008`) on `/work-queue` signals cooperative and hard termination within `<= 2 s`, moves the job to `Cancelled`, deletes all run temporary files, and emits the cancellation notification; an alternate branch handles a worker exceeding the `1 GB` memory cap (`L2-070`).
 
 ![Sequence diagram for cancelling an active job and reclaiming temporary files](diagrams/sequence-cancel-active-job-and-cleanup.png)
+
+
+## Local implementation
+
+Page long lists in groups of 50. Serialize archive preparation and bound running bot jobs by available CPUs. Check cancellation between proof frames and discard uncommitted output. See [verification results](../../../verification.md).

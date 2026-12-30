@@ -91,3 +91,8 @@ Every workspace service event passes through `RedactionFilter` to strip credenti
 ## Local probes (072, 077)
 
 Use independent health and recovery requests. Check SQLite, approved roots, queue and backup freshness. Write metadata-only logs with a fixed schema and rotation. Never record request URLs, headers, input values or error bodies.
+
+
+## Local implementation
+
+Return per-service health and timestamps. Persist only allowlisted request metadata and rotate five ten-million-byte log files. See [verification results](../../../verification.md).

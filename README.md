@@ -18,6 +18,8 @@ Settings → Storage creates encrypted backups under `~/.life-os/backups`. Resto
 
 Run `npx playwright install chromium` once, then `npm test` for the acceptance suite. Tests use isolated databases. Run `npm run build` to render the [two public sites](public-sites/README.md) locally.
 
+See [implementation evidence and operating limits](docs/verification.md) for the local journeys, security boundaries and performance measurements.
+
 ## Explore the HTML prototype
 
 The prototype runs offline in a browser. It uses sample data. Actions such as sending messages, accepting estimates, and publishing sites are simulated.

@@ -1,6 +1,6 @@
 # 067 — Privacy at Rest, Secret Storage, EXIF Scrubbing, and Immutable Masters & Audit Log
 
-**Status:** Open · **Type:** Slice · **Journey:** J25 J42 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J25 J42 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Add local photographs to collections while preserving original files. Update wor
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](117-security-authorization-and-privacy.md) · [Completion rules](../definition-of-done.md)
+
+Verified credential isolation, metadata removal, immutable image bytes and chained activity in tests/integrity.test.js and the activity suite.

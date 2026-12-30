@@ -78,3 +78,8 @@ Initiating `revoke-permission`, `delete-bot`, `restore-an-earlier-draft`, or `Ap
 Submitting `draft-email` on `/clients` queues the draft locally (`queued-for-review-nothing-sent`) with zero SMTP calls, relinking a collection on `/delivery` clears readiness with `collection-linked-verify-rights-again`, and `[Proposed production policy]` blocks `/release` builds or `/delivery` exports when any asset lacks an active `/rights` record while writing permitted outputs strictly to local disk (`L2-060` AC1, AC2, AC4, AC5).
 
 ![Sequence diagram for local-only outbox, collection relink reset, and rights-gated builds](diagrams/sequence-local-only-outbox-build-and-rights-gate.png)
+
+
+## Local implementation
+
+Check usage permissions again at release and download. Identify blocked frames. Keep queued client messages in the local review ledger and record the decision without sending. See [verification results](../../../verification.md).

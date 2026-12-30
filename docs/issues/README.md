@@ -1,6 +1,8 @@
 # Implementation backlog
 
-Journey estimates include shared work. Slice estimates are separate planning allowances. Start with 001, then 002. See the [journeys](../journeys.md) and [definition of done](../definition-of-done.md).
+All 77 local implementation slices and 19 epics are closed. The tracker covers 59 functional journeys. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
+
+Journey estimates include shared work. Slice estimates are separate planning allowances. See the [journeys](../journeys.md) and [definition of done](../definition-of-done.md).
 
 ## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Completed
 
@@ -110,15 +112,15 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 - Completed · [061 — Workspace settings, policy, credentials and trusted folders (`/settings`)](061-workspace-settings-policy-credentials-and-trusted-folde.md)
 
-## [117 — Security, authorization and privacy](117-security-authorization-and-privacy.md) · Open
+## [117 — Security, authorization and privacy](117-security-authorization-and-privacy.md) · Completed
 
 - Completed · [001 — Serve the workspace on loopback](001-serve-the-workspace-on-loopback.md)
 - Completed · [062 — Local Accountless Host vs. Public Static Runtime Isolation](062-local-accountless-host-vs-public-static-runtime-isolati.md)
 - Completed · [063 — Permissions, `forbidden` and `read-only` Enforcement, and Bot Capability Limits](063-permissions-forbidden-and-read-only-enforcement-and-bot.md)
-- Open · [064 — Explicit Owner Confirmation Gates and Zero-Silent-Outbound Guarantee](064-explicit-owner-confirmation-gates-and-zero-silent-outbo.md)
-- Open · [065 — Public Form Privacy, Zero Storage, and Input/Output Hygiene (OWASP Top 10)](065-public-form-privacy-zero-storage-and-input-output-hygie.md)
+- Completed · [064 — Explicit Owner Confirmation Gates and Zero-Silent-Outbound Guarantee](064-explicit-owner-confirmation-gates-and-zero-silent-outbo.md)
+- Completed · [065 — Public Form Privacy, Zero Storage, and Input/Output Hygiene (OWASP Top 10)](065-public-form-privacy-zero-storage-and-input-output-hygie.md)
 - Completed · [066 — Trusted Local Folder Validation and Path-Traversal Confinement](066-trusted-local-folder-validation-and-path-traversal-conf.md)
-- Open · [067 — Privacy at Rest, Secret Storage, EXIF Scrubbing, and Immutable Masters & Audit Log](067-privacy-at-rest-secret-storage-exif-scrubbing-and-immut.md)
+- Completed · [067 — Privacy at Rest, Secret Storage, EXIF Scrubbing, and Immutable Masters & Audit Log](067-privacy-at-rest-secret-storage-exif-scrubbing-and-immut.md)
 
 ## [118 — Responsive design and accessibility](118-responsive-design-and-accessibility.md) · Completed
 
@@ -127,11 +129,11 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [070 — WCAG 2.2 AA Dialog Focus Management and Live-Region Announcements](070-wcag-2-2-aa-dialog-focus-management-and-live-region-ann.md)
 - Completed · [071 — WCAG 2.2 AA Contrast, Alternative Text, Typography Scaling, and Reduced Motion](071-wcag-2-2-aa-contrast-alternative-text-typography-scalin.md)
 
-## [119 — Performance, reliability and observability](119-performance-reliability-and-observability.md) · Open
+## [119 — Performance, reliability and observability](119-performance-reliability-and-observability.md) · Completed
 
 - Completed · [072 — Local service health and backup recovery panel (`/health`)](072-local-service-health-and-backup-recovery-panel-health.md)
-- Open · [073 — Local UI Responsiveness, Query Latency, and Public Asset Performance Budgets](073-local-ui-responsiveness-query-latency-and-public-asset.md)
-- Open · [074 — Scale, Concurrency, and Resource Budgets Under Load](074-scale-concurrency-and-resource-budgets-under-load.md)
+- Completed · [073 — Local UI Responsiveness, Query Latency, and Public Asset Performance Budgets](073-local-ui-responsiveness-query-latency-and-public-asset.md)
+- Completed · [074 — Scale, Concurrency, and Resource Budgets Under Load](074-scale-concurrency-and-resource-budgets-under-load.md)
 - Completed · [075 — Standardized Degraded, Offline, Error, and Form-Resilience States](075-standardized-degraded-offline-error-and-form-resilience.md)
-- Open · [076 — Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore)](076-crash-safe-persistence-atomic-releases-and-failure-reco.md)
-- Open · [077 — Subsystem Health Check SLAs and Privacy-Preserving Structured Observability (`/health`)](077-subsystem-health-check-slas-and-privacy-preserving-stru.md)
+- Completed · [076 — Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore)](076-crash-safe-persistence-atomic-releases-and-failure-reco.md)
+- Completed · [077 — Subsystem Health Check SLAs and Privacy-Preserving Structured Observability (`/health`)](077-subsystem-health-check-slas-and-privacy-preserving-stru.md)

@@ -1,20 +1,29 @@
+import sharp from "sharp";
+import { readdirSync } from "node:fs";
 import { build } from "esbuild";
-import {
-  mkdirSync,
-  copyFileSync,
-  cpSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
 mkdirSync("dist/fonts", { recursive: true });
-cpSync("public-sites/images", "dist/images", { recursive: true });
+mkdirSync("dist/images", { recursive: true });
+for (const file of readdirSync("public-sites/images").filter((name) =>
+  name.endsWith(".jpg"),
+)) {
+  const image = sharp("public-sites/images/" + file).rotate();
+  for (const width of [400, 960, 2000]) {
+    const dest = "dist/images/" + file.replace(".jpg", "-" + width + ".webp");
+    await image
+      .clone()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(dest);
+  }
+}
 for (const [name, source] of Object.entries({
-  display:"docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
+  display: "docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
   sans: "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",
   serif:
     "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
@@ -64,6 +73,15 @@ for (const site of ["personal", "portfolio"]) {
       .map((f) => readFileSync("public-sites/" + f + ".css", "utf8"))
       .join("\n"),
   );
+  writeFileSync(
+    path + "/_headers",
+    `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+`,
+  );
+  if (site === "personal") copyFileSync(path + "/_headers", "dist/_headers");
   for (const [key, value] of Object.entries(pages)) {
     const [name, start] = site === "personal" ? [value, key] : [key, value];
     const html =

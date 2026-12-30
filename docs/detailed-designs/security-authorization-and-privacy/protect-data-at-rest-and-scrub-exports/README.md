@@ -76,3 +76,8 @@ Importing `QB_4201.ARW` seals the master read-only with its `SHA-256` digest, sa
 Saving credentials on `/settings` writes secrets solely to the OS secure store (leaving zero plaintext in config, backups, or logs), workspace mutations persist through `AES-256-GCM`/SQLCipher using an OS keychain master key and append a `SHA-256`-chained `/activity` record with zero telemetry egress, and integrity verification flags any tampered historical row (`L2-063` AC3, AC4).
 
 ![Sequence diagram for encrypted storage, OS secret isolation, and SHA-256 audit chain verification](diagrams/sequence-encrypted-storage-keychain-and-hash-chain-audit.png)
+
+
+## Local implementation
+
+Protect selected fields with a DPAPI-wrapped key and store credentials separately in the OS keyring. Keep masters immutable and produce metadata-free derivatives. See [verification results](../../../verification.md).

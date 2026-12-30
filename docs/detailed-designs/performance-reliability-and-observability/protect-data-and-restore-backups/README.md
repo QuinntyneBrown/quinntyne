@@ -89,3 +89,8 @@ From `Backup settings` (`/health` -> `/settings` `Storage`), creating a backup p
 ## Recovery (076)
 
 Create a consistent SQLite snapshot in the local workspace directory. Encrypt with a fresh AES-GCM key wrapped by Windows DPAPI and verify the SHA-256 digest before attaching the snapshot. Restore application tables inside one transaction while preserving audit evidence. Discard credentials from backup scope. Reconcile running jobs on startup.
+
+
+## Local implementation
+
+Use synchronous FULL journaling in WAL mode, transactional output records with verified digests and encrypted chunked snapshots. Reconcile interrupted jobs at startup. See [verification results](../../../verification.md).

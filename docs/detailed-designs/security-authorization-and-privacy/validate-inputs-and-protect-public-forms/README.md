@@ -77,3 +77,8 @@ Running purely in the visitor's browser with zero workspace backend, zero browse
 Inside the Life OS workspace, submitting `add-repository` enforces `GitHub URL` conditionally for `Private` and `Public` (`linked`) while allowing blank `GitHub URL` on `Local only`, checks entity uniqueness (`duplicate`), executes parameterized SQL statements, escapes rendered HTML text against XSS, and emits CSP, `nosniff`, and `no-referrer` headers (`L2-061` AC4, AC5).
 
 ![Sequence diagram for workspace validation, parameterized queries, and OWASP hygiene](diagrams/sequence-workspace-validation-and-owasp-hygiene.png)
+
+
+## Local implementation
+
+Apply local server headers and emit static hosting rules. Keep contact and inquiry form processing in the browser. Use text nodes for workspace values and escape exported text. See [verification results](../../../verification.md).
