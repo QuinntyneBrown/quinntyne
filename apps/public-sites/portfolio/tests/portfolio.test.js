@@ -100,6 +100,28 @@ test("L2-054: selected work actions retain readable text on hover", async (t) =>
   }
 });
 
+test("L2-048: selected work keeps the larger image source for the wide hero", async (t) => {
+  const p = await openSite(t);
+  const images = p.locator(".hero-photos img");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.reload();
+  assert.match(await images.first().evaluate(async (img) => {
+    await img.decode();
+    return img.currentSrc;
+  }), /-400\.webp$/);
+
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.reload();
+  const sources = await images.evaluateAll((elements) =>
+    Promise.all(elements.map(async (img) => {
+      await img.decode();
+      return img.currentSrc;
+    })),
+  );
+  assert.equal(sources.length, 2);
+  for (const source of sources) assert.match(source, /-2000\.webp$/);
+});
+
 test("portfolio responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

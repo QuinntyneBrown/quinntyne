@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   Shell,
   Photo,
+  source,
   projects,
   number,
   Arrows,
@@ -44,7 +45,10 @@ export default function SelectedWork(
               }
               onClick={() => go?.("lightbox", index, i)}
             >
-              <Photo photo={photo} />
+              <picture>
+                <source media="(min-width: 1200px)" srcSet={source(photo, 2000)} />
+                <Photo photo={photo} />
+              </picture>
             </button>
           ))}
         </div>

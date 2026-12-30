@@ -161,6 +161,10 @@ select:focus-visible {
   background: #dbd9d0;
   cursor: zoom-in;
 }
+.hero-photos picture {
+  display: block;
+  height: 100%;
+}
 .pf-img {
   display: block;
   width: 100%;
