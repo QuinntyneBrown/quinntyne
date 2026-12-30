@@ -15,8 +15,8 @@
 | J13 | Track a repository | Register a repository, update its local path and find it again. | 100% | 0 |
 | J14 | Inspect a software project | Review repository activity, issues and pull requests. | 100% | 0 |
 | J15 | Triage issues | Filter issues across repositories and turn selected issues into tasks. | 100% | 0 |
-| J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 0% | 8 |
-| J17 | Create a bot | Choose a unique identity and configure the bot’s initial permissions. | 0% | 4 |
+| J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 50% | 4 |
+| J17 | Create a bot | Choose a unique identity and configure the bot’s initial permissions. | 100% | 0 |
 | J18 | Manage a bot | Adjust limits, pause activity or delete the bot. | 0% | 6 |
 | J19 | Automate bot work | Schedule recurring jobs, pause schedules or start a manual run. | 0% | 6 |
 | J20 | Review approval requests | Inspect a proposed action and approve or decline it. | 0% | 5 |

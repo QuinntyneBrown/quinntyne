@@ -84,3 +84,7 @@ The owner opens `attachments` to attach a local item into the `attached` state, 
 The feature blocks blank messages (`invalid` with `Enter a value for message.`), rejects submissions when the target bot is `paused` until resumed on `/bot-profile`, disables composer controls and rejects API writes in `read-only` mode, and preserves input on `failed` dispatch.
 
 ![Sequence diagram for enforcing chat validation, paused-bot, and read-only guards](diagrams/sequence-guard-paused-and-read-only-chat.png)
+
+## Local execution (018–022)
+
+Use protected bot profiles and message snapshots keyed by immutable bot ID. Check paused and deleted flags before dispatch. Offline retrieval ranks sentences from intentionally attached references and the current bot profile only. No tool execution, private record indexing or outbound requests. Removing a bot clears its profile and invalidates scheduled work while preserving authorship on earlier messages.

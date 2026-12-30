@@ -36,9 +36,9 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## [106 — AI bots, conversations and automation](106-ai-bots-conversations-and-automation.md) · Open
 
 - Open · [018 — Local AI bot conversations (`/chat`)](018-local-ai-bot-conversations-chat.md)
-- Open · [019 — Configured bots directory (`/bots`)](019-configured-bots-directory-bots.md)
+- Completed · [019 — Configured bots directory (`/bots`)](019-configured-bots-directory-bots.md)
 - Open · [020 — Bot profile, capability limits, pause/resume and deletion (`/bot-profile`)](020-bot-profile-capability-limits-pause-resume-and-deletion.md)
-- Open · [021 — Bot creation and duplicate prevention (`/new-bot`)](021-bot-creation-and-duplicate-prevention-new-bot.md)
+- Completed · [021 — Bot creation and duplicate prevention (`/new-bot`)](021-bot-creation-and-duplicate-prevention-new-bot.md)
 - Open · [022 — Scheduled automations (`/automations`)](022-scheduled-automations-automations.md)
 
 ## [107 — Work queues, approvals and activity history](107-work-queues-approvals-and-activity-history.md) · Open

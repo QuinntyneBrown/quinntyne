@@ -79,3 +79,5 @@ import { photography } from './photos.js'
 if(['photography','collection','photograph'].includes(current)) photography(document.querySelector('#content'),current)
 import { websites } from './sites.js'
 if(['sites','new-site','page-editor','preview','release','history'].includes(current)) websites(document.querySelector('#content'),current)
+import { bots } from './bots.js'
+if(['bots','bot-profile','new-bot','chat'].includes(current)) bots(document.querySelector('#content'),current)

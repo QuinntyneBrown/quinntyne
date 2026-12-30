@@ -79,3 +79,7 @@ Submitting a unique name, valid purpose, and selected read scopes creates a bot 
 Submitting an existing bot name (such as `Shutter`) returns `duplicate` (`Choose a unique name.`), blank required inputs trigger `invalid`, `read-only` access disables controls and rejects API writes with `403`, and local service failures preserve form values with `Try again`.
 
 ![Sequence diagram for rejecting duplicate names, invalid inputs, and read-only bot creation](diagrams/sequence-reject-duplicate-and-read-only-creation.png)
+
+## Local execution (018–022)
+
+Use protected bot profiles and message snapshots keyed by immutable bot ID. Check paused and deleted flags before dispatch. Offline retrieval ranks sentences from intentionally attached references and the current bot profile only. No tool execution, private record indexing or outbound requests. Removing a bot clears its profile and invalidates scheduled work while preserving authorship on earlier messages.

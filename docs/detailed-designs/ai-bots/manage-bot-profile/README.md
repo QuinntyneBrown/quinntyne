@@ -92,3 +92,7 @@ Invoking `delete-bot` validates an exact match against the bot name (`Shutter`),
 Under the proposed production policy for `L1-006` and `L2-016`, when a bot requests an action exceeding configured `Limits` or `Capabilities` or carrying external or destructive side effects, `BotCapabilityPolicyGuard` blocks execution, queues an owner approval request on `/review`, and records an audit event on `/activity`.
 
 ![Sequence diagram for enforcing bot capability boundaries under proposed production policy](diagrams/sequence-enforce-capability-boundary.png)
+
+## Local execution (018–022)
+
+Use protected bot profiles and message snapshots keyed by immutable bot ID. Check paused and deleted flags before dispatch. Offline retrieval ranks sentences from intentionally attached references and the current bot profile only. No tool execution, private record indexing or outbound requests. Removing a bot clears its profile and invalidates scheduled work while preserving authorship on earlier messages.

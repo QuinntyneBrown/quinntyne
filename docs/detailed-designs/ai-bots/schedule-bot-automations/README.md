@@ -83,3 +83,7 @@ Submitting `new-schedule` validates `Purpose and instructions`, `Bot`, `Repeat`,
 Toggling pause or resume transitions the schedule between `Active` and `Paused` with `schedule-updated`; activating `Run once` on an active schedule queues a single run onto `/work-queue` with confirmation feedback while rejecting paused bots or unreachable local services cleanly.
 
 ![Sequence diagram for toggling schedule pause/resume and triggering manual single run](diagrams/sequence-toggle-and-run-automation-once.png)
+
+## Local execution (018–022)
+
+Use protected bot profiles and message snapshots keyed by immutable bot ID. Check paused and deleted flags before dispatch. Offline retrieval ranks sentences from intentionally attached references and the current bot profile only. No tool execution, private record indexing or outbound requests. Removing a bot clears its profile and invalidates scheduled work while preserving authorship on earlier messages.

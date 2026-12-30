@@ -8,6 +8,8 @@ import { metadata } from './github.js'
 import { localIssues } from './issues.js'
 import { library,stream } from './library.js'
 import { initSites,sites } from './sites.js'
+import { initStore } from './store.js'
+import { bots } from './bots.js'
 import { initPhotos,preparePhotos,photoBytes,editPhoto,photos } from './photos.js'
 
 export function open(file) {
@@ -15,6 +17,7 @@ export function open(file) {
   db.exec('CREATE TABLE IF NOT EXISTS packages (id INTEGER PRIMARY KEY, archive BLOB NOT NULL)')
   initPhotos(db)
   initSites(db)
+  initStore(db)
   db.exec('CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body BLOB NOT NULL, revision INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS repositories (id INTEGER PRIMARY KEY, name TEXT, path TEXT, visibility TEXT, url TEXT, starred INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS roots (id INTEGER PRIMARY KEY, path TEXT UNIQUE, approved INTEGER DEFAULT 0)')
@@ -91,6 +94,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path.startsWith('/api/bots')) return bots(db,req.method,path,body,send,res)
   if(path.startsWith('/api/sites')||path.startsWith('/api/export/')) return sites(db,req.method,path,body,send,res)
   if(path.startsWith('/api/photos')||path==='/api/gallery') return photos(db,req.method,path,body,send,res)
   if(/^\/api\/(documents|videos)/.test(path)) return library(db,req.method,path,body,send,res)

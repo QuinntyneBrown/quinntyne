@@ -78,3 +78,7 @@ Loading `/bots` returns configured local bots (`Quinntyne`, `Shutter`) with curr
 When zero bots exist, `/bots` displays the `empty` state with a `Create bot` recovery CTA; when unauthorized, disconnected, or failing, the page renders `forbidden`, `offline`, or `error` with `Try again`.
 
 ![Sequence diagram for handling empty and degraded bot directory states](diagrams/sequence-handle-empty-and-degraded-bots.png)
+
+## Local execution (018–022)
+
+Use protected bot profiles and message snapshots keyed by immutable bot ID. Check paused and deleted flags before dispatch. Offline retrieval ranks sentences from intentionally attached references and the current bot profile only. No tool execution, private record indexing or outbound requests. Removing a bot clears its profile and invalidates scheduled work while preserving authorship on earlier messages.
