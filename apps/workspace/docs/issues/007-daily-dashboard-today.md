@@ -40,3 +40,5 @@ The populated Today frame and its default mock agree on the personal tabs, top-l
 Today uses a compact branded rail above 850 px and the workspace menu at narrower widths, as in the approved frame. All pages remain available through the rail disclosure and the menu. The header retains the theme switch and adds the Personal breadcrumb and the approvals shortcut. The dashboard test exercises navigation and search on either side of the rail breakpoint.
 
 Populated agenda rows display the event category and link to the related route or the dated calendar entry. The feature cover shows the photo count from the current collection and retains the Shutter shortcut. Pending approvals use the inbox icon, a secondary status line and a chevron.
+
+The Today frame and [default mock](../mocks/pages/today/default.html) align each 17 px task checkbox to the card content edge and use a 14 px label gap above 660 px and 10 px on narrower screens. The J04 regression covers this populated L2-003 state in both themes against a synthetic task.

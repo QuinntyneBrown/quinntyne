@@ -369,6 +369,14 @@ video {
 .today-approvals a:last-child {
   border-bottom: 0;
 }
+.dashboard .task {
+  font-weight: 500;
+}
+.dashboard .task input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
 .dashboard .agenda time {
   min-width: 48px;
   font-variant-numeric: tabular-nums;
@@ -493,6 +501,9 @@ main:has(.dashboard) {
   }
   .dashboard .card:not(.today-feature, .today-health) {
     padding: 16px;
+  }
+  .dashboard .task {
+    gap: 10px;
   }
 }
 @media (width > 660px) {

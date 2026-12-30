@@ -68,6 +68,38 @@ test("Today keeps the agenda and tasks together across layout breakpoints", asyn
   }
 });
 
+test("Today aligns task controls with the card content", async (t) => {
+  const p = await browser(t);
+  await p.evaluate(async () => {
+    const { request } = await import("/records.js");
+    await request("tasks", "POST", { title: "Confirm the studio booking" });
+  });
+  await p.reload();
+  const task = p.getByRole("checkbox", { name: "Confirm the studio booking" });
+  await task.waitFor();
+  for (const [width, gap] of [[1280, 14], [661, 14], [660, 10], [390, 10]]) {
+    await p.setViewportSize({ width, height: 900 });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      const geometry = await task.evaluate((input) => {
+        const row = input.closest("label");
+        const range = document.createRange();
+        range.selectNode(row.lastChild);
+        const checkbox = input.getBoundingClientRect();
+        return {
+          inset: checkbox.left - row.getBoundingClientRect().left,
+          width: checkbox.width,
+          height: checkbox.height,
+          gap: range.getBoundingClientRect().left - checkbox.right,
+          weight: getComputedStyle(row).fontWeight,
+        };
+      });
+      assert.deepEqual(geometry, { inset: 0, width: 17, height: 17, gap, weight: "500" },
+        `${width}px, ${colorScheme}`);
+    }
+  }
+});
+
 test("the Today date and greeting follow the active route", async (t) => {
   const p = await browser(t);
   const navigation = p.locator("aside");
