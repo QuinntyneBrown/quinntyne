@@ -5,7 +5,7 @@
   --line: #d3d2ca;
   --muted: #5b5c55;
   --ember: #e44724;
-  --sans: "DM Sans", Arial, sans-serif;
+  --sans: Arial, sans-serif;
   --mono: "DM Mono", monospace;
   --night: #211d39;
   --sun: #ffb57e;
@@ -73,6 +73,7 @@ body {
   outline: none;
 }
 .spin h2 {
+  font-family: serif;
   font-size: clamp(42px, 5.5vw, 84px);
   line-height: 1;
   letter-spacing: -0.045em;
@@ -81,6 +82,7 @@ body {
 .spin em {
   display: block;
   color: var(--ember);
+  font-family: inherit;
 }
 .spin p {
   margin: 16px 0;

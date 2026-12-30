@@ -11,5 +11,6 @@ node --test apps/public-sites/spin/tests/*.test.js
 - Specs: [L1](specs/L1.md) · [L2](specs/L2.md)
 - Detailed design: [detailed-designs](detailed-designs/README.md)
 - Connect Bike headline: [issue 124](issues/124-connect-bike-headline.md) and the L2-082 browser regression.
+- Class and results typography: [issue 125](issues/125-class-screen-typography.md) and the L2-083/L2-085 browser regression.
 - Mocks: [mocks](mocks/README.md)
 - Build contract: repo-level `docs/public-sites-build.md`

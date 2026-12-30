@@ -85,6 +85,35 @@ test("L2-082 Connect Bike uses one serif for both headline lines", async (t) => 
     }
   }
 });
+test("L2-083 and L2-085 use the approved class and result typography", async (t) => {
+  const p = await open(t);
+  await p.setViewportSize({ width: 1280, height: 900 });
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await p.goto(url);
+    await click(p, "Use simulator");
+    const classTitle = p.getByRole("heading", { name: "Intervals to the Beat" });
+    const typography = await classTitle.evaluate(async (element) => {
+      await document.fonts.ready;
+      const text = document.createRange();
+      text.selectNodeContents(element);
+      return {
+        family: getComputedStyle(element).fontFamily,
+        lines: text.getClientRects().length,
+        interfaceFamily: getComputedStyle(element.closest("main")).fontFamily,
+      };
+    });
+    assert.deepEqual(typography, {
+      family: "serif",
+      lines: 1,
+      interfaceFamily: "Arial, sans-serif",
+    });
+    await click(p, "Start ride");
+    await click(p, "Finish");
+    const result = p.getByRole("heading", { level: 2, name: /^\d+ kJ$/ });
+    assert.equal(await result.evaluate((el) => getComputedStyle(el).fontFamily), "serif");
+  }
+});
 test("L2-082–085 responsive mock and app", async (t) => {
   const p = await open(t);
   for (const colorScheme of ["dark", "light"])

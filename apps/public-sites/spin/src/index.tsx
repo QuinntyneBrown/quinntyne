@@ -419,7 +419,7 @@ export default function App({ start = "home" }) {
       {screen === 0 && (
         <section className="split">
           <div>
-            <h2 className="pairing-title">
+            <h2>
               Ride into <em>sunset.</em>
             </h2>
             <p>
