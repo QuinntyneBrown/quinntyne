@@ -228,6 +228,20 @@ test("L2-081: catalog filters use the approved control text size", async (t) => 
   );
 });
 
+test("L2-081: tablet catalog keeps the availability toggle on the filter row", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.evaluate(() => document.fonts.ready);
+
+  const [sort, toggle] = await Promise.all([
+    page.getByLabel("Sort by").boundingBox(),
+    page.locator(".mp-toggle").boundingBox(),
+  ]);
+  assert.ok(sort && toggle);
+  assert.equal(toggle.y, sort.y);
+  assert.ok(toggle.height >= 44);
+});
+
 test("L2-079, L2-081: detail, inquiry and no-results use the approved regular serif", async (t) => {
   const page = await openMarketplace(t);
   const font = (locator) => locator.evaluate((element) => getComputedStyle(element).fontFamily);

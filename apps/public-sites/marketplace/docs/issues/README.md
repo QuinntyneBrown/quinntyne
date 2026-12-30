@@ -8,3 +8,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [123 — Match the Marketplace catalog heading](123-catalog-hero-typography.md)
 - Implemented · [124 — Match Marketplace catalog filter text size](124-marketplace-control-typography.md)
 - Implemented · [125 — Match Marketplace detail, inquiry and no-results headings](125-secondary-heading-typography.md)
+- Implemented · [126 — Keep the Marketplace tablet filter controls in one row](126-tablet-filter-row.md)
