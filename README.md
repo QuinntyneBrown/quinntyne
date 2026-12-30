@@ -1,6 +1,6 @@
 # Quinntyne Life OS
 
-Quinntyne Life OS includes a local workspace under development, two static public sites and a separate HTML prototype. See the [journey tracker](docs/journeys.md) and [implementation backlog](docs/issues/README.md) for coverage.
+Quinntyne Life OS includes a local workspace under development, six static public sites and a separate HTML prototype. See the [journey tracker](docs/journeys.md) and [implementation backlog](docs/issues/README.md) for coverage.
 
 ## Run the workspace
 
@@ -16,7 +16,7 @@ Remote hosting is disabled by default. To enroll, run `npm start -- --enroll` fr
 
 Settings → Storage creates encrypted backups under `~/.life-os/backups`. Restores require the same Windows account. Confirming restore replaces application records and requires revalidation of trusted folders. Credentials stay in the OS keyring.
 
-Run `npx playwright install chromium` once, then `npm test` for the acceptance suite. Tests use isolated databases. Run `npm run build` to render the [two public sites](public-sites/README.md) locally.
+Run `npx playwright install chromium` once, then `npm test` for the acceptance suite. Tests use isolated databases. Run `npm run build` to render the [six public sites](public-sites/README.md) locally.
 
 See [implementation evidence and operating limits](docs/verification.md) for the local journeys, security boundaries and performance measurements.
 

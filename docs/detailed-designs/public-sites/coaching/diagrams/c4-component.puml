@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Coaching public website
+
+Container_Boundary(app, "Client Hydration Bundle (public-sites/coaching)") {
+  Component(root, "CoachingApp", "React 18 component (index.tsx)", "Manages active page, selectedTrack, and selectedSession strictly in memory")
+  Component(content, "CoachingContent", "TypeScript data module (content.ts)", "Provides configurable tracks, outcomes, sessions, rates, and example.org contact")
+  Component(overview, "OverviewTracksView", "React section/screen", "Renders hero visual, realistic outcomes, and three track cards with per-track CTAs")
+  Component(sessions, "SessionsView", "React screen", "Renders active track banner and three session formats with CAD rates and prep notes")
+  Component(inquiryView, "InquiryView", "React screen", "Renders tailored inquiry form, ARIA field errors, and draft-ready confirmation")
+  Component(validator, "buildCoachingInquiry", "Pure JS module (inquiry.js)", "Validates field boundaries/enums and encodes mailto: URI preventing header injection")
+  Component(copy, "FallbackEmailCopy", "React control", "Copies fallback address or selects DOM text with 2500ms restarting timer")
+}
+
+Rel(root, content, "Reads default or prop-supplied content")
+Rel(root, overview, "Renders on home and receives track selection")
+Rel(root, sessions, "Renders on sessions with preserved track")
+Rel(root, inquiryView, "Renders on inquiry with preselected track and session")
+Rel(inquiryView, validator, "Validates draft and builds mailto: URI")
+Rel(inquiryView, copy, "Provides direct fallback email and clipboard copy")
+@enduml

@@ -1,0 +1,96 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Coaching public website
+
+enum CoachingPage {
+  home
+  sessions
+  inquiry
+}
+
+class CoachingTrack {
+  +id: string
+  +number: string
+  +tag: string
+  +title: string
+  +audienceFit: string
+  +focusAreas: string[]
+  +deliverables: string[]
+  +outcomes: string[]
+  +realismNote: string
+  +ctaLabel: string
+}
+
+class CoachingSession {
+  +id: string
+  +number: string
+  +tag: string
+  +title: string
+  +duration: string
+  +cadence: string
+  +rate: string
+  +rateGuidance: string
+  +summary: string
+  +prepNotes: string
+  +deliverable: string
+  +ctaLabel: string
+}
+
+class CoachingContent {
+  +brandSubtitle: string
+  +contactEmail: string
+  +tracks: CoachingTrack[]
+  +sessions: CoachingSession[]
+  +experienceLevels: string[]
+}
+
+class CoachingInquiryDraft {
+  +name: string
+  +email: string
+  +track: string
+  +session: string
+  +experienceLevel: string
+  +goals: string
+  +availability: string
+}
+
+class CoachingInquiryResult {
+  +errors: Record<string, string>
+  +href: string | undefined
+  +subject: string | undefined
+  +normalizedAvailability: string
+}
+
+class CoachingInquiryBuilder {
+  +TRACK_OPTIONS: string[]
+  +SESSION_OPTIONS: string[]
+  +EXPERIENCE_LEVEL_OPTIONS: string[]
+  +buildCoachingInquiry(draft: CoachingInquiryDraft, address: string): CoachingInquiryResult
+}
+
+class CoachingApp {
+  -page: CoachingPage
+  -selectedTrack: string
+  -selectedSession: string
+  +selectTrackForInquiry(track: string): void
+  +selectTrackForSessions(track: string): void
+  +selectSessionForInquiry(session: string): void
+}
+
+CoachingContent *-- "3..*" CoachingTrack : defines
+CoachingContent *-- "3..*" CoachingSession : defines
+CoachingApp --> CoachingPage : displays
+CoachingApp --> CoachingContent : reads
+CoachingApp ..> CoachingInquiryBuilder : invokes
+CoachingInquiryBuilder ..> CoachingInquiryDraft : validates
+CoachingInquiryBuilder ..> CoachingInquiryResult : returns
+@enduml

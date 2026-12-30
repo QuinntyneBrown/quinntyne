@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container View — Local Marketplace (public-sites/marketplace)
+
+Person(buyer, "Local Buyer", "Inspects items and sends pickup inquiries")
+System_Boundary(mp, "Local Marketplace Static Site") {
+  Container(webapp, "Marketplace SPA / SSR Pages", "React 18, TypeScript, esbuild", "Renders catalog discovery, item detail, and item-bound inquiry views with zero storage and zero checkout")
+  Container(catalog, "Editable Catalog Data", "JSON (catalog.json)", "Standalone item and seller metadata decoupled from UI components")
+  Container(assets, "Local Fonts & SVG Artwork", "WOFF2, Local SVG Data URIs", "Serves typography and bespoke product visuals under strict CSP img-src 'self' data:")
+}
+System_Ext(mailclient, "Buyer Mail Client", "External local email app")
+
+Rel(buyer, webapp, "Browses, filters, and fills inquiry form in browser", "DOM / Keyboard / Pointer")
+Rel(webapp, catalog, "Reads and validates schema at runtime", "ES import")
+Rel(webapp, assets, "Renders local studio artwork and fonts from", "Local bundle")
+Rel(webapp, mailclient, "Launches percent-encoded mailto: draft", "mailto:")
+@enduml

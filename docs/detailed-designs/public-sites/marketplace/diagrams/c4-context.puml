@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Local Marketplace (public-sites/marketplace)
+
+Person(buyer, "Local Buyer", "Browses personal items in CAD, checks pickup neighbourhood, and contacts seller via their own email client")
+Person(seller, "Seller (Quinntyne)", "Maintains standalone catalog.json with prices in CAD and available/sold statuses")
+System(marketplace, "Local Marketplace", "Static public website (public-sites/marketplace) offering client-only catalog discovery, item details, sold guards, and item-bound mailto: inquiries; zero checkout, zero cart, zero backend")
+System_Ext(cdn, "Static File Host", "Serves prebuilt static HTML, CSS, local fonts, and bundled JS read-only")
+System_Ext(mailclient, "Buyer Mail Client", "Local email application invoked by browser mailto: URI; buyer reviews and sends manually")
+
+Rel(buyer, marketplace, "Searches, filters, inspects items, and composes inquiry", "HTTPS")
+Rel(seller, marketplace, "Edits standalone catalog.json before static build", "Local file")
+Rel(marketplace, cdn, "Loads static marketplace HTML, CSS, and client JS from", "HTTPS GET")
+Rel(marketplace, mailclient, "Opens percent-encoded item-bound mailto: URI locally", "mailto:")
+Rel(buyer, mailclient, "Reviews and sends pickup & CAD payment inquiry manually using")
+@enduml

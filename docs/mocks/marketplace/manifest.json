@@ -1,0 +1,35 @@
+{
+  "product": "Quinntyne Marketplace (Slice 122)",
+  "required_states": {
+    "page": ["default", "loading", "empty", "error"]
+  },
+  "screens": [
+    {
+      "id": "marketplace-catalog",
+      "kind": "page",
+      "title": "Marketplace catalog",
+      "route": "/marketplace",
+      "requirements": ["L2-078", "L2-079", "L2-081"],
+      "states": ["default", "include-sold", "no-results", "loading", "empty", "error"]
+    },
+    {
+      "id": "marketplace-item",
+      "kind": "page",
+      "title": "Marketplace item detail",
+      "route": "/marketplace/item",
+      "requirements": ["L2-080", "L2-081"],
+      "states": ["default", "sold", "loading", "empty", "error"]
+    },
+    {
+      "id": "marketplace-inquiry",
+      "kind": "page",
+      "title": "Contact seller inquiry",
+      "route": "/marketplace/inquiry",
+      "requirements": ["L2-081"],
+      "states": ["default", "invalid", "success", "sold-blocked", "loading", "error"],
+      "not_applicable": {
+        "empty": "Inquiry always opens bound to a selected item; missing items render the error/unavailable guard."
+      }
+    }
+  ]
+}

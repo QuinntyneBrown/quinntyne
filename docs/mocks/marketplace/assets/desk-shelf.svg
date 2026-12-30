@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Solid Walnut Monitor Desk Shelf">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1eee7"/>
+      <stop offset="100%" stop-color="#dedad0"/>
+    </linearGradient>
+    <linearGradient id="walnut" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c5236"/>
+      <stop offset="50%" stop-color="#68432b"/>
+      <stop offset="100%" stop-color="#583722"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="434" rx="285" ry="22" fill="#161a17" opacity="0.14"/>
+  <rect x="172" y="314" width="38" height="106" rx="5" fill="#232824"/>
+  <rect x="590" y="314" width="38" height="106" rx="5" fill="#232824"/>
+  <rect x="224" y="346" width="352" height="18" rx="4" fill="#353e36"/>
+  <rect x="130" y="276" width="540" height="44" rx="8" fill="url(#walnut)"/>
+  <path d="M138 292 h524 M138 306 h524" stroke="#472c1a" stroke-width="2" opacity="0.45"/>
+  <rect x="235" y="250" width="120" height="26" rx="4" fill="#2e352f"/>
+  <rect x="440" y="220" width="64" height="56" rx="6" fill="#d3d2ca" stroke="#8a9489" stroke-width="2"/>
+  <circle cx="472" cy="248" r="14" fill="#bd381b" opacity="0.8"/>
+</svg>

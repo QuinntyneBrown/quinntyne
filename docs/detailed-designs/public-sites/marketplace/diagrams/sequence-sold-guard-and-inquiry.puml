@@ -1,0 +1,42 @@
+@startuml
+title Sequence — Defense-in-Depth Sold Guard and Item-Bound Client-Side Inquiry
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+
+actor "Local Buyer" as buyer
+box "Frontend — Marketplace UI" #E0F2FE
+  participant "ItemDetailView" as detail
+  participant "InquiryView" as inquiry
+end box
+box "Frontend — Pure Domain Helpers" #ECFDF3
+  participant "marketplace.js" as domain
+end box
+participant "Buyer Mail Client" as mail
+
+alt item.status == "sold"
+  buyer -> detail : Open sold item detail
+  detail --> buyer : Render prominent Sold badge and disabled Contact seller button [L2-081]
+  note right of domain
+    Even if buildSellerInquiry is called directly with a sold or unknown itemId,
+    marketplace.js rejects it and returns no mailto: href (defense-in-depth).
+  end note
+else item.status == "available"
+  buyer -> detail : Inspect gallery, specs, pickup area, Cash (CAD) & Interac e-Transfer (CAD) notes [L2-080]
+  buyer -> detail : Click Contact seller
+  detail -> inquiry : Open item-bound inquiry for item.id
+  buyer -> inquiry : Fill buyerName, buyerEmail, paymentMethod, pickupWindow, message and submit
+  inquiry -> domain : buildSellerInquiry(input, items, sellerEmail) [L2-081]
+  alt validation error or sold/unknown itemId
+    domain --> inquiry : { errors, href: undefined }
+    inquiry --> buyer : Display inline errors (aria-invalid, aria-describedby); block mailto: [L2-081]
+  else valid available item inquiry
+    domain --> inquiry : { errors: {}, href: "mailto:...encoded...", subject, body }
+    inquiry -> mail : Invoke local mailto: handler (zero storage, zero HTTP requests) [L2-081]
+    inquiry --> buyer : Show prepared draft summary, visible example.org fallback email, and Copy button [L2-081]
+  end
+end
+@enduml

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Keychron Q1 Aluminum Mechanical Keyboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edece5"/>
+      <stop offset="100%" stop-color="#dad9cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="430" rx="290" ry="28" fill="#161a17" opacity="0.14"/>
+  <rect x="115" y="185" width="570" height="225" rx="18" fill="#2b312c" stroke="#1b201c" stroke-width="5"/>
+  <rect x="132" y="202" width="536" height="191" rx="10" fill="#1c201d"/>
+  <g fill="#f3f3eb">
+    <rect x="145" y="214" width="36" height="28" rx="4" fill="#bd381b"/>
+    <rect x="187" y="214" width="34" height="28" rx="4"/><rect x="226" y="214" width="34" height="28" rx="4"/>
+    <rect x="265" y="214" width="34" height="28" rx="4"/><rect x="304" y="214" width="34" height="28" rx="4"/>
+    <rect x="348" y="214" width="34" height="28" rx="4"/><rect x="387" y="214" width="34" height="28" rx="4"/>
+    <rect x="426" y="214" width="34" height="28" rx="4"/><rect x="465" y="214" width="34" height="28" rx="4"/>
+    <rect x="509" y="214" width="34" height="28" rx="4"/><rect x="548" y="214" width="34" height="28" rx="4"/>
+    <rect x="587" y="214" width="34" height="28" rx="4"/>
+    <circle cx="642" cy="228" r="14" fill="#8a9489" stroke="#f3f3eb" stroke-width="2"/>
+  </g>
+  <g fill="#e6e7df">
+    <rect x="145" y="250" width="48" height="28" rx="4" fill="#50564e"/>
+    <rect x="198" y="250" width="34" height="28" rx="4"/><rect x="237" y="250" width="34" height="28" rx="4"/>
+    <rect x="276" y="250" width="34" height="28" rx="4"/><rect x="315" y="250" width="34" height="28" rx="4"/>
+    <rect x="354" y="250" width="34" height="28" rx="4"/><rect x="393" y="250" width="34" height="28" rx="4"/>
+    <rect x="432" y="250" width="34" height="28" rx="4"/><rect x="471" y="250" width="34" height="28" rx="4"/>
+    <rect x="510" y="250" width="34" height="28" rx="4"/><rect x="549" y="250" width="34" height="28" rx="4"/>
+    <rect x="588" y="250" width="67" height="28" rx="4" fill="#50564e"/>
+  </g>
+  <g fill="#e6e7df">
+    <rect x="145" y="284" width="60" height="28" rx="4" fill="#50564e"/>
+    <rect x="210" y="284" width="34" height="28" rx="4"/><rect x="249" y="284" width="34" height="28" rx="4"/>
+    <rect x="288" y="284" width="34" height="28" rx="4"/><rect x="327" y="284" width="34" height="28" rx="4"/>
+    <rect x="366" y="284" width="34" height="28" rx="4"/><rect x="405" y="284" width="34" height="28" rx="4"/>
+    <rect x="444" y="284" width="34" height="28" rx="4"/><rect x="483" y="284" width="34" height="28" rx="4"/>
+    <rect x="522" y="284" width="34" height="28" rx="4"/>
+    <rect x="561" y="284" width="94" height="28" rx="4" fill="#2d694b"/>
+  </g>
+  <g fill="#e6e7df">
+    <rect x="145" y="318" width="76" height="28" rx="4" fill="#50564e"/>
+    <rect x="226" y="318" width="34" height="28" rx="4"/><rect x="265" y="318" width="34" height="28" rx="4"/>
+    <rect x="304" y="318" width="34" height="28" rx="4"/><rect x="343" y="318" width="34" height="28" rx="4"/>
+    <rect x="382" y="318" width="34" height="28" rx="4"/><rect x="421" y="318" width="34" height="28" rx="4"/>
+    <rect x="460" y="318" width="34" height="28" rx="4"/><rect x="499" y="318" width="34" height="28" rx="4"/>
+    <rect x="538" y="318" width="52" height="28" rx="4" fill="#50564e"/>
+    <rect x="595" y="318" width="34" height="28" rx="4" fill="#50564e"/>
+  </g>
+  <g fill="#50564e">
+    <rect x="145" y="352" width="44" height="28" rx="4"/><rect x="194" y="352" width="44" height="28" rx="4"/>
+    <rect x="243" y="352" width="228" height="28" rx="4" fill="#f3f3eb"/>
+    <rect x="476" y="352" width="40" height="28" rx="4"/><rect x="521" y="352" width="34" height="28" rx="4"/>
+    <rect x="560" y="352" width="34" height="28" rx="4"/><rect x="599" y="352" width="34" height="28" rx="4"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Coaching public website
+
+Person(visitor, "Aspiring developer or product engineer", "Reviews coaching tracks, session formats, and prepares a tailored email inquiry")
+System(coaching, "Coaching Public Website", "Standalone static React 18 site presenting tracks, sessions, and client-side inquiry builder")
+System_Ext(mail, "Visitor Email Client", "Local email application invoked by mailto: URI to review and send the inquiry")
+
+Rel(visitor, coaching, "Browses tracks, compares sessions, and composes inquiry", "HTTPS / local HTML")
+Rel(coaching, mail, "Opens percent-encoded mailto: draft when visitor submits", "mailto:")
+@enduml

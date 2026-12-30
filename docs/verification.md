@@ -25,3 +25,16 @@ Use Windows with Node 22.23.2, run `npm ci`, install the Playwright Chromium bui
 - The local review process records decisions. It does not send correspondence or publish websites. The public designs include sample photography and a contact address that require owner verification. Deployments must serve the generated headers or their equivalent.
 - Builds and proofs stage in memory and commit into SQLite transactions. Image content per archive is capped at 96 MB. Use smaller selections for larger collections. Cancellation is cooperative between proof frames. Synchronous finalization and backups can delay other requests.
 - Tests exercise the supported journeys and representative recovery states. Production limits for every route and dialog, exact visual parity, hard worker memory isolation, real-device timings and independent security and accessibility assessments remain unverified.
+
+## Additional public sites
+
+[Issues 120–124](issues/120-additional-public-web-sites.md) cover J60–J63. Initial remaining estimates were 2, 3, 3 and 3 days. The first static test failed on the absent coaching output. The four sites now render readable HTML before hydration. Check with `npm test` after installing Chromium.
+
+| Journey | Test | What the browser checks |
+|---|---|---|
+| J60 | `tests/coaching.test.js` | Track selection, session details, validation and draft encoding |
+| J61 | `tests/marketplace.test.js` | Catalog filters, sold guard, payment and pickup inquiry |
+| J62 | `tests/spin.test.js` | Full simulated ride, mocked Bluetooth control and reconnect, media cleanup and local results |
+| J63 | `tests/events.test.js` | Toronto date boundaries, search, saved events, storage failure and external links |
+
+The four landing pages were checked at 390 and 1366 pixels in both themes. Automated checks do not certify full accessibility. The cycling journey is verified with the simulator. Physical Bluetooth equipment and real rider media remain unverified. Email addresses, inventory and coaching rates are examples. Confirm organizer schedules and pricing before release. No live deployment or transaction is performed by these tests.

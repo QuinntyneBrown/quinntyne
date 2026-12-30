@@ -4,6 +4,10 @@ Quinntyne Brown is planning Tuesday, December 29, 2026 in Toronto. Alex, Jordan 
 
 The library includes Northern light, In good company and After hours. Oak Studio is reviewing a CAD 1,500 estimate with Sofia Ellis. Pine & Press, Mira James and Vale Editions illustrate other stages of a shoot. The code workspace includes tutti, tutti-protocol, gattsby, studio-tools and field-notes. The two website drafts illustrate local publishing within Life OS.
 
+## Public sites
+
+Review [coaching](public-sites/coaching/default.html), [marketplace](marketplace/index.html), [Spin](spin/index.html) and [events](public-sites/events/default.html). The [interactive designs](https://www.magicpatterns.com/os/uwT8UHtBcehYdA5D3TC411?file=w2ckbLSGzBLEBA12eUtRpr) cover the same journeys.
+
 ## Review from disk
 
 Open [the gallery](index.html) or start at [Today](pages/today/default.html). Use the bottom bar to inspect sibling states, change theme or return to the gallery. Append `?theme=dark` or `?theme=light&chrome=0` to a mock URL. Press T to switch themes outside a field. Ctrl+K or Command+K opens workspace search. Escape dismisses a sheet. In Photograph, the arrow keys move between frames and P opens a pick example.

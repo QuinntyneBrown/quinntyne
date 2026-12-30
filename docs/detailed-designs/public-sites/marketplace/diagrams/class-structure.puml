@@ -1,0 +1,88 @@
+@startuml
+title Class Structure — Local Marketplace Domain & UI
+
+class CatalogData {
+  +seller: SellerConfig
+  +items: CatalogItem[]
+}
+
+class SellerConfig {
+  +name: string
+  +city: string
+  +contactEmail: string
+  +acceptedPayments: PaymentMethod[]
+}
+
+class CatalogItem {
+  +id: string
+  +title: string
+  +priceCad: number
+  +condition: ItemCondition
+  +category: string
+  +status: ItemStatus
+  +pickupArea: string
+  +description: string
+  +specs: string[]
+  +images: ItemImage[]
+  +listedDate: string
+}
+
+class ItemImage {
+  +ref: string
+  +alt: string
+}
+
+enum ItemCondition {
+  New
+  Like New
+  Good
+  Fair
+}
+
+enum ItemStatus {
+  available
+  sold
+}
+
+enum PaymentMethod {
+  Cash (CAD)
+  Interac e-Transfer (CAD)
+}
+
+class DiscoveryCriteria {
+  +query: string
+  +condition: "All" | "New" | "Used"
+  +category: string
+  +priceTier: "All" | "under-50" | "50-200" | "200-plus"
+  +includeSold: boolean
+  +sort: "featured" | "price-asc" | "price-desc"
+}
+
+class BuyerInquiryInput {
+  +itemId: string
+  +buyerName: string
+  +buyerEmail: string
+  +paymentMethod: PaymentMethod
+  +pickupWindow: string
+  +message: string
+}
+
+class MarketplaceDomain {
+  +validateCatalogItem(item): ValidationResult
+  +validateCatalog(raw): CatalogValidationResult
+  +formatCad(priceCad): string
+  +filterAndSortItems(items, criteria): CatalogItem[]
+  +buildSellerInquiry(input, items, address): InquiryResult
+}
+
+CatalogData *-- SellerConfig
+CatalogData *-- "0..*" CatalogItem
+CatalogItem *-- "1..*" ItemImage
+CatalogItem --> ItemCondition
+CatalogItem --> ItemStatus
+SellerConfig --> PaymentMethod
+BuyerInquiryInput --> PaymentMethod
+MarketplaceDomain ..> CatalogData : validates
+MarketplaceDomain ..> DiscoveryCriteria : evaluates
+MarketplaceDomain ..> BuyerInquiryInput : validates & encodes
+@enduml

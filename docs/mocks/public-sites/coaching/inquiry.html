@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching · inquiry — Quinntyne Brown</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="coaching">
+<meta name="mock:state" content="inquiry">
+<meta name="mock:requirements" content="L2-076 L2-077">
+<meta name="description" content="Tailored coaching inquiry form with client-side validation, mailto draft generation, and fallback email copy.">
+<link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../design-system/assets/components.css">
+<link rel="stylesheet" href="../../../../frontend/projects/components/coaching.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body class="coach-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="coach-header">
+  <div class="coach-wrap coach-header__inner">
+    <a class="coach-brand" href="default.html">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 64 64">
+        <path fill="currentColor" d="M56.3 42.3A29 29 0 1 0 42.3 56.3L31 45A15 15 0 1 1 45 31Z"></path>
+        <path fill="var(--color-accent)" d="M30 30H40L62 52V62H52L30 40Z"></path>
+      </svg>
+      <span>
+        <strong class="coach-brand__title">Quinntyne Brown</strong>
+        <span class="coach-brand__sub">Engineering Coaching</span>
+      </span>
+    </a>
+    <nav class="coach-nav" aria-label="Coaching navigation">
+      <a class="coach-nav__link" href="default.html">Overview &amp; Tracks</a>
+      <a class="coach-nav__link" href="sessions.html">Sessions</a>
+      <a class="coach-nav__link" href="inquiry.html" aria-current="page">Tailored Inquiry</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="coach-wrap">
+  <div class="coach-inquiry-grid">
+    <section class="stack">
+      <div>
+        <div class="coach-kicker">Tailored email inquiry</div>
+        <h1>Start with a clear scope.</h1>
+        <p class="coach-lead">Share your track, preferred session format, experience level, and goals. Submitting validates in your browser and prepares a prefilled email draft—no checkout and no stored form data.</p>
+      </div>
+      <div class="coach-fallback-box">
+        <div class="coach-card__label">Direct fallback email</div>
+        <div class="coach-fallback-row">
+          <a id="coaching-email" class="coach-email-code" href="mailto:coaching@example.org?subject=Coaching%20inquiry">coaching@example.org</a>
+          <button type="button" class="btn btn--sm">Copy</button>
+        </div>
+        <p class="text-caption">Clipboard copy confirms with "Copied" or selects the address with "Selected", resetting to "Copy" after 2.5 seconds.</p>
+      </div>
+      <div class="coach-privacy-note">
+        <strong>Zero checkout · Zero storage:</strong> This static page writes nothing to localStorage, sessionStorage, or cookies and sends zero background requests. You review and send the email yourself.
+      </div>
+    </section>
+
+    <form class="form" novalidate>
+      <div class="field">
+        <label class="field__label" for="coach-name">Your name (required)</label>
+        <input class="input" id="coach-name" name="name" type="text" maxlength="70" required placeholder="Full name">
+      </div>
+      <div class="field">
+        <label class="field__label" for="coach-email">Email address (required)</label>
+        <input class="input" id="coach-email" name="email" type="email" maxlength="120" required placeholder="you@example.org">
+      </div>
+      <div class="form--two-col">
+        <div class="field">
+          <label class="field__label" for="coach-track">Coaching track (required)</label>
+          <select class="select" id="coach-track" name="track">
+            <option>Software Developer Foundations</option>
+            <option selected>Product Engineering &amp; Architecture</option>
+            <option>Career Transition &amp; Interview Readiness</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="coach-session">Session format (required)</label>
+          <select class="select" id="coach-session" name="session">
+            <option>1:1 Diagnostic &amp; Code Review</option>
+            <option selected>Ongoing Weekly/Biweekly Mentorship</option>
+            <option>Architecture &amp; Portfolio Sprint</option>
+          </select>
+        </div>
+      </div>
+      <div class="form--two-col">
+        <div class="field">
+          <label class="field__label" for="coach-level">Experience level (required)</label>
+          <select class="select" id="coach-level" name="experienceLevel">
+            <option>Aspiring developer / Self-taught</option>
+            <option selected>Junior developer (0–2 years)</option>
+            <option>Mid-level engineer (2–5 years)</option>
+            <option>Career switcher / Product transition</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="coach-availability">Availability <span class="field__optional">(optional)</span></label>
+          <input class="input" id="coach-availability" name="availability" type="text" placeholder="Flexible (default) or e.g. Tue/Thu evenings ET">
+        </div>
+      </div>
+      <div class="field">
+        <div class="field__meta">
+          <label class="field__label" for="coach-goals">Goals &amp; context (required)</label>
+          <span class="field__counter">0 / 500</span>
+        </div>
+        <textarea class="textarea" id="coach-goals" name="goals" rows="4" maxlength="500" required placeholder="What are you building, where are you stuck, and what would make coaching useful?"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--lg btn--block">Open tailored email draft</button>
+    </form>
+  </div>
+</main>
+
+<footer class="coach-footer">
+  <div class="coach-wrap coach-footer__inner">
+    <span>© Quinntyne Brown · Coaching (Sample content)</span>
+    <span>Direct email only · Zero checkout · Zero site storage</span>
+  </div>
+</footer>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <div class="mock-bar__states">
+    <a href="default.html">default</a>
+    <a href="sessions.html">sessions</a>
+    <a aria-current="page" href="inquiry.html">inquiry</a>
+    <a href="inquiry-invalid.html">inquiry-invalid</a>
+    <a href="inquiry-copied.html">inquiry-copied</a>
+  </div>
+  <button type="button" data-theme-toggle>Theme</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

@@ -59,3 +59,7 @@
 | J57 | Inspect a photograph | Zoom, swipe between frames and return to the gallery. | 100% | 0 |
 | J58 | Meet the photographer | Read the photographer’s biography and follow the enquiry link. | 100% | 0 |
 | J59 | Prepare a photography enquiry | Validate project details and open a prefilled email draft. | 100% | 0 |
+| J60 | Explore software coaching and send an inquiry | Compare coaching tracks, outcomes and session formats, then prepare a tailored email inquiry. | 100% | 0 |
+| J61 | Browse CAD marketplace listings and contact seller | Search, filter and sort new or used CAD items, inspect details with sold-item guards, and prepare a payment and pickup email to the seller. | 100% | 0 |
+| J62 | Complete an indoor cycling spin class | Connect a Web Bluetooth FTMS bike or simulator, choose class video or Ibiza course with optional user media, ride intervals with live metrics and safe pause/disconnect, and review local results and personal best. | 100% | 0 |
+| J63 | Discover and save Toronto events | Browse featured real Toronto events, filter by search, category, Toronto date and CAD price, inspect verified details, save events locally, and follow external organizer booking links. | 100% | 0 |

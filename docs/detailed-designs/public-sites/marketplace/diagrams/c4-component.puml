@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component View — Local Marketplace Runtime
+
+Container_Boundary(webapp, "public-sites/marketplace") {
+  Component(entry, "Marketplace App (index.tsx)", "React 18", "Exports pages map and default App({ start, catalog, contactEmail }); routes in-memory views")
+  Component(shell, "MarketplaceShell", "React 18", "Brand header, navigation, mobile drawer, keyboard Escape handling, no-checkout footer")
+  Component(catalogView, "CatalogView", "React 18", "Search, condition/category/price-tier/sold filters, sort, listing grid, No matching items recovery")
+  Component(detailView, "ItemDetailView", "React 18", "Multi-image keyboard gallery, specs, pickup area, in-person CAD payment notes, sold guard")
+  Component(inquiryView, "InquiryView", "React 18", "Item-bound form, inline ARIA validation, mailto: launcher, fallback email, clipboard copy")
+  Component(domain, "Marketplace Domain Helpers (marketplace.js)", "Pure ES Module", "validateCatalog, formatCad, filterAndSortItems, buildSellerInquiry with sold guard")
+  Component(artwork, "Artwork Resolver (artwork.js)", "Pure ES Module", "Maps local:// image refs to original local SVG studio illustrations")
+  Component(data, "Standalone Catalog (catalog.json)", "JSON", "Decoupled item inventory and seller contact settings (example.org)")
+}
+
+Rel(entry, shell, "Wraps active screen with")
+Rel(entry, catalogView, "Renders for home view")
+Rel(entry, detailView, "Renders for selected item")
+Rel(entry, inquiryView, "Renders for available item inquiry")
+Rel(entry, domain, "Validates catalog on load")
+Rel(catalogView, domain, "Filters, sorts, and formats CAD prices via")
+Rel(detailView, artwork, "Resolves local gallery imagery via")
+Rel(catalogView, artwork, "Resolves card thumbnails via")
+Rel(inquiryView, domain, "Validates input, enforces sold guard, builds mailto: URI via")
+Rel(entry, data, "Loads default inventory from")
+@enduml

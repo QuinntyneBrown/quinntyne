@@ -1,0 +1,226 @@
+{
+  "seller": {
+    "name": "Quinntyne Brown",
+    "city": "Toronto, ON",
+    "contactEmail": "marketplace@example.org",
+    "acceptedPayments": ["Cash (CAD)", "Interac e-Transfer (CAD)"]
+  },
+  "items": [
+    {
+      "id": "fujifilm-x100v-silver",
+      "title": "Fujifilm X100V Silver Rangefinder",
+      "priceCad": 1450,
+      "condition": "Like New",
+      "category": "Photography",
+      "status": "available",
+      "pickupArea": "Trinity Bellwoods, Toronto",
+      "description": "Compact APS-C fixed-lens rangefinder kept in a dry cabinet. Includes weather-sealed adapter ring, UV filter, square hood, and two genuine NP-W126S batteries.",
+      "specs": [
+        "26.1 MP X-Trans CMOS 4 APS-C sensor",
+        "Fujinon 23mm f/2 II fixed prime lens",
+        "Shutter count: 3,400 frames",
+        "Includes original box, leather strap, and 2 OEM batteries"
+      ],
+      "images": [
+        {
+          "ref": "local://camera-front",
+          "alt": "Fujifilm X100V silver rangefinder camera front studio view"
+        },
+        {
+          "ref": "local://camera-kit",
+          "alt": "Fujifilm X100V top dial plate, lens hood, and spare batteries"
+        }
+      ],
+      "listedDate": "2026-12-27"
+    },
+    {
+      "id": "keychron-q1-pro",
+      "title": "Keychron Q1 Pro Mechanical Keyboard",
+      "priceCad": 185,
+      "condition": "Like New",
+      "category": "Workspace",
+      "status": "available",
+      "pickupArea": "Leslieville, Toronto",
+      "description": "75% CNC aluminum wireless mechanical keyboard with rotary knob, gasket mount, tactile Banana switches, and double-shot PBT keycaps. Cleaned and reset to factory QMK layout.",
+      "specs": [
+        "Full CNC machined 6063 aluminum body",
+        "Bluetooth 5.1 and USB-C wired modes",
+        "Hot-swappable PCB with K Pro Banana tactile switches",
+        "Includes coiled USB-C cable, macOS and Windows keycaps"
+      ],
+      "images": [
+        {
+          "ref": "local://keyboard-top",
+          "alt": "Keychron Q1 Pro dark charcoal mechanical keyboard overhead view"
+        },
+        {
+          "ref": "local://keyboard-detail",
+          "alt": "Close-up of Keychron Q1 Pro rotary encoder knob and tactile switches"
+        }
+      ],
+      "listedDate": "2026-12-25"
+    },
+    {
+      "id": "fellow-stagg-ekg",
+      "title": "Fellow Stagg EKG Pour-Over Kettle",
+      "priceCad": 165,
+      "condition": "New",
+      "category": "Kitchen",
+      "status": "available",
+      "pickupArea": "The Annex, Toronto",
+      "description": "Brand new, unopened 0.9 L variable-temperature electric gooseneck kettle in matte black with walnut handle and lid pull. Received as a duplicate housewarming gift.",
+      "specs": [
+        "0.9 L stainless steel body in matte black finish",
+        "Degree-by-degree temperature control (57°C to 100°C)",
+        "60-minute hold mode and built-in brew stopwatch",
+        "120V Canadian plug, sealed retail packaging"
+      ],
+      "images": [
+        {
+          "ref": "local://kettle-profile",
+          "alt": "Fellow Stagg EKG matte black electric gooseneck kettle side profile"
+        },
+        {
+          "ref": "local://kettle-base",
+          "alt": "Fellow Stagg EKG temperature base dial showing 93 degrees Celsius"
+        }
+      ],
+      "listedDate": "2026-12-24"
+    },
+    {
+      "id": "peak-design-strap",
+      "title": "Peak Design Slide Lite Camera Strap",
+      "priceCad": 45,
+      "condition": "New",
+      "category": "Photography",
+      "status": "available",
+      "pickupArea": "Trinity Bellwoods, Toronto",
+      "description": "Unused ash-grey Slide Lite strap with four Anchor connectors and Arca-compatible bottom plate. Fits mirrorless and compact DSLR kits comfortably across the shoulder.",
+      "specs": [
+        "32 mm seatbelt-style nylon webbing in Ash",
+        "Dual aluminum quick-adjusters",
+        "Includes 4 Anchor Links and Anchor Mount plate",
+        "Unused in original sleeve"
+      ],
+      "images": [
+        {
+          "ref": "local://strap-coiled",
+          "alt": "Peak Design Slide Lite camera strap in ash grey coiled on studio surface"
+        },
+        {
+          "ref": "local://strap-anchors",
+          "alt": "Close-up of quick-release red and black camera anchor connectors"
+        }
+      ],
+      "listedDate": "2026-12-22"
+    },
+    {
+      "id": "walnut-desk-shelf",
+      "title": "Solid Walnut Dual-Monitor Desk Shelf",
+      "priceCad": 140,
+      "condition": "Good",
+      "category": "Workspace",
+      "status": "available",
+      "pickupArea": "Queen West, Toronto",
+      "description": "Hand-oiled American black walnut riser with steel tray underneath for storing a 16-inch laptop and audio interface. Light surface wear on the right corner, freshly conditioned.",
+      "specs": [
+        "Dimensions: 112 cm × 23 cm × 11 cm",
+        "Solid walnut top with powder-coated matte black steel legs",
+        "Cork-lined under-shelf tray clears a 16-inch MacBook Pro",
+        "Supports up to 22 kg across dual monitors"
+      ],
+      "images": [
+        {
+          "ref": "local://desk-shelf-front",
+          "alt": "Solid walnut monitor desk shelf with black steel legs and lower tray"
+        },
+        {
+          "ref": "local://desk-shelf-grain",
+          "alt": "Detail view of oiled American walnut edge grain and cork tray"
+        }
+      ],
+      "listedDate": "2026-12-20"
+    },
+    {
+      "id": "ceramic-pour-over-dripper",
+      "title": "Kalita Wave 185 Ceramic Dripper & Server",
+      "priceCad": 28,
+      "condition": "Fair",
+      "category": "Kitchen",
+      "status": "available",
+      "pickupArea": "Riverdale, Toronto",
+      "description": "Hasami porcelain flat-bottom 185 pour-over dripper paired with a 500 ml borosilicate glass server and roughly 60 paper filters. Minor hairline glaze crazing near the base, brews cleanly.",
+      "specs": [
+        "Size 185 ceramic dripper (brews 2 to 4 cups)",
+        "500 ml heat-resistant glass server with measurement marks",
+        "Includes ~60 unopened Kalita 185 paper filters",
+        "Dishwasher safe, rinsed and descaled"
+      ],
+      "images": [
+        {
+          "ref": "local://dripper-front",
+          "alt": "White ceramic flat-bottom coffee dripper resting on glass server"
+        },
+        {
+          "ref": "local://dripper-top",
+          "alt": "Top-down view of three-hole ceramic coffee dripper and paper filter stack"
+        }
+      ],
+      "listedDate": "2026-12-14"
+    },
+    {
+      "id": "sennheiser-hd650",
+      "title": "Sennheiser HD 650 Open-Back Headphones",
+      "priceCad": 290,
+      "condition": "Good",
+      "category": "Audio",
+      "status": "sold",
+      "pickupArea": "Roncesvalles, Toronto",
+      "description": "Classic 300-ohm open-back studio reference headphones with recently replaced OEM velour earpads and 3 m 6.35 mm stereo cable. Sold locally.",
+      "specs": [
+        "300-ohm open-back dynamic transducers",
+        "Fresh OEM velour earpads and headband cushion",
+        "Detachable 3 m cable with 6.35 mm to 3.5 mm adapter",
+        "Includes original padded storage box"
+      ],
+      "images": [
+        {
+          "ref": "local://headphones-front",
+          "alt": "Sennheiser HD 650 dark grey open-back studio headphones"
+        },
+        {
+          "ref": "local://headphones-cup",
+          "alt": "Close-up of acoustic mesh earcup grille and velour cushion"
+        }
+      ],
+      "listedDate": "2026-12-11"
+    },
+    {
+      "id": "aluminum-bike-stand",
+      "title": "Folding Aluminum Bike Repair Stand",
+      "priceCad": 40,
+      "condition": "Good",
+      "category": "Cycling",
+      "status": "sold",
+      "pickupArea": "High Park, Toronto",
+      "description": "Lightweight tripod repair stand with 360-degree rotating seatpost clamp and magnetic tool tray. Folds flat for apartment closet storage. Sold locally.",
+      "specs": [
+        "Anodized aluminum tripod folds to 98 cm",
+        "Height adjusts from 105 cm to 175 cm",
+        "Rubber-lined jaw fits 25 mm to 45 mm tubes",
+        "Includes clip-on magnetic hardware tray"
+      ],
+      "images": [
+        {
+          "ref": "local://bike-stand-side",
+          "alt": "Folding anodized aluminum tripod bicycle work stand"
+        },
+        {
+          "ref": "local://bike-stand-clamp",
+          "alt": "Close-up of rotating quick-release bicycle frame clamp"
+        }
+      ],
+      "listedDate": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+@startuml
+title UML sequence behaviour — Track selection through sessions to tailored inquiry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Visitor" as visitor
+box "Frontend — Coaching Public Site (Browser)" #E0F2FE
+  participant "OverviewTracksView" as home
+  participant "CoachingApp" as app
+  participant "SessionsView" as sessions
+  participant "InquiryView" as inquiry
+end box
+
+visitor -> home : Open Coaching home screen (L2-074)
+home --> visitor : Display 3 tracks, deliverables, and realistic outcomes
+
+alt Direct per-track inquiry CTA
+  visitor -> home : Activate per-track CTA (e.g. Product Engineering)
+  home -> app : selectTrackForInquiry(track)
+  app -> inquiry : Render inquiry with track preselected (L2-074)
+  inquiry --> visitor : Show tailored form with selected track
+else Compare sessions first while preserving track
+  visitor -> home : Activate View sessions for selected track
+  home -> app : selectTrackForSessions(track)
+  app -> sessions : Render sessions with selectedTrack active (L2-075)
+  sessions --> visitor : Show 3 session formats, prep notes, and CAD rates
+  visitor -> sessions : Activate per-session CTA (e.g. Architecture Sprint)
+  sessions -> app : selectSessionForInquiry(session)
+  app -> inquiry : Render inquiry preserving selectedTrack and selectedSession (L2-075)
+  inquiry --> visitor : Show tailored form with both track and session preselected
+end
+@enduml

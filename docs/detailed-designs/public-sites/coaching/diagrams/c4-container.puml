@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Coaching public website
+
+Person(visitor, "Aspiring developer or product engineer", "Uses desktop or mobile browser in light or dark theme")
+System_Boundary(coaching, "Coaching Public Website") {
+  Container(html, "Static HTML Pages", "home.html, sessions.html, inquiry.html", "Server-rendered HTML snapshots with local font links and CSP headers")
+  Container(app, "Client Hydration Bundle", "React 18 / esbuild (site.js)", "In-memory screen navigation, track/session selection, validation, mailto builder, and copy fallback")
+  Container(styles, "Static Styles & Local Graphics", "site.css + inline SVG", "Light/dark theme tokens, responsive grid layouts, and accessible vector diagrams")
+}
+System_Ext(mail, "Visitor Email Client", "External local mail application")
+
+Rel(visitor, html, "Loads static page", "Local file / HTTPS")
+Rel(html, app, "Hydrates root container", "hydrateRoot")
+Rel(html, styles, "Applies responsive light/dark styles", "CSS")
+Rel(app, mail, "Launches encoded coaching inquiry draft", "mailto:")
+@enduml

@@ -1,0 +1,420 @@
+// Acceptance Test — Slice 122: Local Marketplace (public-sites/marketplace)
+// Traces to: L1-021, L2-078, L2-079, L2-080, L2-081 (Journey J61)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import {
+  validateCatalog,
+  filterAndSortItems,
+  formatCad,
+  buildSellerInquiry,
+  PAYMENT_METHODS,
+} from "../public-sites/marketplace/marketplace.js";
+
+function loadCatalogJson() {
+  const raw = readFileSync("public-sites/marketplace/catalog.json", "utf8");
+  return JSON.parse(raw);
+}
+
+async function openMarketplace(t, screen = "index") {
+  const file = "dist/marketplace/" + screen + ".html";
+  assert.ok(existsSync(file), "missing marketplace build: " + file);
+  const url = pathToFileURL(file);
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage();
+  const external = [];
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) external.push(r.url());
+  });
+  t.after(() => assert.deepEqual(external, []));
+  p.setDefaultTimeout(5000);
+  await p.goto(url.href);
+  return p;
+}
+
+test("L2-078: standalone editable catalog validates schema and rejects malformed items", () => {
+  const data = loadCatalogJson();
+  const result = validateCatalog(data);
+  assert.equal(result.errors.length, 0, result.errors.join("; "));
+  assert.ok(result.items.length >= 6, "expected at least 6 sample items");
+  assert.match(result.seller.contactEmail, /@example\.org$/);
+
+  const conditions = new Set(result.items.map((i) => i.condition));
+  for (const c of ["New", "Like New", "Good", "Fair"])
+    assert.ok(conditions.has(c), "catalog should include condition: " + c);
+
+  const statuses = new Set(result.items.map((i) => i.status));
+  assert.ok(statuses.has("available"), "catalog should include available items");
+  assert.ok(statuses.has("sold"), "catalog should include sold items");
+
+  assert.ok(result.items.some((i) => i.priceCad < 50), "missing Under $50 CAD item");
+  assert.ok(
+    result.items.some((i) => i.priceCad >= 50 && i.priceCad <= 200),
+    "missing $50-$200 CAD item",
+  );
+  assert.ok(result.items.some((i) => i.priceCad > 200), "missing $200+ CAD item");
+
+  // Validate negative / malformed items are rejected by pure helper
+  const baseItem = result.items[0];
+  const badCases = [
+    { ...baseItem, id: "" },
+    { ...baseItem, title: "   " },
+    { ...baseItem, priceCad: -1 },
+    { ...baseItem, priceCad: Number.NaN },
+    { ...baseItem, priceCad: Number.POSITIVE_INFINITY },
+    { ...baseItem, condition: "Mint" },
+    { ...baseItem, status: "reserved" },
+    { ...baseItem, listedDate: "2026-02-30" },
+    { ...baseItem, listedDate: "12/29/2026" },
+    { ...baseItem, specs: [] },
+    { ...baseItem, images: [{ ref: "https://evil.example/img.jpg", alt: "Remote" }] },
+    { ...baseItem, images: [{ ref: "local://camera-front", alt: "" }] },
+  ];
+  for (const bad of badCases) {
+    const check = validateCatalog({ seller: data.seller, items: [bad] });
+    assert.ok(
+      check.errors.length > 0 && check.items.length === 0,
+      "expected validation failure for " + JSON.stringify(bad),
+    );
+  }
+
+  // Duplicate IDs rejected
+  const dupCheck = validateCatalog({
+    seller: data.seller,
+    items: [baseItem, { ...baseItem }],
+  });
+  assert.ok(dupCheck.errors.some((e) => /duplicate/i.test(e)));
+});
+
+test("L2-079: discovery helper filters by keyword, condition, category, CAD tier, availability and sort", () => {
+  const { items } = validateCatalog(loadCatalogJson());
+  const availableOnly = filterAndSortItems(items, { includeSold: false });
+  assert.ok(availableOnly.every((i) => i.status === "available"));
+
+  const withSold = filterAndSortItems(items, { includeSold: true });
+  assert.equal(withSold.length, items.length);
+  assert.ok(withSold.some((i) => i.status === "sold"));
+
+  const newOnly = filterAndSortItems(items, { condition: "New", includeSold: true });
+  assert.ok(newOnly.length > 0 && newOnly.every((i) => i.condition === "New"));
+
+  const usedOnly = filterAndSortItems(items, { condition: "Used", includeSold: true });
+  assert.ok(
+    usedOnly.length > 0 &&
+      usedOnly.every((i) => ["Like New", "Good", "Fair"].includes(i.condition)),
+  );
+
+  const under50 = filterAndSortItems(items, { priceTier: "under-50", includeSold: true });
+  assert.ok(under50.length > 0 && under50.every((i) => i.priceCad < 50));
+
+  const midTier = filterAndSortItems(items, { priceTier: "50-200", includeSold: true });
+  assert.ok(midTier.length > 0 && midTier.every((i) => i.priceCad >= 50 && i.priceCad <= 200));
+
+  const highTier = filterAndSortItems(items, { priceTier: "200-plus", includeSold: true });
+  assert.ok(highTier.length > 0 && highTier.every((i) => i.priceCad > 200));
+
+  const lowToHigh = filterAndSortItems(items, { sort: "price-asc", includeSold: true });
+  for (let i = 1; i < lowToHigh.length; i++)
+    assert.ok(lowToHigh[i].priceCad >= lowToHigh[i - 1].priceCad);
+
+  const highToLow = filterAndSortItems(items, { sort: "price-desc", includeSold: true });
+  for (let i = 1; i < highToLow.length; i++)
+    assert.ok(highToLow[i].priceCad <= highToLow[i - 1].priceCad);
+
+  const noMatches = filterAndSortItems(items, { query: "zzzz-no-such-listing-999" });
+  assert.equal(noMatches.length, 0);
+
+  assert.equal(formatCad(0), "$0 CAD");
+  assert.equal(formatCad(185), "$185 CAD");
+  assert.equal(formatCad(1450), "$1,450 CAD");
+});
+
+test("L2-081: defense-in-depth sold guard and strict item-bound mailto inquiry encoding", () => {
+  const { items, seller } = validateCatalog(loadCatalogJson());
+  const availableItem = items.find((i) => i.status === "available");
+  const soldItem = items.find((i) => i.status === "sold");
+  assert.ok(availableItem && soldItem);
+
+  const validForm = {
+    itemId: availableItem.id,
+    buyerName: "A".repeat(70),
+    buyerEmail: "buyer@example.org",
+    paymentMethod: PAYMENT_METHODS[1],
+    pickupWindow: "Saturday 10:00-13:00 near " + availableItem.pickupArea,
+    message: "?&cc=evil@example.org&bcc=x\n<script>alert(1)</script>".padEnd(380, "x"),
+  };
+
+  // Defense-in-depth: sold item and unknown itemId MUST be rejected even with valid fields
+  const soldResult = buildSellerInquiry(
+    { ...validForm, itemId: soldItem.id },
+    items,
+    seller.contactEmail,
+  );
+  assert.equal(soldResult.href, undefined);
+  assert.ok(soldResult.errors.itemId, "sold item must produce itemId error");
+
+  const unknownResult = buildSellerInquiry(
+    { ...validForm, itemId: "non-existent-item-id" },
+    items,
+    seller.contactEmail,
+  );
+  assert.equal(unknownResult.href, undefined);
+  assert.ok(unknownResult.errors.itemId, "unknown item must produce itemId error");
+
+  // Field boundary rejections
+  const invalidCases = [
+    { buyerName: "   " },
+    { buyerName: "N".repeat(71) },
+    { buyerEmail: "" },
+    { buyerEmail: "not-an-email" },
+    { buyerEmail: "a@example.org\r\n" },
+    { buyerEmail: "a".repeat(110) + "@example.org" },
+    { paymentMethod: "Credit Card" },
+    { paymentMethod: "Stripe" },
+    { pickupWindow: "   " },
+    { pickupWindow: "Sat\nSun" },
+    { pickupWindow: "W".repeat(121) },
+    { message: "   " },
+    { message: "M".repeat(381) },
+  ];
+  for (const patch of invalidCases) {
+    const res = buildSellerInquiry({ ...validForm, ...patch }, items, seller.contactEmail);
+    assert.equal(res.href, undefined, "expected failure for " + JSON.stringify(patch));
+    assert.ok(Object.keys(res.errors).length > 0);
+  }
+
+  // Valid boundary check + strict percent encoding
+  const ok = buildSellerInquiry(validForm, items, seller.contactEmail);
+  assert.deepEqual(ok.errors, {});
+  assert.ok(ok.href && ok.href.startsWith("mailto:" + seller.contactEmail + "?"));
+  const url = new URL(ok.href);
+  assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
+  assert.ok(url.searchParams.get("subject").includes(availableItem.title));
+  const body = url.searchParams.get("body");
+  assert.ok(body.includes(availableItem.title));
+  assert.ok(body.includes(formatCad(availableItem.priceCad)));
+  assert.ok(body.includes(validForm.paymentMethod));
+  assert.ok(body.includes(validForm.pickupWindow));
+  assert.ok(body.includes(validForm.message));
+  assert.ok(body.includes(validForm.buyerName));
+  assert.ok(body.includes(validForm.buyerEmail));
+});
+
+test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
+  const p = await openMarketplace(t, "index");
+
+  // Strictly no checkout or shopping cart UI
+  const bodyText = await p.locator("body").innerText();
+  assert.ok(!/\badd to cart\b|\bcheckout now\b|\bcredit card\b/i.test(bodyText));
+
+  // Default state shows only available items (zero Sold badges visible)
+  const initialCount = await p.locator("[data-listing-card]").count();
+  assert.ok(initialCount >= 4);
+  assert.equal(await p.locator('[data-listing-card][data-status="sold"]').count(), 0);
+
+  // Keyword search + recoverable No matching items + Clear filters
+  const search = p.getByLabel("Search items");
+  await search.fill("xyznonexistentitem999");
+  await p.getByText("No matching items").waitFor();
+  await p.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await p.locator("[data-listing-card]").count(), initialCount);
+
+  // Condition filter (New vs Used vs All)
+  await p.getByRole("button", { name: "New", exact: true }).click();
+  const newCards = await p.locator("[data-listing-card]").count();
+  assert.ok(newCards >= 1 && newCards < initialCount);
+  await p.getByRole("button", { name: "Used", exact: true }).click();
+  const usedCards = await p.locator("[data-listing-card]").count();
+  assert.ok(usedCards >= 1);
+  await p.getByRole("button", { name: "All", exact: true }).click();
+
+  // Price tier filter & sort order
+  await p.getByLabel("CAD price tier").selectOption("under-50");
+  assert.ok((await p.locator("[data-listing-card]").count()) >= 1);
+  await p.getByLabel("CAD price tier").selectOption("All");
+  await p.getByLabel("Sort by").selectOption("price-asc");
+  const pricesAsc = await p
+    .locator("[data-listing-card]")
+    .evaluateAll((nodes) => nodes.map((n) => Number(n.dataset.priceCad)));
+  for (let i = 1; i < pricesAsc.length; i++)
+    assert.ok(pricesAsc[i] >= pricesAsc[i - 1]);
+
+  // Include sold toggle reveals sold listings with prominent Sold badge
+  await p.getByLabel("Include sold").check();
+  const soldCards = p.locator('[data-listing-card][data-status="sold"]');
+  assert.ok((await soldCards.count()) >= 1);
+  await soldCards.first().getByRole("button").first().click();
+
+  // Sold detail screen: prominent Sold badge + Contact seller disabled/blocked
+  await p.locator('[data-sold-banner]').waitFor();
+  const blockedBtn = p.locator("[data-contact-seller]");
+  assert.ok(await blockedBtn.isDisabled(), "Contact seller must be disabled for sold items");
+
+  // Return to catalog and open an available item
+  await p.getByRole("button", { name: /Back to catalog/i }).click();
+  const availCard = p.locator('[data-listing-card][data-status="available"]').first();
+  await availCard.getByRole("button").first().click();
+
+  // Detail view: specs, pickup area, Cash (CAD) & Interac e-Transfer (CAD) notes, keyboard gallery
+  await p.getByText("Cash (CAD)", { exact: true }).waitFor();
+  await p.getByText("Interac e-Transfer (CAD)", { exact: true }).waitFor();
+  assert.ok((await p.locator("[data-specs-list] li").count()) >= 2);
+  const thumbs = p.locator("[data-gallery-thumb]");
+  if ((await thumbs.count()) > 1) {
+    await p.locator("[data-gallery-stage]").focus();
+    await p.keyboard.press("ArrowRight");
+    await thumbs.nth(1).getAttribute("aria-current").then((v) => assert.equal(v, "true"));
+    await p.keyboard.press("ArrowLeft");
+    await thumbs.nth(0).getAttribute("aria-current").then((v) => assert.equal(v, "true"));
+  }
+
+  // Open item-bound Contact seller form
+  await p.locator("[data-contact-seller]").click();
+
+  // Validation errors on empty submit
+  await p.locator('button[type="submit"]').click();
+  assert.ok((await p.locator('[aria-invalid="true"]').count()) >= 4);
+
+  // Fill valid inquiry and verify draft generation (intercepting mailto navigation)
+  await p.getByLabel("Your name").fill("Jordan Lee");
+  await p.getByLabel("Email address").fill("jordan@example.org");
+  await p.getByLabel(/Interac e-Transfer \(CAD\)/i).check();
+  await p.getByLabel("Preferred pickup window").fill("Sunday 14:00 near subway");
+  await p.getByLabel("Message to seller").fill("Is this still available for pickup this weekend?");
+  await p.locator('button[type="submit"]').click();
+
+  const mailtoHref = await p.locator('[data-draft-mailto]').getAttribute("href");
+  assert.ok(mailtoHref && mailtoHref.startsWith("mailto:marketplace@example.org?"));
+  const parsed = new URL(mailtoHref);
+  assert.deepEqual([...parsed.searchParams.keys()], ["subject", "body"]);
+  assert.ok(parsed.searchParams.get("body").includes("Interac e-Transfer (CAD)"));
+  assert.ok(parsed.searchParams.get("body").includes("Sunday 14:00 near subway"));
+
+  // Clipboard copy + timer reset + fallback when clipboard unavailable
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => (window.__copied = text) },
+      configurable: true,
+    }),
+  );
+  await p.clock.install();
+  const copyBtn = p.locator("[data-copy-email]");
+  await copyBtn.click();
+  await p.getByText("Copied", { exact: true }).waitFor();
+  assert.equal(await p.evaluate(() => window.__copied), "marketplace@example.org");
+  await p.clock.fastForward(1900);
+  await copyBtn.click();
+  await p.clock.fastForward(1800);
+  assert.ok(await p.getByText("Copied", { exact: true }).isVisible());
+  await p.clock.fastForward(800);
+  assert.ok(await p.getByText("Copy", { exact: true }).isVisible());
+
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    }),
+  );
+  await copyBtn.click();
+  await p.getByText("Selected", { exact: true }).waitFor();
+
+  // Zero browser storage / cookies
+  assert.equal(
+    await p.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length),
+    0,
+  );
+});
+
+test("L2-081: responsive viewports (320..1280) and WCAG 2.0/2.1 AA in light and dark themes", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage();
+  const external = [];
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) external.push(r.url());
+  });
+  t.after(() => assert.deepEqual(external, []));
+
+  const screens = readdirSync("dist/marketplace").filter(
+    (n) => n.endsWith(".html") && n !== "index.html",
+  );
+  assert.ok(screens.includes("home.html") && screens.includes("detail.html") && screens.includes("inquiry.html") && screens.includes("sold.html"));
+
+  const violations = new Set();
+  for (const screen of screens) {
+    await p.goto(pathToFileURL("dist/marketplace/" + screen).href);
+    await p.locator("main").waitFor();
+    await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      for (const width of [320, 360, 576, 768, 992, 1200, 1280]) {
+        await p.setViewportSize({ width, height: 820 });
+        assert.ok(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `Horizontal overflow on ${screen} (${colorScheme}) at ${width}px`,
+        );
+      }
+      await p.setViewportSize({ width: 1280, height: 820 });
+      const result = await p.evaluate(async () =>
+        (
+          await axe.run({
+            runOnly: {
+              type: "tag",
+              values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+            },
+          })
+        ).violations.map(
+          (v) =>
+            v.id +
+            " " +
+            v.nodes[0].target +
+            " " +
+            v.nodes[0].failureSummary.slice(0, 140),
+        ),
+      );
+      for (const error of result)
+        violations.add(colorScheme + " " + screen + " " + error);
+    }
+
+    assert.ok(
+      await p.evaluate(() =>
+        [...document.images].every((i) => i.alt && i.naturalWidth > 0),
+      ),
+      "Missing alt or broken image on " + screen,
+    );
+  }
+  assert.equal([...violations].join("\n"), "");
+});
+
+test("L2-081: HTML mocks pass responsive phone/desktop checks in light and dark themes", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage();
+  const mockPaths = [
+    "docs/mocks/marketplace/pages/marketplace-catalog/default.html",
+    "docs/mocks/marketplace/pages/marketplace-catalog/include-sold.html",
+    "docs/mocks/marketplace/pages/marketplace-catalog/no-results.html",
+    "docs/mocks/marketplace/pages/marketplace-item/default.html",
+    "docs/mocks/marketplace/pages/marketplace-item/sold.html",
+    "docs/mocks/marketplace/pages/marketplace-inquiry/default.html",
+    "docs/mocks/marketplace/pages/marketplace-inquiry/invalid.html",
+    "docs/mocks/marketplace/pages/marketplace-inquiry/sold-blocked.html",
+  ];
+  for (const mock of mockPaths) {
+    assert.ok(existsSync(mock), "missing mock: " + mock);
+    for (const theme of ["light", "dark"]) {
+      await p.goto(pathToFileURL(mock).href + "?theme=" + theme + "&chrome=0");
+      for (const width of [360, 1280]) {
+        await p.setViewportSize({ width, height: 800 });
+        assert.ok(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `Mock overflow on ${mock} (${theme}) at ${width}px`,
+        );
+      }
+    }
+  }
+});

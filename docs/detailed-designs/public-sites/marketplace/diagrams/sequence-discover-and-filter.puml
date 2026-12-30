@@ -1,0 +1,36 @@
+@startuml
+title Sequence — Catalog Validation, Discovery Filtering, and Empty-State Recovery
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+
+actor "Local Buyer" as buyer
+box "Frontend — Marketplace UI" #E0F2FE
+  participant "Marketplace App" as app
+  participant "CatalogView" as view
+end box
+box "Frontend — Pure Domain Helpers" #ECFDF3
+  participant "marketplace.js" as domain
+end box
+
+buyer -> app : Open Local Marketplace
+app -> domain : validateCatalog(catalogJson) [L2-078]
+domain --> app : validItems[], errors[]
+app -> view : Render CatalogView(validItems, defaultCriteria)
+buyer -> view : Type keyword, choose condition/category/CAD price tier, toggle Include sold, change sort
+view -> domain : filterAndSortItems(validItems, criteria) [L2-079]
+alt matching items found
+  domain --> view : filteredSortedItems[]
+  view --> buyer : Render matching cards with CAD prices and Sold badges where applicable [L2-079]
+else zero matching items
+  domain --> view : []
+  view --> buyer : Render "No matching items" state with "Clear filters" button [L2-079]
+  buyer -> view : Click "Clear filters"
+  view -> domain : filterAndSortItems(validItems, DEFAULT_CRITERIA) [L2-079]
+  domain --> view : availableItems[]
+  view --> buyer : Restore available catalog listings [L2-079]
+end
+@enduml

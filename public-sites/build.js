@@ -7,6 +7,15 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
+const descriptions = {
+  coaching:
+    "Explore coaching for aspiring software developers and product engineers and prepare a mentoring inquiry.",
+  marketplace:
+    "Browse new and used items priced in Canadian dollars and contact the seller to arrange payment and pickup.",
+  spin: "Ride a 20-minute interval class with a Bluetooth bike or simulator and track your personal best on this device.",
+  events:
+    "Discover curated Toronto events by date, category and price, save favourites and book directly with organizers.",
+};
 mkdirSync("dist/fonts", { recursive: true });
 mkdirSync("dist/images", { recursive: true });
 for (const file of readdirSync("public-sites/images").filter((name) =>
@@ -32,7 +41,7 @@ for (const [name, source] of Object.entries({
   mono: "node_modules/@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2",
 }))
   copyFileSync(source, "dist/fonts/" + name + ".woff2");
-for (const site of ["personal", "portfolio"]) {
+for (const site of ["personal", "portfolio", ...Object.keys(descriptions)]) {
   const path = "dist/" + site;
   mkdirSync(path, { recursive: true });
   const shared = {
@@ -78,7 +87,7 @@ for (const site of ["personal", "portfolio"]) {
     `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-  Content-Security-Policy: default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'${site === "spin" ? "; media-src 'self' blob:" : ""}
 `,
   );
   if (site === "personal") copyFileSync(path + "/_headers", "dist/_headers");
@@ -89,7 +98,11 @@ for (const site of ["personal", "portfolio"]) {
       site +
       " · " +
       name +
-      '</title><link rel="stylesheet" href="./site.css"><body data-start="' +
+      "</title>" +
+      (descriptions[site]
+        ? `<meta name="description" content="${descriptions[site]}">`
+        : "") +
+      '<link rel="stylesheet" href="./site.css"><body data-start="' +
       start +
       '"><a class="skip-link" href="#main">Skip to content</a><div id="root">' +
       renderToString(React.createElement(Component, { start })) +

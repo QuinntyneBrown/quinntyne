@@ -1,6 +1,6 @@
 # Implementation backlog
 
-All 77 local implementation slices and 19 epics are closed. The tracker covers 59 functional journeys. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
+The backlog contains 81 completed slices across 20 epics and 63 journeys. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
 
 Journey estimates include shared work. Slice estimates are separate planning allowances. See the [journeys](../journeys.md) and [definition of done](../definition-of-done.md).
 
@@ -137,3 +137,10 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [075 — Standardized Degraded, Offline, Error, and Form-Resilience States](075-standardized-degraded-offline-error-and-form-resilience.md)
 - Completed · [076 — Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore)](076-crash-safe-persistence-atomic-releases-and-failure-reco.md)
 - Completed · [077 — Subsystem Health Check SLAs and Privacy-Preserving Structured Observability (`/health`)](077-subsystem-health-check-slas-and-privacy-preserving-stru.md)
+
+## [120 — Additional public websites (Coaching, Marketplace, Spin App, Toronto Events)](120-additional-public-web-sites.md) · Completed
+
+- Completed · [121 — Coaching public website (`public-sites/coaching`)](121-coaching-public-website.md)
+- Completed · [122 — Marketplace public website (`public-sites/marketplace`)](122-marketplace-public-website.md)
+- Completed · [123 — Spin App public website (`public-sites/spin`)](123-spin-app-public-website.md)
+- Completed · [124 — Toronto Events public website (`public-sites/events`)](124-toronto-events-public-website.md)

@@ -1,0 +1,50 @@
+@startuml
+title UML sequence behaviour — Inquiry validation, mailto encoding, and copy fallback
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Visitor" as visitor
+box "Frontend — Coaching Public Site (Browser)" #E0F2FE
+  participant "InquiryView" as view
+  participant "buildCoachingInquiry" as validator
+  participant "FallbackEmailCopy" as copy
+end box
+box "External — Visitor Device" #FFF4E5
+  participant "Clipboard / DOM Selection" as clip
+  participant "Email Client (mailto:)" as mail
+end box
+
+visitor -> view : Submit tailored coaching inquiry
+view -> validator : Validate name, email, enums, goals, availability (L2-076)
+alt Validation fails
+  validator --> view : Return field errors, href = undefined
+  view --> visitor : Render aria-invalid and role="alert" messages; zero storage writes
+else Validation succeeds
+  validator -> validator : Normalize blank availability to Flexible and percent-encode URI
+  validator --> view : Return encoded mailto:<address>?subject=Coaching%20inquiry...&body=...
+  view -> mail : Invoke local mailto: draft with zero network/storage calls (L2-076)
+  view --> visitor : Show draft-ready status and fallback link
+end
+
+visitor -> copy : Activate Copy on visible fallback email
+copy -> clip : Attempt navigator.clipboard.writeText(address)
+alt Clipboard available
+  clip --> copy : Resolved
+  copy --> visitor : Display "Copied" and restart 2500ms timer (L2-076)
+else Clipboard unavailable or rejected
+  copy -> clip : Select #coaching-email text via Range and Selection
+  copy --> visitor : Display "Selected" and restart 2500ms timer (L2-076)
+end
+copy --> visitor : Reset label to "Copy" after 2500ms without repeat click
+@enduml

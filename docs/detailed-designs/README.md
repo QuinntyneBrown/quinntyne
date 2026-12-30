@@ -1,8 +1,8 @@
 # Quinntyne Life OS detailed designs
 
-The [feature index](#feature-index) groups 69 designs by subsystem. The [traceability matrix](#traceability-matrix) links each of the 73 [detailed requirements](../specs/L2.md) to its design and parent [capability](../specs/L1.md).
+The [feature index](#feature-index) groups the original 69 designs by subsystem. The [traceability matrix](#traceability-matrix) links each of the 89 [detailed requirements](../specs/L2.md) to its design and parent [capability](../specs/L1.md).
 
-Each feature page follows one capability from the interface through the components that deliver it. The diagrams include 207 C4 views, 69 class diagrams and 158 sequences. Each image has an editable PlantUML source in the same folder.
+Each feature page follows one capability from the interface through the components that deliver it. The original diagrams include 207 C4 views, 69 class diagrams and 158 sequences. Each image has an editable PlantUML source in the same folder.
 
 ## Architecture and scope
 
@@ -13,6 +13,9 @@ The [workspace prototype](../mocks/README.md) contains 1,066 HTML states across 
 - **Brand identity.** The internal identity board defines marks, clear space, typography and theme colours across all three properties.
 
 ## Feature index
+
+The [static build](public-sites/build/README.md) serves [coaching](public-sites/coaching/README.md), [marketplace](public-sites/marketplace/README.md), [Spin](public-sites/spin/README.md) and [Toronto events](public-sites/events/README.md).
+
 
 | L1 ID | Subsystem Folder | L1 Capability | Feature Slice | Feature Title | L2 IDs | Diagrams (`C4` / `Class` / `Seq`) |
 |---|---|---|---|---|---|---|
@@ -165,3 +168,19 @@ Every requirement in [`../specs/L2.md`](../specs/L2.md) maps to at least one ver
 | `L2-071` | `L1-019` | Standardized Degraded, Offline, Error, and Form-Resilience States | Baseline + `[Proposed production policy]` | [`performance-reliability-and-observability/handle-degraded-and-resilient-states`](performance-reliability-and-observability/handle-degraded-and-resilient-states/README.md) |
 | `L2-072` | `L1-019` | Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore) | `[Proposed production policy]` | [`performance-reliability-and-observability/protect-data-and-restore-backups`](performance-reliability-and-observability/protect-data-and-restore-backups/README.md) |
 | `L2-073` | `L1-019` | Subsystem Health Check SLAs and Privacy-Preserving Structured Observability (`/health`) | Baseline + `[Proposed production policy]` | [`performance-reliability-and-observability/monitor-service-health`](performance-reliability-and-observability/monitor-service-health/README.md) |
+| `L2-074` | `L1-020` | Coaching Overview, Tracks, and Measurable Outcomes (`coaching`) | Epic 120 | [coaching](public-sites/coaching/README.md) |
+| `L2-075` | `L1-020` | Coaching Session Formats, Cadence, and Transparent Expectations (`coaching`) | Epic 120 | [coaching](public-sites/coaching/README.md) |
+| `L2-076` | `L1-020` | Coaching Tailored Client-Side Email Inquiry Builder (`coaching`) | Epic 120 | [coaching](public-sites/coaching/README.md) |
+| `L2-077` | `L1-020` | Coaching Site Responsive Layout, Accessibility, Performance, and Static Security (`coaching`) | Epic 120 | [coaching](public-sites/coaching/README.md) |
+| `L2-078` | `L1-021` | Marketplace Editable CAD Catalog Schema and Listing Display (`marketplace`) | Epic 120 | [marketplace](public-sites/marketplace/README.md) |
+| `L2-079` | `L1-021` | Marketplace Search, Filtering, Sorting, and Item Detail View (`marketplace`) | Epic 120 | [marketplace](public-sites/marketplace/README.md) |
+| `L2-080` | `L1-021` | Marketplace Sold Guard and Item-Specific Contact-Seller Inquiry (No Checkout) (`marketplace`) | Epic 120 | [marketplace](public-sites/marketplace/README.md) |
+| `L2-081` | `L1-021` | Marketplace Responsive Layout, Accessibility, Performance, and Static Security (`marketplace`) | Epic 120 | [marketplace](public-sites/marketplace/README.md) |
+| `L2-082` | `L1-022` | Spin App Bike Connection — Web Bluetooth FTMS, Simulator, and Honest Capability Disclosure (`spin`) | Epic 120 | [spin](public-sites/spin/README.md) |
+| `L2-083` | `L1-022` | Spin App Class Overview, Ride Mode Selection, and User-Supplied Media (`spin`) | Epic 120 | [spin](public-sites/spin/README.md) |
+| `L2-084` | `L1-022` | Spin App Active Ride — Interval Control, Live Metrics, Ibiza Course, and Safe Pause/Disconnect (`spin`) | Epic 120 | [spin](public-sites/spin/README.md) |
+| `L2-085` | `L1-022` | Spin App Ride Finish, Local Results, Personal Best, Accessibility, and Static Security (`spin`) | Epic 120 | [spin](public-sites/spin/README.md) |
+| `L2-086` | `L1-023` | Toronto Events Curated Dataset, Original Branding, and Featured Showcase (`events`) | Epic 120 | [events](public-sites/events/README.md) |
+| `L2-087` | `L1-023` | Toronto Events Search, Category, Toronto-Date, and CAD Price Filtering (`events`) | Epic 120 | [events](public-sites/events/README.md) |
+| `L2-088` | `L1-023` | Toronto Event Details, External Organizer Booking Links, and Saved Events (`events`) | Epic 120 | [events](public-sites/events/README.md) |
+| `L2-089` | `L1-023` | Toronto Events Responsive Layout, Accessibility, Performance, and Static Security (`events`) | Epic 120 | [events](public-sites/events/README.md) |
