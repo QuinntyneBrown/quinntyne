@@ -4,4 +4,4 @@
 
 J63 keyboard follow-up 127 verified (0 days remaining). Visual replay tracked separately in 128.
 
-J63 issue 128. Drawer repeatability verified in both themes (100%, zero remaining). Full reference reconciliation remains open.
+J63 [issue 128](issues/128-audit-replay.md). The mobile drawer replay passes in both themes with the viewport and theme set before navigation. No implementation effort remains for the capture harness repair. Full reference reconciliation remains open and its remaining effort is unestimated.

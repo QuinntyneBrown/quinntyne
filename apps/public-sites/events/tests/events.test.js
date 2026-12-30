@@ -18,7 +18,7 @@ async function openEventsSite(t, screen = "index", options = {}) {
   const url = pathToFileURL(filePath).href;
   const browser = await chromium.launch();
   t.after(() => browser.close());
-  const context = await browser.newContext();
+  const context = await browser.newContext(options.context);
   const page = await context.newPage();
   const external = [];
   const pageErrors = [];
@@ -519,10 +519,9 @@ test("L2-089 (Issue 126): events HTML mocks pass phone/desktop layout, WCAG AA c
 for (const colorScheme of ["light", "dark"]) {
   test("L2-089: repeatable drawer captures in " + colorScheme, async (t) => {
     const sharp = require("sharp");
-    const page = await openEventsSite(t);
     const viewport = { width: 390, height: 844 };
-    await page.setViewportSize(viewport);
-    await page.emulateMedia({ colorScheme });
+    // Start at the target layout and theme so the first paint uses the capture settings.
+    const page = await openEventsSite(t, "index", { context: { viewport, colorScheme } });
     await page.locator(".ev-menu-toggle").click();
     await page.locator(".ev-drawer").waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -531,5 +530,6 @@ for (const colorScheme of ["light", "dark"]) {
     assert.ok(first.equals(await capture(true)), "full-page drawer changed");
     const visible = await sharp(first).extract({ left: 0, top: 0, ...viewport }).raw().toBuffer();
     assert.ok(visible.equals(await sharp(await capture(false)).raw().toBuffer()), "viewport differs");
+    assert.ok(visible.equals(await sharp(await capture(false)).raw().toBuffer()), "second viewport differs");
   });
 }

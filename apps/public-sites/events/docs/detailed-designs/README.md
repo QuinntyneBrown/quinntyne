@@ -103,4 +103,4 @@ Apply foreground, background and border colours in the same frame. Interpolating
 
 Escape and Back must restore the original event button after the list remounts, including the featured action. Store a stable control identifier across unmounts and focus after React commits the destination. Direct loads have no opener. Reuse existing focus rings and layouts. No new visual state or token.
 
-Issue 128. Capture without injecting caret styles on an unfocused search field. Compare consecutive PNGs and compare the viewport against the same rectangle of the full page. Keep both original archives immutable. No changes to app, design, mock or tokens.
+Issue 128. Set the mobile viewport and theme on the browser context before navigating so Chromium paints the page in the capture configuration. Open the drawer, wait for fonts, and preserve native caret styling on the unfocused search field. Compare consecutive full-page PNGs and compare two viewport captures against the same rectangle of the full page. Keep both original archives immutable.

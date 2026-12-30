@@ -19,4 +19,10 @@ node --test apps/public-sites/events/tests/*.test.js
 
 Escape previously left focus on BODY. Restore the exact card action or featured action by ID after returning to its source list. Run the app test file after building the site. The assertion checks document.activeElement on the remounted control.
 
-For issue 128 run node --test --test-name-pattern=repeatable apps/public-sites/events/tests/events.test.js after building. Use tests/capture-preview.js for unfocused drawer captures. Keep the native caret style, compare full PNGs in sequence and compare the visible rectangle to the viewport without tolerance. Do not replace the archived images.
+### Issue 128 drawer capture regression
+
+L2-089 AC1 uses the 390×844 drawer in light and dark. The full-page PNGs must be byte-identical within each theme. Both independently captured viewports must match the full-page crop exactly. The test uses native caret styling and waits for loaded fonts. Context creation selects the viewport and theme before navigation.
+
+- Red at `6a02560` on Windows. After `npm run build:events`, `node --test --test-name-pattern='repeatable drawer|events HTML mocks' apps/public-sites/events/tests/events.test.js` passed the mocks and light drawer, then failed the dark drawer with `full-page drawer changed`.
+- Green and refactor check. Run `node --test --test-name-pattern='repeatable drawer' apps/public-sites/events/tests/events.test.js` independently to exercise both themes on freshly created contexts. The capture helper and application rendering are shared with the baseline.
+- Regression gates. Run `npm run build -- events`, `node --test apps/public-sites/events/tests/events.test.js`, `node --test tests/repo-isolation.test.js` and `npm test`.
