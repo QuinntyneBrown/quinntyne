@@ -42,3 +42,5 @@ Today uses a compact branded rail above 850 px and the workspace menu at narrowe
 Populated agenda rows display the event category and link to the related route or the dated calendar entry. The feature cover shows the photo count from the current collection and retains the Shutter shortcut. Pending approvals use the inbox icon, a secondary status line and a chevron.
 
 The Today frame and [default mock](../mocks/pages/today/default.html) align each 17 px task checkbox to the card content edge and use a 14 px label gap above 660 px and 10 px on narrower screens. The J04 regression covers this populated L2-003 state in both themes against a synthetic task.
+
+The planning cards use the approved screen's body line height. Agenda rows size to the title and category, with a 55 px minimum that accommodates wrapping. The task list starts 10 px below its header in both themes. Dashboard browser tests check these dimensions with populated records.

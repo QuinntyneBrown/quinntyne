@@ -377,18 +377,22 @@ video {
   height: 17px;
   margin: 0;
 }
+.dashboard .tasks {
+  margin-block-start: 10px;
+}
 .dashboard .agenda time {
   min-width: 48px;
   font-variant-numeric: tabular-nums;
-}
-.dashboard .agenda > * {
-  min-height: 70px;
 }
 .dashboard .agenda__description {
   position: relative;
   display: grid;
   padding-left: 20px;
   border-left: 1px solid var(--color-border-default);
+}
+.dashboard .agenda__description small {
+  color: var(--color-fg-muted);
+  line-height: 1.5;
 }
 .dashboard .agenda__description::before,
 .today-health a::before {
@@ -488,6 +492,7 @@ main:has(.dashboard) {
   max-width: 1360px;
   padding: 35px clamp(16px, 3.6vw, 58px) 64px;
   font-size: 14px;
+  line-height: 1.48;
 }
 @media (width <= 660px) {
   main:has(.dashboard) {

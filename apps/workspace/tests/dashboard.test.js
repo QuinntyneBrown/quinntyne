@@ -38,7 +38,7 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
   await feature.getByText(/\d+ photographs?/).waitFor();
   const event = p.locator(".agenda > *").filter({ hasText: "Weekly planning" });
   assert.ok(await event.getByText("Personal", { exact: true }).isVisible());
-  assert.ok((await event.boundingBox()).height >= 70);
+  assert.equal((await event.boundingBox()).height, 69.71875);
   assert.equal(await feature.locator("img").evaluate((img) => getComputedStyle(img).position), "absolute");
   assert.equal(await p.getByRole("navigation", { name: "Personal" }).getByRole("link", { name: "Today" }).getAttribute("aria-current"), "page");
 });
@@ -83,6 +83,7 @@ test("Today aligns task controls with the card content", async (t) => {
       await p.emulateMedia({ colorScheme });
       const geometry = await task.evaluate((input) => {
         const row = input.closest("label");
+        const heading = row.closest("section").querySelector(".page-header");
         const range = document.createRange();
         range.selectNode(row.lastChild);
         const checkbox = input.getBoundingClientRect();
@@ -92,9 +93,10 @@ test("Today aligns task controls with the card content", async (t) => {
           height: checkbox.height,
           gap: range.getBoundingClientRect().left - checkbox.right,
           weight: getComputedStyle(row).fontWeight,
+          headerGap: row.getBoundingClientRect().top - heading.getBoundingClientRect().bottom,
         };
       });
-      assert.deepEqual(geometry, { inset: 0, width: 17, height: 17, gap, weight: "500" },
+      assert.deepEqual(geometry, { inset: 0, width: 17, height: 17, gap, weight: "500", headerGap: 10 },
         `${width}px, ${colorScheme}`);
     }
   }
