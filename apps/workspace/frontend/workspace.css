@@ -575,6 +575,7 @@ dialog {
 .today-rail .today-brand {
   gap: 5.8125px;
   color: var(--color-fg-default);
+  color: light-dark(#1d211e, var(--color-fg-default));
 }
 .sidebar__brand svg {
   flex: none;

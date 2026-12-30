@@ -22,6 +22,8 @@ test("desktop navigation uses the approved rail width across workspace pages", a
         const [symbol, word] = await Promise.all([mark.boundingBox(), wordmark.boundingBox()]);
         assert.deepEqual(symbol, { x: 26, y: 27, width: 31, height: 31 });
         assert.deepEqual(word, { x: 62.8125, y: 27, width: 108.5, height: 31 });
+        assert.equal(await wordmark.evaluate((svg) => getComputedStyle(svg).color),
+          colorScheme === "light" ? "rgb(29, 33, 30)" : "rgb(243, 243, 235)");
       }
     }
   }
