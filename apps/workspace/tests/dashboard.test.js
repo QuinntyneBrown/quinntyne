@@ -1,6 +1,7 @@
 // Acceptance Test
 // Traces to: L2-003
 import test from "node:test";
+import assert from "node:assert/strict";
 import { browser } from "./browser.js";
 import { importPhotos } from "./photos.js";
 
@@ -31,4 +32,29 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
       .locator('main a[href^="/' + target + '"]')
       .first()
       .waitFor();
+});
+
+test("Today keeps the agenda and tasks together across layout breakpoints", async (t) => {
+  const p = await browser(t);
+  await p.getByText("No tasks yet.").waitFor();
+  const card = (name) => p.locator("section").filter({
+    has: p.getByRole("heading", { name }),
+  });
+  const cards = ["Schedule", "My tasks", "Collection of the day", "Pending approvals"].map(card);
+  for (const width of [1280, 1021, 1020, 768, 661, 660, 390]) {
+    await p.setViewportSize({ width, height: 900 });
+    const [schedule, list, feature, review] = await Promise.all(
+      cards.map((panel) => panel.boundingBox()),
+    );
+    assert.equal(schedule.x, list.x, `agenda and tasks align at ${width}px`);
+    assert.ok(list.y > schedule.y, `tasks follow the agenda at ${width}px`);
+    assert.equal(feature.x, review.x, `collection and approvals align at ${width}px`);
+    if (width > 660) {
+      assert.equal(feature.y, schedule.y, `columns start together at ${width}px`);
+      assert.ok(schedule.width > feature.width, `agenda has the wider column at ${width}px`);
+    } else {
+      assert.equal(feature.x, schedule.x, `all cards share a column at ${width}px`);
+      assert.ok(feature.y > list.y, `collection follows tasks at ${width}px`);
+    }
+  }
 });

@@ -96,6 +96,10 @@ import { meetings } from "./meetings.js";
 import { dashboard } from "./today.js";
 import { offline } from "./connection.js";
 function display(content) {
+  if (current === "today" && !access.viewer) {
+    dashboard(content, access.readOnly);
+    return;
+  }
   if (current === "today") taskList(content, access.readOnly);
   if (["today", "calendar"].includes(current))
     calendar(content, current === "calendar", access.readOnly);
@@ -136,7 +140,6 @@ function display(content) {
     work(content, current);
   if (["meetings", "meeting-room", "schedule"].includes(current))
     meetings(content, current);
-  if (current === "today" && !access.viewer) dashboard(content);
 }
 display($("#content"));
 function switchPage() {

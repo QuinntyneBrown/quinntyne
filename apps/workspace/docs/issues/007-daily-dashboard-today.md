@@ -30,3 +30,5 @@ Review the daily agenda, collection, approvals and health. Verify criteria 1 and
 Dependencies — 005, 008, 023, 030, 072. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · Completion rules (`docs/definition-of-done.md`)
 
 tests/dashboard.test.js verifies empty recovery and populated dashboard navigation.
+
+The Today frame `sfRFouruLXRFqXPJZNrUL3` and [default mock](../mocks/pages/today/default.html) place the agenda and tasks in the wider planning column, with the collection, approvals and health in the second column. Both columns stack in reading order at 660 px and below. The dashboard layout regression test covers the desktop, tablet and phone widths and both sides of the 660 px and 1020 px boundaries. This layout change covers J04 and preserves the existing J05 task controls.

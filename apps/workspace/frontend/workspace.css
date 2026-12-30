@@ -239,9 +239,13 @@ video {
   border-radius: var(--radius-md);
   margin-bottom: var(--space-3);
 }
-.dashboard > section,
+#content.dashboard {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
 .dashboard > .stack {
   min-width: 0;
+  gap: var(--space-4);
 }
 .dashboard .card {
   align-content: start;
@@ -252,9 +256,18 @@ video {
   text-transform: uppercase;
   font-size: var(--font-size-xs);
 }
-@media (min-width: 52rem) {
-  .dashboard {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (width > 660px) {
+  #content.dashboard {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  }
+}
+@media (width > 1020px) {
+  #content.dashboard {
+    grid-template-columns: minmax(0, 1.5fr) minmax(275px, 1fr);
+    gap: calc(var(--space-6) + var(--space-1));
+  }
+  .dashboard > .stack {
+    gap: calc(var(--space-4) + var(--space-0-5));
   }
 }
 dialog {

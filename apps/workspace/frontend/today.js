@@ -1,9 +1,15 @@
 import { panel, element, link } from "./forms.js";
-import { request } from "./records.js";
+import { request, taskList } from "./records.js";
+import { calendar } from "./calendar.js";
 import { image } from "./photos.js";
 
-export function dashboard(content) {
+export function dashboard(content, readOnly) {
   content.className = "dashboard";
+  const planning = element("div", "", "stack");
+  const side = element("div", "", "stack");
+  content.append(planning, side);
+  taskList(planning, readOnly);
+  calendar(planning, false, readOnly);
   const zone = { timeZone: "America/Toronto" };
   const now = new Date();
   const hour = Number(
@@ -23,7 +29,7 @@ export function dashboard(content) {
       heading.textContent = greeting + ", " + settings.name + ".";
     })
     .catch(() => {});
-  panel(content, async (card) => {
+  panel(side, async (card) => {
     const photos = await request("photos");
     const photo = photos.at(-1);
     card.replaceChildren(element("h2", "Collection of the day"));
@@ -38,8 +44,6 @@ export function dashboard(content) {
     open.prepend(image(photo));
     card.append(open);
   });
-  const side = element("div", "", "stack");
-  content.append(side);
   panel(side, async (card) => {
     const items = (await request("review")).filter(
       (item) => item.status === "pending",
