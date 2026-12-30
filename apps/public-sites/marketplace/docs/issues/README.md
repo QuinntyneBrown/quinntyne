@@ -11,3 +11,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [126 — Keep the Marketplace tablet filter controls in one row](126-tablet-filter-row.md)
 - Implemented · [127 — Match Marketplace catalog stat card width and mobile wrapping](127-mobile-catalog-stat-wrapping.md)
 - Implemented · [128 — Match Marketplace empty-state and guard heading typography](128-empty-and-guard-heading-typography.md)
+- Implemented · [129 — Match Marketplace desktop inquiry sidebar item-title measure](129-inquiry-sidebar-title-measure.md)

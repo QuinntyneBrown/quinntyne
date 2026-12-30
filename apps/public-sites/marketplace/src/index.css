@@ -1082,6 +1082,12 @@ body {
   line-height: 1.25;
 }
 
+@media (min-width: 1021px) {
+  .mp-bound-item h2 {
+    max-width: 22ch;
+  }
+}
+
 .mp-bound-item__meta {
   font-size: 13px;
   color: var(--mp-muted);

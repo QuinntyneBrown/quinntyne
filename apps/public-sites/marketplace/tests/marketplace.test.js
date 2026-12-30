@@ -320,6 +320,19 @@ test("L2-080, L2-081: empty-state and closed-inquiry headings use the approved r
   assert.match(families.specsH2, /DM Sans/);
 });
 
+test("L2-081: desktop inquiry sidebar wraps the bound item title to match the approved layout", async (t) => {
+  const page = await openMarketplace(t, "inquiry");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(() => document.fonts.ready);
+
+  const box = await page.locator(".mp-bound-item h2").boundingBox();
+  assert.ok(box);
+  assert.ok(
+    box.height >= 40,
+    `expected two-line wrapped bound item title at 1280px, got height=${box.height}`,
+  );
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
