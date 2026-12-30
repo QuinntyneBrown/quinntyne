@@ -23,3 +23,7 @@ The repair covers the capture harness. See [verification](../verification.md#iss
 Replayed all 35 cases and eight component crops on c6f7670 with fresh Chromium contexts, the recorded clocks, reduced motion, fonts loaded and native caret styling on the drawer. All 43 reference files matched the SHA-256 values in the frozen matrix. Both captures matched exactly for 33 cases (including both drawer viewports) and all eight crops.
 
 The first full-page drawer captures matched the retained after images c607e666 and 13d94ad3. Both differed from the archived renders by 31 pixels. The second dark capture changed, even though the isolated light and dark acceptance tests passed. Preserve both sources. The viewport tests alone cannot certify repeatability of the complete matrix.
+
+### M5 replay at 3275007
+
+All 43 archived SHA-256 values verified. All 35 screens and eight crops repeated byte-for-byte in this run, including both full-page drawers. This does not rule out the earlier intermittent change. Both full pages still differ by 31 pixels from their respective archived renders and agree with the retained after hashes. Comparing the archive alone, the first 390×844 pixels of each full page disagree with its standalone viewport at x=32–47, y=19–50. No single rendering can meet both references and the exact viewport-to-full-page crop criterion. Re-export the two pairs together from one approved renderer.
