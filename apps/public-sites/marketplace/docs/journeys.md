@@ -9,3 +9,4 @@ The tablet catalog has a [filter-row spacing repair](issues/126-tablet-filter-ro
 The catalog highlight stat cards have a [width and mobile wrapping repair](issues/127-mobile-catalog-stat-wrapping.md).
 The empty-state and sold/unavailable guard headings have a [typography alignment repair](issues/128-empty-and-guard-heading-typography.md).
 The desktop inquiry sidebar has a [bound-item title measure repair](issues/129-inquiry-sidebar-title-measure.md).
+The tablet and mobile catalog cards have a [card title measure and full-page height repair](issues/130-narrow-card-title-measure.md).

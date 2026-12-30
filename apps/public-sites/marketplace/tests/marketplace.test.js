@@ -333,6 +333,27 @@ test("L2-081: desktop inquiry sidebar wraps the bound item title to match the ap
   );
 });
 
+test("L2-081: tablet and mobile catalog card title measure matches approved full-page height", async (t) => {
+  const page = await openMarketplace(t);
+  for (const [width, height, expectedHeight] of [
+    [768, 1024, 2296],
+    [390, 844, 4278],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    const heights = await page
+      .locator(".mp-card__title")
+      .evaluateAll((nodes) => nodes.map((el) => Math.round(el.getBoundingClientRect().height)));
+    assert.equal(heights.length, 6);
+    for (let i = 0; i < 5; i++) {
+      assert.ok(heights[i] < 60, `card ${i + 1} should stay two lines at ${width}px, got ${heights[i]}`);
+    }
+    assert.ok(heights[5] >= 64, `card 6 should wrap to three lines at ${width}px, got ${heights[5]}`);
+    const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    assert.equal(scrollHeight, expectedHeight);
+  }
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
