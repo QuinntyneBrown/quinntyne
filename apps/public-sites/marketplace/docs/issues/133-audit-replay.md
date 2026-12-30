@@ -47,3 +47,9 @@ Replayed all 21 cases against the M5 preview with the pointer moved off the page
 The light phone test reproduced 10px padding, an 8px gap and native checkbox margins. All six size and theme combinations now use the compact layout. The 768px toggle stays on the filter row. All 21 SHA-256 checked cases repeated exactly. Seven light catalog states improved and no other case changed. Desktop, tablet and phone default differences fell from 114,380, 110,365 and 105,724 to 114,348, 110,306 and 105,542 respectively. Five cases match and 1,097,215 pixels still differ across the matrix. All seven crops remain open.
 
 The archived hover viewport can be matched by changing the whole page to the dark catalog typography and layout in light mode. This worsens the default catalog and would shift unrelated content on hover. Preserve consistent typography across interactions pending [reference reconciliation](134-reference-provenance.md).
+
+### M5 draft replay at f08f8d2
+
+The archived success case selects Interac e-Transfer. The local title test used Cash, a different message and a different pickup window. It also opened the inquiry directly. The new draft content assertion failed on Cash. Entering through the first item and reproducing the recorded buyer inputs exercises the actual 1280×900 light workflow.
+
+In two M5 matrix runs with the recorded text, correcting only the payment choice reduced the success discrepancy from 72,665 to 71,514 pixels. All other counts were unchanged between runs. All 21 corrected capture pairs repeated exactly against SHA-256 checked references, five screens matched and 1,096,042 pixels differed across the matrix. All seven crops remain open. This corrects the comparison, with no change to the product or its default payment.

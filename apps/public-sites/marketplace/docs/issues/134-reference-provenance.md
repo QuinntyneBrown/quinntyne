@@ -11,3 +11,5 @@ The live design t4WWLeLP3GZjxgbgmtssxk at MagicOS project commit 7eaf1ead7911806
 ### Header comparison on M5
 
 Using SHA-256 verified references from audit 9192eb88, compare the first 80 rows of the 1280px light desktop catalog against the other light catalog states. Include sold is identical. No results differs at ten pixels. Hover and search focus each differ at 5,725 pixels across x=114–1197 and y=18–57, above the controls being exercised. The archived previews and same-browser renders disagree even in a shared header. Obtain the original font and browser environment and recording identities before treating these as a single baseline. Avoid changing header typography during card hover or keyboard focus.
+
+At MagicOS commit 36d4b49b the live Marketplace index.css SHA-256 was 43761c1311377394af34fe678657f6ff15ef781ee7ff167f341306c72b649da7. The audited stylesheet was 8cf1ecdc14ace837dbfeb9540ce4b1293098428b3a5a823700d03568c5269a0f. The current frame cannot authenticate the archived renders. The corrected replay in issue 133 leaves 640,884 differing pixels across seven previews, 277,663 across six recording stills and 177,495 across eight same-browser renders.

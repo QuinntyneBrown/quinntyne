@@ -627,13 +627,22 @@ test("L2-081: dark mobile catalog and desktop inquiry preserve reference wrappin
 });
 
 test("L2-081: prepared desktop draft releases the default item title width", async (t) => {
-  const page = await openMarketplace(t, "inquiry");
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.locator(".mp-card__trigger").first().click();
+  await page.locator("[data-contact-seller]").click();
   await page.getByLabel("Your name").fill("Jordan Lee");
   await page.getByLabel("Email address").fill("jordan@example.org");
-  await page.getByLabel("Preferred pickup window").fill("Sunday 14:00 near subway");
-  await page.getByLabel("Message to seller").fill("Is this still available this weekend?");
+  await page.getByLabel(/Interac e-Transfer/i).check();
+  await page.getByLabel("Preferred pickup window").fill("Sunday 14:00 near Trinity Bellwoods");
+  await page.getByLabel("Message to seller").fill("Is this still available for local pickup this weekend?");
   await page.locator('button[type="submit"]').click();
   await page.locator(".mp-draft-preview").waitFor();
+  const draft = await page.locator(".mp-draft-code").innerText();
+  assert.ok(draft.includes("Preferred in-person payment: Interac e-Transfer (CAD)"));
+  assert.ok(draft.includes("Sunday 14:00 near Trinity Bellwoods"));
+  assert.ok(draft.includes("Is this still available for local pickup this weekend?"));
   assert.ok((await page.locator(".mp-bound-item h2").boundingBox()).height < 30);
 });
 
