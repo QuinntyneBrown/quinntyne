@@ -93,3 +93,7 @@ Activating `Next` on `0Project` advances from index `i` to `i + 1` while `1 <= i
 When a project carries a non-`https://` GitHub URL, `ExternalLinkPolicy` blocks rendering an unsafe `href` (`L2-042`, `L2-043`); when an unknown slug is opened or the catalog is empty, `ProjectCatalogNavigator` recovers cleanly without unhandled errors or backend calls (`L2-043`, `L2-047`).
 
 ![Sequence diagram for project link validation and catalog fallback](diagrams/sequence-project-link-and-catalog-fallback.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

@@ -82,3 +82,7 @@ Inside the static portfolio web app, `CollectionsPage` loads series summaries th
 When the static manifest is empty, unreadable, or carries a stale count field, `SeriesCatalogService` reconciles counts from the frame list or renders a clean fallback state with zero horizontal overflow across XS–XL (`L2-049`, `L2-054`).
 
 ![Sequence diagram for empty catalog and count reconciliation](diagrams/sequence-empty-and-mismatch-handling.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

@@ -1,0 +1,51 @@
+body {
+  overflow-wrap: anywhere;
+}
+.qb-contact nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+.wall button {
+  position: relative;
+}
+.wall button span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  background: #161815;
+  color: white;
+  font:
+    14px "DM Mono",
+    monospace;
+}
+.qform [role="alert"] {
+  color: #982610;
+}
+@media (prefers-color-scheme: dark) {
+  :root,
+  body,
+  .qb-public {
+    color-scheme: dark;
+    --paper: #191b18;
+    --ink: #f8f7f2;
+    --line: #646961;
+    --dim: #c8c9c2;
+    --muted: #c8c9c2;
+    --ember: #ff896d;
+    --accent: #ff896d;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .qb-public :is(button, a):hover,
+  .qb-top [aria-current],
+  .qform [role="alert"] {
+    color: #ff957f;
+  }
+  .qb-public :is(button, a):focus-visible {
+    outline-color: #ff957f;
+  }
+}

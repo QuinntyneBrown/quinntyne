@@ -82,3 +82,7 @@ Inside the static portfolio web app, `AboutPage` reads biography data via `Biogr
 If static biography content fails to load, `AboutPage` enters `ContentUnavailable` while preserving the `1Inquiry` link; theme switching updates semantic light/dark tokens with WCAG AA contrast and zero horizontal overflow (`L2-052`, `L2-054`).
 
 ![Sequence diagram for missing biography content and theme switching](diagrams/sequence-missing-copy-and-theme-switch.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

@@ -90,3 +90,7 @@ Activating the consulting contact link on `0Consulting` creates a `ContactTopicH
 When an unrecognized topic parameter arrives at `0Contact`, `ContactTopicResolver` safely falls back to the default `0Contact` state without unsafe rendering (`L2-044`, `L2-047`), while `prefers-reduced-motion: reduce` enforces the proposed `<= 10 ms` transition cap (`L2-047`).
 
 ![Sequence diagram for consulting topic fallback and reduced motion](diagrams/sequence-consulting-topic-fallback.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

@@ -93,3 +93,7 @@ Pressing `Escape` while zoomed transitions `OpenZoomed -> OpenUnzoomed` and stay
 `TouchSwipeRecognizer` advances or retreats cyclically only when `OpenUnzoomed` and `|deltaX| > 48 px` (such as `49 px`); gestures with `|deltaX| <= 48 px` (including `48 px`) or any gesture while `OpenZoomed` (such as `120 px`) are ignored (`L2-051`).
 
 ![Sequence diagram for touch swipe guard in lightbox](diagrams/sequence-touch-swipe-guard.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

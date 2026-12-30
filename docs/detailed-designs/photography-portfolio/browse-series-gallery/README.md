@@ -84,3 +84,7 @@ Inside the static portfolio web app, `GalleryPage` delegates series resolution a
 Activating `Next` on the final gallery wraps cyclically to the first gallery (`L2-050`), while an unrecognized `seriesSlug` enters `SeriesNotFound` and provides keyboard-accessible recovery to `1Collections` with zero horizontal overflow (`L2-054`).
 
 ![Sequence diagram for cyclic next navigation and missing series fallback](diagrams/sequence-cyclic-next-and-missing-series.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

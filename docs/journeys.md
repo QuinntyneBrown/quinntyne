@@ -47,15 +47,15 @@
 | J45 | Restore workspace data | Verify a backup and recover local records safely. | 0% | 5 |
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 0% | 6 |
 | J47 | Browse with limited permissions | View permitted records and recover from denied access. | 0% | 4 |
-| J48 | Explore the personal website | Discover Quinntyne’s work and choose a section to explore. | 0% | 1.5 |
-| J49 | Read Quinntyne’s biography | Learn about Quinntyne’s professional background on the personal site. | 0% | 1.5 |
-| J50 | Explore open-source projects | Compare projects, inspect details and follow links to GitHub. | 0% | 3 |
-| J51 | Explore consulting services | Review available services and start a topic-specific enquiry. | 0% | 1.5 |
-| J52 | View the photography showcase | Browse featured photographs on the personal site. | 0% | 2.5 |
-| J53 | Contact Quinntyne | Open a prefilled email or copy the contact address. | 0% | 2 |
-| J54 | Discover selected photographs | Browse featured work on the photography portfolio homepage. | 0% | 1 |
-| J55 | Choose a photography series | Compare portfolio collections and select a series to explore. | 0% | 1.5 |
-| J56 | Browse a series gallery | Explore photographs in a series and select a frame. | 0% | 1.5 |
-| J57 | Inspect a photograph | Zoom, swipe between frames and return to the gallery. | 0% | 4 |
-| J58 | Meet the photographer | Read the photographer’s biography and follow the enquiry link. | 0% | 1 |
-| J59 | Prepare a photography enquiry | Validate project details and open a prefilled email draft. | 0% | 3 |
+| J48 | Explore the personal website | Discover Quinntyne’s work and choose a section to explore. | 100% | 0 |
+| J49 | Read Quinntyne’s biography | Learn about Quinntyne’s professional background on the personal site. | 100% | 0 |
+| J50 | Explore open-source projects | Compare projects, inspect details and follow links to GitHub. | 100% | 0 |
+| J51 | Explore consulting services | Review available services and start a topic-specific enquiry. | 100% | 0 |
+| J52 | View the photography showcase | Browse featured photographs on the personal site. | 100% | 0 |
+| J53 | Contact Quinntyne | Open a prefilled email or copy the contact address. | 100% | 0 |
+| J54 | Discover selected photographs | Browse featured work on the photography portfolio homepage. | 100% | 0 |
+| J55 | Choose a photography series | Compare portfolio collections and select a series to explore. | 100% | 0 |
+| J56 | Browse a series gallery | Explore photographs in a series and select a frame. | 100% | 0 |
+| J57 | Inspect a photograph | Zoom, swipe between frames and return to the gallery. | 100% | 0 |
+| J58 | Meet the photographer | Read the photographer’s biography and follow the enquiry link. | 100% | 0 |
+| J59 | Prepare a photography enquiry | Validate project details and open a prefilled email draft. | 100% | 0 |

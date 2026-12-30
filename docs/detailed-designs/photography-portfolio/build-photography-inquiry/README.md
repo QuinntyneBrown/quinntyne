@@ -91,3 +91,7 @@ Valid inputs normalize omitted dates to `Flexible`, percent-encode all parameter
 Out-of-bounds or malformed inputs block `mailto:` generation, attach per-field errors (`[Proposed production policy]` `aria-invalid` and `aria-describedby`), escape HTML-special strings in DOM text, and keep the fallback email visible (`L2-053`, `L2-054`).
 
 ![Sequence diagram for validation failure and XSS defense on inquiry](diagrams/sequence-validation-failure-and-xss-defense.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

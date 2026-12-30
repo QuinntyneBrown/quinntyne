@@ -93,3 +93,7 @@ When `ClipboardAdapter` resolves, `EmailCopyController` updates the label to `Co
 When the Clipboard API is unavailable or rejects, `EmailCopyController` selects the visible email address in the DOM via `DomSelectionFallback`, displays `Selected`, and resets to `Copy` after `2500 ms`, with graceful fallback if DOM selection also fails (`L2-046`, `L2-047`).
 
 ![Sequence diagram for clipboard fallback to DOM text selection](diagrams/sequence-copy-clipboard-fallback.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

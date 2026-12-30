@@ -80,26 +80,26 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [042 — Owner-reviewed local static release (`/release`)](042-owner-reviewed-local-static-release-release.md)
 - Open · [043 — Build history, static export and draft restoration (`/history`)](043-build-history-static-export-and-draft-restoration-histo.md)
 
-## [113 — Personal public website](113-personal-public-website.md) · Open
+## [113 — Personal public website](113-personal-public-website.md) · Completed
 
-- Open · [044 — Personal Home (`0Home`)](044-personal-home-0home.md)
-- Open · [045 — Personal About (`0About`)](045-personal-about-0about.md)
-- Open · [046 — Personal Open Source Listing (`0Source`)](046-personal-open-source-listing-0source.md)
-- Open · [047 — Personal Project Detail and Cyclic Navigation (`0Project`)](047-personal-project-detail-and-cyclic-navigation-0project.md)
-- Open · [048 — Personal Consulting Services (`0Consulting`)](048-personal-consulting-services-0consulting.md)
-- Open · [049 — Personal Photography Showcase Modal (`0Photography`)](049-personal-photography-showcase-modal-0photography.md)
-- Open · [050 — Personal Contact `mailto:` Links and Clipboard Copy (`0Contact`)](050-personal-contact-mailto-links-and-clipboard-copy-0conta.md)
-- Open · [051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)](051-personal-website-responsive-layout-accessibility-and-se.md)
+- Completed · [044 — Personal Home (`0Home`)](044-personal-home-0home.md)
+- Completed · [045 — Personal About (`0About`)](045-personal-about-0about.md)
+- Completed · [046 — Personal Open Source Listing (`0Source`)](046-personal-open-source-listing-0source.md)
+- Completed · [047 — Personal Project Detail and Cyclic Navigation (`0Project`)](047-personal-project-detail-and-cyclic-navigation-0project.md)
+- Completed · [048 — Personal Consulting Services (`0Consulting`)](048-personal-consulting-services-0consulting.md)
+- Completed · [049 — Personal Photography Showcase Modal (`0Photography`)](049-personal-photography-showcase-modal-0photography.md)
+- Completed · [050 — Personal Contact `mailto:` Links and Clipboard Copy (`0Contact`)](050-personal-contact-mailto-links-and-clipboard-copy-0conta.md)
+- Completed · [051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)](051-personal-website-responsive-layout-accessibility-and-se.md)
 
-## [114 — Photography portfolio and inquiries](114-photography-portfolio-and-inquiries.md) · Open
+## [114 — Photography portfolio and inquiries](114-photography-portfolio-and-inquiries.md) · Completed
 
-- Open · [052 — Portfolio Selected Work Carousel (`1SelectedWork`)](052-portfolio-selected-work-carousel-1selectedwork.md)
-- Open · [053 — Portfolio Series Collections (`1Collections`)](053-portfolio-series-collections-1collections.md)
-- Open · [054 — Portfolio Labelled Image Gallery (`1Gallery`)](054-portfolio-labelled-image-gallery-1gallery.md)
-- Open · [055 — Portfolio Full-Screen Lightbox Viewer (`1Lightbox`)](055-portfolio-full-screen-lightbox-viewer-1lightbox.md)
-- Open · [056 — Portfolio Photographer Biography (`1About`)](056-portfolio-photographer-biography-1about.md)
-- Open · [057 — Portfolio Client-Side Inquiry Builder (`1Inquiry`)](057-portfolio-client-side-inquiry-builder-1inquiry.md)
-- Open · [058 — Photography Portfolio Responsive Layout, Accessibility and Performance (`h4TRcp6wwoWg5vNibS1813`)](058-photography-portfolio-responsive-layout-accessibility-a.md)
+- Completed · [052 — Portfolio Selected Work Carousel (`1SelectedWork`)](052-portfolio-selected-work-carousel-1selectedwork.md)
+- Completed · [053 — Portfolio Series Collections (`1Collections`)](053-portfolio-series-collections-1collections.md)
+- Completed · [054 — Portfolio Labelled Image Gallery (`1Gallery`)](054-portfolio-labelled-image-gallery-1gallery.md)
+- Completed · [055 — Portfolio Full-Screen Lightbox Viewer (`1Lightbox`)](055-portfolio-full-screen-lightbox-viewer-1lightbox.md)
+- Completed · [056 — Portfolio Photographer Biography (`1About`)](056-portfolio-photographer-biography-1about.md)
+- Completed · [057 — Portfolio Client-Side Inquiry Builder (`1Inquiry`)](057-portfolio-client-side-inquiry-builder-1inquiry.md)
+- Completed · [058 — Photography Portfolio Responsive Layout, Accessibility and Performance (`h4TRcp6wwoWg5vNibS1813`)](058-photography-portfolio-responsive-layout-accessibility-a.md)
 
 ## [115 — Brand identity and visual consistency](115-brand-identity-and-visual-consistency.md) · Open
 

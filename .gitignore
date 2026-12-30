@@ -1,3 +1,4 @@
 node_modules/
 .life-os/
 test-results/
+dist/

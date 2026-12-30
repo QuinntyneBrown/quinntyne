@@ -91,3 +91,7 @@ Inside an open modal, `Next` advances `1 -> 2`, `2 -> 3`, and wraps `3 -> 1`, wh
 When a showcase image fails to decode, fixed aspect-ratio framing and descriptive `alt` text prevent layout shift (`L2-045`, `L2-047`); out-of-range slide requests are guarded, and a missing trigger element falls back cleanly to a valid `0Photography` focus target on dismissal (`L2-045`, `L2-047`).
 
 ![Sequence diagram for showcase image and focus fallbacks](diagrams/sequence-showcase-image-and-focus-fallback.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

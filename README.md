@@ -1,12 +1,22 @@
 # Quinntyne Life OS
 
-Quinntyne Life OS is a responsive HTML prototype for managing a personal calendar, software projects, and a photography studio in one workspace. Start with **Today** to see the day's schedule, tasks, and approvals, or use the gallery to compare how each screen handles loading, errors, and empty results.
+Quinntyne Life OS includes a local workspace under development, two static public sites and a separate HTML prototype. See the [journey tracker](docs/journeys.md) and [implementation backlog](docs/issues/README.md) for coverage.
+
+## Run the workspace
+
+Use Windows with Node.js 22.13 or later. Run `npm ci`, then `npm start` and open [Today](http://127.0.0.1:4280/today). The service binds to loopback. SQLite stores records in `~/.life-os/workspace.sqlite`. Some fields use Windows account protection. Other data, including task titles and calendar entries, is stored as plain text. Use a single-user computer and avoid sensitive data during development.
+
+Run `npm start -- --read-only` to block API writes. Use Settings → Storage to stage and approve a local folder before registering repositories or attaching local videos.
+
+Run `npx playwright install chromium` once, then `npm test` for the acceptance suite. Tests use isolated databases. Run `npm run build` to render the [two public sites](public-sites/README.md) locally.
+
+## Explore the HTML prototype
 
 The prototype runs offline in a browser. It uses sample data. Actions such as sending messages, accepting estimates, and publishing sites are simulated.
 
 ![Today in Life OS, showing the calendar, task list, and a photography collection awaiting review](docs/assets/life-os-today.png)
 
-## Get started
+### Get started
 
 [Download the ZIP](https://github.com/QuinntyneBrown/quinntyne/archive/refs/heads/main.zip) and extract it, or clone the repository with Git.
 

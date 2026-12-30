@@ -83,3 +83,7 @@ The visitor loads `0About` in light or dark theme across XS–XL viewports (`L2-
 When an external photography target is malformed, `BiographyNavigationController` falls back cleanly to `0Photography` (`L2-041`), when biography content fails to mount `PersonalAboutPage` preserves navigation without workspace API calls (`L2-047`), and under `prefers-reduced-motion: reduce` (`[Proposed production policy]`) transition durations stay at `<= 10 ms` (`L2-047`).
 
 ![Sequence diagram for biography fallback and reduced motion](diagrams/sequence-biography-fallback.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

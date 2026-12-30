@@ -86,3 +86,7 @@ On initial load, the browser fetches static assets once, renders `0Home` in logi
 `ThemeAndMotionController` applies light or dark WCAG AA tokens across XS–XL viewports (`L2-047`) and enforces the proposed production policy capping transitions at `<= 10 ms` under `prefers-reduced-motion: reduce`, while `StaticRouteController` recovers safely from unknown routes and webfont failures (`L2-040`, `L2-047`).
 
 ![Sequence diagram for adapting theme, viewport, reduced motion and route fallback](diagrams/sequence-adapt-theme-and-viewport.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

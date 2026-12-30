@@ -1,6 +1,6 @@
 # 055 — Portfolio Full-Screen Lightbox Viewer (`1Lightbox`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J57 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J57 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Zoom, swipe between frames and return to the gallery. Apply the linked criteria 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 054. [Parent epic](114-photography-portfolio-and-inquiries.md) · [Completion rules](../definition-of-done.md)
+
+Verified the Magic Patterns frame and generated static HTML with tests/public.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.

@@ -85,3 +85,7 @@ Inside the static portfolio web app, `SelectedWorkPage` coordinates `StaticPortf
 When the static manifest is empty or a derivative image fails to decode, `SelectedWorkPage` preserves fixed aspect-ratio geometry (`CLS = 0`), exposes descriptive `alt` text, and maintains zero horizontal overflow across XS–XL viewports (`L2-048`, `L2-054`).
 
 ![Sequence diagram for media failure and responsive reflow on selected work](diagrams/sequence-media-failure-and-responsive-reflow.png)
+
+## Public runtime
+
+Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.

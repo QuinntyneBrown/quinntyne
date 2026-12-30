@@ -1,6 +1,6 @@
 # 049 — Personal Photography Showcase Modal (`0Photography`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J52 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J52 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Browse featured photographs on the personal site. Apply the linked criteria with
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — none. [Parent epic](113-personal-public-website.md) · [Completion rules](../definition-of-done.md)
+
+Verified the Magic Patterns frame and generated static HTML with tests/public.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
