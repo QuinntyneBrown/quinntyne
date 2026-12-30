@@ -5,6 +5,7 @@ import { studio } from './studio.js'
 import { stage,approve,FolderDenied,confine } from './roots.js'
 import { statSync } from 'node:fs'
 import { metadata } from './github.js'
+import { localIssues } from './issues.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
@@ -67,6 +68,11 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(/^\/api\/issues\/\d+$/.test(path) && req.method==='GET'){
+    const row=db.prepare('SELECT path FROM repositories WHERE id=?').get(path.split('/').at(-1))
+    if(!row) return res.writeHead(404).end()
+    return send(localIssues(db,row))
+  }
   if(path==='/api/repositories' && req.method==='GET') return send(db.prepare('SELECT * FROM repositories ORDER BY id DESC').all())
   if(path==='/api/repositories' && req.method==='POST'){
     const {name,visibility,url}=body||{}

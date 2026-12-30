@@ -27,11 +27,11 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [013 — Local documents library (`/documents`)](013-local-documents-library-documents.md)
 - Open · [014 — Chaptered videos library (`/videos`)](014-chaptered-videos-library-videos.md)
 
-## [105 — Software projects, repositories and issues](105-software-projects-repositories-and-issues.md) · Open
+## [105 — Software projects, repositories and issues](105-software-projects-repositories-and-issues.md) · Completed
 
 - Completed · [015 — Software repositories directory (`/repositories`)](015-software-repositories-directory-repositories.md)
 - Completed · [016 — Repository overview, local path and pull requests (`/project`)](016-repository-overview-local-path-and-pull-requests-projec.md)
-- Open · [017 — Unified issue tracking and task promotion (`/issues`)](017-unified-issue-tracking-and-task-promotion-issues.md)
+- Completed · [017 — Unified issue tracking and task promotion (`/issues`)](017-unified-issue-tracking-and-task-promotion-issues.md)
 
 ## [106 — AI bots, conversations and automation](106-ai-bots-conversations-and-automation.md) · Open
 

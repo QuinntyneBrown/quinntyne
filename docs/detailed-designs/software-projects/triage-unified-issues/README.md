@@ -83,3 +83,7 @@ Filtering `/issues` by source (`All sources`, `GitHub`, `docs/issues`), reposito
 Selecting an issue opens a read-only dialog with zero editable fields, `Escape` dismissal, and `Try again` recovery on `failed` load; promoting an open issue persists a personal task for `/today` and emits `added-to-my-tasks`.
 
 ![Sequence diagram for inspecting a read-only issue and promoting it to personal tasks](diagrams/sequence-inspect-and-promote-issue.png)
+
+## Read adapters (017)
+
+Resolve each Markdown issue beneath an approved repository directory, validate each file and render as text. Treat Completed and Closed as closed. Load the latest GitHub issues on explicit request, excluding pull requests. Promote the selected title to a local task without mutating its source.

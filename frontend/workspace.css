@@ -36,3 +36,4 @@ dialog::backdrop { background:var(--color-bg-backdrop) }
 article p { white-space:pre-wrap; min-width:0 }
 [hidden] { display:none !important }
 dialog { overflow-wrap:anywhere }
+.page-header button { white-space:normal; overflow-wrap:anywhere; max-width:100%; height:auto; min-height:var(--control-height-md) }

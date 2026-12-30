@@ -18,6 +18,7 @@ export function inspect(title,body){
   dialog.onclose=()=>dialog.remove()
   document.body.append(dialog)
   dialog.showModal()
+  return dialog
 }
 export function button(name,action){
   const b=element('button',name,'btn')
