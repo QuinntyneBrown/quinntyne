@@ -4,6 +4,38 @@
 
 **Delivery** — Unattended workers deliver tested changes to [GitHub main](https://github.com/QuinntyneBrown/quinntyne/tree/main) across two or three computers.
 
+## Single-site kickoff prompt
+
+Give this prompt to a coordinator with authenticated Tutti access. Replace `{{slug}}` once, for example with `portfolio`.
+
+```text
+Public site = {{slug}}
+
+Coordinate the seven workflows in docs/tutti-site-publishing.md from https://github.com/QuinntyneBrown/quinntyne on main using https://tutti.local.
+
+Validate the input against exact directory names containing apps/public-sites/*/site.json on current main. Reject unknown names before dispatch.
+Scope all work to the selected site and its required Quinntyne Operating System changes. Override all-site queue instructions.
+Derive remaining inputs from verified application documentation, Tutti templates and existing approvals. Never invent missing authority or design references.
+
+Resolve saved templates by definition. Render missing definitions from this document. Reuse the existing visual parity template unchanged.
+Set externalOnly=true and localOnly=false throughout. Keep the origin coordinating. Fill eligible peer slots with independent ready work.
+Persist run IDs, revisions, dependencies and receipts. Reconcile existing work before launching or resuming jobs.
+
+A → P → B → C → D → E
+A: Discover the selected site's editable surfaces and agree on the workspace content contract.
+P: Plan separately for each affected application. Generate dependency-ordered issue jobs using the required skills.
+B: Execute each ready issue once. Follow all eight definition-of-done steps and verify tested commits on GitHub main.
+C: Run visual parity after UI changes. Require independent audits for both applications before final verification.
+D: Join both verified revisions. Exercise E with isolated fixtures only. Require complete independent acceptance evidence.
+E: Publish live only with matching owner approval and destination. Otherwise report implementation readiness and leave deployment pending.
+
+F: On failure, diagnose and report defects. Resume only affected work after safe recovery. Repeat invalidated downstream checks.
+Stop automatic recovery after two attempts or a repeated unresolved cause. Never retry a completed external effect.
+Keep monitoring until all branches finish or block. Return the completion report, verified SHAs, run links and utilization.
+```
+
+The coordinator schedules recovery separately to keep each Tutti dependency graph acyclic. This prompt requires an active coordinator.
+
 ## Template inputs
 
 | Variable | Value |
