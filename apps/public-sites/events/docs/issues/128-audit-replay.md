@@ -17,3 +17,9 @@ Playwright Chromium 161 with default caret hiding produced c607e666 then 5ab1298
 The existing L2-089 AC1 test failed on the second dark full-page capture at `6a02560` on macOS and Windows. On macOS, 47,224 changed pixels appeared below the viewport after setting the mobile size and theme after navigation. Two macOS diagnostic runs with the viewport and theme configured at context creation reported zero differences. The Events test now uses that setup, keeps the font readiness wait and native caret, and verifies two independent viewport captures against the exact full-page crop. The first Windows run with this setup passed in both themes.
 
 The repair covers the capture harness. See [verification](../verification.md#issue-128-drawer-capture-regression) for the replay commands. Full archive reconciliation remains open.
+
+### Full M5 replay after 1a9db84
+
+Replayed all 35 cases and eight component crops on c6f7670 with fresh Chromium contexts, the recorded clocks, reduced motion, fonts loaded and native caret styling on the drawer. All 43 reference files matched the SHA-256 values in the frozen matrix. Both captures matched exactly for 33 cases (including both drawer viewports) and all eight crops.
+
+The first full-page drawer captures matched the retained after images c607e666 and 13d94ad3. Both differed from the archived renders by 31 pixels. The second dark capture changed, even though the isolated light and dark acceptance tests passed. Preserve both sources. The viewport tests alone cannot certify repeatability of the complete matrix.
