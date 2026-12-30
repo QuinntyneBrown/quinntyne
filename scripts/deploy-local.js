@@ -166,11 +166,14 @@ function checkNetworkState(hosts) {
 
 const NO_SUDO =
   process.argv.includes("--no-sudo") || process.env.QUINNTYNE_NO_SUDO === "1";
+const GUI_AUTH =
+  process.argv.includes("--gui-auth") || process.env.QUINNTYNE_GUI_AUTH === "1";
 
 function canRunSudo() {
   if (NO_SUDO) return false;
   const check = spawnSync("sudo", ["-n", "true"], { stdio: "ignore" });
   if (check.status === 0) return true;
+  if (GUI_AUTH && process.platform === "darwin") return true;
   return Boolean(process.stdin.isTTY && !process.env.CI);
 }
 
@@ -178,6 +181,22 @@ function runSudoScript(scriptContent) {
   const scriptPath = join(tmpdir(), `quinntyne-net-${process.pid}.sh`);
   writeFileSync(scriptPath, scriptContent, { mode: 0o700 });
   try {
+    const check = spawnSync("sudo", ["-n", "true"], { stdio: "ignore" });
+    if (check.status === 0) {
+      const result = spawnSync("sudo", ["/bin/sh", scriptPath], {
+        stdio: "inherit",
+      });
+      return result.status === 0;
+    }
+    if (GUI_AUTH && process.platform === "darwin") {
+      const escaped = `/bin/sh ${scriptPath}`.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const result = spawnSync(
+        "osascript",
+        ["-e", `do shell script "${escaped}" with administrator privileges`],
+        { stdio: "inherit" },
+      );
+      return result.status === 0;
+    }
     const result = spawnSync("sudo", ["/bin/sh", scriptPath], {
       stdio: "inherit",
     });
@@ -286,6 +305,13 @@ function reloadAgent(label, plistPath) {
   spawnSync("launchctl", ["bootout", `gui/${UID}/${label}`], {
     stdio: "ignore",
   });
+  for (let i = 0; i < 20; i++) {
+    const stillLoaded = spawnSync("launchctl", ["print", `gui/${UID}/${label}`], {
+      stdio: "ignore",
+    });
+    if (stillLoaded.status !== 0) break;
+    spawnSync("sleep", ["0.15"]);
+  }
   const boot = spawnSync("launchctl", ["bootstrap", `gui/${UID}`, plistPath], {
     encoding: "utf8",
   });
@@ -381,12 +407,14 @@ function probeHttps({ connectHost, port, servername, path, ca }) {
   });
 }
 
-async function waitForGateway(ca, firstTarget) {
+async function waitForGateway(ca, firstTarget, networkReady) {
+  const path = firstTarget.kind === "workspace" ? "/today" : "/";
+  const connectHost = networkReady ? firstTarget.host : "127.0.0.1";
+  const port = networkReady ? 443 : DEFAULT_HTTPS_PORT;
   for (let i = 0; i < 20; i++) {
-    const path = firstTarget.kind === "workspace" ? "/today" : "/";
     const res = await probeHttps({
-      connectHost: "127.0.0.1",
-      port: DEFAULT_HTTPS_PORT,
+      connectHost,
+      port,
       servername: firstTarget.host,
       path,
       ca,
@@ -404,16 +432,6 @@ async function verifyEndpoints(targets, ca, networkReady) {
 
   for (const target of targets) {
     const path = target.kind === "workspace" ? "/today" : "/";
-    const gw = await probeHttps({
-      connectHost: "127.0.0.1",
-      port: DEFAULT_HTTPS_PORT,
-      servername: target.host,
-      path,
-      ca,
-    });
-    if (!gw.ok) allGatewayOk = false;
-
-    let domainStr = "pending /etc/hosts + pf";
     if (networkReady) {
       const pub = await probeHttps({
         connectHost: target.host,
@@ -422,18 +440,29 @@ async function verifyEndpoints(targets, ca, networkReady) {
         path,
         ca,
       });
-      if (!pub.ok) allDomainOk = false;
-      domainStr = pub.ok
+      if (!pub.ok) {
+        allDomainOk = false;
+        allGatewayOk = false;
+      }
+      const domainStr = pub.ok
         ? `https://${target.host}${path} -> ${pub.status} (${pub.ms}ms)`
         : `https://${target.host}${path} -> FAIL (${pub.error || pub.status})`;
+      console.log(`  - ${target.key.padEnd(12)} ${domainStr}`);
     } else {
+      const gw = await probeHttps({
+        connectHost: "127.0.0.1",
+        port: DEFAULT_HTTPS_PORT,
+        servername: target.host,
+        path,
+        ca,
+      });
+      if (!gw.ok) allGatewayOk = false;
       allDomainOk = false;
+      const gwStr = gw.ok
+        ? `gateway:${DEFAULT_HTTPS_PORT} ${gw.status} (${gw.ms}ms)`
+        : `gateway:${DEFAULT_HTTPS_PORT} FAIL (${gw.error || gw.status})`;
+      console.log(`  - ${target.key.padEnd(12)} ${gwStr} | pending /etc/hosts + pf`);
     }
-
-    const gwStr = gw.ok
-      ? `gateway:${DEFAULT_HTTPS_PORT} ${gw.status} (${gw.ms}ms)`
-      : `gateway:${DEFAULT_HTTPS_PORT} FAIL (${gw.error || gw.status})`;
-    console.log(`  - ${target.key.padEnd(12)} ${gwStr} | ${domainStr}`);
   }
   return { allGatewayOk, allDomainOk };
 }
@@ -485,12 +514,13 @@ async function cmdDeploy({ redeploy = false } = {}) {
   console.log("5. Installing and restarting LaunchAgents...");
   writeAndStartAgents(targets);
 
-  const ready = await waitForGateway(tls.cert, targets[0]);
+  const ca = readFileSync(tls.caPath);
+  const ready = await waitForGateway(ca, targets[0], net.allOk);
   if (!ready) {
     // Give workspace a brief extra moment
     await new Promise((r) => setTimeout(r, 1000));
   }
-  const probe = await verifyEndpoints(targets, tls.caPath ? readFileSync(tls.caPath) : undefined, net.allOk);
+  const probe = await verifyEndpoints(targets, ca, net.allOk);
 
   const pendingSteps = [];
   if (!net.allOk) {
