@@ -533,3 +533,25 @@ for (const colorScheme of ["light", "dark"]) {
     assert.ok(visible.equals(await sharp(await capture(false)).raw().toBuffer()), "second viewport differs");
   });
 }
+
+test("L2-089: drawer archive distinguishes reference conflicts from app changes", async () => {
+  const { drawerDifferences } = await import("./drawer-references.js");
+  const sharp = require("sharp");
+  const image = height => sharp({ create: { width: 390, height, channels: 4, background: "white" } });
+  const full = await image(900).png().toBuffer();
+  const viewport = await image(844).png().toBuffer();
+  assert.equal(await drawerDifferences(full, viewport), 0);
+  const changed = await image(844).composite([{
+    input: { create: { width: 1, height: 1, channels: 4, background: "black" } },
+    left: 389, top: 843,
+  }]).png().toBuffer();
+  assert.equal(await drawerDifferences(full, changed), 1);
+  await assert.rejects(drawerDifferences(viewport, full), /dimensions/);
+});
+
+if (process.env.EVENTS_AUDIT_DIR) {
+  test("L2-089: frozen drawer archive agrees across viewport and full page", async () => {
+    const { checkDrawerArchive } = await import("./drawer-references.js");
+    await checkDrawerArchive(process.env.EVENTS_AUDIT_DIR);
+  });
+}

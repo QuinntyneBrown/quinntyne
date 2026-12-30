@@ -26,3 +26,13 @@ L2-089 AC1 uses the 390×844 drawer in light and dark. The full-page PNGs must b
 - Red at `6a02560` on Windows. After `npm run build:events`, `node --test --test-name-pattern='repeatable drawer|events HTML mocks' apps/public-sites/events/tests/events.test.js` passed the mocks and light drawer, then failed the dark drawer with `full-page drawer changed`.
 - Green and refactor check. Run `node --test --test-name-pattern='repeatable drawer' apps/public-sites/events/tests/events.test.js` independently to exercise both themes on freshly created contexts. The capture helper and application rendering are shared with the baseline.
 - Regression gates. Run `npm run build -- events`, `node --test apps/public-sites/events/tests/events.test.js`, `node --test tests/repo-isolation.test.js` and `npm test`.
+
+### Issue 128 archive preflight
+
+Set the EVENTS_AUDIT_DIR environment variable to the extracted audit directory containing frozen.json and references/matched-reference-renders. Run the following command from the repository root before comparing the app.
+
+```sh
+node --test --test-name-pattern="drawer archive" apps/public-sites/events/tests/events.test.js
+```
+
+The synthetic test covers matching pixels, a one-pixel conflict at the bottom right and reversed dimensions. The archive test checks each recorded SHA-256 and target size and compares the unscaled 390×844 rectangle, including alpha. A conflict requires an internally consistent export from the approved source. Keep the original files for comparison.

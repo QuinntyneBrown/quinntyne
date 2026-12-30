@@ -27,3 +27,7 @@ The first full-page drawer captures matched the retained after images c607e666 a
 ### M5 replay at 3275007
 
 All 43 archived SHA-256 values verified. All 35 screens and eight crops repeated byte-for-byte in this run, including both full-page drawers. This does not rule out the earlier intermittent change. Both full pages still differ by 31 pixels from their respective archived renders and agree with the retained after hashes. Comparing the archive alone, the first 390×844 pixels of each full page disagree with its standalone viewport at x=32–47, y=19–50. No single rendering can meet both references and the exact viewport-to-full-page crop criterion. Re-export the two pairs together from one approved renderer.
+
+### Drawer reference validation on M5
+
+Added a [repeatable archive check](../verification.md#issue-128-archive-preflight). The acceptance test failed before the comparator existed and passed after implementation. The independent archive test validated all four hashes and dimensions, then reported 31 conflicting pixels in each theme. This failure occurs without loading the application. Keep the issue open for a consistent paired export. No visual design, HTML mock or token changed.
