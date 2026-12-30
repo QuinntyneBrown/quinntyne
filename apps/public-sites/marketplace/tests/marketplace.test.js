@@ -354,6 +354,22 @@ test("L2-081: tablet and mobile catalog card title measure matches approved full
   }
 });
 
+test("L2-080, L2-081: mobile detail payment heading wraps cleanly to match the approved layout", async (t) => {
+  const page = await openMarketplace(t, "detail");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.fonts.ready);
+  const mobileBox = await page.locator(".mp-payment-box__head h2").boundingBox();
+  assert.ok(mobileBox);
+  assert.ok(
+    mobileBox.height >= 40,
+    `expected two-line payment heading at 390px, got height=${mobileBox.height}`,
+  );
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  const tabletBox = await page.locator(".mp-payment-box__head h2").boundingBox();
+  assert.ok(tabletBox && tabletBox.height < 35, "expected single-line payment heading at 768px");
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 

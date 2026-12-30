@@ -13,3 +13,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Implemented · [128 — Match Marketplace empty-state and guard heading typography](128-empty-and-guard-heading-typography.md)
 - Implemented · [129 — Match Marketplace desktop inquiry sidebar item-title measure](129-inquiry-sidebar-title-measure.md)
 - Implemented · [130 — Match Marketplace tablet and mobile card title measure and full-page height](130-narrow-card-title-measure.md)
+- Implemented · [131 — Match Marketplace mobile detail payment heading measure](131-mobile-detail-payment-heading-measure.md)

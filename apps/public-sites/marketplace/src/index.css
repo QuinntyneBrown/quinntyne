@@ -1218,4 +1218,7 @@ body {
   .mp-draft-preview {
     padding: 18px;
   }
+  .mp-payment-box__head h2 {
+    max-width: 21ch;
+  }
 }

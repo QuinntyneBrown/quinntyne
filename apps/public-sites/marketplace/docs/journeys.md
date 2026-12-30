@@ -10,3 +10,4 @@ The catalog highlight stat cards have a [width and mobile wrapping repair](issue
 The empty-state and sold/unavailable guard headings have a [typography alignment repair](issues/128-empty-and-guard-heading-typography.md).
 The desktop inquiry sidebar has a [bound-item title measure repair](issues/129-inquiry-sidebar-title-measure.md).
 The tablet and mobile catalog cards have a [card title measure and full-page height repair](issues/130-narrow-card-title-measure.md).
+The mobile detail payment box has a [heading measure repair](issues/131-mobile-detail-payment-heading-measure.md).
