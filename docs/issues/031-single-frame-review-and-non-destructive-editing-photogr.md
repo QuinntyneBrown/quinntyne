@@ -1,6 +1,6 @@
 # 031 — Single-frame review and non-destructive editing (`/photograph`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J27 J28 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J27 J28 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Compare frames, zoom into details and mark preferred shots. Update descriptions 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 030. [Parent epic](109-photography-collections-and-media-management.md) · [Completion rules](../definition-of-done.md)
+
+tests/photos.test.js verifies byte preservation, pick filtering, keyboard navigation, comparison, saved derivatives and gallery drafts.

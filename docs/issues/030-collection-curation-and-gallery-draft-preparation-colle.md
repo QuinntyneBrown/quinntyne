@@ -1,6 +1,6 @@
 # 030 — Collection curation and gallery draft preparation (`/collection`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J26 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J26 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Filter collections, select photographs and prepare a gallery draft. Apply the li
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 029. [Parent epic](109-photography-collections-and-media-management.md) · [Completion rules](../definition-of-done.md)
+
+tests/photos.test.js verifies byte preservation, pick filtering, keyboard navigation, comparison, saved derivatives and gallery drafts.

@@ -53,11 +53,11 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Open · [027 — Meeting scheduler (`/schedule`)](027-meeting-scheduler-schedule.md)
 - Open · [028 — Structured meeting room (`/meeting-room`)](028-structured-meeting-room-meeting-room.md)
 
-## [109 — Photography collections and media management](109-photography-collections-and-media-management.md) · Open
+## [109 — Photography collections and media management](109-photography-collections-and-media-management.md) · Completed
 
-- Open · [029 — Photography library and local import (`/photography`)](029-photography-library-and-local-import-photography.md)
-- Open · [030 — Collection curation and gallery draft preparation (`/collection`)](030-collection-curation-and-gallery-draft-preparation-colle.md)
-- Open · [031 — Single-frame review and non-destructive editing (`/photograph`)](031-single-frame-review-and-non-destructive-editing-photogr.md)
+- Completed · [029 — Photography library and local import (`/photography`)](029-photography-library-and-local-import-photography.md)
+- Completed · [030 — Collection curation and gallery draft preparation (`/collection`)](030-collection-curation-and-gallery-draft-preparation-colle.md)
+- Completed · [031 — Single-frame review and non-destructive editing (`/photograph`)](031-single-frame-review-and-non-destructive-editing-photogr.md)
 
 ## [110 — Rights management and asset delivery](110-rights-management-and-asset-delivery.md) · Open
 

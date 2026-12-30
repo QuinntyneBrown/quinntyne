@@ -80,3 +80,7 @@ The Life OS Workspace App sends library queries and import commands over loopbac
 The owner opens a collection into `/collection`, filters `All photos` or `Picks` with `no-results` recovery (`Show all photos`), or selects frames (`selected`) to open `/chat` with `Shutter` context.
 
 ![Sequence diagram for browsing collections, filtering picks, and handing off to Shutter](diagrams/sequence-browse-filter-and-handoff.png)
+
+## Local photographic records
+
+The browser file picker supplies owner-selected bytes to loopback. Validate type and image dimensions, preserve a checksummed master in SQLite and generate metadata-free JPEG derivatives. Use a separate frame ID for every record and preserve collection membership. Store gallery drafts as ordered frame IDs.

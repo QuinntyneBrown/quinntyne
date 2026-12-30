@@ -87,3 +87,7 @@ Activating `Keep copy` writes a separate `EditedCopyVariant` without modifying t
 `EditDescriptionDialog` validates nonblank `Image description` and emits `description-saved`, blocks blank input with `Enter a value for image description.`, and preserves typed text with `Try again` if the local service disconnects.
 
 ![Sequence diagram for editing photograph description](diagrams/sequence-edit-description.png)
+
+## Local photographic records
+
+The browser file picker supplies owner-selected bytes to loopback. Validate type and image dimensions, preserve a checksummed master in SQLite and generate metadata-free JPEG derivatives. Use a separate frame ID for every record and preserve collection membership. Store gallery drafts as ordered frame IDs.

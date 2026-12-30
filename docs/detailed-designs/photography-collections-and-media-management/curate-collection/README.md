@@ -81,3 +81,7 @@ The owner switches across `All`, `Picks`, `set-1`, `set-2`, and `all-picked` vie
 Activating `Prepare gallery` opens the `Escape`-dismissible `prepare-a-gallery-draft` decision dialog, stages a local draft via `SiteDraftHandoffPort` while keeping originals private, and routes to `/page-editor` or `/rights`, offering `Try again` on local service failure.
 
 ![Sequence diagram for preparing a local gallery draft](diagrams/sequence-prepare-gallery-draft.png)
+
+## Local photographic records
+
+The browser file picker supplies owner-selected bytes to loopback. Validate type and image dimensions, preserve a checksummed master in SQLite and generate metadata-free JPEG derivatives. Use a separate frame ID for every record and preserve collection membership. Store gallery drafts as ordered frame IDs.

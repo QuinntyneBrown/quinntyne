@@ -75,3 +75,5 @@ if(current==='issues') issues(document.querySelector('#content'))
 import { library,reference } from './library.js'
 if(['documents','videos'].includes(current)) library(document.querySelector('#content'),current)
 if(current==='chat') reference(document.querySelector('#content'))
+import { photography } from './photos.js'
+if(['photography','collection','photograph'].includes(current)) photography(document.querySelector('#content'),current)

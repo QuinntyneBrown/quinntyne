@@ -24,10 +24,10 @@
 | J22 | Investigate workspace activity | Filter the audit log and inspect individual event details. | 100% | 0 |
 | J23 | Schedule a meeting | Review upcoming meetings and schedule recurring sessions with active bots. | 0% | 5 |
 | J24 | Run a meeting | Guide bot discussions, save minutes and convert decisions into tasks. | 0% | 7 |
-| J25 | Import photographs | Add local photographs to collections while preserving original files. | 0% | 7 |
-| J26 | Curate a gallery | Filter collections, select photographs and prepare a gallery draft. | 0% | 5 |
-| J27 | Review photographs | Compare frames, zoom into details and mark preferred shots. | 0% | 4 |
-| J28 | Edit a photograph | Update descriptions and save edited copies without overwriting originals. | 0% | 4 |
+| J25 | Import photographs | Add local photographs to collections while preserving original files. | 100% | 0 |
+| J26 | Curate a gallery | Filter collections, select photographs and prepare a gallery draft. | 100% | 0 |
+| J27 | Review photographs | Compare frames, zoom into details and mark preferred shots. | 100% | 0 |
+| J28 | Edit a photograph | Update descriptions and save edited copies without overwriting originals. | 100% | 0 |
 | J29 | Manage photo usage rights | Record consent evidence or revoke permission to use photographs. | 0% | 5 |
 | J30 | Deliver client proofs | Select permitted photographs, prepare a private package and record delivery. | 0% | 8 |
 | J31 | Track studio assignments | Capture enquiries and follow assignments through the studio pipeline. | 100% | 0 |

@@ -7,9 +7,11 @@ import { statSync } from 'node:fs'
 import { metadata } from './github.js'
 import { localIssues } from './issues.js'
 import { library,stream } from './library.js'
+import { initPhotos,preparePhotos,photoBytes,editPhoto,photos } from './photos.js'
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  initPhotos(db)
   db.exec('CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body BLOB NOT NULL, revision INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS repositories (id INTEGER PRIMARY KEY, name TEXT, path TEXT, visibility TEXT, url TEXT, starred INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS roots (id INTEGER PRIMARY KEY, path TEXT UNIQUE, approved INTEGER DEFAULT 0)')
@@ -34,12 +36,14 @@ async function read(req) {
   const chunks = []
   for await(const chunk of req){
     bytes += chunk.length
-    if(bytes>512000) return null
+    if(bytes>(req.url==='/api/photos'?48*1024*1024:512000)) return null
     chunks.push(chunk)
   }
   try { return JSON.parse(Buffer.concat(chunks).toString()) } catch { return null }
 }
 export async function api(req,res,db,path){
+  const frame=path.match(/^\/api\/photo\/(\d+)\/(master|preview|edited)$/)
+  if(frame && req.method==='GET') return photoBytes(db,frame,res)
   if(/^\/api\/play\/\d+$/.test(path) && req.method==='GET') return stream(db,path.split('/').at(-1),req,res)
   const send = value => res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(value))
   const remote=path.match(/^\/api\/github\/(\d+)\/(pulls|issues|commits)$/)
@@ -51,7 +55,12 @@ export async function api(req,res,db,path){
     catch { return res.writeHead(503).end() }
   }
   if(req.method==='GET') return dispatch(req,res,db,path,null,send)
-  const body=await read(req)
+  let body=await read(req)
+  if(path==='/api/photos' && req.method==='POST'){
+    try {body=await preparePhotos(body)} catch{return res.writeHead(400).end()}
+  }
+  if(/^\/api\/photos\/\d+$/.test(path)&&req.method==='PATCH'&&body?.edit===true)
+    body=await editPhoto(db,path.split('/').at(-1))
   db.exec('BEGIN IMMEDIATE')
   try {
     const result=dispatch(req,res,db,path,body,value=>({value}))
@@ -71,6 +80,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path.startsWith('/api/photos')||path==='/api/gallery') return photos(db,req.method,path,body,send,res)
   if(/^\/api\/(documents|videos)/.test(path)) return library(db,req.method,path,body,send,res)
   if(/^\/api\/issues\/\d+$/.test(path) && req.method==='GET'){
     const row=db.prepare('SELECT path FROM repositories WHERE id=?').get(path.split('/').at(-1))
