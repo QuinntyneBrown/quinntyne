@@ -29,3 +29,5 @@ J61 issue 133. Compact phone catalog typography and checkbox spacing verified (1
 J61 issue 133. Dark desktop catalog, detail and inquiry verified (100%, zero remaining for these three views). Other states remain open.
 
 J61 issue 133. Light item and inquiry alignment verified (100%, zero remaining for alignment). Full parity remains open.
+
+J61 issue 133. Include sold spacing verified for all six combinations (100%, zero remaining for spacing). Full visual parity remains open.

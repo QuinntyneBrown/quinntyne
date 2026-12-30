@@ -132,3 +132,5 @@ Use zero checkbox margin in compact layouts to match the archived reset. Keep na
 Issue 133 dark desktop. At the existing 1021px desktop breakpoint use the d074bdb7 dark renders for catalog, detail and inquiry. Apply the compact type and filter tokens at the root. Normalize specification markers, radio margins and legend padding within their components. Retain tablet filters and light desktop measures. The separate mock fixtures passed in both themes.
 
 Issue 133 light detail and inquiry. The six checked d074bdb7 previews improve with the desktop reset. Share those component rules with light screens without changing compact dark screens. Keep the list semantics and native radio behavior. The mock catalog is separate and passed its phone and desktop checks in both themes.
+
+Issue 133, Include sold. The archived light catalogs at all three widths improve with the compact spacing. Apply it directly to the toggle and checkbox across themes, replacing the earlier tablet margin exception. Keep filter font sizes independent and check the tablet row after removing the browser margin.

@@ -422,9 +422,9 @@ body {
 .mp-toggle {
   display: inline-flex;
   align-items: center;
-  gap: var(--mp-toggle-gap, 8px);
+  gap: 10px;
   min-height: 44px;
-  padding: 0 var(--mp-toggle-padding, 10px);
+  padding: 0 12px;
   border-radius: 8px;
   border: 1px solid var(--mp-border);
   background: var(--mp-sunken);
@@ -435,7 +435,7 @@ body {
 }
 
 .mp-toggle input {
-  margin: var(--mp-checkbox-margin, revert);
+  margin: 0;
   width: 18px;
   height: 18px;
   accent-color: var(--mp-accent);
@@ -1231,9 +1231,6 @@ body {
     --mp-serif: Georgia, serif;
     --mp-mono: Consolas, monospace;
     --mp-filter-size: 15px;
-    --mp-toggle-gap: 10px;
-    --mp-toggle-padding: 12px;
-    --mp-checkbox-margin: 0;
     --mp-stat-width: 108px;
   }
 
@@ -1252,9 +1249,6 @@ body {
     --mp-serif: Georgia, serif;
     --mp-mono: Consolas, monospace;
     --mp-filter-size: 15px;
-    --mp-toggle-gap: 10px;
-    --mp-toggle-padding: 12px;
-    --mp-checkbox-margin: 0;
     --mp-stat-width: 108px;
   }
 
@@ -1269,9 +1263,6 @@ body {
     --mp-serif: Georgia, serif;
     --mp-mono: Consolas, monospace;
     --mp-filter-size: 15px;
-    --mp-toggle-gap: 10px;
-    --mp-toggle-padding: 12px;
-    --mp-checkbox-margin: 0;
   }
 
   .mp-stat {

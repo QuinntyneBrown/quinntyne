@@ -43,3 +43,5 @@ Issue 133. Run node --test --test-name-pattern=compact apps/public-sites/marketp
 Issue 133 dark desktop. At 1280×900 in dark mode, capture the full catalog, open the first item, then open Contact seller. Compare each full page against the matching desktop-default-dark PNG at native size. The three dark desktop checks passed including line breaks and inquiry wrapping.
 
 Issue 133 light alignment. After the Marketplace build run node --test --test-name-pattern='light specifications|dark desktop catalog' apps/public-sites/marketplace/tests/marketplace.test.js. Compare the first available detail full page and Contact seller viewport to the archived light references at 390×844, 768×1024 and 1280×900. See [measurements](issues/133-audit-replay.md).
+
+Issue 133. After building, run node --test --test-name-pattern='Include sold preserves|tablet catalog' apps/public-sites/marketplace/tests/marketplace.test.js. Verify the gap, padding, target height and checkbox margin at 390, 768 and 1280px in light and dark modes. Compare both repeated native captures against the original 9192eb88 matrix.

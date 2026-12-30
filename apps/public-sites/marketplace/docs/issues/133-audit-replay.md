@@ -41,3 +41,9 @@ The 1280×900 dark catalog, first listing and inquiry renders have the same type
 The L2-081 light specifications test failed with browser bullets, legend padding and radio margins. Sharing the component reset with light mode kept the list indent and reduced differences in each SHA-256 checked default view. Native detail full pages at 1280, 768 and 390px went from 61,199 to 61,099, 58,578 to 58,478 and 57,261 to 57,161 differing pixels. In the controlled CSS comparison with the pointer stationary, inquiry viewports went from 51,136 to 49,779, 42,957 to 41,617 and 31,133 to 29,819.
 
 Replayed all 21 cases against the M5 preview with the pointer moved off the page and focus cleared except for hover and focus checks. All repeated PNG pairs were identical. The five previously exact cases still matched. The other 16 cases and all seven component crops differed. Across the 21 screens 1,097,537 pixels differed, excluding duplicate crop counts. See [134](134-reference-provenance.md) for the header discrepancies. Keep this issue open.
+
+### Include sold spacing on M5
+
+The light phone test reproduced 10px padding, an 8px gap and native checkbox margins. All six size and theme combinations now use the compact layout. The 768px toggle stays on the filter row. All 21 SHA-256 checked cases repeated exactly. Seven light catalog states improved and no other case changed. Desktop, tablet and phone default differences fell from 114,380, 110,365 and 105,724 to 114,348, 110,306 and 105,542 respectively. Five cases match and 1,097,215 pixels still differ across the matrix. All seven crops remain open.
+
+The archived hover viewport can be matched by changing the whole page to the dark catalog typography and layout in light mode. This worsens the default catalog and would shift unrelated content on hover. Preserve consistent typography across interactions pending [reference reconciliation](134-reference-provenance.md).

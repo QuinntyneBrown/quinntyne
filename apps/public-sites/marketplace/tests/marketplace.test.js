@@ -766,15 +766,19 @@ test("L2-081: compact catalog typography follows navigation and theme", async (t
   assert.deepEqual(await typography(), closed);
 });
 
-test("L2-081: compact Include sold control preserves spacing", async (t) => {
+test("L2-081: Include sold preserves spacing across sizes and themes", async (t) => {
   const page = await openMarketplace(t);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ colorScheme: "dark" });
-  const spacing = await page.locator(".mp-toggle").evaluate(toggle => {
-    const style = getComputedStyle(toggle);
-    return [style.paddingInline, style.gap, style.minHeight, getComputedStyle(toggle.querySelector("input")).margin];
-  });
-  assert.deepEqual(spacing, ["12px", "10px", "44px", "0px"]);
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    for (const width of [390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const spacing = await page.locator(".mp-toggle").evaluate(toggle => {
+        const style = getComputedStyle(toggle);
+        return [style.paddingInline, style.gap, style.minHeight, getComputedStyle(toggle.querySelector("input")).margin];
+      });
+      assert.deepEqual(spacing, ["12px", "10px", "44px", "0px"], colorScheme + " at " + width);
+    }
+  }
 });
 
 test("L2-081: dark desktop catalog, specifications and payment controls match the renders", async (t) => {
