@@ -22,8 +22,8 @@
 | J20 | Review approval requests | Inspect a proposed action and approve or decline it. | 100% | 0 |
 | J21 | Manage background jobs | Track progress, cancel running jobs and retry failed work. | 100% | 0 |
 | J22 | Investigate workspace activity | Filter the audit log and inspect individual event details. | 100% | 0 |
-| J23 | Schedule a meeting | Review upcoming meetings and schedule recurring sessions with active bots. | 0% | 5 |
-| J24 | Run a meeting | Guide bot discussions, save minutes and convert decisions into tasks. | 0% | 7 |
+| J23 | Schedule a meeting | Review upcoming meetings and schedule recurring sessions with active bots. | 100% | 0 |
+| J24 | Run a meeting | Guide bot discussions, save minutes and convert decisions into tasks. | 100% | 0 |
 | J25 | Import photographs | Add local photographs to collections while preserving original files. | 100% | 0 |
 | J26 | Curate a gallery | Filter collections, select photographs and prepare a gallery draft. | 100% | 0 |
 | J27 | Review photographs | Compare frames, zoom into details and mark preferred shots. | 100% | 0 |

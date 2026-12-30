@@ -87,3 +87,7 @@ Local follow-up items promote to personal tasks (`added-to-personal`), actions l
 When the local bot worker fails to supply participant readiness, the room renders `partial` with inline `Retry` while keeping the agenda readable; `offline` and `error` preserve local state with recovery controls.
 
 ![Sequence diagram for partial worker failure and degraded recovery in the meeting room](diagrams/sequence-meeting-room-degraded-states.png)
+
+## Series and sessions (026–028)
+
+Store recurring series as Toronto dates, times and recurrence rules. Recheck participants on each start. A live room records owner notes and local reference responses. End a session by snapshotting minutes and advancing recurring dates. Promote an individual note by creating a personal task.

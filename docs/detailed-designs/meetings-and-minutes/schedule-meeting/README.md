@@ -78,3 +78,7 @@ The scheduler UI in the Life OS Workspace App posts the meeting series definitio
 The scheduler blocks duplicate series names with `Choose a different series name.`, blocks blank required fields or fewer than two active bots with inline errors, preserves user input on local service failure, and disables mutations in `read-only` mode.
 
 ![Sequence diagram for schedule validation, duplicate detection, and read-only guards](diagrams/sequence-schedule-validation-and-guards.png)
+
+## Series and sessions (026–028)
+
+Store recurring series as Toronto dates, times and recurrence rules. Recheck participants on each start. A live room records owner notes and local reference responses. End a session by snapshotting minutes and advancing recurring dates. Promote an individual note by creating a personal task.

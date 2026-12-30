@@ -11,6 +11,7 @@ import { initSites,sites } from './sites.js'
 import { initStore } from './store.js'
 import { bots } from './bots.js'
 import { work } from './jobs.js'
+import { meetings } from './meetings.js'
 import { initPhotos,preparePhotos,photoBytes,editPhoto,photos } from './photos.js'
 
 export function open(file) {
@@ -95,6 +96,7 @@ export async function api(req,res,db,path){
   }
 }
 function dispatch(req,res,db,path,body,send){
+  if(path.startsWith('/api/meetings'))return meetings(db,req.method,path,body,send,res)
   if(/^\/api\/(schedules|jobs|review)(\/|$)/.test(path))return work(db,req.method,path,body,send,res)
   if(path.startsWith('/api/bots')) return bots(db,req.method,path,body,send,res)
   if(path.startsWith('/api/sites')||path.startsWith('/api/export/')) return sites(db,req.method,path,body,send,res)

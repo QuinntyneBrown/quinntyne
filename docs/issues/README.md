@@ -47,11 +47,11 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [024 — Background work queue (`/work-queue`)](024-background-work-queue-work-queue.md)
 - Completed · [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)
 
-## [108 — Meetings and minutes](108-meetings-and-minutes.md) · Open
+## [108 — Meetings and minutes](108-meetings-and-minutes.md) · Completed
 
-- Open · [026 — Meetings directory and notes (`/meetings`)](026-meetings-directory-and-notes-meetings.md)
-- Open · [027 — Meeting scheduler (`/schedule`)](027-meeting-scheduler-schedule.md)
-- Open · [028 — Structured meeting room (`/meeting-room`)](028-structured-meeting-room-meeting-room.md)
+- Completed · [026 — Meetings directory and notes (`/meetings`)](026-meetings-directory-and-notes-meetings.md)
+- Completed · [027 — Meeting scheduler (`/schedule`)](027-meeting-scheduler-schedule.md)
+- Completed · [028 — Structured meeting room (`/meeting-room`)](028-structured-meeting-room-meeting-room.md)
 
 ## [109 — Photography collections and media management](109-photography-collections-and-media-management.md) · Completed
 

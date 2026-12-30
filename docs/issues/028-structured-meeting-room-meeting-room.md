@@ -1,6 +1,6 @@
 # 028 — Structured meeting room (`/meeting-room`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J24 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J24 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Guide bot discussions, save minutes and convert decisions into tasks. Apply the 
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 027, 005. [Parent epic](108-meetings-and-minutes.md) · [Completion rules](../definition-of-done.md)
+
+tests/meetings.test.js exercises scheduling, participant validation, local reference discussion, minutes and task handoff.

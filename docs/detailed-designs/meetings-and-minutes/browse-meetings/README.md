@@ -77,3 +77,7 @@ Inside the local API, `MeetingsController` dispatches `ListMeetingsQuery` to `Li
 `MeetingsPage` handles empty results with `Open Schedule` recovery, serves cached data with `Reconnect` when offline, offers `Try again` on local service failure, and hides protected records on `403` authorization failure.
 
 ![Sequence diagram for empty directory and failure recovery on meetings](diagrams/sequence-browse-meetings-empty-and-failures.png)
+
+## Series and sessions (026–028)
+
+Store recurring series as Toronto dates, times and recurrence rules. Recheck participants on each start. A live room records owner notes and local reference responses. End a session by snapshotting minutes and advancing recurring dates. Promote an individual note by creating a personal task.
