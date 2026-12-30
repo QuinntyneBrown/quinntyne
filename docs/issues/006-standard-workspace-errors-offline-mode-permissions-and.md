@@ -1,6 +1,6 @@
 # 006 — Standard workspace errors, offline mode, permissions and recovery
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 J47 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J01 J47 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Open workspace pages using menus or keyboard shortcuts. View permitted records a
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](101-workspace-navigation-and-daily-dashboard.md) · [Completion rules](../definition-of-done.md)
+
+Offline and recovery browser checks pass in tests/offline.test.js.

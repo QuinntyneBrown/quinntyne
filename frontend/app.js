@@ -13,7 +13,7 @@ if(access.remote){
 }
 if(access.readOnly){
  const status=document.createElement('p')
- status.textContent='Read only · Only the owner can edit this workspace.'
+ status.innerHTML='Read only · Only the workspace owner can change these records. <a href="/access">Check access</a>'
  $('h1').after(status)
 }
 document.title = title(current)+' · Quinntyne Life OS'

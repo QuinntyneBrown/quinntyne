@@ -110,7 +110,7 @@ export function calendar(content,weekly,readOnly){
       error.textContent=''
       await load()
       notify('Event saved','success',{label:'View event',href:'/calendar?day='+day+'#event-'+saved.id})
-    }catch{error.textContent='Could not save. Try again.'}
+    }catch{error.textContent='Could not save. Try again.';e.submitter.textContent='Try again'}
     finally{e.submitter.disabled=false}
   }
 }

@@ -1,10 +1,15 @@
 import {invalid} from './focus.js'
 import { notify } from './feedback.js'
+import { connectionError,offline } from './connection.js'
 
 export async function request(path,method='GET',data){
-  const response = await fetch('/api/'+path,{
-    method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
-  })
+  if(method!=='GET'&&offline())throw Error('Offline')
+  let response
+  try{
+    response = await fetch('/api/'+path,{
+      method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)
+    })
+  }catch(error){connectionError();throw error}
   if(!response.ok) throw Error('Request failed')
   return response.json()
 }
@@ -77,7 +82,7 @@ export function taskList(content,readOnly){
       if(!list.querySelector('label')) list.replaceChildren()
       list.prepend(row(task))
       notify('Task added','success',{label:'View task',href:'/today#task-'+task.id})
-    } catch { error.textContent='Could not save. Try again.' }
+    } catch { error.textContent='Could not save. Try again.'; submit.textContent='Try again' }
     finally { submit.disabled=false }
   }
   load()

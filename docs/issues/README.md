@@ -2,13 +2,13 @@
 
 Journey estimates include shared work. Slice estimates are separate planning allowances. Start with 001, then 002. See the [journeys](../journeys.md) and [definition of done](../definition-of-done.md).
 
-## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Open
+## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Completed
 
 - Completed · [002 — Navigate the workspace](002-navigate-the-workspace.md)
 - Completed · [003 — Search the workspace](003-search-the-workspace.md)
 - Completed · [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - Completed · [005 — Capture a task](005-capture-a-task.md)
-- Open · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
+- Completed · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
 - Completed · [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
 
 ## [102 — Calendar, scheduling and task management](102-calendar-scheduling-and-task-management.md) · Completed
@@ -132,6 +132,6 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [072 — Local service health and backup recovery panel (`/health`)](072-local-service-health-and-backup-recovery-panel-health.md)
 - Open · [073 — Local UI Responsiveness, Query Latency, and Public Asset Performance Budgets](073-local-ui-responsiveness-query-latency-and-public-asset.md)
 - Open · [074 — Scale, Concurrency, and Resource Budgets Under Load](074-scale-concurrency-and-resource-budgets-under-load.md)
-- Open · [075 — Standardized Degraded, Offline, Error, and Form-Resilience States](075-standardized-degraded-offline-error-and-form-resilience.md)
+- Completed · [075 — Standardized Degraded, Offline, Error, and Form-Resilience States](075-standardized-degraded-offline-error-and-form-resilience.md)
 - Open · [076 — Crash-Safe Persistence, Atomic Releases, and Failure Recovery (Backup/Restore)](076-crash-safe-persistence-atomic-releases-and-failure-reco.md)
 - Open · [077 — Subsystem Health Check SLAs and Privacy-Preserving Structured Observability (`/health`)](077-subsystem-health-check-slas-and-privacy-preserving-stru.md)

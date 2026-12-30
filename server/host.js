@@ -43,8 +43,9 @@ export async function start(port = 4280, file = ':memory:', {readOnly=false,view
           const path=req.url.split('?')[0]
           const limited=pages.includes(path.slice(1))||path.startsWith('/api/')
           if ((!read && readOnly)||(viewer&&limited&&!['/today','/calendar','/api/access','/api/tasks','/api/events'].includes(path))){
-            return res.writeHead(403,{'Content-Type':'text/html'}).end('<title>Forbidden</title><main><h1>Access denied</h1><a href="/today">Back to Today</a></main>')
+            return res.writeHead(403,{'Content-Type':'text/html'}).end('<title>Forbidden</title><main><h1>Access required</h1><a href="/today">Back to Today</a> · <a href="/access">View settings</a></main>')
           }
+          if(path==='/access')return res.writeHead(200,{'Content-Type':'text/html'}).end('<title>Access settings</title><main><h1>Access settings</h1><p>'+(viewer?'Limited viewer':readOnly?'Read only':'Workspace owner')+'</p><a href="/today">Back to Today</a></main>')
           if(req.url==='/api/access') return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({readOnly,viewer,remote:!!remote}))
           await route(req,res,db,{remote:!!remote,readOnly,viewer})
         } catch {

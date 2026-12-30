@@ -92,3 +92,7 @@ Before rendering protected data or accepting writes, `WorkspaceAccessMiddleware`
 Across all 63 dialogs, blank or invalid input triggers `Invalid` with field-linked guidance, active submission locks controls in `Busy` against duplicate requests, and a local disconnect transitions to `Failed` while preserving every entered field value for `Try again`.
 
 ![Sequence diagram for dialog validation, busy locking, and disconnect recovery](diagrams/sequence-recover-dialog-submission.png)
+
+## Offline and recovery behavior (006)
+
+Retain the live view and unsaved form contents in memory. Do not cache private API bodies in persistent browser storage. Disable edits while disconnected and resume through an access check. Keep validation failure distinct from transport failure. Limit viewer sessions to Today and Calendar.

@@ -83,3 +83,7 @@ Loading a `partial`-capable route such as `/today`, `/business`, `/project`, or 
 When external network connectivity is lost, `ConnectivityMonitor` activates `Offline · Saved copy`, local routes remain readable from `LocalReadCache`, and external sync actions display offline guidance without crashing (`L2-071`).
 
 ![Sequence diagram for offline cached read mode and sync action guard](diagrams/sequence-offline-cached-read-and-sync-guard.png)
+
+## Browser recovery (075)
+
+Bound local fetch duration, lock active submissions and keep the original form mounted on failures. When the API is unreachable, display retry controls with the retained editor. Do not retry writes automatically.
