@@ -18,3 +18,5 @@ node --test apps/public-sites/marketplace/tests/*.test.js
 Both Back actions left focus on BODY. Restore Contact seller and then the card matching the selected item ID. Run the app test file after building the site. The assertion checks document.activeElement on the remounted control.
 
 See [133](issues/133-audit-replay.md) for native screenshot measurements. The 390px dark catalog and 1280px dark and prepared summaries now have browser assertions. The earlier HTML mocks cover a different catalog.
+
+For issue 133 compare cases 1, 4 and 18 from audit 9192eb88 at 1280 by 900 after document.fonts.ready. Check the SHA-256 of each archived reference against the recorded case, then compare native full-page RGB pixels without tolerance. Toggle Include sold in case 4 and use dark mode in case 18. See the issue for measurements.

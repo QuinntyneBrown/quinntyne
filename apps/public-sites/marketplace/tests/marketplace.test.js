@@ -635,3 +635,38 @@ test("L2-081: prepared desktop draft releases the default item title width", asy
   await page.locator(".mp-draft-preview").waitFor();
   assert.ok((await page.locator(".mp-bound-item h2").boundingBox()).height < 30);
 });
+
+test("L2-081: desktop catalog line breaks follow the light and dark previews", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.evaluate(() => document.fonts.ready);
+    const lines = await page.locator(".mp-hero__lead, .mp-card__title").evaluateAll(elements =>
+      elements.map(el => {
+        const range = document.createRange();
+        const rows = new Map();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          for (let i = 0; i < node.length; i++) {
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const y = range.getBoundingClientRect().top;
+            rows.set(y, (rows.get(y) || "") + node.data[i]);
+          }
+        }
+        return Array.from(rows.values(), row => row.trim());
+      })
+    );
+    if (colorScheme === "light") {
+      assert.match(lines[0][0], /pickup$/);
+      assert.match(lines[0][1], /e-Transfer$/);
+      assert.equal(lines[2][0], "Keychron Q1 Pro");
+      assert.equal(lines[3][0], "Fellow Stagg EKG Pour-");
+      assert.equal(lines[5][0], "Solid Walnut Dual-");
+    } else {
+      assert.equal(lines[2][0], "Keychron Q1 Pro Mechanical");
+    }
+  }
+});

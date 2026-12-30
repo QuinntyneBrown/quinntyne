@@ -15,3 +15,5 @@ The mobile detail payment box has a [heading measure repair](issues/131-mobile-d
 J61 keyboard follow-up 132 verified (0 days remaining). Visual replay tracked separately in 133.
 
 J61 dark catalog and inquiry wrapping verified. Remaining pixel differences and repeatability are open in 133.
+
+J61 issue 133. Desktop catalog line breaks verified (0 days remaining for this change). Other visual differences remain open.

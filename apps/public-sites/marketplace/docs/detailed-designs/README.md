@@ -114,3 +114,5 @@ The marketplace compiles as an isolated, client-only static site with local font
 Inquiry Back must restore Contact seller. Detail Back must restore the selected card even after sorting. Store a stable control identifier across unmounts and focus after React commits the destination. Direct loads have no opener. Reuse existing focus rings and layouts. No new visual state or token.
 
 Issue 133. The archived dWn5LbmswyENLf6G5yek67 screen at revision d074bdb7 has different wrapping across themes. Scope the narrow title and stat rules to light where required, allow a taller dark phone heading line and release the summary width after draft creation. Existing mock content differs from the six-item catalog. Reuse the current tokens.
+
+Issue 133 desktop catalog. The light preview ends the first lead line at pickup and uses shorter product lines than dark. Limit text measure in font-relative units in the light three-column grid. Keep prices intrinsic and leave phone, tablet and dark rules alone. The legacy three-item mock lacks these titles. No new tokens.

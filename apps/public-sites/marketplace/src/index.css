@@ -1237,3 +1237,13 @@ body {
     max-width: none;
   }
 }
+
+@media (min-width: 1021px) and (prefers-color-scheme: light) {
+  .mp-hero__lead {
+    max-width: 39.5em;
+  }
+
+  .mp-card__title {
+    max-width: 12em;
+  }
+}
