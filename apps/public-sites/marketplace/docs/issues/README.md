@@ -7,3 +7,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Completed · [122 — Marketplace public website (`public-sites/marketplace`)](122-marketplace-public-website.md)
 - Implemented · [123 — Match the Marketplace catalog heading](123-catalog-hero-typography.md)
 - Implemented · [124 — Match Marketplace catalog filter text size](124-marketplace-control-typography.md)
+- Implemented · [125 — Match Marketplace detail, inquiry and no-results headings](125-secondary-heading-typography.md)

@@ -228,6 +228,26 @@ test("L2-081: catalog filters use the approved control text size", async (t) => 
   );
 });
 
+test("L2-079, L2-081: detail, inquiry and no-results use the approved regular serif", async (t) => {
+  const page = await openMarketplace(t);
+  const font = (locator) => locator.evaluate((element) => getComputedStyle(element).fontFamily);
+  const displayFont = '"Times New Roman", serif';
+
+  const search = page.getByRole("searchbox", { name: "Search items" });
+  await search.fill("no-synthetic-match-z19");
+  const noResults = page.getByRole("heading", { name: "No matching items", exact: true });
+  assert.equal(await font(noResults), displayFont);
+  await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+
+  await page.locator(".mp-card__trigger").first().click();
+  const detailTitle = page.getByRole("heading", { level: 1, name: "Fujifilm X100V Silver Rangefinder" });
+  assert.equal(await font(detailTitle), displayFont);
+
+  await page.getByRole("button", { name: "Contact seller", exact: true }).click();
+  const inquiryTitle = page.getByRole("heading", { level: 1, name: "Contact seller", exact: true });
+  assert.equal(await font(inquiryTitle), displayFont);
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
