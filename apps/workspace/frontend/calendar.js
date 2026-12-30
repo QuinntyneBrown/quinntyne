@@ -1,6 +1,7 @@
 import { request } from "./records.js";
 import { invalid } from "./focus.js";
 import { notify } from "./feedback.js";
+import { element } from "./forms.js";
 
 const today = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Toronto",
@@ -86,9 +87,15 @@ export function calendar(content, weekly, readOnly) {
   if (!weekly) return;
   card.classList.remove("card");
   agenda.classList.add("card");
-  card.querySelector(".page-header").innerHTML =
-    `<label class="field">Selected day<input type="date" class="input"></label>
-    <button class="btn btn--primary">New event</button>`;
+  card.querySelector(".page-header").outerHTML =
+    `<label class="field calendar-date">Selected day<input type="date" class="input"></label>`;
+  const heading = document.querySelector("main h1");
+  const intro = element("header", "", "calendar-intro");
+  const add = element("button", "New event", "btn calendar-add");
+  add.type = "button";
+  heading.before(intro);
+  intro.append(heading, add);
+  content.cleanup = () => intro.replaceWith(heading);
   const date = card.querySelector("input");
   const week = document.createElement("div");
   week.className = "card week";
@@ -153,8 +160,8 @@ export function calendar(content, weekly, readOnly) {
       members.disabled = true;
     });
   card.append(dialog);
-  card.querySelector("button").onclick = () => dialog.showModal();
-  card.querySelector("button").disabled = readOnly;
+  add.onclick = () => dialog.showModal();
+  add.disabled = readOnly;
   dialog.querySelector("button").onclick = () => dialog.close();
   const error = dialog.querySelector("[role=alert]");
   dialog.querySelector("form").onsubmit = async (e) => {

@@ -270,7 +270,8 @@ video {
   gap: 10px;
   box-shadow: none;
 }
-.today-intro {
+.today-intro,
+.calendar-intro {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -278,7 +279,8 @@ video {
   gap: 18px;
   margin-bottom: 28px;
 }
-.today-intro h1 {
+.today-intro h1,
+.calendar-intro h1 {
   margin: 0;
   font-size: clamp(34px, 3.6vw, 56px);
   line-height: 1.08;
@@ -291,18 +293,24 @@ video {
   text-transform: uppercase;
   font: 500 11px/1.4 var(--font-family-mono);
 }
-.today-add::before {
+.today-add::before,
+.calendar-add::before {
   content: "+" / "";
   font-size: 16px;
 }
-.today-intro .today-add {
+.today-intro .today-add,
+.calendar-intro .calendar-add {
   border-color: var(--color-fg-default);
   background: var(--color-fg-default);
   color: var(--color-bg-canvas);
   font-size: 13px;
 }
-.today-intro .today-add:hover {
+.today-intro .today-add:hover,
+.calendar-intro .calendar-add:hover {
   opacity: 0.84;
+}
+.calendar-date {
+  justify-self: start;
 }
 .today-tabs a,
 .dashboard a {
