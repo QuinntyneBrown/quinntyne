@@ -776,3 +776,22 @@ test("L2-081: compact Include sold control preserves spacing", async (t) => {
   });
   assert.deepEqual(spacing, ["12px", "10px", "44px", "0px"]);
 });
+
+test("L2-081: dark desktop catalog, specifications and payment controls match the renders", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "dark" });
+  const style = (selector, property) => page.locator(selector).first().evaluate(
+    (element, key) => getComputedStyle(element)[key], property,
+  );
+  const actual = [
+    await style(".mp-hero h1", "fontFamily"),
+    await style(".mp-stat", "minWidth"),
+    await style(".mp-input--search", "fontSize"),
+  ];
+  await page.locator(".mp-card__trigger").first().click();
+  actual.push(await style(".mp-specs__list", "listStyleType"));
+  await page.locator("[data-contact-seller]").click();
+  actual.push(await style("legend.mp-label", "padding"), await style(".mp-radio-card input", "margin"));
+  assert.deepEqual(actual, ["Georgia, serif", "108px", "15px", "none", "0px", "3px 0px 0px"]);
+});

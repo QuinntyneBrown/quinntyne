@@ -128,3 +128,5 @@ Issue 133 compact catalog. The d074bdb7 open mobile drawer and dark catalog rend
 The archived .mp-toggle uses 12px inline padding and 10px gap. Restore these in compact layouts only. Keep the 44px hit area and tablet row.
 
 Use zero checkbox margin in compact layouts to match the archived reset. Keep native margins on the tablet filter row.
+
+Issue 133 dark desktop. At the existing 1021px desktop breakpoint use the d074bdb7 dark renders for catalog, detail and inquiry. Apply the compact type and filter tokens at the root. Normalize specification markers, radio margins and legend padding within their components. Retain tablet filters and light desktop measures. The separate mock fixtures passed in both themes.

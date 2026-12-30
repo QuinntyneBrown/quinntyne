@@ -31,3 +31,7 @@ At 390x844, comparing native RGB without tolerance, the 4189px dark full page im
 The archived d074bdb7 same-browser renders use the system fallbacks and 15px controls. The light closed catalog is a separate preview. Applying the compact stack to that preview increased the number of differing pixels, so the change is limited to compact catalog states.
 
 The new browser checks failed on the font families, filter size, toggle spacing and native checkbox margins. After the repair both passed. With SHA-256 verified references, the 390×844 light drawer viewport went from 33,253 different pixels to zero. The 390×4189 dark full page went from 107,844 to zero. Closed light stayed at 105,724. No images were replaced and no tolerance was used. Full parity and [source provenance](134-reference-provenance.md) remain open.
+
+### Dark desktop on M5
+
+The 1280×900 dark catalog, first listing and inquiry renders have the same type stack as the dark phone render. Browser defaults added list bullets, legend padding and horizontal radio margins. The new test reproduced all three differences. After restoring the archived appearance, all three desktop layout tests passed. Against SHA-256 checked full pages the catalog improved from 124,676 different pixels to zero, detail from 71,749 to zero and inquiry from 67,386 to zero. The unchanged light preview and recording cases still require separate reconciliation.

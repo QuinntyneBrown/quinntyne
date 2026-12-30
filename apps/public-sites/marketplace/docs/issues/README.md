@@ -17,7 +17,7 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 
 - Completed · [132 - Restore keyboard focus on return](132-return-focus.md)
 
-- Open · [133 - Reconcile visual audit evidence](133-audit-replay.md) · Dark phone catalog and light drawer match exactly, full parity open
+- Open · [133 - Reconcile visual audit evidence](133-audit-replay.md) · Dark desktop screens, dark phone catalog and light drawer match exactly, full parity open
 - Open · [134 - Verify archived render provenance](134-reference-provenance.md)
 - Completed · [135 - Stabilize repeated Marketplace captures](135-capture-stability.md)
 - Completed · [136 - Verify Marketplace setup commands](136-verify-marketplace-setup.md)

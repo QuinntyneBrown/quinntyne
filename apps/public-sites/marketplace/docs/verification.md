@@ -35,3 +35,5 @@ For issue 135 run node --test --test-name-pattern=repeatable apps/public-sites/m
 Issue 133. Build Marketplace and run node --test --test-name-pattern='mobile catalog' apps/public-sites/marketplace/tests/marketplace.test.js. All four checks passed on M5. See [mobile comparisons](issues/133-audit-replay.md) for residual differences.
 
 Issue 133. Run node --test --test-name-pattern=compact apps/public-sites/marketplace/tests/marketplace.test.js after building. At 390×844, capture the light drawer viewport and both closed catalog full pages with native caret styling after fonts load. Verify the archived SHA-256 values from audit 9192eb88 before comparing RGB channels at native size. See [compact mobile results](issues/133-audit-replay.md).
+
+Issue 133 dark desktop. At 1280×900 in dark mode, capture the full catalog, open the first item, then open Contact seller. Compare each full page against the matching desktop-default-dark PNG at native size. The three dark desktop checks passed including line breaks and inquiry wrapping.

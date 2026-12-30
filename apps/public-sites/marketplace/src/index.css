@@ -1263,6 +1263,34 @@ body {
   }
 }
 
+@media (min-width: 1021px) and (prefers-color-scheme: dark) {
+  :root {
+    --mp-sans: system-ui, sans-serif;
+    --mp-serif: Georgia, serif;
+    --mp-mono: Consolas, monospace;
+    --mp-filter-size: 15px;
+    --mp-toggle-gap: 10px;
+    --mp-toggle-padding: 12px;
+    --mp-checkbox-margin: 0;
+  }
+
+  .mp-stat {
+    min-width: 108px;
+  }
+
+  .mp-specs__list {
+    list-style: none;
+  }
+
+  .mp-fieldset legend {
+    padding: 0;
+  }
+
+  .mp-radio-card input {
+    margin: 3px 0 0;
+  }
+}
+
 @media (min-width: 1021px) and (prefers-color-scheme: light) {
   .mp-hero__lead {
     max-width: 39.5em;
