@@ -81,3 +81,7 @@ Cancelling a queued or running job aborts worker execution, persists `Cancelled 
 Loading `/work-queue` merges persisted job runs with live worker telemetry. When worker telemetry lags (`partial`), known job entries remain readable alongside an inline `Retry` control, while `offline`, `forbidden`, and `error` render standard recovery states.
 
 ![Sequence diagram for monitoring the work queue with partial worker telemetry](diagrams/sequence-monitor-queue-with-partial-telemetry.png)
+
+## Execution and review (022–024)
+
+A timer evaluates Toronto schedules on the local host. Store the last occurrence date to prevent duplicate dispatch. Jobs advance through queued and running states. Recheck paused bots and job cancellation at every step. Local search is the only automatic capability. Other work becomes a review item. Approval records the decision without executing external actions.

@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { open } from './data.js'
 import { route } from './routes.js'
+import { tick } from './jobs.js'
 
 export async function start(port = 4280, file = ':memory:', {readOnly=false}={}) {
   const db = open(file)
@@ -36,7 +37,10 @@ export async function start(port = 4280, file = ':memory:', {readOnly=false}={})
       await once(server,'listening')
       port = server.address().port
     }
-    return { port, close }
+    const timer=readOnly?null:setInterval(()=>{
+      try {tick(db)} catch {console.error('Local work queue unavailable')}
+    },1000)
+    return { port, close:()=>{clearInterval(timer);return close()} }
   } catch (error) {
     await close()
     throw error

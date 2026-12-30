@@ -37,14 +37,14 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 - Open · [018 — Local AI bot conversations (`/chat`)](018-local-ai-bot-conversations-chat.md)
 - Completed · [019 — Configured bots directory (`/bots`)](019-configured-bots-directory-bots.md)
-- Open · [020 — Bot profile, capability limits, pause/resume and deletion (`/bot-profile`)](020-bot-profile-capability-limits-pause-resume-and-deletion.md)
+- Completed · [020 — Bot profile, capability limits, pause/resume and deletion (`/bot-profile`)](020-bot-profile-capability-limits-pause-resume-and-deletion.md)
 - Completed · [021 — Bot creation and duplicate prevention (`/new-bot`)](021-bot-creation-and-duplicate-prevention-new-bot.md)
-- Open · [022 — Scheduled automations (`/automations`)](022-scheduled-automations-automations.md)
+- Completed · [022 — Scheduled automations (`/automations`)](022-scheduled-automations-automations.md)
 
-## [107 — Work queues, approvals and activity history](107-work-queues-approvals-and-activity-history.md) · Open
+## [107 — Work queues, approvals and activity history](107-work-queues-approvals-and-activity-history.md) · Completed
 
-- Open · [023 — Owner approval inbox (`/review`)](023-owner-approval-inbox-review.md)
-- Open · [024 — Background work queue (`/work-queue`)](024-background-work-queue-work-queue.md)
+- Completed · [023 — Owner approval inbox (`/review`)](023-owner-approval-inbox-review.md)
+- Completed · [024 — Background work queue (`/work-queue`)](024-background-work-queue-work-queue.md)
 - Completed · [025 — Chronological activity audit log (`/activity`)](025-chronological-activity-audit-log-activity.md)
 
 ## [108 — Meetings and minutes](108-meetings-and-minutes.md) · Open

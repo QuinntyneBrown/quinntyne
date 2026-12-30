@@ -83,3 +83,7 @@ Clicking `Approve once` opens `approve-this-change` before mutating state; confi
 Clicking `Decline` transitions a pending item to `Declined` (`decided`) with `declined-*` feedback, while `Mark all as read` and `Mark all as unread` update inbox read tracking independently of decision state.
 
 ![Sequence diagram for declining an approval request and tracking read state](diagrams/sequence-decline-and-track-read-state.png)
+
+## Execution and review (022–024)
+
+A timer evaluates Toronto schedules on the local host. Store the last occurrence date to prevent duplicate dispatch. Jobs advance through queued and running states. Recheck paused bots and job cancellation at every step. Local search is the only automatic capability. Other work becomes a review item. Approval records the decision without executing external actions.

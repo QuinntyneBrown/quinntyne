@@ -17,10 +17,10 @@
 | J15 | Triage issues | Filter issues across repositories and turn selected issues into tasks. | 100% | 0 |
 | J16 | Chat with a bot | Ask questions privately using attached documents or video references. | 50% | 4 |
 | J17 | Create a bot | Choose a unique identity and configure the bot’s initial permissions. | 100% | 0 |
-| J18 | Manage a bot | Adjust limits, pause activity or delete the bot. | 0% | 6 |
-| J19 | Automate bot work | Schedule recurring jobs, pause schedules or start a manual run. | 0% | 6 |
-| J20 | Review approval requests | Inspect a proposed action and approve or decline it. | 0% | 5 |
-| J21 | Manage background jobs | Track progress, cancel running jobs and retry failed work. | 0% | 7 |
+| J18 | Manage a bot | Adjust limits, pause activity or delete the bot. | 100% | 0 |
+| J19 | Automate bot work | Schedule recurring jobs, pause schedules or start a manual run. | 100% | 0 |
+| J20 | Review approval requests | Inspect a proposed action and approve or decline it. | 100% | 0 |
+| J21 | Manage background jobs | Track progress, cancel running jobs and retry failed work. | 100% | 0 |
 | J22 | Investigate workspace activity | Filter the audit log and inspect individual event details. | 100% | 0 |
 | J23 | Schedule a meeting | Review upcoming meetings and schedule recurring sessions with active bots. | 0% | 5 |
 | J24 | Run a meeting | Guide bot discussions, save minutes and convert decisions into tasks. | 0% | 7 |

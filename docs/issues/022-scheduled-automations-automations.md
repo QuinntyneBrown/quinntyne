@@ -1,6 +1,6 @@
 # 022 — Scheduled automations (`/automations`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J19 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Schedule recurring jobs, pause schedules or start a manual run. Apply the linked
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 020, 024. [Parent epic](106-ai-bots-conversations-and-automation.md) · [Completion rules](../definition-of-done.md)
+
+tests/jobs.test.js verifies Toronto dispatch, pause, manual runs, cancellation, retry and confirmed decisions.

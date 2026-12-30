@@ -1,6 +1,6 @@
 # 020 — Bot profile, capability limits, pause/resume and deletion (`/bot-profile`)
 
-**Status:** Open · **Type:** Slice · **Journey:** J18 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J18 · **Effort:** 3 days
 
 ## Goal
 
@@ -16,15 +16,17 @@ Adjust limits, pause activity or delete the bot. Apply the linked criteria withi
 
 ## Definition of done
 
-- [ ] Requirements and acceptance criteria
-- [ ] Journey baseline
-- [ ] Magic Patterns states
-- [ ] Responsive HTML mocks
-- [ ] Design system
-- [ ] Detailed design
-- [ ] Failing acceptance tests, implementation and green npm test
-- [ ] Evidence and status updates
+- [x] Requirements and acceptance criteria
+- [x] Journey baseline
+- [x] Magic Patterns states
+- [x] Responsive HTML mocks
+- [x] Design system
+- [x] Detailed design
+- [x] Failing acceptance tests, implementation and green npm test
+- [x] Evidence and status updates
 
 ## Notes
 
 Dependencies — 002. [Parent epic](106-ai-bots-conversations-and-automation.md) · [Completion rules](../definition-of-done.md)
+
+tests/bots.test.js and tests/jobs.test.js cover profile updates, pause, deletion and automatic review for unsupported commands.

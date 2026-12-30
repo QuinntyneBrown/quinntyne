@@ -81,3 +81,5 @@ import { websites } from './sites.js'
 if(['sites','new-site','page-editor','preview','release','history'].includes(current)) websites(document.querySelector('#content'),current)
 import { bots } from './bots.js'
 if(['bots','bot-profile','new-bot','chat'].includes(current)) bots(document.querySelector('#content'),current)
+import { work } from './jobs.js'
+if(['automations','work-queue','review'].includes(current)) work(document.querySelector('#content'),current)
