@@ -453,3 +453,63 @@ test("L2-087 / L2-089 (Issue 125): search input placeholder adapts to light and 
     "placeholder color must adapt between light and dark themes",
   );
 });
+
+test("L2-089 (Issue 126): events HTML mocks pass phone/desktop layout, WCAG AA contrast, and placeholder parity", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const mockPages = ["default", "filtered", "empty", "detail", "saved", "about"];
+  const violations = [];
+
+  for (const name of mockPages) {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      for (const width of [360, 1280]) {
+        await page.setViewportSize({ width, height: 820 });
+        await page.goto(
+          pathToFileURL(`apps/public-sites/events/docs/mocks/${name}.html`).href +
+            `?chrome=0&theme=${colorScheme}`,
+        );
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        );
+        assert.equal(overflow, false, `horizontal overflow on mock ${name} ${colorScheme} ${width}px`);
+
+        await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+        const res = await page.evaluate(async () =>
+          (await axe.run({ runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } }))
+            .violations.map((v) => `${v.id}: ${v.nodes[0].target}`),
+        );
+        for (const item of res) {
+          violations.push(`${name} ${colorScheme} ${width}px -> ${item}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(violations, [], "HTML mock WCAG AA violations");
+
+  // Verify default.html search placeholder matches design-system/Magic Patterns parity
+  await page.setViewportSize({ width: 1280, height: 820 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(
+      pathToFileURL("apps/public-sites/events/docs/mocks/default.html").href +
+        `?chrome=0&theme=${colorScheme}`,
+    );
+    const check = await page.evaluate(() => {
+      const input = document.querySelector("#mock-search");
+      const ph = getComputedStyle(input, "::placeholder");
+      const probe = document.createElement("span");
+      probe.style.color = getComputedStyle(input).color;
+      const inner = document.createElement("span");
+      inner.style.color = "color-mix(in oklab, currentcolor 50%, transparent)";
+      probe.appendChild(inner);
+      document.body.appendChild(probe);
+      const expected = getComputedStyle(inner).color;
+      probe.remove();
+      return { color: ph.color, opacity: ph.opacity, expected };
+    });
+    assert.equal(check.opacity, "1");
+    assert.equal(check.color, check.expected, `mock placeholder mismatch in ${colorScheme}`);
+  }
+});

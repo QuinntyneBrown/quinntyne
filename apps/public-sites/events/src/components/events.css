@@ -370,6 +370,11 @@
   font: var(--text-body);
 }
 
+.ev-input::placeholder {
+  opacity: 1;
+  color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
 .ev-input--search {
   padding-inline-start: var(--space-10);
   padding-inline-end: var(--space-10);
@@ -433,7 +438,7 @@
 .ev-pill__count {
   font: var(--text-code);
   font-size: var(--font-size-xs);
-  opacity: 0.85;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* ---------- Buttons & Badges --------------------------------------------- */
