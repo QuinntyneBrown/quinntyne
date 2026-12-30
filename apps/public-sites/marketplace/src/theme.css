@@ -50,7 +50,7 @@ body {
   }
 }
 @font-face {font-family:"DM Serif Display";src:url(./fonts/display.woff2);font-display:swap}
-body main h1,body main h2{font-family:"DM Serif Display",Georgia,serif}
+body main h1,body main h2{font-family:var(--mp-serif)}
 body main em{font-family:"Instrument Serif",Georgia,serif}
 .skip-link{position:fixed;left:1rem;top:1rem;z-index:1000;padding:1rem;background:var(--paper,#fff);color:var(--ink,#111);transform:translateY(-200%)}
 .skip-link:focus{transform:none}

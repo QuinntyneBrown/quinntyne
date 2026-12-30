@@ -748,11 +748,8 @@ body {
 
 .mp-empty-state h2,
 .mp-empty-state h1 {
-  font-size: 28px;
-}
-
-.mp-empty-state h2 {
   font-family: var(--mp-serif);
+  font-size: 28px;
 }
 
 .mp-empty-state p {

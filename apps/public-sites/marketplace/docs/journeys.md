@@ -7,3 +7,4 @@ The catalog search and selects have a [control typography repair](issues/124-mar
 The detail, inquiry and no-results screens have a [shared heading typography repair](issues/125-secondary-heading-typography.md).
 The tablet catalog has a [filter-row spacing repair](issues/126-tablet-filter-row.md).
 The catalog highlight stat cards have a [width and mobile wrapping repair](issues/127-mobile-catalog-stat-wrapping.md).
+The empty-state and sold/unavailable guard headings have a [typography alignment repair](issues/128-empty-and-guard-heading-typography.md).

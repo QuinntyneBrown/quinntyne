@@ -288,6 +288,38 @@ test("L2-079, L2-081: detail, inquiry and no-results use the approved regular se
   assert.equal(await font(inquiryTitle), displayFont);
 });
 
+test("L2-080, L2-081: empty-state and closed-inquiry headings use the approved regular serif", async (t) => {
+  const page = await openMarketplace(t, "detail");
+  const families = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const emptySec = document.createElement("section");
+    emptySec.className = "mp-empty-state";
+    const emptyH1 = document.createElement("h1");
+    emptyH1.textContent = "Item not found";
+    emptySec.appendChild(emptyH1);
+
+    const guardWrap = document.createElement("div");
+    guardWrap.className = "mp-container mp-stack-lg";
+    const guardH1 = document.createElement("h1");
+    guardH1.textContent = "Inquiries closed for this item";
+    guardWrap.appendChild(guardH1);
+
+    main.append(emptySec, guardWrap);
+    const result = {
+      emptyH1: getComputedStyle(emptyH1).fontFamily,
+      guardH1: getComputedStyle(guardH1).fontFamily,
+      specsH2: getComputedStyle(document.querySelector(".mp-specs h2")).fontFamily,
+    };
+    emptySec.remove();
+    guardWrap.remove();
+    return result;
+  });
+
+  assert.equal(families.emptyH1, '"Times New Roman", serif');
+  assert.equal(families.guardH1, '"Times New Roman", serif');
+  assert.match(families.specsH2, /DM Sans/);
+});
+
 test("L2-078..L2-081: end-to-end discovery, detail, sold guard, no-checkout, and inquiry flow", async (t) => {
   const p = await openMarketplace(t, "index");
 
