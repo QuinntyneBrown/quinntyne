@@ -59,10 +59,10 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [030 — Collection curation and gallery draft preparation (`/collection`)](030-collection-curation-and-gallery-draft-preparation-colle.md)
 - Completed · [031 — Single-frame review and non-destructive editing (`/photograph`)](031-single-frame-review-and-non-destructive-editing-photogr.md)
 
-## [110 — Rights management and asset delivery](110-rights-management-and-asset-delivery.md) · Open
+## [110 — Rights management and asset delivery](110-rights-management-and-asset-delivery.md) · Completed
 
-- Open · [032 — Usage rights and consent history (`/rights`)](032-usage-rights-and-consent-history-rights.md)
-- Open · [033 — Private client delivery packages (`/delivery`)](033-private-client-delivery-packages-delivery.md)
+- Completed · [032 — Usage rights and consent history (`/rights`)](032-usage-rights-and-consent-history-rights.md)
+- Completed · [033 — Private client delivery packages (`/delivery`)](033-private-client-delivery-packages-delivery.md)
 
 ## [111 — Studio, clients, shoots and estimates](111-studio-clients-shoots-and-estimates.md) · Completed
 

@@ -1,4 +1,29 @@
 import { protect,reveal } from './private.js'
+import {zipSync} from 'fflate'
+import sharp from 'sharp'
+
+export function assignment(db,id){
+  const row=db.prepare('SELECT * FROM assignments WHERE id=?').get(id)
+  return row && {...JSON.parse(reveal(db,'studio',row.body)),id:row.id,revision:row.revision}
+}
+export async function makePackage(db,id){
+  const row=assignment(db,id)
+  if(!row?.rights?.['Private proofs'] || !row.proofs.length) throw Error('No permission')
+  const files={}
+  for(const frame of row.proofs){
+    const photo=db.prepare('SELECT preview FROM photos WHERE id=? AND collection=?').get(frame,row.collection)
+    const stamp=Buffer.from('<svg width="500" height="120"><text x="12" y="80" font-family="sans-serif" font-size="54" fill="#ffffff" stroke="#151515" opacity=".74">PRIVATE PROOF</text></svg>')
+    files['proof-'+frame+'.jpg']=await sharp(photo.preview).resize(1200,900,{fit:'contain'}).composite([{input:stamp}]).jpeg().toBuffer()
+  }
+  return {revision:row.revision,archive:zipSync(files,{level:0})}
+}
+export function download(db,id,res){
+  const row=assignment(db,id)
+  if(!row?.rights?.['Private proofs']||!row.ready) return res.writeHead(403).end()
+  const file=db.prepare('SELECT archive FROM packages WHERE id=?').get(id)
+  if(!file) return res.writeHead(404).end()
+  return res.writeHead(200,{'Content-Type':'application/zip','Content-Disposition':'attachment; filename="private-proofs.zip"'}).end(file.archive)
+}
 
 export function fields(data,names){
   if(!names.every(k=>typeof data?.[k]==='string' && data[k].trim() && data[k].length<=4000)) return null
@@ -11,6 +36,47 @@ function cents(value){
   return Number(whole)*100+Number(fraction.padEnd(2,'0'))
 }
 const commands={
+  collection(row,data,db){
+    if(!fields(data,['collection'])) return false
+    const ids=db.prepare('SELECT id FROM photos WHERE collection=?').all(data.collection).map(p=>p.id)
+    if(!ids.length) return false
+    row.collection=data.collection
+    row.proofs=ids
+    row.rights={}
+    row.ready=false
+    return true
+  },
+  consent(row,data){
+    if(!row.collection||!fields(data,['evidence'])||!['Private proofs','Public portfolio','Marketing email'].includes(data.scope)) return false
+    const record={scope:data.scope,evidence:data.evidence,at:new Date().toISOString(),frames:[...row.proofs]}
+    row.rights[data.scope]=record
+    ;(row.history??=[]).push(record)
+    return true
+  },
+  revoke(row,data){
+    if(data.confirm!==true||!Object.hasOwn(row.rights||{},data.scope)) return false
+    delete row.rights[data.scope]
+    row.history.push({scope:data.scope,evidence:'Revoked',at:new Date().toISOString()})
+    if(data.scope==='Private proofs') row.ready=false
+    return true
+  },
+  remove(row,data){
+    if(!row.proofs?.includes(data.frame)) return false
+    row.proofs=row.proofs.filter(id=>id!==data.frame)
+    row.ready=false
+    return true
+  },
+  prepare(row,data,db){
+    if(!row.rights?.['Private proofs']||!(data.archive instanceof Uint8Array)) return false
+    db.prepare('INSERT OR REPLACE INTO packages VALUES (?,?)').run(row.id,data.archive)
+    row.ready=true
+    return true
+  },
+  handoff(row,data){
+    if(!row.ready||!row.rights?.['Private proofs']||!fields(data,['reference'])) return false
+    ;(row.handoffs??=[]).push({reference:data.reference,at:new Date().toISOString(),frames:row.proofs})
+    return true
+  },
   contact(row,data){
     const value=fields(data,['client','contact','email','notes'])
     if(!value||!email(value.email)) return false
@@ -97,7 +163,7 @@ export function studio(db,method,path,data,send,res){
   if(!record) return res.writeHead(404).end()
   if(data?.revision!==record.revision) return res.writeHead(409).end()
   const row=decode(record)
-  if(!commands[match[2]](row,data)) return invalid()
+  if(!commands[match[2]](row,data,db)) return invalid()
   const result=db.prepare('UPDATE assignments SET body=?, revision=revision+1 WHERE id=? AND revision=? RETURNING revision')
     .get(encode(row),row.id,record.revision)
   return result?send(result):res.writeHead(409).end()

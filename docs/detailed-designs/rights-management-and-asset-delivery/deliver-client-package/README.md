@@ -90,3 +90,7 @@ Relinking a collection via `ChooseCollectionDialog` resets package readiness and
 In `ready` state (`Local package ready` and `Private proofing allowed`), `RecordHandoffDialog` persists a nonblank `Protected transfer or handoff reference` (`client-handoff-recorded`), blocks blank input with `invalid`, and preserves entered references on `failed` with `Try again`.
 
 ![Sequence diagram for recording protected client handoff](diagrams/sequence-record-handoff.png)
+
+## Proof authorization and packaging
+
+Link an explicit set of collection frames to an assignment and capture evidence per scope. Relinking invalidates permission. Snapshot selected proofs into a watermarked JPEG ZIP. Recheck assignment revision and consent before storing a package, downloading it or recording a handoff. No transfer is initiated.

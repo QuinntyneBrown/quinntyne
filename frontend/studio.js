@@ -1,6 +1,7 @@
 import { request } from './records.js'
 import { element,button,link,editor,panel } from './forms.js'
 import { notify } from './feedback.js'
+import { image } from './photos.js'
 
 const clientFields=[['client','Client or studio'],['contact','Contact'],['email','Email','','email'],
   ['assignment','Assignment'],['brief','Brief','','textarea']]
@@ -53,6 +54,54 @@ export function studio(content,page){
     }
     function form(label,fields,command,message){
       return button(label,()=>editor(label,fields,data=>apply(command,data,message)))
+    }
+    if(page==='rights'||page==='delivery'){
+      const [{readOnly},photos]=await Promise.all([request('access'),request('photos')])
+      const collections=[...new Set(photos.map(p=>p.collection))]
+      if(collections.length&&!readOnly) card.append(form('Choose a collection',[['collection','Collection',row.collection||collections[0],collections]],'collection','Collection linked · Verify rights again'))
+      else card.append(link('Photography','/photography'))
+      if(!row.collection) return
+      card.append(element('h2',row.collection))
+      if(page==='rights'){
+        card.append(link('Private delivery','/delivery?id='+row.id))
+        const scopes=['Private proofs','Public portfolio','Marketing email']
+        if(!readOnly) card.append(form('Record permission',[['scope','Usage','Private proofs',scopes],
+          ['evidence','Agreement reference and date']],'consent','Permission recorded'))
+        for(const scope of scopes){
+          const evidence=row.rights[scope]
+          card.append(element('p',scope+' · '+(evidence?.evidence||'No evidence')))
+          if(evidence&&!readOnly) card.append(button('Revoke permission',()=>{
+            editor('Block future use? Previously delivered copies remain with the client.',[],
+              ()=>apply('revoke',{scope,confirm:true},'Permission revoked'),'Confirm revocation')
+          }))
+        }
+        for(const record of row.history||[]) card.append(element('p',record.at+' · '+record.scope+' · '+record.evidence))
+        return
+      }
+      card.append(link('Verify rights','/rights?id='+row.id))
+      const grid=element('div','','frames')
+      for(const photo of photos.filter(p=>row.proofs.includes(p.id))){
+        const tile=element('article')
+        const preview=button('Preview proof',()=>{
+          const dialog=editor('Proof preview',[],async()=>{},'Done')
+          const frame=image(photo)
+          frame.className='proof'
+          dialog.querySelector('h2').after(frame)
+        })
+        tile.append(image(photo),preview)
+        if(!readOnly) tile.append(button('Remove proof',()=>apply('remove',{frame:photo.id},'Proof removed').catch(()=>notify('Could not remove proof.','danger'))))
+        grid.append(tile)
+      }
+      card.append(grid)
+      if(!row.rights['Private proofs']){card.append('Private proofing blocked. Verify rights.');return}
+      card.append('Private proofing allowed')
+      if(!readOnly&&row.proofs.length) card.append(button('Review package',()=>editor('Prepare '+row.proofs.length+' private proofs locally?',[],
+        ()=>apply('prepare',{},'Package prepared locally'),'Prepare locally')))
+      if(row.ready){
+        card.append(element('h2','Local package ready'),link('Download private proofs','/api/package/'+row.id))
+        if(!readOnly) card.append(form('Record handoff',[['reference','Protected transfer or handoff reference']],'handoff','Client handoff recorded'))
+      }
+      for(const h of row.handoffs||[]) card.append(element('p',h.at+' · '+h.reference))
     }
     if(page==='clients'){
       const filter=element('input','','input')

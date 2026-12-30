@@ -79,3 +79,7 @@ The owner selects a client assignment and submits nonblank `Agreement reference 
 Triggering `Revoke` opens `revoke-permission` and requires the explicit `confirm` step stating that future packages are blocked while previously delivered copies remain with the client; only confirmed submissions commit `Revoked` and emit `permission-revoked`.
 
 ![Sequence diagram for confirmation-gated permission revocation](diagrams/sequence-revoke-permission.png)
+
+## Proof authorization and packaging
+
+Link an explicit set of collection frames to an assignment and capture evidence per scope. Relinking invalidates permission. Snapshot selected proofs into a watermarked JPEG ZIP. Recheck assignment revision and consent before storing a package, downloading it or recording a handoff. No transfer is initiated.

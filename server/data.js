@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { protect,reveal } from './private.js'
 import { initializeAudit,activity,log } from './audit.js'
-import { studio } from './studio.js'
+import { studio,makePackage,download } from './studio.js'
 import { stage,approve,FolderDenied,confine } from './roots.js'
 import { statSync } from 'node:fs'
 import { metadata } from './github.js'
@@ -11,6 +11,7 @@ import { initPhotos,preparePhotos,photoBytes,editPhoto,photos } from './photos.j
 
 export function open(file) {
   const db = new DatabaseSync(file)
+  db.exec('CREATE TABLE IF NOT EXISTS packages (id INTEGER PRIMARY KEY, archive BLOB NOT NULL)')
   initPhotos(db)
   db.exec('CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body BLOB NOT NULL, revision INTEGER DEFAULT 0)')
   db.exec('CREATE TABLE IF NOT EXISTS repositories (id INTEGER PRIMARY KEY, name TEXT, path TEXT, visibility TEXT, url TEXT, starred INTEGER DEFAULT 0)')
@@ -42,6 +43,7 @@ async function read(req) {
   try { return JSON.parse(Buffer.concat(chunks).toString()) } catch { return null }
 }
 export async function api(req,res,db,path){
+  if(/^\/api\/package\/\d+$/.test(path)&&req.method==='GET') return download(db,path.split('/').at(-1),res)
   const frame=path.match(/^\/api\/photo\/(\d+)\/(master|preview|edited)$/)
   if(frame && req.method==='GET') return photoBytes(db,frame,res)
   if(/^\/api\/play\/\d+$/.test(path) && req.method==='GET') return stream(db,path.split('/').at(-1),req,res)
@@ -56,6 +58,13 @@ export async function api(req,res,db,path){
   }
   if(req.method==='GET') return dispatch(req,res,db,path,null,send)
   let body=await read(req)
+  if(/^\/api\/studio\/\d+\/prepare$/.test(path)&&req.method==='POST'){
+    try{
+      const result=await makePackage(db,path.split('/')[3])
+      if(body?.revision!==result.revision) return res.writeHead(409).end()
+      body=result
+    }catch{return res.writeHead(403).end()}
+  }
   if(path==='/api/photos' && req.method==='POST'){
     try {body=await preparePhotos(body)} catch{return res.writeHead(400).end()}
   }
