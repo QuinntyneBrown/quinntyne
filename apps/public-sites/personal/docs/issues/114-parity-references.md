@@ -36,3 +36,7 @@ The live Open source frame mqnyAzfpbQaDvrs5dGePy3 still has a single GitHub link
 ### M5 deployed Source check, 2027-01-01
 
 At 1280×900 two Chromium light captures on port 4282 matched each other. The 923 px page differs from the matrix-pinned source-desktop-0.png at 43,333 pixels. The largest 100-row band is y=200–299 with 9,380 differences. The first 80 rows alone differ at 3,570 pixels, so removing repository actions cannot resolve the whole comparison. Keep the production links and request the corresponding approved state.
+
+### M5 archived font trial
+
+On f61268c the light Source page served on 4282 at 1280 × 900 differed from the matrix-verified source-desktop-0.png by 43,333 RGB pixels. Intercepting the two serif font requests with the archived declared-serif and declared-italic files (SHA-256 prefixes 5eb09b5a and 5a51946d) changed zero pixels on two captures. Full-tile rasterization also left the count at 43,333. Disabling LCD text and hinting increased it to 43,626. Keep the local font assets. The declared font files alone do not explain this desktop difference.
