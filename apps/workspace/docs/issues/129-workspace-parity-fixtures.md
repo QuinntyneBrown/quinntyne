@@ -48,3 +48,13 @@ The L2-091 AC3 test failed for the absent fixture, then passed at all nine recor
 The checker also accepted truncated JSON and PNG files with matching hashes. The failing regression now passes with a separate gap for each invalid file and the intact row still ready. Both workflow stages require decoding. UI, design, mocks and tokens are unchanged. Keep this issue open for the remaining setups and approved references.
 
 M5 verification on Node 24.24.0 with isolated PostgreSQL 16 and OpenSSL passed all six focused tests. npm test passed 175 of 176 initially. The Activity reload timed out and passed on the native failed-test retry, giving 176 of 176 with no skips or timeout changes.
+
+### Native replay on M5
+
+Extend the synthetic setup to the five native dashboard rows, four blank task dialogs and two Calendar cases of the original handoff. L1-025, L2-091 AC3, J65. This changes replay data and tests only. The UI, mocks and tokens stay unchanged.
+
+Run node apps/workspace/tools/native-cases.mjs <output-directory> and save stdout as matrix.json inside that directory. Run check-replay.mjs against that file. Keep this supplement separate from the archived matrix. Each fixture records the synthetic data and clock plus the route, viewport, theme and button sequence. The dialog action changes pointer and focus from their initial state.
+
+The regression failed before the generator existed. After two navigation timeouts, waiting for DOM readiness followed by the agenda links, task inputs and decoded photo passed all six focused tests. All 11 IDs and settings match the archived matrix. All 11 files verified and each row still lacks referenceSha256. No normalized image was promoted to an approved reference.
+
+Both stages now point to the optional native recovery command after the workflow assertion failed. The verified capture-states source uses /calendar?day=2026-12-29. The browser regression checks that date and resets the pointer before each case. M5 npm test with two workers passed 174/176. Both Events timeouts passed on targeted rerun without timeout changes.

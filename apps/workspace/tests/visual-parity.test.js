@@ -48,6 +48,7 @@ test("L2-091 AC3 separates incomplete rows from replay candidates at both stages
   for (const card of workflow.cards) {
     assert.match(card.prompt, /check-replay\.mjs/);
     assert.match(card.prompt, /inventory-only/);
+    assert.match(card.prompt, /native-cases\.mjs/);
   }
   const { checkReplay } = await import("../tools/check-replay.mjs");
   const row = {
@@ -139,11 +140,36 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       : route.fallback();
   });
   await page.route("**/api/photo/*/preview", route => route.fulfill({ body: photo, contentType: "image/jpeg" }));
+  const { nativeCases } = await import("../tools/native-cases.mjs");
+  const cases = nativeCases(fixture);
+  assert.equal(new Set(cases.map(c => c.id)).size, 11);
+  for (const row of cases) {
+    const { width, height, dpr } = row.viewport;
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: row.theme, reducedMotion: "reduce" });
+    await page.mouse.move(...row.pointer);
+    await page.goto(row.route + (row.query ?? ""), { waitUntil: "domcontentloaded" });
+    if (row.route === "/calendar") assert.equal(new URL(page.url()).searchParams.get("day"), "2026-12-29");
+    assert.equal(await page.evaluate(() => devicePixelRatio), dpr);
+    await page.locator(".agenda a").nth(2).waitFor();
+    const agenda = await page.locator(".agenda").innerText();
+    for (const event of fixture.responses.events) assert.ok(agenda.includes(event.title), row.id);
+    if (row.route === "/today") {
+      await page.locator(".tasks input").nth(2).waitFor();
+      await page.locator(".today-feature img").evaluate(img => img.decode());
+    }
+    for (const name of row.actions) await page.getByRole("button", { name, exact: true }).click();
+    const dialog = page.locator("dialog[open]");
+    assert.equal(await dialog.count(), row.id.includes("add-task") ? 1 : 0, row.id);
+    if (row.state === "dialog-default") {
+      assert.equal(await dialog.getByLabel("Task", { exact: true }).inputValue(), "");
+    }
+  }
   for (const width of [1280, 1021, 1020, 851, 850, 768, 661, 660, 390]) {
     for (const colorScheme of ["light", "dark"]) {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.goto("/today");
+      await page.goto("/today", { waitUntil: "domcontentloaded" });
       await page.locator(".today-feature img").evaluate(img => img.decode());
       await page.locator(".agenda > a").nth(2).waitFor();
       await page.locator(".tasks input").nth(2).waitFor();
