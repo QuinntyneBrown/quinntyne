@@ -58,15 +58,19 @@ export async function ensureDatabase(connectionString) {
     const client = new Client({ connectionString: info.adminUrl });
     await client.connect();
     try {
-      const existing = await client.query(
+      const lookup = () => client.query(
         "SELECT 1 FROM pg_database WHERE datname = $1",
         [info.database],
       );
-      if (existing.rowCount === 0) {
+      if ((await lookup()).rowCount === 0) {
         try {
           await client.query(`CREATE DATABASE ${quoteIdent(info.database)}`);
         } catch (error) {
-          if (error?.code !== "42P04") throw error;
+          if (error?.code === "42P04") return;
+          // Another worker can commit between our lookup and catalog insertion.
+          if (error?.code !== "23505" ||
+              error.constraint !== "pg_database_datname_index" ||
+              !(await lookup()).rowCount) throw error;
         }
       }
     } finally {

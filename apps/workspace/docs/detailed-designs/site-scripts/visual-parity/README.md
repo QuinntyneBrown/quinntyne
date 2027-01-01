@@ -38,3 +38,5 @@ Both stages run the workspace matrix checker on the same JSON cases. Each row pi
 The audit checks published commits after incremental delivery.
 
 ![Execution](diagrams/sequence.png)
+
+Independent suite workers may race between the catalog lookup and CREATE DATABASE. On a unique constraint error, query the catalog again from the same administrator connection. Accept only a confirmed matching database. Preserve all other errors and retry on the next invocation after failure.

@@ -31,3 +31,8 @@ Switch the `apps/workspace` backend cleanly from `node:sqlite` to local PostgreS
 ### M5 test prerequisites
 
 Marketplace audit 9192eb88 reported 59 PostgreSQL refusals and a startup failure. Verify with TEST_DATABASE_URL pointing at a running disposable PostgreSQL 16 database and OpenSSL on PATH.
+
+### Parallel test startup on M5
+
+Follow-up to 9192eb88 and the concurrent creation error on a subsequent run. Test simultaneous initializers on an empty PostgreSQL 16 instance. Keep connection refusals visible when the service is offline. Traces to L1-025, L2-091 AC3 and J65. No UI changes, so designs, mocks and tokens are unaffected.
+On M5 four concurrent clients reproduced PostgreSQL 23505 on pg_database_datname_index before the fix. With the catalog recheck the regression passed and npm test -- --test-concurrency=2 passed 177/177 on a fresh PostgreSQL 16 cluster with OpenSSL. This fixes the parallel initializer race. An unavailable service still requires provisioning.

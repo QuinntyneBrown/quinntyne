@@ -120,7 +120,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## Developer tooling and local site orchestration
 
 - Completed · [125 — Add site build and start scripts with Playwright CLI screenshots](125-site-build-start-scripts-and-browser-screenshots.md)
-- Completed · [126 — Migrate workspace to PostgreSQL and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
+- Completed · [126 — Migrate workspace to PostgreSQL, support concurrent startup and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
 - Completed · [127 — Scope visual parity to the selected app through Magic Patterns MCP](127-visual-parity-mcp.md)
 - Completed · [128 — Publish tested visual repairs directly to main](128-publish-visual-repairs.md)
 - Open · [129 — Reproduce the workspace visual audit with approved state fixtures (native replay added)](129-workspace-parity-fixtures.md)
