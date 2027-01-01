@@ -118,3 +118,18 @@ Compared the 7de89a4 catalog with the six SHA-256 checked Magic Patterns targets
 | Dark available | 0 | 0 |
 
 Counts are unequal RGB pixels. Used full pages for available and Include sold, viewport for the interactions, native caret for hover per 135 and zzznomatch for no results. Pairs repeated at the same counts. Keep 133 and 134 open for remaining mismatches and missing provenance.
+
+### M5 catalog introduction and result count, 2027-01-01
+
+Compared e9145aa and the rebuilt catalog twice per state against the six SHA-256 checked 9192eb88 references on port 4285. The new test failed on DM Sans before the change. System sans at 16px with a 37.7em measure passed the introduction, result count and existing line break tests. Retained the original statistics because changing their font increased default differences.
+
+| 1280 × 900 case | Unequal RGB pixels before | After |
+| --- | ---: | ---: |
+| Available | 109420 | 108728 |
+| Include sold | 128334 | 127695 |
+| No results | 44473 | 43831 |
+| First card hover | 49166 | 47536 |
+| Search focus | 48951 | 41414 |
+| Dark available | 0 | 0 |
+
+Used the same full page and viewport settings as the preceding comparison. Both runs agreed in each state. Keep 133 and 134 open for the remaining differences and missing source identities.

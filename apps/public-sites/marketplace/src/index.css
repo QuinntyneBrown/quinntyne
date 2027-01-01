@@ -1289,6 +1289,8 @@ body {
     font: 15px/1.4 system-ui, sans-serif;
   }
 
+  .mp-hero .mp-hero__lead,
+  .mp-results-count,
   .mp-card__cat,
   .mp-card__foot,
   .mp-filter-panel .mp-label,
@@ -1318,7 +1320,7 @@ body {
   }
 
   .mp-hero .mp-hero__lead {
-    max-width: 39.5em;
+    max-width: 37.7em;
   }
 
   .mp-card__title {

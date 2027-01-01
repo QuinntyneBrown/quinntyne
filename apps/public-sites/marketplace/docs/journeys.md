@@ -42,3 +42,5 @@ J61 issue 133. One desktop filter correction remains for the Sort and Include so
 J61 issue 133. Sort and Include sold verified with zero remaining effort for these controls. Sixteen screens and seven crops still need reconciliation.
 J61 issue 133. One card typography correction pending repeat comparison. Visual parity remains partial.
 J61 issue 133. Card category and pickup typography verified with zero effort remaining for this correction. Sixteen screens and seven crops remain open.
+J61 issue 133. One catalog summary typography comparison pending across both availability settings and interactions.
+J61 issue 133. Introduction and result count verified with zero remaining effort for this change. Sixteen screens and seven crops still differ.

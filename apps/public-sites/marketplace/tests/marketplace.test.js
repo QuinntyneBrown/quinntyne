@@ -928,3 +928,16 @@ test("L2-081: light desktop catalog supporting text uses the description typefac
     }
   }
 });
+
+test("L2-081: light desktop catalog introduction and result count follow the filter labels", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const sold of [false, true]) {
+    await page.locator("#mp-include-sold").setChecked(sold);
+    const label = await page.locator(".mp-filter-panel .mp-label").first().evaluate(el => getComputedStyle(el).fontFamily);
+    for (const selector of [".mp-hero__lead", ".mp-results-count"]) {
+      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).fontFamily), label, selector);
+    }
+  }
+});
