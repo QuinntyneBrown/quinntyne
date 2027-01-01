@@ -28,3 +28,7 @@ M5 audit 83a5b216-2339-43a8-92a0-8ef16caf9f75 reported 32 differing full pages a
 ### M5 browser check on 34593b4
 
 Verified the archived reference hashes for 32 distinct named comparisons. Two fresh light Source captures on the rebuilt site matched each other at each width. At 390, 768 and 1280 px they reproduced the earlier 36,446, 38,006 and 43,333 differing RGB pixels respectively, with matching heights. Keep required GitHub actions available. Matching heights alone cannot close this issue.
+
+### M5 renderer check at 572e1f7
+
+The live Open source frame mqnyAzfpbQaDvrs5dGePy3 still has a single GitHub link above the list. Keep the three required repository actions in the app. On Chromium 161.0.8219.4 at 1280 × 900, DPR 1, light, en-CA and America/Toronto, two full-page Source captures agreed for each launch configuration. Disabling LCD text increased the RGB pixel difference from 43,333 to 43,626. Both heights were 923 px. The archived font check reports matching sans bytes but different regular and italic serif files. Obtain the approved font files and state exports before attributing the residual to rasterization alone.
