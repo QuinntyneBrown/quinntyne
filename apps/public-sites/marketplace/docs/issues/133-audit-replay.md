@@ -67,3 +67,18 @@ Two 1280 × 900 full-page captures from the rebuilt loopback site agreed for eac
 ### M5 deployed comparison, 2027-01-01
 
 All 21 reference files matched the matrix hashes. Two Chromium desktop captures per theme on port 4285 agreed. Dark catalog and detail remain exact. Light catalog differs at 114,348 pixels with 19,075 in rows 900–999. Light detail differs at 61,099 pixels with 9,294 in rows 400–499. The top 80 rows account for only 3,779 and 3,711 differences respectively. Reconcile the body typography as well as the separate header provenance in 134. No reference substitution or tolerance was used.
+
+### M5 desktop catalog filters, 2027-01-01
+
+Verified all 21 archived SHA-256 values from the 9192eb88 matrix. The light preview puts Condition at x=1007 and Sort at x=437. The browser test first measured 1012 and 439. The new minimum width, price padding and system sans labels pass the geometry test and improve every light desktop catalog comparison. A width change alone worsened hover and focus.
+
+| Catalog case | Before | After |
+| --- | ---: | ---: |
+| Light default | 114,348 | 112,282 |
+| Include sold | 133,742 | 131,676 |
+| No results | 47,327 | 44,910 |
+| Card hover | 55,539 | 54,117 |
+| Search focus | 50,442 | 49,057 |
+| Dark default | 0 | 0 |
+
+Counts are unequal RGB pixels at 1280 × 900 on port 4285. Use full pages for default and Include sold, viewport captures for the other interactions. Each post-change pair matched. Hover counts can vary slightly across browser launches. Keep issue 134 open for provenance and this issue open for remaining differences.

@@ -859,3 +859,21 @@ test("L2-081: light inquiry keeps payment together and uses system text for buye
     for (const family of families) assert.match(family, /^system-ui/);
   }
 });
+
+test("L2-081: light desktop search and Condition align with the catalog preview", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.evaluate(() => document.fonts.ready);
+  const search = await page.locator(".mp-input--search").boundingBox();
+  const condition = await page.getByRole("group", { name: "Condition" }).boundingBox();
+  assert.deepEqual(
+    [search.x + search.width, condition.x, condition.width].map(Math.round),
+    [993, 1007, 186],
+  );
+  assert.equal(Math.round((await page.locator("#mp-sort").boundingBox()).x), 437);
+  const labels = await page.locator(".mp-filter-panel .mp-label").evaluateAll(
+    elements => elements.map(element => getComputedStyle(element).fontFamily),
+  );
+  assert.ok(labels.length && labels.every(font => font.startsWith("system-ui")));
+});

@@ -185,7 +185,7 @@ export default function CatalogView({
             </label>
             <select
               id="mp-price-tier"
-              className="mp-select"
+              className="mp-select mp-select--price"
               value={criteria.priceTier}
               onChange={(e) =>
                 update({ priceTier: e.target.value as Criteria["priceTier"] })

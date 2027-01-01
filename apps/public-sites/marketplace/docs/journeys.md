@@ -33,3 +33,6 @@ J61 issue 133. Light item and inquiry alignment verified (100%, zero remaining f
 J61 issue 133. Include sold spacing verified for all six combinations (100%, zero remaining for spacing). Full visual parity remains open.
 J61 issue 133. Draft replay inputs and generated text verified. Zero remaining for the fixture. Visual parity remains open.
 J61 issue 133. Inquiry introduction and input typography verified at three widths with zero remaining for this change. Sixteen screens and seven crops remain open.
+J61 issue 133. The desktop light Condition selector begins five pixels too far right. One layout correction and repeat comparisons remain.
+J61 issue 133. Condition geometry passes. Reconcile hover and search focus before accepting the filter row.
+J61 issue 133. Desktop filter alignment verified with both themes and five light states. Zero remaining for this correction. Full parity remains open.

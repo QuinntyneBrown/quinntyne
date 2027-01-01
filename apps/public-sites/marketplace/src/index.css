@@ -1285,6 +1285,22 @@ body {
 }
 
 @media (min-width: 1021px) and (prefers-color-scheme: light) {
+  .mp-filter-panel .mp-label {
+    font-family: system-ui, sans-serif;
+  }
+
+  .mp-select--price {
+    padding-inline-end: 10px;
+  }
+
+  .mp-segmented {
+    min-width: 186px;
+  }
+
+  .mp-segmented__btn {
+    flex: auto;
+  }
+
   .mp-hero .mp-hero__lead {
     max-width: 39.5em;
   }
