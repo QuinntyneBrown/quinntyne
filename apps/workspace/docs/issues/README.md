@@ -123,4 +123,4 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [126 — Migrate workspace to PostgreSQL, support concurrent startup and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
 - Completed · [127 — Scope visual parity to the selected app through Magic Patterns MCP](127-visual-parity-mcp.md)
 - Completed · [128 — Publish tested visual repairs directly to main](128-publish-visual-repairs.md)
-- Open · [129 — Reproduce the workspace visual audit with approved state fixtures (39 repeat checks, six stable reference pairs)](129-workspace-parity-fixtures.md)
+- Open · [129 — Reproduce the workspace visual audit with approved state fixtures (39 repeat checks, six automatically verified reference pairs)](129-workspace-parity-fixtures.md)

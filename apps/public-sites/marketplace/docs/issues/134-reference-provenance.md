@@ -23,3 +23,7 @@ All 21 PNG digests matched the matrix in the original handoff. The references.zi
 ### M5 comparison of Chromium settings
 
 At f61268c two full-page captures per setting on port 4285 agreed at 1280 × 900 light, en-CA, America/Toronto. Against the matrix-verified mp-catalog-desktop-default-light.png, full-tile rendering gave the same 114,348 unequal RGB pixels as default rendering. Disabling font hinting and LCD text together gave 115,503. Keep the default settings for this catalog. The recording and original build identifiers are still missing.
+
+### M5 verification at 1ee263b
+
+Of the 34 PNGs in the retained 9192eb88 archive, 21 have digests in the comparison matrix. The HTML, CSS and JavaScript on 4285 matched the build. The file matches do not identify the original recordings or renderer builds.

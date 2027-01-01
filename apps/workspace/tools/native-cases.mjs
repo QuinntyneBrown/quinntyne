@@ -54,16 +54,39 @@ export function nativeCases(fixture) {
   return cases;
 }
 
+export function importPair(output, previews, fixtureSha256, pin) {
+  if (!previews || pin?.fixtureSha256 !== fixtureSha256) return;
+  let first;
+  for (const suffix of ["a", "b"]) {
+    let bytes;
+    try {
+      bytes = readFileSync(join(previews, `design-${pin.preview}-${suffix}.png`));
+    } catch (error) {
+      if (["ENOENT", "EACCES", "EPERM", "ENOTDIR", "EISDIR"].includes(error.code)) return;
+      throw error;
+    }
+    if (createHash("sha256").update(bytes).digest("hex") !== pin.referenceSha256) return;
+    first ??= bytes;
+  }
+  const dir = join(output, "references");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, pin.referenceSha256 + ".png"), first);
+  return pin.referenceSha256;
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const fixture = JSON.parse(readFileSync(new URL("./today-populated.json", import.meta.url)));
-  const dir = join(process.argv[2], "fixtures");
+  const [, , output, previews] = process.argv;
+  const pins = JSON.parse(readFileSync(new URL("./native-previews.json", import.meta.url)));
+  const dir = join(output, "fixtures");
   mkdirSync(dir, { recursive: true });
   const cases = nativeCases(fixture).map(row => {
     const bytes = JSON.stringify(row);
     const fixtureSha256 = createHash("sha256").update(bytes).digest("hex");
     writeFileSync(join(dir, fixtureSha256 + ".json"), bytes);
     const { id, route, viewport, theme, state, clock } = row;
-    return { id, route, viewport, theme, state, clock, fixture: id, fixtureSha256 };
+    const referenceSha256 = importPair(output, previews, fixtureSha256, pins[id]);
+    return { referenceSha256, id, route, viewport, theme, state, clock, fixture: id, fixtureSha256 };
   });
   console.log(JSON.stringify({ cases }, null, 2));
 }

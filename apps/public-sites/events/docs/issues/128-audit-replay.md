@@ -48,3 +48,7 @@ M5 Chromium at 390×844 changed 31 pixels in the logo at x=32–47 and y=19–50
 ### Independent M5 check at f61268c
 
 The rebuilt drawer passed both theme repeat checks. Independently decoded the archived RGBA files from 57fa0f17 and compared the exact 390 × 844 intersection. Both pairs still differ at 31 pixels within x=32–47 and y=19–50. The two targets cannot both be exact in a stable capture. Keep the conflict open until matching approved exports are available.
+
+### M5 verification at 1ee263b
+
+Rechecked the retained b83be240 archive with RGBA comparison. In both themes the top viewport of the open drawer full page still disagrees with the viewport export at 31 pixels. The HTML, CSS and JavaScript served on 4287 matched the build. Keep both targets until a consistent pair is approved.

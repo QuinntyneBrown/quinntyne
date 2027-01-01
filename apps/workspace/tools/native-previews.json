@@ -1,0 +1,32 @@
+{
+  "today-native-390x844-light": {
+    "preview": "mobile",
+    "fixtureSha256": "8a0229a9c3a65b7ffae8d6a33632743606c3ac0bb956244d03b465edaecca841",
+    "referenceSha256": "7d3508eef1674f24ca25f82626f91a947b05d5c02cd1674d85b977e8c60799ba"
+  },
+  "today-add-task-default-1280x900-light": {
+    "preview": "dialog",
+    "fixtureSha256": "a6e034053d6f48cb900644feb2e107f826da1a69e4c480be79a1d3c008150e85",
+    "referenceSha256": "704f6d1a868c0e8f8f120547afd6a00eac8e2620ee84d3596a853f2f2fdc17f7"
+  },
+  "calendar-default-1280x900-light": {
+    "preview": "calendar",
+    "fixtureSha256": "15dc20263f3453b3fadc68d486d89421a2ba0c2a6a0b3b455d280e9268fe2c06",
+    "referenceSha256": "2bcfb1ab15196331b1018a453e64f960ef1b6be647f45e2b82f2b2cae5779232"
+  },
+  "today-native-768x1024-light": {
+    "preview": "tablet",
+    "fixtureSha256": "256542b54adceaca860fb86bddd8126c8b2eb83939d6aff928edea394f890f02",
+    "referenceSha256": "abd9d57b6330c3788f0d6040855277c825c358820cf6ea468785fdc241db1fd2"
+  },
+  "today-tab-hover-1280x900-light": {
+    "preview": "hover",
+    "fixtureSha256": "c9cf602a71c8bb94deb91297afc0815bc3b3b281a1931cbb5318e307e6e98665",
+    "referenceSha256": "a241424b8b4f5cb8ac0a84afba427a2b546f01c2794bba336de7e95845f2bd43"
+  },
+  "today-tab-focus-1280x900-light": {
+    "preview": "focus",
+    "fixtureSha256": "73d91d4a91df54a08f9584a31134bad3c2116e33075ded96a7ce641261cd133d",
+    "referenceSha256": "b20e21797e620003ddd55e6b0ca04de415db658396536856d76ac70146a525c2"
+  }
+}

@@ -282,3 +282,27 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
   assert.deepEqual(compared, new Set(cases.map(row => row.id)));
   assert.deepEqual(changed, [], "Workspace captures changed across loads");
 });
+
+test("L2-091 AC3 imports only matching pinned preview pairs for the reviewed fixture", async t => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createHash } = await import("node:crypto");
+  const { importPair } = await import("../tools/native-cases.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "native-preview-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const digest = createHash("sha256").update("approved").digest("hex");
+  const pin = { preview: "mobile", fixtureSha256: "fixture", referenceSha256: digest };
+  const read = () => importPair(dir, dir, "fixture", pin);
+  writeFileSync(join(dir, "design-mobile-a.png"), "approved");
+  assert.equal(read(), undefined);
+  const b = join(dir, "design-mobile-b.png");
+  writeFileSync(b, "approved");
+  assert.equal(read(), digest);
+  assert.equal(readFileSync(join(dir, "references", digest + ".png"), "utf8"), "approved");
+  assert.equal(importPair(dir, dir, "changed", pin), undefined);
+  writeFileSync(b, "different");
+  assert.equal(read(), undefined);
+  writeFileSync(join(dir, "design-mobile-a.png"), "different");
+  assert.equal(read(), undefined);
+});
