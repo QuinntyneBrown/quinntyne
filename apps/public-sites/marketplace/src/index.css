@@ -1289,6 +1289,8 @@ body {
     font: 15px/1.4 system-ui, sans-serif;
   }
 
+  .mp-card__cat,
+  .mp-card__foot,
   .mp-filter-panel .mp-label,
   .mp-select--sort,
   .mp-toggle {

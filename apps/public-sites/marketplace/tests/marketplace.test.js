@@ -914,3 +914,17 @@ test("L2-081: desktop Sort and Include sold keep their preview bounds in both st
     assert.deepEqual(fonts, [fonts[0], fonts[0], fonts[0]]);
   }
 });
+
+test("L2-081: light desktop catalog supporting text uses the description typeface", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const checked of [false, true]) {
+    await page.getByLabel("Include sold").setChecked(checked);
+    const expected = await page.locator(".mp-card__desc").first().evaluate(node => getComputedStyle(node).fontFamily);
+    for (const selector of [".mp-card__cat", ".mp-card__foot"]) {
+      const fonts = await page.locator(selector).evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontFamily));
+      assert.deepEqual([...new Set(fonts)], [expected], selector);
+    }
+  }
+});

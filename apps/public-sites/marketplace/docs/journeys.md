@@ -40,3 +40,5 @@ J61 issue 133. Verify description wrapping in available and Include sold cards. 
 J61 issue 133. Desktop description measure verified with Include sold and default captures. Zero remaining for this change. Full parity remains open.
 J61 issue 133. One desktop filter correction remains for the Sort and Include sold widths. Full parity remains partial.
 J61 issue 133. Sort and Include sold verified with zero remaining effort for these controls. Sixteen screens and seven crops still need reconciliation.
+J61 issue 133. One card typography correction pending repeat comparison. Visual parity remains partial.
+J61 issue 133. Card category and pickup typography verified with zero effort remaining for this correction. Sixteen screens and seven crops remain open.

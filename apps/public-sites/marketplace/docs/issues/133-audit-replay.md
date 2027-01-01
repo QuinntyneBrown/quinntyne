@@ -103,3 +103,18 @@ Audit 9192eb88. On 4ef3449 the new test measured Sort at 182px and Include sold 
 | Default dark | 0 | 0 |
 
 Counts are unequal RGB pixels. Both default pages and Include sold use full height. The others use the viewport. Hover varied on the baseline with the default caret override. The table uses its first capture. With native caret on hover, all six final pairs repeated exactly. Widths alone worsened hover and focus. Reusing the label font improved both. The remaining text differences and issue 134 are open.
+
+### M5 card category and pickup row, 2027-01-01
+
+Compared the 7de89a4 catalog with the six SHA-256 checked Magic Patterns targets from 9192eb88. At 1280 × 900 light the category and footer used DM Sans while descriptions used system sans. The browser regression failed on the category, then passed in both availability states. A trial also changed the introduction but broke the required pickup line break. Removed that change and retained the existing line break assertion. Both focused tests passed.
+
+| Case | Before | After |
+| --- | ---: | ---: |
+| Available | 109976 | 109420 |
+| Include sold | 129076 | 128334 |
+| No results | 44473 | 44473 |
+| First card hover | 53237 | 49166 |
+| Search focus | 48951 | 48951 |
+| Dark available | 0 | 0 |
+
+Counts are unequal RGB pixels. Used full pages for available and Include sold, viewport for the interactions, native caret for hover per 135 and zzznomatch for no results. Pairs repeated at the same counts. Keep 133 and 134 open for remaining mismatches and missing provenance.
