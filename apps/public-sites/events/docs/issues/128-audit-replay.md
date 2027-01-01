@@ -35,3 +35,7 @@ Added a [repeatable archive check](../verification.md#issue-128-archive-prefligh
 ### Independent M5 archive check on 34593b4
 
 Rechecked the SHA-256 of the references archive from the upstream job 5fade91a. In each theme the 390 × 844 viewport and the top of the 390 × 9,748 full page differ at 31 RGBA pixels before application code runs. Retain the independent viewport and full-page checks until an approved replacement pair agrees.
+
+### M5 archive identity
+
+The references.zip used for the independent crop check has SHA-256 57fa0f178a1a0fe4944542e7294d9dcb00e49bd36ef0bb1ea50f5988347ff85e. Reading the four home-mobile-drawer PNGs under matched-reference-renders as RGBA and comparing the first 844 rows without resampling reproduced 31 differences in light and 31 in dark. Require an approved pair for each theme before replacing this evidence.
