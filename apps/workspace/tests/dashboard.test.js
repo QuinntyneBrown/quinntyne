@@ -64,6 +64,12 @@ test("Today keeps the agenda and tasks together across layout breakpoints", asyn
     } else {
       assert.equal(feature.x, schedule.x, `all cards share a column at ${width}px`);
       assert.ok(feature.y > list.y, `collection follows tasks at ${width}px`);
+      assert.equal(list.y - schedule.y - schedule.height, 18);
+      assert.equal(feature.y - list.y - list.height, 16);
+      assert.equal(review.y - feature.y - feature.height, 18);
+      const health = await p.locator(".today-health").boundingBox();
+      assert.equal(health.y - review.y - review.height, 18);
+      assert.equal(await p.locator("main").evaluate(el => getComputedStyle(el).paddingBottom), "60px");
     }
   }
 });

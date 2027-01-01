@@ -97,3 +97,7 @@ Use Toronto local dates and owner preferences. Combine the existing tasks and ag
 ### Task capture (005)
 
 The archived Today design kXZogrSDS6AkdxRvcYGnM4 uses a 475 px modal inside a sheet with 16 px padding and light overlay #19221c63. The default mock agrees on desktop size, shadow and hint but uses a darker light overlay and fills the phone. Scope the design values to task capture. Keep the existing dark scrim, native modal focus, Cancel and enabled submission for L2-003 blank validation. Other dialogs retain their tokens.
+
+### Single-column Today (007)
+
+The 390 × 844 design-mobile pair in 129 shows 18 px between tasks and agenda, collection and approvals, and approvals and health. The stack boundary is 16 px and the final margin 60 px. The default mock has 18 px inside stacks at 390 and 1280 in both themes. Reuse the desktop gap calculation at 660 px and below. Subtract space-1 from space-16 for the bottom inset. Keep intermediate and desktop geometry unchanged.

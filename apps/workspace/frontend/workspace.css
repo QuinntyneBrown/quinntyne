@@ -515,6 +515,10 @@ main:has(.dashboard) {
 @media (width <= 660px) {
   main:has(.dashboard) {
     padding-top: 24px;
+    padding-bottom: calc(var(--space-16) - var(--space-1));
+  }
+  .dashboard > .stack {
+    gap: calc(var(--space-4) + var(--space-0-5));
   }
   .today-intro {
     margin-bottom: 22px;

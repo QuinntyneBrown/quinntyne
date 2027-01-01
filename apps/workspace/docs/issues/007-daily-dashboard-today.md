@@ -50,3 +50,7 @@ The planning cards use the approved screen's body line height. Agenda rows size 
 Audit 5be6737a reported repeat differences in Today desktop populated, native, add-task and tab hover cases. Repeat with a fixed clock, identical task and profile data, decoded images, loaded fonts and explicit pointer and focus state. Check the two app captures against each other before comparing to the design. Retain both runs. See issue 129 for fixture gaps.
 
 M5 replay under 129 reproduced eight differing pixels on the task dialog at x=1232–1233 and y=122–151. The first run was stable. The second failed on the exact region reported by the audit. Rendering whole tiles and waiting for fonts stabilized all four pairs in the targeted check. The reference and fixture gaps remain open in 129.
+
+### M5 single-column spacing for 5be6737a
+
+The L2-003 regression measured 16 px within the stacks instead of 18 px. The 390 and 660 px assertions now pass. Both themes of the default mock showed 18 px at 390 and 1280. With a 60 px bottom inset the phone page matches the pinned 1481 px height. Unequal RGB pixels fell from 168894 to 156573 and missing pixels from 780 to zero. The other five verified comparisons were unchanged. All 39 pairs repeated and npm test -- --test-concurrency=2 passed 185/185 on M5. Keep 129 open for remaining content, typography, image and reference differences.
