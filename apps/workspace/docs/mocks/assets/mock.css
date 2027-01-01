@@ -40,3 +40,12 @@
 .mock-bar__help summary:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
 .mock-bar__help .mock-note{bottom:calc(100% + var(--space-3));right:0;width:min(60vw, var(--layout-measure));line-height:var(--line-height-normal);box-shadow:var(--shadow-2)}
 .mock-bar__states{min-width:0}
+
+.q .sheet.task-sheet {
+  background: var(--task-dialog-backdrop);
+  padding-inline: var(--space-4);
+}
+.q .task-sheet .modal {
+  width: min(var(--task-dialog-width), 100%);
+  box-shadow: var(--task-dialog-shadow);
+}

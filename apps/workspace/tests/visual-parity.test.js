@@ -142,18 +142,30 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
     "add-task-busy", "add-task-failed", "offline", "empty", "error", "loading"]) {
     assert.ok(cases.some(row => row.id === "today-" + name + "-1280x900-light"), name);
   }
-  const repeat = cases.filter(row =>
-    /^today-(populated|native|add-task-default|tab-hover)-1280x900-light$/.test(row.id));
-  assert.equal(repeat.length, 4);
   const first = new Map();
+  const compared = new Set();
   const changed = [];
-  for (const row of [...cases, ...repeat]) {
+  for (const row of [...cases, ...cases]) {
     const { width, height, dpr } = row.viewport;
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme: row.theme, reducedMotion: "reduce" });
     await page.mouse.move(...row.pointer);
     const pending = Promise.withResolvers();
     const requested = Promise.withResolvers();
+    async function capture() {
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const previous = first.get(row.id);
+      const folder = process.env.TODAY_CAPTURE_DIR;
+      const png = await page.screenshot({
+        fullPage: true, animations: "disabled", caret: "hide", timeout: 30_000,
+        path: folder && `${folder}/${row.id}-${previous ? "b" : "a"}.png`,
+      });
+      if (!previous) first.set(row.id, png);
+      else {
+        compared.add(row.id);
+        if (!previous.equals(png)) changed.push(row.id);
+      }
+    }
     async function held() {
       let timer;
       try {
@@ -190,10 +202,12 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       if (row.state === "empty") {
         await page.getByText("No tasks yet.").waitFor();
         assert.equal(await page.locator(".agenda a, .today-feature img, .today-approvals a").count(), 0);
+        await capture();
         continue;
       }
       if (row.taskStatus) {
         await page.getByText(/Tasks unavailable/).waitFor();
+        await capture();
         continue;
       }
       await page.locator(".agenda a").nth(2).waitFor();
@@ -202,6 +216,7 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       for (const event of row.responses.events) assert.ok(agenda.includes(event.title), row.id);
       if (row.route === "/calendar") {
         assert.equal(new URL(page.url()).searchParams.get("day"), "2026-12-29");
+        await capture();
         continue;
       }
       await page.locator(".today-feature img").evaluate(img => img.decode());
@@ -211,6 +226,7 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       if (row.hold === "GET") {
         await held();
         assert.ok(await page.locator(".today-add").isDisabled());
+        await capture();
         continue;
       }
       await page.locator(".tasks input").nth(2).waitFor();
@@ -255,23 +271,14 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       }
       if (row.state === "focus") assert.ok(await tab.evaluate(el => el === document.activeElement));
       if (row.title) assert.equal(await title.inputValue(), row.title);
-      if (repeat.includes(row)) {
-        await page.evaluate(() => document.fonts.ready.then(() => undefined));
-        const previous = first.get(row.id);
-        const folder = process.env.TODAY_CAPTURE_DIR;
-        const png = await page.screenshot({
-          fullPage: true, animations: "disabled", caret: "hide",
-          path: folder && `${folder}/${row.id}-${previous ? "b" : "a"}.png`,
-        });
-        if (!previous) first.set(row.id, png);
-        else if (!previous.equals(png)) changed.push(row.id);
-      }
       assert.equal(await dialog.count(), Number(row.actions.includes("Add task")), row.id);
+      await capture();
     } finally {
       pending.resolve();
       if (row.state === "offline") await page.context().setOffline(false);
       await page.unrouteAll({ behavior: "wait" });
     }
   }
-  assert.deepEqual(changed, [], "Today captures changed across loads");
+  assert.deepEqual(compared, new Set(cases.map(row => row.id)));
+  assert.deepEqual(changed, [], "Workspace captures changed across loads");
 });

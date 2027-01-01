@@ -32,10 +32,10 @@ export function taskList(content, readOnly, actionBar) {
   card.innerHTML = `<div class="page-header"><h2>My tasks</h2>
     <button class="btn btn--primary">Add task</button></div>
     <div class="tasks">Loading…</div>
-    <dialog aria-label="Add a task">
+    <dialog class="task-dialog" aria-label="Add a task">
       <form class="stack">
         <h2>Add a task</h2>
-        <label class="field">Task<input class="input" autofocus maxlength="300"></label>
+        <label class="field">Task<input class="input" autofocus placeholder="What needs doing?" maxlength="300"></label>
         <div role="alert"></div>
         <div><button type="button" class="btn">Cancel</button>
         <button type="submit" class="btn btn--primary">Add task</button></div>

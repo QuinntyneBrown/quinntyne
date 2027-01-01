@@ -12,3 +12,4 @@
 - [x] [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
 
 Issue 002 checks the Today shortcut positions. Full visual coverage remains tracked separately in issue 129.
+Issue 005 verifies the responsive task dialog and preserves validation. Issue 129 tracks remaining visual differences.

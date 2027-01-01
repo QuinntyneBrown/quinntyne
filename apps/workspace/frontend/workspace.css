@@ -37,6 +37,14 @@ dialog {
 dialog::backdrop {
   background: var(--color-bg-backdrop);
 }
+dialog.task-dialog {
+  width: var(--task-dialog-width);
+  max-width: calc(100% - 2 * var(--space-4));
+  box-shadow: var(--task-dialog-shadow);
+}
+dialog.task-dialog::backdrop {
+  background: var(--task-dialog-backdrop);
+}
 #drawer {
   margin: 0;
   height: 100dvh;

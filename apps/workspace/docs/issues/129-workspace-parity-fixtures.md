@@ -70,3 +70,27 @@ Issue 007 records four unstable desktop cases. Check two fresh loads per case wi
 
 Set TODAY_CAPTURE_DIR to an empty evidence directory and run node --test apps/workspace/tests/visual-parity.test.js with PostgreSQL configured. Compare the a and b full-page PNGs for each state. On M5 the regression detected eight changed pixels in the dialog before the fix. All six targeted tests passed with full-tile rendering. The four pairs agreed byte for byte. This measures app stability only.
 The M5 pre-push npm test -- --test-concurrency=2 run passed 178/178 on PostgreSQL 16 with OpenSSL. Each of the four states had the same SHA-256 across all four captures from the targeted and full runs.
+
+### M5 repeat coverage for 5be6737a
+
+Only four of 39 executable cases produce a second capture. Require both captures for each case, including early exits. This covers L1-025, L2-091 AC3 and J65. No UI, mock or design token changes apply to the test harness.
+The coverage assertion failed with four compared IDs instead of 39. After the change all six targeted tests passed on M5 with 39 byte-identical PNG pairs. This verifies repeatability only. The approved reference gaps remain open.
+
+### M5 browser startup and capture
+
+The full run timed out at eight seconds while Chromium took a full-page screenshot after fonts loaded. A serial run hit the same limit in the initial Today navigation before the greeting assertion. The isolated greeting check passed. Keep interaction deadlines and exact comparisons unchanged. Allow Playwright’s normal startup budget for the initial navigation and full-page rasterization on busy M5 workers.
+
+### Archived reference recovery
+
+For each native case match ID, state, route, theme and viewport to verification.json from 5be6737a. Eight have named reference pairs in the previews directory of references.zip from dd5af3b6. Check both hashes against the audit and require identical bytes before using the A image. Set referenceSha256 on those rows and copy each image to references/<sha256>.png beside the generated matrix.
+
+| Case | Preview | SHA-256 |
+| --- | --- | --- |
+| today-native-390x844-light | design-mobile-a.png | 7d3508eef1674f24ca25f82626f91a947b05d5c02cd1674d85b977e8c60799ba |
+| today-add-task-default-1280x900-light | design-dialog-a.png | 704f6d1a868c0e8f8f120547afd6a00eac8e2620ee84d3596a853f2f2fdc17f7 |
+| calendar-default-1280x900-light | design-calendar-a.png | 2bcfb1ab15196331b1018a453e64f960ef1b6be647f45e2b82f2b2cae5779232 |
+| today-native-768x1024-light | design-tablet-a.png | abd9d57b6330c3788f0d6040855277c825c358820cf6ea468785fdc241db1fd2 |
+| today-tab-hover-1280x900-light | design-hover-a.png | a241424b8b4f5cb8ac0a84afba427a2b546f01c2794bba336de7e95845f2bd43 |
+| today-tab-focus-1280x900-light | design-focus-a.png | b20e21797e620003ddd55e6b0ca04de415db658396536856d76ac70146a525c2 |
+
+The checker reported six ready for comparison and 33 gaps. The two default light desktop rows share design-a.png and design-b.png, which disagree by 3,126 pixels. Neither was selected. The remaining 31 lack named pairs. The hover image also matches design-b.png, so check the recorded pointer position when resolving the default exports. All six stable targets still differ from the app.

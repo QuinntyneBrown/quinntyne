@@ -11,7 +11,7 @@ export async function browser(t, launchOptions = {}) {
   const page = await instance.newPage({
     baseURL: "http://127.0.0.1:" + host.port,
   });
-  page.setDefaultTimeout(8000);
   await page.goto("/today");
+  page.setDefaultTimeout(8000);
   return page;
 }

@@ -46,3 +46,5 @@ Derive 18 populated Today cases at height 900 from the archived widths. For each
 Issue 129. Repeat the four unstable 1280 by 900 Today cases from a fresh navigation with the same fixed clock, feed and pointer setup. Wait for fonts and decoded images. Capture full pages with animations disabled and caret hidden. Retain both PNGs when a capture directory is supplied. Compare without masking or retries. Repeatability alone cannot certify the design.
 
 Launch only this replay with --disable-partial-raster to repaint complete Chromium tiles around the rounded task button. Preserve the ordinary browser defaults in other suites. Report all mismatching IDs together.
+
+Issue 129 extends that comparison to every native case. Capture each state after its assertions and before releasing requests or restoring connectivity. Record each second comparison by ID and require the set to equal the fixture inventory. Keep app captures separate from approved references. Use the normal 30 second Playwright budget for browser bootstrap and full-page capture, with the shorter interaction deadline after startup.

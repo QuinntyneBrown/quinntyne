@@ -164,6 +164,7 @@
   --color-bg-subtle-hover: var(--palette-stone-150);  /* hovered nav items, chips */
   --color-bg-inverse: var(--palette-stone-900);       /* tooltips, dark toasts, ink CTAs */
   --color-bg-inverse-hover: var(--palette-stone-750); /* hovered ink CTAs */
+  --task-dialog-backdrop: #19221c63;
   --color-bg-backdrop: var(--palette-scrim-light);    /* modal scrim */
 
   --color-fg-default: var(--palette-stone-950);       /* primary body & heading ink */
@@ -306,6 +307,8 @@
   --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.10), 0 1px 2px rgb(var(--shadow-color) / 0.06);
   --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.14), 0 2px 6px rgb(var(--shadow-color) / 0.08);
   --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.20), 0 4px 12px rgb(var(--shadow-color) / 0.10);
+  --task-dialog-width: 475px;
+  --task-dialog-shadow: 0 20px 90px #1112;
   --shadow-focus: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
 
   /* ---------- Semantic: motion ----------------------------------------- */
@@ -370,6 +373,7 @@
   --color-bg-subtle-hover: var(--palette-stone-150);
   --color-bg-inverse: var(--palette-stone-900);
   --color-bg-inverse-hover: var(--palette-stone-750);
+  --task-dialog-backdrop: #19221c63;
   --color-bg-backdrop: var(--palette-scrim-light);
 
   --color-fg-default: var(--palette-stone-950);
@@ -455,6 +459,7 @@
   --color-bg-subtle-hover: var(--palette-stone-750);
   --color-bg-inverse: var(--palette-stone-50);
   --color-bg-inverse-hover: var(--palette-stone-200);
+  --task-dialog-backdrop: var(--palette-scrim-dark);
   --color-bg-backdrop: var(--palette-scrim-dark);
 
   --color-fg-default: var(--palette-stone-50);
@@ -541,6 +546,7 @@
     --color-bg-subtle-hover: var(--palette-stone-750);
     --color-bg-inverse: var(--palette-stone-50);
     --color-bg-inverse-hover: var(--palette-stone-200);
+    --task-dialog-backdrop: var(--palette-scrim-dark);
     --color-bg-backdrop: var(--palette-scrim-dark);
 
     --color-fg-default: var(--palette-stone-50);

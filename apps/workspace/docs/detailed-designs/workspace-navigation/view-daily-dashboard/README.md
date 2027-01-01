@@ -93,3 +93,7 @@ The dashboard loads tasks from GET /api/tasks. POST validates a trimmed title an
 ## Dashboard summary (007)
 
 Use Toronto local dates and owner preferences. Combine the existing tasks and agenda with the latest collection, pending decisions and health links. Independent requests isolate failures. Empty workspaces contain no synthetic client or household data.
+
+### Task capture (005)
+
+The archived Today design kXZogrSDS6AkdxRvcYGnM4 uses a 475 px modal inside a sheet with 16 px padding and light overlay #19221c63. The default mock agrees on desktop size, shadow and hint but uses a darker light overlay and fills the phone. Scope the design values to task capture. Keep the existing dark scrim, native modal focus, Cancel and enabled submission for L2-003 blank validation. Other dialogs retain their tokens.

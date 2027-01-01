@@ -9,7 +9,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [002 — Navigate the workspace and align Today shortcuts](002-navigate-the-workspace.md)
 - Completed · [003 — Search the workspace](003-search-the-workspace.md)
 - Completed · [004 — Review workspace notifications](004-review-workspace-notifications.md)
-- Completed · [005 — Capture a task](005-capture-a-task.md)
+- Completed · [005 — Capture a task (responsive panel)](005-capture-a-task.md)
 - Completed · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
 - Completed · [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
 
@@ -123,4 +123,4 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [126 — Migrate workspace to PostgreSQL, support concurrent startup and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
 - Completed · [127 — Scope visual parity to the selected app through Magic Patterns MCP](127-visual-parity-mcp.md)
 - Completed · [128 — Publish tested visual repairs directly to main](128-publish-visual-repairs.md)
-- Open · [129 — Reproduce the workspace visual audit with approved state fixtures (39 replay fixtures verified, four Today repeat checks)](129-workspace-parity-fixtures.md)
+- Open · [129 — Reproduce the workspace visual audit with approved state fixtures (39 repeat checks, six stable reference pairs)](129-workspace-parity-fixtures.md)

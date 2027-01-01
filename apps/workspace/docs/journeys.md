@@ -4,7 +4,7 @@
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop, empty recovery, populated planning card spacing and the collection cover. | 100% | 0 |
-| J05 | Capture a task | Add a personal task from the daily dashboard. | 100% | 0 |
+| J05 | Capture a task | Add a personal task from the daily dashboard. Check dialog size, hint and overlay in both themes under [005](issues/005-capture-a-task.md). | 100% | 0 |
 | J06 | Schedule an event | Choose a day, validate event times and save the event. [Calendar checks](issues/008-weekly-calendar-and-cross-domain-task-scheduling-calend.md) cover the week strip, event action and selected day's timeline from phone through desktop. Verify the restored agenda after Back with a delayed response. | 100% | 0 |
 | J07 | Add a family member | Create a household profile and review the member’s details. | 100% | 0 |
 | J08 | Manage family routines | Review and update a family member’s daily routines. | 100% | 0 |
@@ -48,4 +48,4 @@
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 100% | 0 |
 | J47 | Browse with limited permissions | View permitted records and recover from denied access. | 100% | 0 |
 | J64 | Build, launch and verify sites locally | Build and start any individual site or all sites together via package.json scripts and capture Playwright CLI screenshots in docs. | 100% | 0 |
-| J65 | Verify visual parity externally | Map one app through Magic Patterns MCP, compare, repair and audit. Workflow complete. Check concurrent database initialization before running the suite. Replay populated Today, its breakpoints, tabs, task dialog, offline and feed states and the Calendar agenda. Four Today states repeated exactly on M5. The audit remains open with effort pending approved references. Check replay inputs, file integrity and decoding before capture and at audit. [Workspace visual verification](issues/129-workspace-parity-fixtures.md) remains open pending approved fixtures. | 100% | 0 |
+| J65 | Verify visual parity externally | Map one app through Magic Patterns MCP, compare, repair and audit. Workflow complete. Check concurrent database initialization before running the suite. Replay populated Today, its breakpoints, tabs, task dialog, offline and feed states and the Calendar agenda. All 39 executable states repeated exactly on M5. The audit remains open with effort pending approved references. Check replay inputs, file integrity and decoding before capture and at audit. [Workspace visual verification](issues/129-workspace-parity-fixtures.md) remains open pending approved fixtures. | 100% | 0 |

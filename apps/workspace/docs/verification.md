@@ -55,3 +55,5 @@ Issue 129. The regression found 11 of 39 setups before the change. On M5, the ne
 M5 npm test -- --test-concurrency=2 passed 178/178 with no skips after the drawer capture and replay changes.
 
 Issue 129. The M5 replay writes both captures per state when TODAY_CAPTURE_DIR is set. The fresh-load regression reproduced the archived eight-pixel dialog variation. The targeted suite passed 6/6 after rendering full tiles and waiting for fonts. No new approved references were supplied.
+
+Issues 005 and 129. On M5, set TODAY_CAPTURE_DIR and run node --test apps/workspace/tests/visual-parity.test.js. Compare each pair across fresh navigations. All 39 pairs agreed byte for byte. Against the two pinned desktop light dialog PNGs in the issue 129 handoff the count fell from 1,076,873 to 234,051 unequal pixels at 1280 × 904 without resizing or masking. Run node --test apps/workspace/tests/tasks.test.js for focus, layout, validation, retry and persistence. The approved frame and production validation behavior still differ.
