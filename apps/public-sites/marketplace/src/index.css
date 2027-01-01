@@ -1326,7 +1326,9 @@ body {
   }
 
   .mp-card__title {
-    max-width: 12em;
+    font-family: Verdana, var(--mp-sans);
+    font-weight: 700;
+    max-width: none;
   }
 }
 

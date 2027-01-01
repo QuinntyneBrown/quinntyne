@@ -27,3 +27,5 @@ At f61268c two full-page captures per setting on port 4285 agreed at 1280 × 900
 ### M5 verification at 1ee263b
 
 Of the 34 PNGs in the retained 9192eb88 archive, 21 have digests in the comparison matrix. The HTML, CSS and JavaScript on 4285 matched the build. The file matches do not identify the original recordings or renderer builds.
+
+The SHA-256 checked 9192eb88 desktop light previews disagree on the second card even though the pointer only enters the first card. Available breaks after "Keychron Q1 Pro" and the hover image breaks after "Mechanical". Obtain a matching pair from one renderer before changing the catalog layout for hover.

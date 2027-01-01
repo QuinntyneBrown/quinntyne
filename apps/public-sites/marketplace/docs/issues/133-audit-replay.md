@@ -144,3 +144,19 @@ M5 npm test -- --test-concurrency=2 passed 186/186 with PostgreSQL 16 and OpenSS
 ### M5 catalog no-results guidance
 
 For audit 9192eb88 at 530b219, the L2-081 check failed because the guidance used DM Sans while the result count used system sans. Both themes passed after limiting the change to the paragraph following the results bar on light desktop. Clearing the filter restores the cards. Preserve the 16px controls from 124. The isolated preview trial reduced unequal RGB pixels from 43,831 to 42,789. The heading and button trials increased differences.
+
+### M5 light desktop title check at 25837d9
+
+The L2-081 test failed at weight 600. Weight 700 with Verdana and the catalog fallback passed the sold-item price clearance test. Removing the 12em cap restored the approved Pour- line break. Two captures agreed per state against the six SHA-256 checked references from 9192eb88.
+
+| Catalog state | Unequal RGB pixels before | After |
+| --- | ---: | ---: |
+| Available | 108239 | 104696 |
+| Include sold | 127206 | 121865 |
+| No results | 42789 | 42789 |
+| First card hover | 47536 | 48527 |
+| Search focus | 41414 | 41414 |
+| Dark available | 0 | 0 |
+
+The hover comparison worsened by 991 pixels. See [134](134-reference-provenance.md) for the conflicting title wraps. Keep the default line breaks through pointer interactions. Full parity remains open.
+M5 npm test -- --test-concurrency=2 passed 188/188 with a fresh PostgreSQL 16 cluster and OpenSSL.

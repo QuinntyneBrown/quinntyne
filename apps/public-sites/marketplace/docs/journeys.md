@@ -48,3 +48,5 @@ J61 issue 133. One desktop footer comparison pending for available and Include s
 J61 issue 133. Footer verified with zero remaining effort for this change. Sixteen screens and seven crops remain open.
 J61 issue 133. One desktop no-results comparison pending after an unmatched search and filter reset.
 J61 issue 133. No-results typography and reset verified with zero remaining effort for this change. Sixteen screens and seven crops still differ.
+J61 issue 133. Check desktop card titles before and after including sold items. One typography check pending.
+J61 issue 133. Desktop title check complete with zero remaining effort for this check. Catalog parity remains partial.

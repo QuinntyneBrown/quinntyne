@@ -975,3 +975,25 @@ test("L2-081: desktop no-results guidance matches the result count and clears cl
     assert.equal(await page.locator("#mp-search").inputValue(), "");
   }
 });
+
+test("L2-081: light desktop catalog titles stay bold and clear of prices with sold items", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.locator("#mp-include-sold").check();
+  await page.evaluate(() => document.fonts.ready);
+  const titles = await page.locator(".mp-card__head").evaluateAll(heads => heads.map(head => {
+    const title = head.querySelector(".mp-card__title");
+    const price = head.querySelector(".mp-price");
+    return {
+      weight: getComputedStyle(title).fontWeight,
+      gap: price.getBoundingClientRect().left - title.getBoundingClientRect().right,
+      fits: head.scrollWidth <= head.clientWidth,
+    };
+  }));
+  assert.ok(titles.length > 6);
+  for (const title of titles) {
+    assert.equal(title.weight, "700");
+    assert.ok(title.gap >= 12 && title.fits);
+  }
+});
