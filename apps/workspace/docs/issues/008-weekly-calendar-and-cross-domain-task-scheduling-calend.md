@@ -36,3 +36,7 @@ The Calendar frame `kETijZcrndAQUp57uGTAyq` and [default mock](../mocks/pages/ca
 The frame and mock place the event action beside the heading. The Calendar regression covers that placement at desktop width, keeps the action above the date input on narrow screens and checks keyboard focus after dismissal.
 
 The Calendar frame and mock label the agenda with the selected weekday and place the time, timeline marker, event title and category in each populated row. The implementation reuses Today's timeline presentation while retaining the direct date input, personal event deep links, and meeting and shoot destinations. The J06 test covers the selected day's heading and timeline at phone and desktop sizes in both themes.
+
+### M5 audit 5be6737a
+
+Back returned before the asynchronous agenda loaded. A delayed events response reproduced the failure (zero rows instead of two). The test now waits for the original URL and named event before checking the exact count. Both handoffs passed, Calendar passed 3/3 and npm test passed 173/173 with PostgreSQL 16. No UI, mock, token or design change was required.

@@ -15,7 +15,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 
 ## [102 — Calendar, scheduling and task management](102-calendar-scheduling-and-task-management.md) · Completed
 
-- Completed · [008 — Weekly calendar and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
+- Completed · [008 — Weekly calendar, return navigation and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
 
 ## [103 — Family, health and personal records](103-family-health-and-personal-records.md) · Completed
 

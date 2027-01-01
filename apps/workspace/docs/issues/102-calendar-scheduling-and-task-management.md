@@ -6,3 +6,5 @@
 
 - [x] [008 — Weekly calendar and cross-domain task scheduling (`/calendar`)](008-weekly-calendar-and-cross-domain-task-scheduling-calend.md)
 
+
+J06 covers Back from both destinations while the event read is still pending. See issue 008.

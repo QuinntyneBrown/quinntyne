@@ -87,3 +87,7 @@ Opening `new-event` validates required `Event` and `Time` fields, blocks blank `
 ## Local events (008)
 
 Use a local ISO calendar date and 24-hour wall time in SQLite. The selected date travels in the URL so reload and search preserve it. Each event has an optional meeting or shoot destination. Both Today and Calendar read the same events. Reject malformed dates and times before inserting.
+
+## Back navigation verification (008)
+
+Browser history can restore Calendar before the events response arrives. Delay the next events read after opening a destination and wait for its named link to reappear on the selected date before checking the exact row count. Keep the browser timeout and verify both destinations. This changes test synchronization only.

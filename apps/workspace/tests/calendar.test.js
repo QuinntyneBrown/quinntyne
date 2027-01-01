@@ -29,12 +29,20 @@ test("select each day, validate and persist calendar events with handoffs", asyn
     await submit.click();
     await p.getByText("Event saved").waitFor();
     await p.reload();
+    const calendarUrl = p.url();
     await p
       .locator("main a")
       .filter({ hasText: "Monday " + kind })
       .click();
     await p.waitForURL("**/" + route + "?event=*");
+    // History navigation can finish before the asynchronous agenda read.
+    await p.route("**/api/events", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      await route.continue();
+    }, { times: 1 });
     await p.goBack();
+    await p.waitForURL(calendarUrl);
+    await p.locator(".agenda a").filter({ hasText: "Monday " + kind }).waitFor();
   }
   assert.equal(await p.locator(".agenda a").count(), 2);
   const dayHeading = p.locator(".agenda").locator("..").getByRole("heading", { level: 2 });
