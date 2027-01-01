@@ -15,3 +15,7 @@ Using SHA-256 verified references from audit 9192eb88, compare the first 80 rows
 At MagicOS commit 36d4b49b the live Marketplace index.css SHA-256 was 43761c1311377394af34fe678657f6ff15ef781ee7ff167f341306c72b649da7. The audited stylesheet was 8cf1ecdc14ace837dbfeb9540ce4b1293098428b3a5a823700d03568c5269a0f. The current frame cannot authenticate the archived renders. The corrected replay in issue 133 leaves 640,884 differing pixels across seven previews, 277,663 across six recording stills and 177,495 across eight same-browser renders.
 
 After the issue 133 buyer field change, the seven previews still differ by 640,884 pixels. The six recording stills differ by 275,732 and the eight same-browser renders by 170,944. The original handoff matrix contains the design revision and PNG hashes. Its reference archive contains PNGs and embedded CSS, with no independent recording or build manifest. Retain the outstanding source request.
+
+### M5 renderer check at 572e1f7
+
+All 21 PNG digests matched the matrix in the original handoff. The references.zip SHA-256 is 8116a58be2ea7af83da1eba1a43cdcb8599161e329c3ca70236afcc0ea97291a. On Chromium 161.0.8219.4 at 1280 × 900, DPR 1, light, en-CA and America/Toronto, both repeated captures agreed per launch configuration. Disabling LCD text increased the catalog difference from 114,348 to 115,503 RGB pixels and the detail difference from 61,099 to 61,692. Both page heights matched. Keep the default renderer. These two previews cannot certify the separate recordings or builds.
