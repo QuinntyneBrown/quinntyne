@@ -28,3 +28,9 @@ Give each supported state a reproducible app setup and a matching approved refer
 M5 job 5be6737a-bfd3-4b7c-9e23-eb6b8c2222f9 audited 38b6230. The hash-verified report contains 1,237 rows. Of these, 1,065 are inventory only and 36 are reference only. Among 136 app checks, 84 lack a matching reference and 41 lack the matching fixture. Of the remaining eleven, two wordmark crops matched, five comparisons differed consistently and four varied between captures. No full page matched.
 
 Use the original 39 frame identities to request missing state exports. For populated states, compare the same records, date and user preferences. The desktop light fallback used for HTML inventory cannot certify app states. Keep original evidence immutable. See issues 002, 007 and 008 for independently verifiable corrections.
+
+### M5 replay input validation
+
+The original matrix has 1,065 cases without a theme. No row includes all the new explicit replay fields. This measures the handoff format, not the number of renders available. Both workflow stages now check each ID and preserve the distinction between missing inputs and measured differences. Run node apps/workspace/tools/check-replay.mjs matrix.json from the root. Exit 1 with a JSON report indicates incomplete cases. Continue checks for the remaining IDs. The L2-091 AC3 regression failed before the workflow change and passed afterwards. No changes to UI, mocks, tokens or worker placement.
+
+In the archived Today light desktop populated comparison, the ten varying pixels fall inside x=1232–1233, y=122–151 on the rounded Add task button edge. Nine fresh empty-dashboard captures on the default M5 browser matched. This does not establish repeatability for the populated fixture. Keep the original comparison open.

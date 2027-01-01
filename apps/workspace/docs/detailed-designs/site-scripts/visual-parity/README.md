@@ -31,6 +31,8 @@ The comparison uses the frozen reference bundle.
 
 Each case identifies its governing references.
 
+Both stages run the workspace matrix checker on the same JSON cases. Each row pins its viewport including DPR, theme, route, state, fixture key, fixed clock with timezone, and hashes of the fixture and approved state image. The fixture defines synthetic records, preferences, pointer, focus and actions. Verify those bytes separately when unpacking the evidence. List missing fields by case ID and keep independent rows runnable. Inventory and reference-only rows always remain gaps. A complete manifest permits replay only. Pixel equality and behavior still require the independent audit.
+
 ![Evidence](diagrams/class.png)
 
 The audit checks published commits after incremental delivery.

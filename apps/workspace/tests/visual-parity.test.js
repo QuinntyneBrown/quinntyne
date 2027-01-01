@@ -43,3 +43,29 @@ test("independent audit checks the pushed revision against pinned evidence", () 
   assert.match(audit.prompt, /zero differing pixels.*all tests green/);
   assert.match(audit.prompt, /100% only for the complete verified matrix/);
 });
+
+test("L2-091 AC3 separates incomplete rows from replay candidates at both stages", async () => {
+  for (const card of workflow.cards) {
+    assert.match(card.prompt, /check-replay\.mjs/);
+    assert.match(card.prompt, /inventory-only/);
+  }
+  const { checkReplay } = await import("../tools/check-replay.mjs");
+  const row = {
+    id: "today", route: "/today", state: "populated",
+    viewport: { width: 1280, height: 900, dpr: 1 }, theme: "light",
+    fixture: "tasks", clock: "2026-12-30T10:00:00Z",
+    fixtureSha256: "a".repeat(64), referenceSha256: "b".repeat(64),
+  };
+  const report = checkReplay([row,
+    { ...row, id: "fallback", status: "inventory-only", viewport: null, theme: null },
+    { ...row, id: "missing", fixtureSha256: "bad", referenceSha256: null, clock: "today" },
+    { ...row, id: "reference", status: "reference-only" },
+  ]);
+  assert.deepEqual(report.ready, ["today"]);
+  assert.deepEqual(report.gaps.map(g => g.id), ["fallback", "missing", "reference"]);
+  assert.ok(report.gaps[0].missing.includes("theme"));
+  assert.ok(report.gaps[0].missing.includes("width"));
+  assert.deepEqual(report.gaps[1].missing.sort(), ["clock", "fixtureSha256", "referenceSha256"]);
+  assert.throws(() => checkReplay([row, row]), /duplicate/);
+  assert.throws(() => checkReplay([]), /empty/);
+});
