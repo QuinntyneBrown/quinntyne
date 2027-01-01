@@ -19,3 +19,7 @@ After the issue 133 buyer field change, the seven previews still differ by 640,8
 ### M5 renderer check at 572e1f7
 
 All 21 PNG digests matched the matrix in the original handoff. The references.zip SHA-256 is 8116a58be2ea7af83da1eba1a43cdcb8599161e329c3ca70236afcc0ea97291a. On Chromium 161.0.8219.4 at 1280 × 900, DPR 1, light, en-CA and America/Toronto, both repeated captures agreed per launch configuration. Disabling LCD text increased the catalog difference from 114,348 to 115,503 RGB pixels and the detail difference from 61,099 to 61,692. Both page heights matched. Keep the default renderer. These two previews cannot certify the separate recordings or builds.
+
+### M5 comparison of Chromium settings
+
+At f61268c two full-page captures per setting on port 4285 agreed at 1280 × 900 light, en-CA, America/Toronto. Against the matrix-verified mp-catalog-desktop-default-light.png, full-tile rendering gave the same 114,348 unequal RGB pixels as default rendering. Disabling font hinting and LCD text together gave 115,503. Keep the default settings for this catalog. The recording and original build identifiers are still missing.
