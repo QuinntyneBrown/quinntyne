@@ -95,3 +95,7 @@ Pressing `T` outside an editable field toggles light and dark themes and persist
 ## Browser implementation (002–004)
 
 A shared ES module declares grouped destinations. The server accepts only these paths. Native anchors preserve history and deep links. Below desktop width the same navigation moves into a modal drawer. Native dialogs contain focus. Theme preference stays in the browser. Search combines destinations with saved workspace records. Feedback uses a live region with dismissible links.
+
+## Today rail (002)
+
+Frame sfRFouruLXRFqXPJZNrUL3 at 1280 × 900 places Personal at y=88. The default Today mock reserves 27 px above the 31 px mark and 30 px below. Its two-pixel gap belongs to shortcut rows only. Exclude the brand link from that spacing while keeping the existing colors, mobile drawer and 41 px shortcut pitch. Test both themes at the narrow and wide rail widths.

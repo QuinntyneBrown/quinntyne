@@ -1,6 +1,6 @@
 | ID | Name | Description | Completion % | Effort (days) |
 | --- | --- | --- | --- | --- |
-| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. [Navigation checks](issues/002-navigate-the-workspace.md) cover the desktop rail, shared wordmark and mobile drawer. | 100% | 0 |
+| J01 | Navigate the workspace | Open workspace pages using menus or keyboard shortcuts. [Navigation checks](issues/002-navigate-the-workspace.md) cover the desktop rail, shared wordmark and mobile drawer. Verify the first shortcut against the bottom of the Today brand link in both themes. | 100% | 0 |
 | J02 | Search across the workspace | Find records across domains and open a matching result. | 100% | 0 |
 | J03 | Review notifications | Open a notification and act on the related item. | 100% | 0 |
 | J04 | Plan the day | Review today’s agenda, priorities and pending approvals. [Dashboard layout checks](issues/007-daily-dashboard-today.md) cover phone through desktop, empty recovery, populated planning card spacing and the collection cover. | 100% | 0 |
@@ -48,4 +48,4 @@
 | J46 | Access the workspace remotely | Authenticate with multiple factors after explicitly enabling remote access. | 100% | 0 |
 | J47 | Browse with limited permissions | View permitted records and recover from denied access. | 100% | 0 |
 | J64 | Build, launch and verify sites locally | Build and start any individual site or all sites together via package.json scripts and capture Playwright CLI screenshots in docs. | 100% | 0 |
-| J65 | Verify visual parity externally | Map one app through Magic Patterns MCP, compare, repair and audit. | 100% | 0 |
+| J65 | Verify visual parity externally | Map one app through Magic Patterns MCP, compare, repair and audit. Workflow complete. [Workspace visual verification](issues/129-workspace-parity-fixtures.md) remains open pending approved fixtures. | 100% | 0 |

@@ -764,6 +764,7 @@ dialog {
     background: var(--color-accent);
   }
   .today-rail .today-brand {
+    margin-bottom: 0;
     padding: 27px 12px 30px;
   }
   .today-rail p {

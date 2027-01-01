@@ -44,3 +44,7 @@ Populated agenda rows display the event category and link to the related route o
 The Today frame and [default mock](../mocks/pages/today/default.html) align each 17 px task checkbox to the card content edge and use a 14 px label gap above 660 px and 10 px on narrower screens. The J04 regression covers this populated L2-003 state in both themes against a synthetic task.
 
 The planning cards use the approved screen's body line height. Agenda rows size to the title and category, with a 55 px minimum that accommodates wrapping. The task list starts 10 px below its header in both themes. Dashboard browser tests check these dimensions with populated records.
+
+### M5 capture instability
+
+Audit 5be6737a reported repeat differences in Today desktop populated, native, add-task and tab hover cases. Repeat with a fixed clock, identical task and profile data, decoded images, loaded fonts and explicit pointer and focus state. Check the two app captures against each other before comparing to the design. Retain both runs. See issue 129 for fixture gaps.

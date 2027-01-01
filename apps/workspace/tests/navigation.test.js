@@ -28,6 +28,19 @@ test("desktop navigation uses the approved rail width across workspace pages", a
     }
   }
   await p.goto("/today");
+  const shortcuts = p.getByRole("navigation", { name: "Workspace shortcuts" });
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    for (const width of [992, 1280]) {
+      await p.setViewportSize({ width, height: 900 });
+      const home = await shortcuts.locator(".today-brand").boundingBox();
+      const personal = await shortcuts.getByRole("link", { name: "Personal", exact: true }).boundingBox();
+      const repos = await shortcuts.getByRole("link", { name: "Repositories", exact: true }).boundingBox();
+      assert.equal(home.y + home.height, 88);
+      assert.equal(personal.y, home.y + home.height);
+      assert.equal(repos.y - personal.y, 41);
+    }
+  }
   const brand = p.getByRole("link", { name: "Quinntyne", exact: true });
   assert.ok(await brand.getByRole("img", { name: "Quinntyne", exact: true }).isVisible());
 });

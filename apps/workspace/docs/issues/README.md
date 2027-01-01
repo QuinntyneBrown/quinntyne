@@ -1,12 +1,12 @@
 # Implementation backlog
 
-The workspace backlog tracks 65 slices across 17 epics. Public sites maintain independent backlogs under `apps/public-sites/<slug>/docs/issues/`. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
+The workspace backlog tracks 65 slices across 17 epics and a separate open verification slice. Public sites maintain independent backlogs under `apps/public-sites/<slug>/docs/issues/`. Two proposed production targets, L2-069 and L2-070, retain partial verification. See [measurements and operating limits](../verification.md).
 
 Journey estimates include shared work. Slice estimates are separate planning allowances. See the [journeys](../journeys.md) and definition of done (`docs/definition-of-done.md`).
 
 ## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Completed
 
-- Completed · [002 — Navigate the workspace](002-navigate-the-workspace.md)
+- Completed · [002 — Navigate the workspace and align Today shortcuts](002-navigate-the-workspace.md)
 - Completed · [003 — Search the workspace](003-search-the-workspace.md)
 - Completed · [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - Completed · [005 — Capture a task](005-capture-a-task.md)
@@ -123,3 +123,4 @@ Journey estimates include shared work. Slice estimates are separate planning all
 - Completed · [126 — Migrate workspace to PostgreSQL and deploy all apps locally over HTTPS `.local` domains](126-postgres-database-and-local-deployment.md)
 - Completed · [127 — Scope visual parity to the selected app through Magic Patterns MCP](127-visual-parity-mcp.md)
 - Completed · [128 — Publish tested visual repairs directly to main](128-publish-visual-repairs.md)
+- Open · [129 — Reproduce the workspace visual audit with approved state fixtures](129-workspace-parity-fixtures.md)

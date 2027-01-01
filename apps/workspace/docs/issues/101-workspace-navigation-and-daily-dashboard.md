@@ -10,3 +10,5 @@
 - [x] [005 — Capture a task](005-capture-a-task.md)
 - [x] [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)
 - [x] [007 — Daily dashboard (`/today`)](007-daily-dashboard-today.md)
+
+Issue 002 checks the Today shortcut positions. Full visual coverage remains tracked separately in issue 129.
