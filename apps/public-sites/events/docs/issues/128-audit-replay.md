@@ -39,3 +39,8 @@ Rechecked the SHA-256 of the references archive from the upstream job 5fade91a. 
 ### M5 archive identity
 
 The references.zip used for the independent crop check has SHA-256 57fa0f178a1a0fe4944542e7294d9dcb00e49bd36ef0bb1ea50f5988347ff85e. Reading the four home-mobile-drawer PNGs under matched-reference-renders as RGBA and comparing the first 844 rows without resampling reproduced 31 differences in light and 31 in dark. Require an approved pair for each theme before replacing this evidence.
+
+### M5 full-page readiness
+
+The dark repeat failed again during workspace 129 verification. The harness waits for fonts but never checks decoding of the images below the drawer. Require all image decodes before capture and check both frames without retries. Keep reference conflicts separate. This is test infrastructure only with no changes to the UI, mock or design system.
+M5 Chromium at 390×844 changed 31 pixels in the logo at x=32–47 and y=19–50 between full pages even after image decoding. Two independent runs per theme with --disable-partial-raster had identical header pixels across both full pages and both viewport captures. The exact full-page assertions also passed in the suite. The negative test for an undecodable image failed before the helper change and passed afterward. The original archive still conflicts by 31 pixels per theme. Keep both exports unchanged.

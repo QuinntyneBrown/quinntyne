@@ -10,6 +10,6 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 
 - Completed · [127 - Restore keyboard focus on return](127-return-focus.md)
 
-- Open · [128 - Reconcile visual audit evidence](128-audit-replay.md) · Drawer capture and reference checks implemented, paired export pending
+- Open · [128 - Reconcile visual audit evidence](128-audit-replay.md) · Full tile repaint and reference checks implemented, paired export pending
 
 - Open · [129 - Resolve light placeholder contrast](129-placeholder-contrast.md)

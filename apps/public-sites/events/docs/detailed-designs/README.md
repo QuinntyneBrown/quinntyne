@@ -105,3 +105,5 @@ Escape and Back must restore the original event button after the list remounts, 
 
 Issue 128. Set the mobile viewport and theme on the browser context before navigating so Chromium paints the page in the capture configuration. Open the drawer, wait for fonts, and preserve native caret styling on the unfocused search field. Compare consecutive full-page PNGs and compare two viewport captures against the same rectangle of the full page. Keep both original archives immutable.
 Issue 128 archive validation. Read only the fixed drawer filenames and their corresponding frozen.json entries. Check SHA-256 and the recorded target dimensions before comparing decoded RGBA pixels. Report both theme counts in one failure. No UI, mock or token changes.
+Issue 128. Await the fonts and every current image decode, then allow the browser to paint before taking each screenshot. Propagate decode failures. Never discard or retry an unequal frame.
+Use Chromium --disable-partial-raster only for the drawer comparison. This requests complete tile repaints while retaining the native scale, screenshot dimensions and pixel assertions.

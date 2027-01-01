@@ -16,7 +16,7 @@ async function openEventsSite(t, screen = "index", options = {}) {
   const filePath = "dist/events/" + screen + ".html";
   assert.ok(existsSync(filePath), "missing events build: " + filePath);
   const url = pathToFileURL(filePath).href;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(options.launch);
   t.after(() => browser.close());
   const context = await browser.newContext(options.context);
   const page = await context.newPage();
@@ -521,10 +521,13 @@ for (const colorScheme of ["light", "dark"]) {
     const sharp = require("sharp");
     const viewport = { width: 390, height: 844 };
     // Start at the target layout and theme so the first paint uses the capture settings.
-    const page = await openEventsSite(t, "index", { context: { viewport, colorScheme } });
+    const page = await openEventsSite(t, "index", {
+      context: { viewport, colorScheme },
+      // Partial tile repaints can change the antialiasing of the sticky SVG.
+      launch: { args: ["--disable-partial-raster"] },
+    });
     await page.locator(".ev-menu-toggle").click();
     await page.locator(".ev-drawer").waitFor();
-    await page.evaluate(() => document.fonts.ready);
     const capture = fullPage => capturePreview(page, { fullPage });
     const first = await capture(true);
     assert.ok(first.equals(await capture(true)), "full-page drawer changed");
@@ -555,3 +558,13 @@ if (process.env.EVENTS_AUDIT_DIR) {
     await checkDrawerArchive(process.env.EVENTS_AUDIT_DIR);
   });
 }
+
+test("L2-089: drawer capture rejects undecodable images before comparing pixels", async t => {
+  const page = await openEventsSite(t);
+  await page.evaluate(() => {
+    const image = new Image();
+    image.src = "data:image/png;base64,AAAA";
+    document.body.append(image);
+  });
+  await assert.rejects(capturePreview(page, { fullPage: true }), /decode/i);
+});

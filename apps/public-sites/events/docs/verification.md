@@ -36,3 +36,5 @@ node --test --test-name-pattern="drawer archive" apps/public-sites/events/tests/
 ```
 
 The synthetic test covers matching pixels, a one-pixel conflict at the bottom right and reversed dimensions. The archive test checks each recorded SHA-256 and target size and compares the unscaled 390×844 rectangle, including alpha. A conflict requires an internally consistent export from the approved source. Keep the original files for comparison.
+Issue 128. M5 Chromium at 390×844 changed 31 pixels in the logo at x=32–47 and y=19–50 between full pages even after image decoding. Two independent runs per theme with --disable-partial-raster had identical header pixels across both full pages and both viewport captures. The exact full-page assertions also passed in the suite. The negative test for an undecodable image failed before the helper change and passed afterward. The original archive still conflicts by 31 pixels per theme. Keep both exports unchanged.
+M5 npm test -- --test-concurrency=2 passed 178/178 with no skips after the drawer capture and replay changes.
