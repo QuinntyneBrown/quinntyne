@@ -131,7 +131,8 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
   const photo = readFileSync(new URL("../docs/mocks/assets/1470770841072-f978cf4d019e.jpg", import.meta.url));
   assert.equal(createHash("sha256").update(photo).digest("hex"), fixture.photoSha256);
   const { browser } = await import("./browser.js");
-  const page = await browser(t);
+  // Partial tile updates vary at the rounded Add task edge across loads.
+  const page = await browser(t, { args: ["--disable-partial-raster"] });
 
   await page.clock.setFixedTime(new Date(fixture.clock));
   const { nativeCases } = await import("../tools/native-cases.mjs");
@@ -141,7 +142,12 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
     "add-task-busy", "add-task-failed", "offline", "empty", "error", "loading"]) {
     assert.ok(cases.some(row => row.id === "today-" + name + "-1280x900-light"), name);
   }
-  for (const row of cases) {
+  const repeat = cases.filter(row =>
+    /^today-(populated|native|add-task-default|tab-hover)-1280x900-light$/.test(row.id));
+  assert.equal(repeat.length, 4);
+  const first = new Map();
+  const changed = [];
+  for (const row of [...cases, ...repeat]) {
     const { width, height, dpr } = row.viewport;
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme: row.theme, reducedMotion: "reduce" });
@@ -249,6 +255,17 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       }
       if (row.state === "focus") assert.ok(await tab.evaluate(el => el === document.activeElement));
       if (row.title) assert.equal(await title.inputValue(), row.title);
+      if (repeat.includes(row)) {
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        const previous = first.get(row.id);
+        const folder = process.env.TODAY_CAPTURE_DIR;
+        const png = await page.screenshot({
+          fullPage: true, animations: "disabled", caret: "hide",
+          path: folder && `${folder}/${row.id}-${previous ? "b" : "a"}.png`,
+        });
+        if (!previous) first.set(row.id, png);
+        else if (!previous.equals(png)) changed.push(row.id);
+      }
       assert.equal(await dialog.count(), Number(row.actions.includes("Add task")), row.id);
     } finally {
       pending.resolve();
@@ -256,4 +273,5 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       await page.unrouteAll({ behavior: "wait" });
     }
   }
+  assert.deepEqual(changed, [], "Today captures changed across loads");
 });

@@ -63,3 +63,10 @@ Both stages now point to the optional native recovery command after the workflow
 
 The verified archive includes 18 populated breakpoint cases, three tab interactions, four dialog or connectivity cases and three feed conditions missing from the generator. Recover their inputs without changing approved output or the interface. UI design, mock and token changes are inapplicable.
 The regression found 11 of 39 setups before the change. On M5, the new browser replay passed. The generated IDs, states, routes, viewport dimensions, DPR and themes all match the pinned a202be9a matrix. The checker verified all 39 fixture files and identified referenceSha256 as the remaining input gap for every row. This supplement does not resolve the 1,065 inventory-only rows.
+
+### Repeat Today captures on M5
+
+Issue 007 records four unstable desktop cases. Check two fresh loads per case with identical data. This verification change leaves the UI, mocks and tokens unchanged.
+
+Set TODAY_CAPTURE_DIR to an empty evidence directory and run node --test apps/workspace/tests/visual-parity.test.js with PostgreSQL configured. Compare the a and b full-page PNGs for each state. On M5 the regression detected eight changed pixels in the dialog before the fix. All six targeted tests passed with full-tile rendering. The four pairs agreed byte for byte. This measures app stability only.
+The M5 pre-push npm test -- --test-concurrency=2 run passed 178/178 on PostgreSQL 16 with OpenSSL. Each of the four states had the same SHA-256 across all four captures from the targeted and full runs.

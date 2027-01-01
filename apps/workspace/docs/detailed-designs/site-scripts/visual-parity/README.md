@@ -42,3 +42,7 @@ The audit checks published commits after incremental delivery.
 Independent suite workers may race between the catalog lookup and CREATE DATABASE. On a unique constraint error, query the catalog again from the same administrator connection. Accept only a confirmed matching database. Preserve all other errors and retry on the next invocation after failure.
 
 Derive 18 populated Today cases at height 900 from the archived widths. For each light desktop interaction, replay its prerequisites from a fresh document. Distinguish keyboard focus from direct focus. Preserve the failed draft before disconnecting. Intercept synthetic saves and feed errors locally. Release pending routes and restore connectivity after each comparison. Associate each case with its own content-addressed fixture.
+
+Issue 129. Repeat the four unstable 1280 by 900 Today cases from a fresh navigation with the same fixed clock, feed and pointer setup. Wait for fonts and decoded images. Capture full pages with animations disabled and caret hidden. Retain both PNGs when a capture directory is supplied. Compare without masking or retries. Repeatability alone cannot certify the design.
+
+Launch only this replay with --disable-partial-raster to repaint complete Chromium tiles around the rounded task button. Preserve the ordinary browser defaults in other suites. Report all mismatching IDs together.

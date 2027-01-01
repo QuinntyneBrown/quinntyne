@@ -48,3 +48,5 @@ The planning cards use the approved screen's body line height. Agenda rows size 
 ### M5 capture instability
 
 Audit 5be6737a reported repeat differences in Today desktop populated, native, add-task and tab hover cases. Repeat with a fixed clock, identical task and profile data, decoded images, loaded fonts and explicit pointer and focus state. Check the two app captures against each other before comparing to the design. Retain both runs. See issue 129 for fixture gaps.
+
+M5 replay under 129 reproduced eight differing pixels on the task dialog at x=1232–1233 and y=122–151. The first run was stable. The second failed on the exact region reported by the audit. Rendering whole tiles and waiting for fonts stabilized all four pairs in the targeted check. The reference and fixture gaps remain open in 129.
