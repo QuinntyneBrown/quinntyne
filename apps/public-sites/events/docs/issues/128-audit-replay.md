@@ -44,3 +44,7 @@ The references.zip used for the independent crop check has SHA-256 57fa0f178a1a0
 
 The dark repeat failed again during workspace 129 verification. The harness waits for fonts but never checks decoding of the images below the drawer. Require all image decodes before capture and check both frames without retries. Keep reference conflicts separate. This is test infrastructure only with no changes to the UI, mock or design system.
 M5 Chromium at 390×844 changed 31 pixels in the logo at x=32–47 and y=19–50 between full pages even after image decoding. Two independent runs per theme with --disable-partial-raster had identical header pixels across both full pages and both viewport captures. The exact full-page assertions also passed in the suite. The negative test for an undecodable image failed before the helper change and passed afterward. The original archive still conflicts by 31 pixels per theme. Keep both exports unchanged.
+
+### Independent M5 check at f61268c
+
+The rebuilt drawer passed both theme repeat checks. Independently decoded the archived RGBA files from 57fa0f17 and compared the exact 390 × 844 intersection. Both pairs still differ at 31 pixels within x=32–47 and y=19–50. The two targets cannot both be exact in a stable capture. Keep the conflict open until matching approved exports are available.
