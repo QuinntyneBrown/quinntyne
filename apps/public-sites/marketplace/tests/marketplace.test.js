@@ -958,3 +958,20 @@ test("L2-081: desktop catalog footer uses pickup typography without wrapping", a
     }
   }
 });
+
+test("L2-081: desktop no-results guidance matches the result count and clears cleanly", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.locator("#mp-search").fill("zzznomatch");
+    const family = el => getComputedStyle(el).fontFamily;
+    assert.equal(
+      await page.locator(".mp-empty-state p").evaluate(family),
+      await page.locator(".mp-results-count").evaluate(family),
+    );
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.locator(".mp-card").first().waitFor();
+    assert.equal(await page.locator("#mp-search").inputValue(), "");
+  }
+});

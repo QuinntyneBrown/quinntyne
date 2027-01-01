@@ -140,3 +140,7 @@ Audit 9192eb88. At fec1420 the new L2-081 test found DM Sans in the footer and s
 
 Two captures each at 1280 × 900 on port 4285 agreed against the six pinned SHA-256 references. Available fell from 108,728 to 108,239 unequal RGB pixels and Include sold from 127,695 to 127,206. Dark available stayed exact. The no-results, hover and search focus viewports stayed at 43,831, 47,536 and 41,414. Keep 133 and 134 open for the remaining differences and missing provenance.
 M5 npm test -- --test-concurrency=2 passed 186/186 with PostgreSQL 16 and OpenSSL.
+
+### M5 catalog no-results guidance
+
+For audit 9192eb88 at 530b219, the L2-081 check failed because the guidance used DM Sans while the result count used system sans. Both themes passed after limiting the change to the paragraph following the results bar on light desktop. Clearing the filter restores the cards. Preserve the 16px controls from 124. The isolated preview trial reduced unequal RGB pixels from 43,831 to 42,789. The heading and button trials increased differences.

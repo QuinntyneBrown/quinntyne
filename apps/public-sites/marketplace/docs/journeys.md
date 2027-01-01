@@ -46,3 +46,5 @@ J61 issue 133. One catalog summary typography comparison pending across both ava
 J61 issue 133. Introduction and result count verified with zero remaining effort for this change. Sixteen screens and seven crops still differ.
 J61 issue 133. One desktop footer comparison pending for available and Include sold results.
 J61 issue 133. Footer verified with zero remaining effort for this change. Sixteen screens and seven crops remain open.
+J61 issue 133. One desktop no-results comparison pending after an unmatched search and filter reset.
+J61 issue 133. No-results typography and reset verified with zero remaining effort for this change. Sixteen screens and seven crops still differ.
