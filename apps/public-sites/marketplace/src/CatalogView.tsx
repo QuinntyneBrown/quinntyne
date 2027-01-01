@@ -205,7 +205,7 @@ export default function CatalogView({
             </label>
             <select
               id="mp-sort"
-              className="mp-select"
+              className="mp-select mp-select--sort"
               value={criteria.sort}
               onChange={(e) =>
                 update({ sort: e.target.value as Criteria["sort"] })

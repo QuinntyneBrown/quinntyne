@@ -38,3 +38,5 @@ J61 issue 133. Condition geometry passes. Reconcile hover and search focus befor
 J61 issue 133. Desktop filter alignment verified with both themes and five light states. Zero remaining for this correction. Full parity remains open.
 J61 issue 133. Verify description wrapping in available and Include sold cards. One typography correction remains.
 J61 issue 133. Desktop description measure verified with Include sold and default captures. Zero remaining for this change. Full parity remains open.
+J61 issue 133. One desktop filter correction remains for the Sort and Include sold widths. Full parity remains partial.
+J61 issue 133. Sort and Include sold verified with zero remaining effort for these controls. Sixteen screens and seven crops still need reconciliation.

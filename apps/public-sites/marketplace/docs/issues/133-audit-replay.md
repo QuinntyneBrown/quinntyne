@@ -88,3 +88,18 @@ Counts are unequal RGB pixels at 1280 × 900 on port 4285. Use full pages for de
 On bb74a77 the light desktop descriptions rendered at 14px. The new browser assertion failed there and passed at 15px with two 21px lines in the available and Include sold catalog. The existing dark descriptions retain 14px. All 21 reference PNGs matched their verification hashes and all 21 capture pairs agreed within the run.
 
 The light desktop catalog fell from 112,282 to 110,413 unequal RGB pixels and Include sold from 131,676 to 129,758. The dark desktop catalog remains exact. Five screens match and all seven crops still differ. The no-results count varied from the previous run even though there are no card descriptions in that state. A controlled comparison with identical search input showed 48,801 differences before and after. Issue 134 remains open.
+
+### M5 Sort and Include sold, 2027-01-01
+
+Audit 9192eb88. On 4ef3449 the new test measured Sort at 182px and Include sold at x=633 with width 134px. The test then exposed the typeface mismatch. Both assertions now pass. The six desktop targets match the SHA-256 values in the audit matrix. Compared at 1280 × 900 on port 4285, with the same search query in both runs.
+
+| Catalog | Before | After |
+| --- | ---: | ---: |
+| Default light | 110413 | 109976 |
+| Include sold | 129550 | 129076 |
+| No results | 44910 | 44473 |
+| First card hover | 53343 | 53237 |
+| Search focus | 49057 | 48951 |
+| Default dark | 0 | 0 |
+
+Counts are unequal RGB pixels. Both default pages and Include sold use full height. The others use the viewport. Hover varied on the baseline with the default caret override. The table uses its first capture. With native caret on hover, all six final pairs repeated exactly. Widths alone worsened hover and focus. Reusing the label font improved both. The remaining text differences and issue 134 are open.

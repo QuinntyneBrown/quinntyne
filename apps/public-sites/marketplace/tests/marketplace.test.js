@@ -897,3 +897,20 @@ test("L2-081: desktop light card descriptions use the preview measure without mo
     }
   }
 });
+
+test("L2-081: desktop Sort and Include sold keep their preview bounds in both states", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.evaluate(() => document.fonts.ready);
+  for (const checked of [false, true]) {
+    await page.getByLabel("Include sold").setChecked(checked);
+    const sort = await page.getByLabel("Sort by").boundingBox();
+    const toggle = await page.locator(".mp-toggle").boundingBox();
+    assert.deepEqual([sort.width, toggle.x, toggle.width].map(Math.round), [183, 634, 136]);
+    assert.equal(toggle.x - sort.x - sort.width, 14);
+    const fonts = await page.locator('label[for="mp-sort"], #mp-sort, .mp-toggle')
+      .evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontFamily));
+    assert.deepEqual(fonts, [fonts[0], fonts[0], fonts[0]]);
+  }
+});
