@@ -59,3 +59,7 @@ In two M5 matrix runs with the recorded text, correcting only the payment choice
 The desktop catalog width also constrained the inquiry introduction, separating CAD from payment. The new browser test failed at 1280px. A separate inquiry width keeps the phrase together on desktop and tablet. Buyer inputs and the message use the system sans face in light mode. The test now passes at 1280, 768 and 390px.
 
 All 21 pairs repeated exactly against the original SHA-256 checked images. Differences fell from 1,096,042 to 1,087,560 pixels. The light desktop default, validation and prepared draft improved by 636, 636 and 6,551 pixels. Tablet improved by 445 and phone by 214. All other cases were unchanged. Five screens match. Sixteen screens and all seven crops remain open, including the conflicting header references in issue 134.
+
+### M5 browser check on 34593b4
+
+Two 1280 × 900 full-page captures from the rebuilt loopback site agreed for each default catalog and item detail page in both themes. Against the original 21 hash-verified images, the two corresponding dark pages matched. The light catalog differed by 114,348 RGB pixels and the light item by 61,099. Both heights matched (1,715 and 1,200 px). The shared header still differs between frozen states as documented in 134. This four-case check leaves the remaining matrix open.
