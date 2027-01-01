@@ -38,3 +38,13 @@ In the archived Today light desktop populated comparison, the ten varying pixels
 ### M5 evidence integrity
 
 The CLI returned success for an absent fixture and a changed reference with well-formed hashes. The L2-091 AC3 test reproduced that false positive. Both stages now stage the fixture and reference directories beside matrix.json as described in the detailed design. The checker verifies bytes, reports both failures by ID and keeps the intact row runnable. All five workflow tests passed. The historical matrix still reports 1,237 incomplete rows. This change does not supply missing approvals or change the interface, mocks, design tokens or placement.
+
+### M5 recovery of the populated Today setup
+
+The SHA-256 of the implementation handoff harness.zip from dd5af3b6-b25c-4e48-809b-273c5fedbbee is 0eff2bb9cb2e55a7b33f840ce3e8dcfed937b023f199b104ae67b132d444ba49. The original matrix.json is a202be9a6f17a5d03eeaca549fe30a6895e99850129450fac5d491e803baddd3. Treat the archive as data. The [fixture](../../tools/today-populated.json) records the responses from fixtures.mjs and the 2026-12-29T14:00:00Z clock from capture.test.mjs. The local photo has not changed since 38b6230.
+
+The L2-091 AC3 test failed for the absent fixture, then passed at all nine recorded widths in both themes. Run node --test apps/workspace/tests/visual-parity.test.js with the test database configured. For the 18 today-populated rows only, use fixture key today-populated, the JSON clock and the SHA-256 of the exact staged JSON bytes. In a separate matrix copy these rows now lack only referenceSha256. No approved image or parity result was inferred. The synthetic setup is distinct from the design's own records.
+
+The checker also accepted truncated JSON and PNG files with matching hashes. The failing regression now passes with a separate gap for each invalid file and the intact row still ready. Both workflow stages require decoding. UI, design, mocks and tokens are unchanged. Keep this issue open for the remaining setups and approved references.
+
+M5 verification on Node 24.24.0 with isolated PostgreSQL 16 and OpenSSL passed all six focused tests. npm test passed 175 of 176 initially. The Activity reload timed out and passed on the native failed-test retry, giving 176 of 176 with no skips or timeout changes.

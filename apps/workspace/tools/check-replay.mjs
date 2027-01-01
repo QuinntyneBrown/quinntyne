@@ -2,27 +2,51 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { lstatSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import sharp from "sharp";
+
+async function inspectFile(dir, file, digest, kind) {
+  const missing = kind + " file";
+  let bytes;
+  try {
+    if (!lstatSync(dir).isDirectory() || !lstatSync(file).isFile()) return missing;
+    bytes = readFileSync(file);
+  } catch (error) {
+    if (["ENOENT", "EACCES", "EPERM", "ENOTDIR"].includes(error.code)) return missing;
+    throw error;
+  }
+  if (createHash("sha256").update(bytes).digest("hex") !== digest) return missing;
+  if (kind === "fixture") {
+    try {
+      JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch {
+      return "valid fixture JSON";
+    }
+  } else {
+    const invalid = "decodable reference PNG";
+    if (!bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))) return invalid;
+    try {
+      await sharp(bytes, { failOn: "warning" }).stats();
+    } catch {
+      return invalid;
+    }
+  }
+  return null;
+}
 
 function evidenceReader(root) {
   const verified = new Map();
-  return (folder, digest, extension) => {
-    const dir = join(root, folder);
-    const file = join(dir, digest.toLowerCase() + extension);
+  return async (kind, hash) => {
+    const digest = hash.toLowerCase();
+    const dir = join(root, kind + "s");
+    const file = join(dir, digest + (kind === "fixture" ? ".json" : ".png"));
     if (!verified.has(file)) {
-      try {
-        const matches = lstatSync(dir).isDirectory() && lstatSync(file).isFile() &&
-          createHash("sha256").update(readFileSync(file)).digest("hex") === digest.toLowerCase();
-        verified.set(file, matches);
-      } catch (error) {
-        if (!["ENOENT", "EACCES", "EPERM", "ENOTDIR"].includes(error.code)) throw error;
-        verified.set(file, false);
-      }
+      verified.set(file, await inspectFile(dir, file, digest, kind));
     }
     return verified.get(file);
   };
 }
 
-export function checkReplay(cases, root) {
+export async function checkReplay(cases, root) {
   const verify = root && evidenceReader(root);
   if (!Array.isArray(cases) || !cases.length) throw Error("empty or invalid cases");
   const seen = new Set();
@@ -49,10 +73,14 @@ export function checkReplay(cases, root) {
     for (const key of ["fixtureSha256", "referenceSha256"]) {
       if (typeof row[key] !== "string" || !/^[a-f0-9]{64}$/i.test(row[key])) missing.push(key);
     }
-    if (verify && !missing.includes("fixtureSha256") &&
-        !verify("fixtures", row.fixtureSha256, ".json")) missing.push("fixture file");
-    if (verify && !missing.includes("referenceSha256") &&
-        !verify("references", row.referenceSha256, ".png")) missing.push("reference file");
+    if (verify) {
+      for (const kind of ["fixture", "reference"]) {
+        const key = kind + "Sha256";
+        if (missing.includes(key)) continue;
+        const gap = await verify(kind, row[key]);
+        if (gap) missing.push(gap);
+      }
+    }
     if (missing.length) gaps.push({ id, missing });
     else ready.push(id);
   }
@@ -61,7 +89,7 @@ export function checkReplay(cases, root) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const matrix = JSON.parse(readFileSync(process.argv[2], "utf8"));
-  const report = checkReplay(matrix.cases, dirname(process.argv[2]));
+  const report = await checkReplay(matrix.cases, dirname(process.argv[2]));
   console.log(JSON.stringify(report, null, 2));
   if (report.gaps.length) process.exitCode = 1;
 }

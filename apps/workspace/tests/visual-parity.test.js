@@ -56,7 +56,7 @@ test("L2-091 AC3 separates incomplete rows from replay candidates at both stages
     fixture: "tasks", clock: "2026-12-30T10:00:00Z",
     fixtureSha256: "a".repeat(64), referenceSha256: "b".repeat(64),
   };
-  const report = checkReplay([row,
+  const report = await checkReplay([row,
     { ...row, id: "fallback", status: "inventory-only", viewport: null, theme: null },
     { ...row, id: "missing", fixtureSha256: "bad", referenceSha256: null, clock: "today" },
     { ...row, id: "reference", status: "reference-only" },
@@ -66,8 +66,8 @@ test("L2-091 AC3 separates incomplete rows from replay candidates at both stages
   assert.ok(report.gaps[0].missing.includes("theme"));
   assert.ok(report.gaps[0].missing.includes("width"));
   assert.deepEqual(report.gaps[1].missing.sort(), ["clock", "fixtureSha256", "referenceSha256"]);
-  assert.throws(() => checkReplay([row, row]), /duplicate/);
-  assert.throws(() => checkReplay([]), /empty/);
+  await assert.rejects(checkReplay([row, row]), /duplicate/);
+  await assert.rejects(checkReplay([]), /empty/);
 });
 
 test("L2-091 AC3 CLI checks both files and preserves independent cases", async (t) => {
@@ -105,5 +105,53 @@ test("L2-091 AC3 CLI checks both files and preserves independent cases", async (
     { id: "changed", missing: ["reference file"] },
   ] });
   assert.equal(run([row]).status, 0);
-  for (const card of workflow.cards) assert.match(card.prompt, /fixtures\/<digest>\.json/);
+  const broken = Buffer.from('{"tasks":');
+  const truncated = image.subarray(0, 40);
+  writeFileSync(join(dir, "fixtures", digest(broken) + ".json"), broken);
+  writeFileSync(join(dir, "references", digest(truncated) + ".png"), truncated);
+  const malformed = run([row,
+    { ...row, id: "bad-data", fixtureSha256: digest(broken) },
+    { ...row, id: "bad-image", referenceSha256: digest(truncated) },
+  ]);
+  assert.equal(malformed.status, 1, malformed.stdout);
+  assert.deepEqual(JSON.parse(malformed.stdout), { ready: ["today"], gaps: [
+    { id: "bad-data", missing: ["valid fixture JSON"] },
+    { id: "bad-image", missing: ["decodable reference PNG"] },
+  ] });
+  for (const card of workflow.cards) {
+    assert.match(card.prompt, /fixtures\/<digest>\.json/);
+    assert.match(card.prompt, /parse fixture JSON and decode reference PNGs/);
+  }
+});
+
+test("L2-091 AC3 restores the populated Today handoff across both themes", async t => {
+  const fixture = JSON.parse(readFileSync(new URL("../tools/today-populated.json", import.meta.url)));
+  const { createHash } = await import("node:crypto");
+  const photo = readFileSync(new URL("../docs/mocks/assets/1470770841072-f978cf4d019e.jpg", import.meta.url));
+  assert.equal(createHash("sha256").update(photo).digest("hex"), fixture.photoSha256);
+  const { browser } = await import("./browser.js");
+  const page = await browser(t);
+  await page.clock.setFixedTime(new Date(fixture.clock));
+  await page.route("**/api/*", route => {
+    const key = new URL(route.request().url()).pathname.slice(5);
+    return Object.hasOwn(fixture.responses, key)
+      ? route.fulfill({ json: fixture.responses[key] })
+      : route.fallback();
+  });
+  await page.route("**/api/photo/*/preview", route => route.fulfill({ body: photo, contentType: "image/jpeg" }));
+  for (const width of [1280, 1021, 1020, 851, 850, 768, 661, 660, 390]) {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/today");
+      await page.locator(".today-feature img").evaluate(img => img.decode());
+      await page.locator(".agenda > a").nth(2).waitFor();
+      await page.locator(".tasks input").nth(2).waitFor();
+      await page.locator(".today-approvals > a").nth(1).waitFor();
+      await page.locator(".today-health a").waitFor();
+      assert.match(await page.locator(".agenda").innerText(), /Family skating/);
+      assert.equal(await page.locator(".tasks input").count(), 3);
+      assert.equal(await page.locator(".today-approvals > a").count(), 2);
+    }
+  }
 });

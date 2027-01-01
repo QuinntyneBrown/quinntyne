@@ -1,0 +1,105 @@
+{
+  "clock": "2026-12-29T14:00:00Z",
+  "actions": [],
+  "pointer": [
+    0,
+    0
+  ],
+  "focus": null,
+  "photoSha256": "79ed30afa315e88911952f0936a20b9832c1c2b70da8af9c8d74a1bd41141690",
+  "responses": {
+    "events": [
+      {
+        "id": 0,
+        "day": "2026-12-29",
+        "time": "09:00",
+        "title": "Weekly planning",
+        "kind": "meeting-room"
+      },
+      {
+        "id": 1,
+        "day": "2026-12-29",
+        "time": "11:30",
+        "title": "Studio walkthrough",
+        "kind": "shoot"
+      },
+      {
+        "id": 2,
+        "day": "2026-12-29",
+        "time": "16:00",
+        "title": "Family skating",
+        "kind": "family"
+      }
+    ],
+    "tasks": [
+      {
+        "id": 0,
+        "title": "Confirm the studio booking",
+        "done": false
+      },
+      {
+        "id": 1,
+        "title": "Review the Tutti pull request",
+        "done": false
+      },
+      {
+        "id": 2,
+        "title": "Pick up prints before dinner",
+        "done": false
+      }
+    ],
+    "review": [
+      {
+        "id": 0,
+        "title": "Review six landscape selects",
+        "status": "pending"
+      },
+      {
+        "id": 1,
+        "title": "Confirm quote for Oak Studio",
+        "status": "pending"
+      }
+    ],
+    "photos": [
+      {
+        "id": 0,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      },
+      {
+        "id": 1,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      },
+      {
+        "id": 2,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      },
+      {
+        "id": 3,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      },
+      {
+        "id": 4,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      },
+      {
+        "id": 5,
+        "collection": "Northern light",
+        "description": "Mountain lake in warm evening light"
+      }
+    ],
+    "health": {
+      "services": {
+        "Local database": "Ready"
+      }
+    },
+    "preferences": {
+      "name": "Quinntyne",
+      "theme": "Automatic"
+    }
+  }
+}
