@@ -58,3 +58,8 @@ Run node apps/workspace/tools/native-cases.mjs <output-directory> and save stdou
 The regression failed before the generator existed. After two navigation timeouts, waiting for DOM readiness followed by the agenda links, task inputs and decoded photo passed all six focused tests. All 11 IDs and settings match the archived matrix. All 11 files verified and each row still lacks referenceSha256. No normalized image was promoted to an approved reference.
 
 Both stages now point to the optional native recovery command after the workflow assertion failed. The verified capture-states source uses /calendar?day=2026-12-29. The browser regression checks that date and resets the pointer before each case. M5 npm test with two workers passed 174/176. Both Events timeouts passed on targeted rerun without timeout changes.
+
+### Recover Today interactions from the frozen handoff
+
+The verified archive includes 18 populated breakpoint cases, three tab interactions, four dialog or connectivity cases and three feed conditions missing from the generator. Recover their inputs without changing approved output or the interface. UI design, mock and token changes are inapplicable.
+The regression found 11 of 39 setups before the change. On M5, the new browser replay passed. The generated IDs, states, routes, viewport dimensions, DPR and themes all match the pinned a202be9a matrix. The checker verified all 39 fixture files and identified referenceSha256 as the remaining input gap for every row. This supplement does not resolve the 1,065 inventory-only rows.

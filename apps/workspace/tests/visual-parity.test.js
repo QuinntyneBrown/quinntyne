@@ -132,52 +132,128 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
   assert.equal(createHash("sha256").update(photo).digest("hex"), fixture.photoSha256);
   const { browser } = await import("./browser.js");
   const page = await browser(t);
+
   await page.clock.setFixedTime(new Date(fixture.clock));
-  await page.route("**/api/*", route => {
-    const key = new URL(route.request().url()).pathname.slice(5);
-    return Object.hasOwn(fixture.responses, key)
-      ? route.fulfill({ json: fixture.responses[key] })
-      : route.fallback();
-  });
-  await page.route("**/api/photo/*/preview", route => route.fulfill({ body: photo, contentType: "image/jpeg" }));
   const { nativeCases } = await import("../tools/native-cases.mjs");
   const cases = nativeCases(fixture);
-  assert.equal(new Set(cases.map(c => c.id)).size, 11);
+  assert.equal(new Set(cases.map(c => c.id)).size, 39);
+  for (const name of ["tab-hover", "tab-focus", "keyboard-focus", "add-task-invalid",
+    "add-task-busy", "add-task-failed", "offline", "empty", "error", "loading"]) {
+    assert.ok(cases.some(row => row.id === "today-" + name + "-1280x900-light"), name);
+  }
   for (const row of cases) {
     const { width, height, dpr } = row.viewport;
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme: row.theme, reducedMotion: "reduce" });
     await page.mouse.move(...row.pointer);
-    await page.goto(row.route + (row.query ?? ""), { waitUntil: "domcontentloaded" });
-    if (row.route === "/calendar") assert.equal(new URL(page.url()).searchParams.get("day"), "2026-12-29");
-    assert.equal(await page.evaluate(() => devicePixelRatio), dpr);
-    await page.locator(".agenda a").nth(2).waitFor();
-    const agenda = await page.locator(".agenda").innerText();
-    for (const event of fixture.responses.events) assert.ok(agenda.includes(event.title), row.id);
-    if (row.route === "/today") {
-      await page.locator(".tasks input").nth(2).waitFor();
-      await page.locator(".today-feature img").evaluate(img => img.decode());
+    const pending = Promise.withResolvers();
+    const requested = Promise.withResolvers();
+    async function held() {
+      let timer;
+      try {
+        await Promise.race([requested.promise, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("No task request for " + row.id)), 8000);
+        })]);
+      } finally {
+        clearTimeout(timer);
+      }
     }
-    for (const name of row.actions) await page.getByRole("button", { name, exact: true }).click();
-    const dialog = page.locator("dialog[open]");
-    assert.equal(await dialog.count(), row.id.includes("add-task") ? 1 : 0, row.id);
-    if (row.state === "dialog-default") {
-      assert.equal(await dialog.getByLabel("Task", { exact: true }).inputValue(), "");
-    }
-  }
-  for (const width of [1280, 1021, 1020, 851, 850, 768, 661, 660, 390]) {
-    for (const colorScheme of ["light", "dark"]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.goto("/today", { waitUntil: "domcontentloaded" });
+    const respond = async route => {
+      const request = route.request();
+      const key = new URL(request.url()).pathname.slice(5);
+      if (!Object.hasOwn(row.responses, key)) return route.fallback();
+      if (key === "tasks") {
+        if (request.method() === row.hold) {
+          requested.resolve();
+          await pending.promise;
+        }
+        if (request.method() === "POST") {
+          return route.fulfill({ status: row.postStatus, json: { error: "Synthetic task failure" } });
+        }
+        if (row.taskStatus) {
+          return route.fulfill({ status: row.taskStatus, json: { error: "Synthetic loading failure" } });
+        }
+      }
+      return route.fulfill({ json: row.responses[key] });
+    };
+    await page.route("**/api/photo/*/preview", route => route.fulfill({ body: photo, contentType: "image/jpeg" }));
+    await page.route("**/api/*", respond);
+    try {
+      await page.goto(row.route + (row.query ?? ""), { waitUntil: "domcontentloaded" });
+      assert.equal(await page.evaluate(() => devicePixelRatio), dpr);
+      if (row.state === "empty") {
+        await page.getByText("No tasks yet.").waitFor();
+        assert.equal(await page.locator(".agenda a, .today-feature img, .today-approvals a").count(), 0);
+        continue;
+      }
+      if (row.taskStatus) {
+        await page.getByText(/Tasks unavailable/).waitFor();
+        continue;
+      }
+      await page.locator(".agenda a").nth(2).waitFor();
+      const agenda = await page.locator(".agenda").innerText();
+      if (row.route === "/today") assert.match(agenda, /Family skating/);
+      for (const event of row.responses.events) assert.ok(agenda.includes(event.title), row.id);
+      if (row.route === "/calendar") {
+        assert.equal(new URL(page.url()).searchParams.get("day"), "2026-12-29");
+        continue;
+      }
       await page.locator(".today-feature img").evaluate(img => img.decode());
-      await page.locator(".agenda > a").nth(2).waitFor();
-      await page.locator(".tasks input").nth(2).waitFor();
       await page.locator(".today-approvals > a").nth(1).waitFor();
       await page.locator(".today-health a").waitFor();
-      assert.match(await page.locator(".agenda").innerText(), /Family skating/);
-      assert.equal(await page.locator(".tasks input").count(), 3);
       assert.equal(await page.locator(".today-approvals > a").count(), 2);
+      if (row.hold === "GET") {
+        await held();
+        assert.ok(await page.locator(".today-add").isDisabled());
+        continue;
+      }
+      await page.locator(".tasks input").nth(2).waitFor();
+      assert.equal(await page.locator(".tasks input").count(), 3);
+      const tab = page.locator(".today-tabs").getByText("Life records");
+      const dialog = page.locator("dialog[open]");
+      const title = dialog.getByLabel("Task", { exact: true });
+      const save = dialog.getByRole("button", { name: "Add task" });
+      for (const action of row.actions) {
+        switch (action) {
+          case "Hover Life records":
+            await tab.hover();
+            assert.ok(await tab.evaluate(el => el.matches(":hover")));
+            break;
+          case "Move pointer": await page.mouse.move(1000, 80); break;
+          case "Focus Life records": await tab.focus(); break;
+          case "Tab": case "Shift+Tab": await page.keyboard.press(action); break;
+          case "Add task":
+            await page.locator("main .today-add").click();
+            assert.equal(await title.inputValue(), "");
+            break;
+          case "Submit empty":
+            await save.click();
+            await dialog.getByText("Enter a value for task.").waitFor();
+            break;
+          case "Save draft":
+            await title.fill(row.title);
+            await save.click();
+            if (row.hold === "POST") {
+              await held();
+              assert.ok(await save.isDisabled());
+            } else {
+              await dialog.getByText(/Could not save/).waitFor();
+            }
+            break;
+          case "Disconnect":
+            await page.context().setOffline(true);
+            await page.getByText(/Offline.*Saved copy/).first().waitFor();
+            break;
+          default: assert.fail(action);
+        }
+      }
+      if (row.state === "focus") assert.ok(await tab.evaluate(el => el === document.activeElement));
+      if (row.title) assert.equal(await title.inputValue(), row.title);
+      assert.equal(await dialog.count(), Number(row.actions.includes("Add task")), row.id);
+    } finally {
+      pending.resolve();
+      if (row.state === "offline") await page.context().setOffline(false);
+      await page.unrouteAll({ behavior: "wait" });
     }
   }
 });

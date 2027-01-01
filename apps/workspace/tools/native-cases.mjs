@@ -23,6 +23,34 @@ export function nativeCases(fixture) {
   for (const row of cases) {
     if (row.route === "/calendar") row.query = "?day=2026-12-29";
   }
+  for (const width of [1280, 1021, 1020, 851, 850, 768, 661, 660, 390]) {
+    for (const theme of ["light", "dark"]) {
+      add("today-populated", width, 900, theme, "/today");
+    }
+  }
+
+  function desktop(name, state, actions, overrides = {}) {
+    add("today-" + name, 1280, 900, "light", "/today", actions);
+    Object.assign(cases.at(-1), { state }, overrides);
+  }
+  const hover = ["Hover Life records"];
+  const focus = [...hover, "Move pointer", "Focus Life records"];
+  const keyboard = [...focus, "Tab", "Shift+Tab"];
+  const invalid = [...keyboard, "Add task", "Submit empty"];
+  const save = [...invalid, "Save draft"];
+  const draft = { title: "Synthetic task title", postStatus: 500 };
+  desktop("tab-hover", "hover", hover);
+  desktop("tab-focus", "focus", focus);
+  desktop("keyboard-focus", "focus", keyboard);
+  desktop("add-task-invalid", "validation", invalid);
+  desktop("add-task-busy", "busy", save, { ...draft, hold: "POST" });
+  desktop("add-task-failed", "error", save, draft);
+  desktop("offline", "offline", [...save, "Disconnect"], draft);
+  desktop("empty", "empty", [], {
+    responses: { ...fixture.responses, tasks: [], events: [], photos: [], review: [] },
+  });
+  desktop("error", "error", [], { taskStatus: 500 });
+  desktop("loading", "loading", [], { hold: "GET" });
   return cases;
 }
 

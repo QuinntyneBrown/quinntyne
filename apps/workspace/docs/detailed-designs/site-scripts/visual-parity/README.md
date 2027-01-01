@@ -40,3 +40,5 @@ The audit checks published commits after incremental delivery.
 ![Execution](diagrams/sequence.png)
 
 Independent suite workers may race between the catalog lookup and CREATE DATABASE. On a unique constraint error, query the catalog again from the same administrator connection. Accept only a confirmed matching database. Preserve all other errors and retry on the next invocation after failure.
+
+Derive 18 populated Today cases at height 900 from the archived widths. For each light desktop interaction, replay its prerequisites from a fresh document. Distinguish keyboard focus from direct focus. Preserve the failed draft before disconnecting. Intercept synthetic saves and feed errors locally. Release pending routes and restore connectivity after each comparison. Associate each case with its own content-addressed fixture.
