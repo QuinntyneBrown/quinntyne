@@ -31,3 +31,7 @@ All 43 archived SHA-256 values verified. All 35 screens and eight crops repeated
 ### Drawer reference validation on M5
 
 Added a [repeatable archive check](../verification.md#issue-128-archive-preflight). The acceptance test failed before the comparator existed and passed after implementation. The independent archive test validated all four hashes and dimensions, then reported 31 conflicting pixels in each theme. This failure occurs without loading the application. Keep the issue open for a consistent paired export. No visual design, HTML mock or token changed.
+
+### Independent M5 archive check on 34593b4
+
+Rechecked the SHA-256 of the references archive from the upstream job 5fade91a. In each theme the 390 × 844 viewport and the top of the 390 × 9,748 full page differ at 31 RGBA pixels before application code runs. Retain the independent viewport and full-page checks until an approved replacement pair agrees.
