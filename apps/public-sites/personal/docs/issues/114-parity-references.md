@@ -32,3 +32,7 @@ Verified the archived reference hashes for 32 distinct named comparisons. Two fr
 ### M5 renderer check at 572e1f7
 
 The live Open source frame mqnyAzfpbQaDvrs5dGePy3 still has a single GitHub link above the list. Keep the three required repository actions in the app. On Chromium 161.0.8219.4 at 1280 × 900, DPR 1, light, en-CA and America/Toronto, two full-page Source captures agreed for each launch configuration. Disabling LCD text increased the RGB pixel difference from 43,333 to 43,626. Both heights were 923 px. The archived font check reports matching sans bytes but different regular and italic serif files. Obtain the approved font files and state exports before attributing the residual to rasterization alone.
+
+### M5 deployed Source check, 2027-01-01
+
+At 1280×900 two Chromium light captures on port 4282 matched each other. The 923 px page differs from the matrix-pinned source-desktop-0.png at 43,333 pixels. The largest 100-row band is y=200–299 with 9,380 differences. The first 80 rows alone differ at 3,570 pixels, so removing repository actions cannot resolve the whole comparison. Keep the production links and request the corresponding approved state.
