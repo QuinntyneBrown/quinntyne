@@ -36,3 +36,5 @@ J61 issue 133. Inquiry introduction and input typography verified at three width
 J61 issue 133. The desktop light Condition selector begins five pixels too far right. One layout correction and repeat comparisons remain.
 J61 issue 133. Condition geometry passes. Reconcile hover and search focus before accepting the filter row.
 J61 issue 133. Desktop filter alignment verified with both themes and five light states. Zero remaining for this correction. Full parity remains open.
+J61 issue 133. Verify description wrapping in available and Include sold cards. One typography correction remains.
+J61 issue 133. Desktop description measure verified with Include sold and default captures. Zero remaining for this change. Full parity remains open.

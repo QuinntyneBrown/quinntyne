@@ -82,3 +82,9 @@ Verified all 21 archived SHA-256 values from the 9192eb88 matrix. The light prev
 | Dark default | 0 | 0 |
 
 Counts are unequal RGB pixels at 1280 × 900 on port 4285. Use full pages for default and Include sold, viewport captures for the other interactions. Each post-change pair matched. Hover counts can vary slightly across browser launches. Keep issue 134 open for provenance and this issue open for remaining differences.
+
+### M5 card descriptions, 2027-01-01
+
+On bb74a77 the light desktop descriptions rendered at 14px. The new browser assertion failed there and passed at 15px with two 21px lines in the available and Include sold catalog. The existing dark descriptions retain 14px. All 21 reference PNGs matched their verification hashes and all 21 capture pairs agreed within the run.
+
+The light desktop catalog fell from 112,282 to 110,413 unequal RGB pixels and Include sold from 131,676 to 129,758. The dark desktop catalog remains exact. Five screens match and all seven crops still differ. The no-results count varied from the previous run even though there are no card descriptions in that state. A controlled comparison with identical search input showed 48,801 differences before and after. Issue 134 remains open.

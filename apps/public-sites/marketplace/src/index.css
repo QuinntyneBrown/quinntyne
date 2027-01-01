@@ -1285,6 +1285,10 @@ body {
 }
 
 @media (min-width: 1021px) and (prefers-color-scheme: light) {
+  .mp-card__desc {
+    font: 15px/1.4 system-ui, sans-serif;
+  }
+
   .mp-filter-panel .mp-label {
     font-family: system-ui, sans-serif;
   }

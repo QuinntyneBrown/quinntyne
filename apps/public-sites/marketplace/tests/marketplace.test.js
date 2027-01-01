@@ -877,3 +877,23 @@ test("L2-081: light desktop search and Condition align with the catalog preview"
   );
   assert.ok(labels.length && labels.every(font => font.startsWith("system-ui")));
 });
+
+test("L2-081: desktop light card descriptions use the preview measure without moving card footers", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator("#mp-include-sold").check();
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.evaluate(() => document.fonts.ready);
+    const descriptions = await page.locator(".mp-card__desc").evaluateAll(nodes =>
+      nodes.map(node => {
+        const style = getComputedStyle(node);
+        return [style.fontSize, style.lineHeight, node.offsetHeight];
+      })
+    );
+    assert.ok(descriptions.length > 6);
+    for (const metrics of descriptions) {
+      assert.deepEqual(metrics, [colorScheme === "light" ? "15px" : "14px", "21px", 42]);
+    }
+  }
+});
