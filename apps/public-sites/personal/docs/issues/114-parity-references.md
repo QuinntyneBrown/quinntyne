@@ -24,3 +24,7 @@ Make the unverified Personal states independently comparable without dropping re
 M5 audit 83a5b216-2339-43a8-92a0-8ef16caf9f75 reported 32 differing full pages and 214 records without matching approved references out of 300 records. The light Source and Contact exports omit required actions. The standalone mocks are placeholders. Keep dark and unapproved interaction states unverified until corresponding designs are available. Identify unreachable states separately.
 
 [046](046-personal-open-source-listing-0source.md) fixes listing height. The [measurements](../verification.md) still show differences. Replacing the Photography WebP images with the local JPEGs in a browser trial still left 528,011 desktop pixels different. Check original media and rendering settings before changing the asset pipeline. Compare text rendering independently of the image regions. Never promote a current app screenshot to an approved reference.
+
+### M5 browser check on 34593b4
+
+Verified the archived reference hashes for 32 distinct named comparisons. Two fresh light Source captures on the rebuilt site matched each other at each width. At 390, 768 and 1280 px they reproduced the earlier 36,446, 38,006 and 43,333 differing RGB pixels respectively, with matching heights. Keep required GitHub actions available. Matching heights alone cannot close this issue.
