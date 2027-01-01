@@ -44,3 +44,5 @@ J61 issue 133. One card typography correction pending repeat comparison. Visual 
 J61 issue 133. Card category and pickup typography verified with zero effort remaining for this correction. Sixteen screens and seven crops remain open.
 J61 issue 133. One catalog summary typography comparison pending across both availability settings and interactions.
 J61 issue 133. Introduction and result count verified with zero remaining effort for this change. Sixteen screens and seven crops still differ.
+J61 issue 133. One desktop footer comparison pending for available and Include sold results.
+J61 issue 133. Footer verified with zero remaining effort for this change. Sixteen screens and seven crops remain open.

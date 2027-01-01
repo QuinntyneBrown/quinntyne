@@ -941,3 +941,20 @@ test("L2-081: light desktop catalog introduction and result count follow the fil
     }
   }
 });
+
+test("L2-081: desktop catalog footer uses pickup typography without wrapping", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    for (const sold of [false, true]) {
+      await page.locator("#mp-include-sold").setChecked(sold);
+      const pickup = await page.locator(".mp-card__pickup").first().evaluate(el => getComputedStyle(el).fontFamily);
+      const footer = await page.locator(".mp-footer").evaluate(el => ({
+        font: getComputedStyle(el).fontFamily,
+        rows: new Set([...el.querySelectorAll(".mp-footer__item")].map(item => item.offsetTop)).size,
+      }));
+      assert.deepEqual(footer, { font: pickup, rows: 1 });
+    }
+  }
+});

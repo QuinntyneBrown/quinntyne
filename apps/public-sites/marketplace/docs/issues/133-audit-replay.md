@@ -133,3 +133,10 @@ Compared e9145aa and the rebuilt catalog twice per state against the six SHA-256
 | Dark available | 0 | 0 |
 
 Used the same full page and viewport settings as the preceding comparison. Both runs agreed in each state. Keep 133 and 134 open for the remaining differences and missing source identities.
+
+### M5 catalog footer, 2027-01-01
+
+Audit 9192eb88. At fec1420 the new L2-081 test found DM Sans in the footer and system sans in the pickup labels. Using the same stack on light desktop catalog pages kept the footer on one line in both availability settings and themes.
+
+Two captures each at 1280 × 900 on port 4285 agreed against the six pinned SHA-256 references. Available fell from 108,728 to 108,239 unequal RGB pixels and Include sold from 127,695 to 127,206. Dark available stayed exact. The no-results, hover and search focus viewports stayed at 43,831, 47,536 and 41,414. Keep 133 and 134 open for the remaining differences and missing provenance.
+M5 npm test -- --test-concurrency=2 passed 186/186 with PostgreSQL 16 and OpenSSL.

@@ -1293,6 +1293,7 @@ body {
   .mp-results-count,
   .mp-card__cat,
   .mp-card__foot,
+  .mp-shell:has(.mp-hero) .mp-footer,
   .mp-filter-panel .mp-label,
   .mp-select--sort,
   .mp-toggle {
