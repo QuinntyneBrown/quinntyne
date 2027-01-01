@@ -69,3 +69,41 @@ test("L2-091 AC3 separates incomplete rows from replay candidates at both stages
   assert.throws(() => checkReplay([row, row]), /duplicate/);
   assert.throws(() => checkReplay([]), /empty/);
 });
+
+test("L2-091 AC3 CLI checks both files and preserves independent cases", async (t) => {
+  const { createHash } = await import("node:crypto");
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { fileURLToPath } = await import("node:url");
+  const { spawnSync } = await import("node:child_process");
+  const dir = mkdtempSync(join(tmpdir(), "workspace-replay-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+  const fixture = '{"tasks":[]}';
+  const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+  const row = {
+    id: "today", route: "/today", state: "empty", theme: "light",
+    viewport: { width: 1280, height: 900, dpr: 1 },
+    fixture: "empty", clock: "2026-12-30T10:00:00Z",
+    fixtureSha256: digest(fixture), referenceSha256: digest(image),
+  };
+  for (const folder of ["fixtures", "references"]) mkdirSync(join(dir, folder));
+  writeFileSync(join(dir, "fixtures", digest(fixture) + ".json"), fixture);
+  writeFileSync(join(dir, "references", digest(image) + ".png"), image);
+  writeFileSync(join(dir, "references", digest("other") + ".png"), image);
+  const matrix = join(dir, "matrix.json");
+  const run = cases => {
+    writeFileSync(matrix, JSON.stringify({ cases }));
+    return spawnSync(process.execPath, [fileURLToPath(new URL("../tools/check-replay.mjs", import.meta.url)), matrix], { encoding: "utf8" });
+  };
+  const result = run([row, { ...row, id: "missing", fixtureSha256: digest("missing") },
+    { ...row, id: "changed", referenceSha256: digest("other") }]);
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { ready: ["today"], gaps: [
+    { id: "missing", missing: ["fixture file"] },
+    { id: "changed", missing: ["reference file"] },
+  ] });
+  assert.equal(run([row]).status, 0);
+  for (const card of workflow.cards) assert.match(card.prompt, /fixtures\/<digest>\.json/);
+});

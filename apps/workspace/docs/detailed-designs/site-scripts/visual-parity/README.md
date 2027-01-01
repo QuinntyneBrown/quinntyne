@@ -31,7 +31,7 @@ The comparison uses the frozen reference bundle.
 
 Each case identifies its governing references.
 
-Both stages run the workspace matrix checker on the same JSON cases. Each row pins its viewport including DPR, theme, route, state, fixture key, fixed clock with timezone, and hashes of the fixture and approved state image. The fixture defines synthetic records, preferences, pointer, focus and actions. Verify those bytes separately when unpacking the evidence. List missing fields by case ID and keep independent rows runnable. Inventory and reference-only rows always remain gaps. A complete manifest permits replay only. Pixel equality and behavior still require the independent audit.
+Both stages run the workspace matrix checker on the same JSON cases. Each row pins its viewport including DPR, theme, route, state, fixture key, fixed clock with timezone, and hashes of the fixture and approved state image. The fixture defines synthetic records, preferences, pointer, focus and actions. Stage the fixture JSON from harness.zip and the approved PNG from references.zip beside matrix.json as fixtures/<digest>.json and references/<digest>.png using lowercase SHA-256. The CLI checks regular files and caches each digest result per invocation. A missing or changed file affects only rows that use it. This checks integrity. The reviewer still verifies approval and fixture semantics. List missing fields by case ID and keep independent rows runnable. Inventory and reference-only rows always remain gaps. A complete manifest permits replay only. Pixel equality and behavior still require the independent audit.
 
 ![Evidence](diagrams/class.png)
 
