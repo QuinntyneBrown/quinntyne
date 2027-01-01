@@ -63,3 +63,7 @@ All 21 pairs repeated exactly against the original SHA-256 checked images. Diffe
 ### M5 browser check on 34593b4
 
 Two 1280 × 900 full-page captures from the rebuilt loopback site agreed for each default catalog and item detail page in both themes. Against the original 21 hash-verified images, the two corresponding dark pages matched. The light catalog differed by 114,348 RGB pixels and the light item by 61,099. Both heights matched (1,715 and 1,200 px). The shared header still differs between frozen states as documented in 134. This four-case check leaves the remaining matrix open.
+
+### M5 deployed comparison, 2027-01-01
+
+All 21 reference files matched the matrix hashes. Two Chromium desktop captures per theme on port 4285 agreed. Dark catalog and detail remain exact. Light catalog differs at 114,348 pixels with 19,075 in rows 900–999. Light detail differs at 61,099 pixels with 9,294 in rows 400–499. The top 80 rows account for only 3,779 and 3,711 differences respectively. Reconcile the body typography as well as the separate header provenance in 134. No reference substitution or tolerance was used.
