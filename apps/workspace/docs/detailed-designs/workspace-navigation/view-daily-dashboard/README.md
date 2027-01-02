@@ -105,3 +105,7 @@ The 390 × 844 design-mobile pair in 129 shows 18 px between tasks and agenda, c
 ### Today agenda rail (007, 129)
 
 The pinned phone pair (7d3508ee) places the event title at x=112. The 48 px time column starts at x=33 and the rail adds a 1 px border and 20 px inset. The default mock confirms a 10 px gap at 390 and 14 px at 1280 in both themes. Reuse the compact Calendar and task spacing rule for Today through 660 px. Keep time widths, shared tokens and wider layouts unchanged.
+
+### Today agenda markers (007)
+
+The phone pair places the first marker at x=87 through 95 and y=382 through 390. The mock uses a 9 px circle at left -5 px and top 6 px in both themes. In light mode cover the rail with a space-1 ring using the surface token. Dark mode leaves the rail intact. Scope this rule to Today to preserve Calendar and the health indicator. Retain the time weight after the 550 trial increased differences in five views.

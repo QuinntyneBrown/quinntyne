@@ -58,3 +58,9 @@ The L2-003 regression measured 16 px within the stacks instead of 18 px. The 390
 ### Compact agenda spacing for 5be6737a
 
 The L2-003 test measured 14 px at 390 px before the fix. The mock uses 10 px at 390 and 14 px at 1280 in light and dark. The populated agenda now passes both themes at 390, 660, 661 and 1280 px. The change moves the phone title from x=116 to x=112. See [129](129-workspace-parity-fixtures.md) for the remaining visual differences.
+
+### Today event times (5be6737a)
+
+The mock weight of 550 increased unequal pixels in every comparable Today case. Retain the existing weight and check the marker geometry separately.
+
+L2-003 AC1 failed with an 8 px marker at (-4, 5) without a ring. The 9 px marker at (-5, 6) matches the phone image and the mock in both themes. Only the light mock clears the rail around the dot. All 12 dashboard and parity checks passed on M5.

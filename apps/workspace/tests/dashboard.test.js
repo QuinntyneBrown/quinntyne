@@ -43,6 +43,14 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
     await p.setViewportSize({ width, height: 900 });
     for (const colorScheme of ["light", "dark"]) {
       await p.emulateMedia({ colorScheme });
+      await p.evaluate(theme => { document.documentElement.dataset.theme = theme; }, colorScheme);
+      const marker = await event.locator(".agenda__description").evaluate(element => {
+        const style = getComputedStyle(element, "::before");
+        return [style.width, style.height, style.left, style.top, style.boxShadow];
+      });
+      const ring = colorScheme === "light" ? "rgb(255, 255, 255) 0px 0px 0px 4px" : "none";
+      assert.deepEqual(marker, ["9px", "9px", "-5px", "6px", ring],
+        `Today agenda marker at ${width}px in ${colorScheme}`);
       const time = await event.locator("time").boundingBox();
       const rail = await event.locator(".agenda__description").boundingBox();
       assert.equal(rail.x - time.x - time.width, width <= 660 ? 10 : 14,

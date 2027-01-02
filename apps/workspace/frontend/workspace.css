@@ -415,6 +415,15 @@ video {
   left: -4px;
   top: 5px;
 }
+.dashboard .agenda__description::before {
+  width: 9px;
+  height: 9px;
+  left: -5px;
+  top: 6px;
+}
+[data-theme="light"] .dashboard .agenda__description::before {
+  box-shadow: 0 0 0 var(--space-1) var(--color-bg-surface);
+}
 .dashboard small {
   font-size: 12px;
 }

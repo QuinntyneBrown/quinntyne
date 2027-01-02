@@ -112,3 +112,7 @@ Both mobile references matched 7d3508ee. All 39 pairs repeated byte for byte. Th
 ### 5be6737a follow-up on 1346be2
 
 The M5 check-replay run accepted six retained pairs. All 33 other supplemental cases lack referenceSha256. The populated Today and pinned preview tests passed in the 191-test run, as did concurrent database initialization (126). These checks establish repeatability and input integrity only. Supply the matching approved images before scoring those 33 cases.
+
+### Today agenda markers on M5 (007, 5be6737a)
+
+All 39 pairs repeated byte for byte before and after. Comparing decoded RGB against the six hash-verified previews, phone fell from 156041 to 155990 unequal pixels, task dialog from 234051 to 233995, hover from 177001 to 176950 and focus from 177318 to 177267. Calendar stayed at 170032. Tablet rose from 209932 to 209959. Its first marker starts at x=109 versus x=97 in the reference. Investigate tablet card positioning separately. The 33 missing bindings remain open. No reference or fixture changed.
