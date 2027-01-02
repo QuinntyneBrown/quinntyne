@@ -535,7 +535,6 @@ main:has(.dashboard) {
   .today-tabs {
     gap: 18px;
   }
-  .dashboard .card:not(.today-feature, .today-health),
   .calendar-agenda {
     padding: 16px;
   }
@@ -543,6 +542,17 @@ main:has(.dashboard) {
   .dashboard .agenda__event,
   .calendar-agenda .agenda__event {
     gap: 10px;
+  }
+}
+@media (width <= 1020px) {
+  .dashboard .card:not(.today-feature, .today-health) {
+    padding: var(--space-4);
+  }
+}
+@media (660px < width <= 1020px) {
+  main:has(.dashboard) {
+    padding-top: calc(var(--space-6) + var(--space-1));
+    padding-inline: calc(var(--space-5) + var(--space-0-5));
   }
 }
 @media (width > 660px) {

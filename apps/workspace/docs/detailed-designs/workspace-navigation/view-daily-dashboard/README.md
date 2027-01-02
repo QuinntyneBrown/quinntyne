@@ -109,3 +109,7 @@ The pinned phone pair (7d3508ee) places the event title at x=112. The 48 px time
 ### Today agenda markers (007)
 
 The phone pair places the first marker at x=87 through 95 and y=382 through 390. The mock uses a 9 px circle at left -5 px and top 6 px in both themes. In light mode cover the rail with a space-1 ring using the surface token. Dark mode leaves the rail intact. Scope this rule to Today to preserve Calendar and the health indicator. Retain the time weight after the 550 trial increased differences in five views.
+
+### Today tablet insets (007, 129)
+
+The pinned tablet pair (abd9d57b) places the first dot at x=97. The 768 px mock puts the card at x=22 and the rail at x=101. Use the 28 px top inset and 22 px side inset from the mock between 661 and 1020 px. Continue the 16 px phone card padding through 1020 px, excluding the full-bleed collection and service strip. Keep Calendar independent.

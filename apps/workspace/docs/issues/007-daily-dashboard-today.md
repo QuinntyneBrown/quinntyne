@@ -64,3 +64,9 @@ The L2-003 test measured 14 px at 390 px before the fix. The mock uses 10 px at 
 The mock weight of 550 increased unequal pixels in every comparable Today case. Retain the existing weight and check the marker geometry separately.
 
 L2-003 AC1 failed with an 8 px marker at (-4, 5) without a ring. The 9 px marker at (-5, 6) matches the phone image and the mock in both themes. Only the light mock clears the rail around the dot. All 12 dashboard and parity checks passed on M5.
+
+### Today tablet insets (007, 129)
+
+Check the 768 px agenda alignment discrepancy identified in 129 across the full intermediate range.
+
+The L2-003 regression failed at 1020 px with 35 px above and 36.72 px on each side. The new 28 px and 22 px insets and 16 px card padding passed across the tablet range. All 12 targeted tests passed.

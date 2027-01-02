@@ -18,3 +18,5 @@ Issue 003 also checks search destinations with a matching agenda entry behind th
 Issue 007 verified the Today agenda spacing through the 660 px breakpoint in both themes. J04 remains complete. Separate visual coverage continues under 129.
 
 Issue 007 verified agenda markers in both themes at 390, 660, 661 and 1280 px. J04 remains complete.
+
+Issue 007 verified J04 tablet planning card padding at 661, 768 and 1020 px and preserved desktop padding at 1021 and 1280 px.

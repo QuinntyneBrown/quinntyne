@@ -116,3 +116,7 @@ The M5 check-replay run accepted six retained pairs. All 33 other supplemental c
 ### Today agenda markers on M5 (007, 5be6737a)
 
 All 39 pairs repeated byte for byte before and after. Comparing decoded RGB against the six hash-verified previews, phone fell from 156041 to 155990 unequal pixels, task dialog from 234051 to 233995, hover from 177001 to 176950 and focus from 177318 to 177267. Calendar stayed at 170032. Tablet rose from 209932 to 209959. Its first marker starts at x=109 versus x=97 in the reference. Investigate tablet card positioning separately. The 33 missing bindings remain open. No reference or fixture changed.
+
+### Tablet follow-up for 5be6737a
+
+At 8b31206 the tablet had 209959 unequal pixels. The mock and both pinned tablet captures place the rail at x=101. Correcting the Today page and card insets brought the tablet difference down to 151033 pixels at 768 x 1024. All 39 pairs repeated byte for byte. The other five pinned RGB counts were unchanged. Keep the unbound cases and remaining pixel differences open.

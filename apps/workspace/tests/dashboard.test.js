@@ -76,6 +76,18 @@ test("Today keeps the agenda and tasks together across layout breakpoints", asyn
     assert.equal(schedule.x, list.x, `agenda and tasks align at ${width}px`);
     assert.ok(list.y > schedule.y, `tasks follow the agenda at ${width}px`);
     assert.equal(feature.x, review.x, `collection and approvals align at ${width}px`);
+    // L2-003 AC1. Tablet padding ends at the desktop layout breakpoint.
+    if (width > 660 && width <= 1020) {
+      const padding = await p.locator("main").evaluate(el => {
+        const style = getComputedStyle(el);
+        return [style.paddingTop, style.paddingLeft, style.paddingRight];
+      });
+      assert.deepEqual(padding, ["28px", "22px", "22px"], `Today insets at ${width}px`);
+    }
+    for (const panel of [cards[0], cards[1], cards[3]]) {
+      assert.equal(await panel.evaluate(el => getComputedStyle(el).padding),
+        width <= 1020 ? "16px" : "22px", `planning card padding at ${width}px`);
+    }
     if (width > 660) {
       assert.equal(feature.y, schedule.y, `columns start together at ${width}px`);
       assert.ok(schedule.width > feature.width, `agenda has the wider column at ${width}px`);
