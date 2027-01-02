@@ -450,7 +450,7 @@ video {
 }
 .today-feature::before {
   content: "";
-  background: linear-gradient(180deg, #10181072, transparent 48%, #101810e6);
+  background: linear-gradient(180deg, #131b1645, transparent 30%, #0e110fd9);
   z-index: -1;
 }
 .today-feature a {

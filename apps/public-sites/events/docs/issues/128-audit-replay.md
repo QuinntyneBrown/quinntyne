@@ -60,3 +60,5 @@ Recomputed the SHA-256 of b83references.zip and confirmed 57fa0f17. Decoding bot
 ### b83be240 follow-up on 1346be2
 
 Both repeatability tests passed on M5. Independently decoded archive 57fa0f17 as RGBA and compared the first 844 rows of each full page with the corresponding drawer viewport. Both themes still disagree at 31 pixels before loading the app. Keep both exports intact pending a consistent pair.
+
+At aa0794f the M5 preview served the built HTML, CSS and JavaScript byte for byte. A fresh RGBA comparison of the two drawer pairs from archive 57fa0f17 still found 31 conflicting pixels per theme. Resolve the source discrepancy before using both as simultaneous acceptance criteria.

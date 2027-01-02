@@ -120,3 +120,19 @@ All 39 pairs repeated byte for byte before and after. Comparing decoded RGB agai
 ### Tablet follow-up for 5be6737a
 
 At 8b31206 the tablet had 209959 unequal pixels. The mock and both pinned tablet captures place the rail at x=101. Correcting the Today page and card insets brought the tablet difference down to 151033 pixels at 768 x 1024. All 39 pairs repeated byte for byte. The other five pinned RGB counts were unchanged. Keep the unbound cases and remaining pixel differences open.
+
+### M5 collection cover at aa0794f and after the correction
+
+Ran dashboard.test.js and visual-parity.test.js with TODAY_CAPTURE_DIR. All 12 tests passed. All 39 PNG pairs repeated byte for byte before and after. Verified the six reference hashes in native-previews.json and compared equal-size decoded RGB arrays without masks.
+
+| View | Before | After |
+| --- | ---: | ---: |
+| Phone | 155990 | 149835 |
+| Tablet | 151033 | 145136 |
+| Task dialog | 233995 | 221280 |
+| Hover | 176950 | 171124 |
+| Focus | 177267 | 171441 |
+| Calendar | 170032 | 170032 |
+
+The cover correction removed 36419 unequal pixels. No fixture or reference changed. All six still differ and 33 other replay cases lack a bound reference.
+On M5, npm test -- --test-concurrency=2 passed 191/191 with an isolated PostgreSQL 16 cluster and OpenSSL.

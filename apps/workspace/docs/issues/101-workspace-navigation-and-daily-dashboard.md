@@ -20,3 +20,5 @@ Issue 007 verified the Today agenda spacing through the 660 px breakpoint in bot
 Issue 007 verified agenda markers in both themes at 390, 660, 661 and 1280 px. J04 remains complete.
 
 Issue 007 verified J04 tablet planning card padding at 661, 768 and 1020 px and preserved desktop padding at 1021 and 1280 px.
+
+Issue 007 verified the collection cover gradient in both themes. J04 remains complete. Full visual comparison remains open in 129.

@@ -50,3 +50,5 @@ All 64 PNGs in the retained 83a5b216 reference archive have digests in the matri
 All 64 archived PNG digests are present in the 83a5b216 matrix. Two independent light Source loads at 1280 × 900 on 4282 retained five GitHub links and returned identical 1280 × 923 captures. The approved Source image still differs at 43,333 RGB pixels. The missing production states remain open.
 
 Issue 046 isolates a browser default affecting project descriptions. Retain all required actions and compare the three approved light Source widths after correcting the spacing.
+
+At aa0794f on M5, two independent Chromium captures of /personal/source.html in light mode at 1280 × 900 were identical. Both 1280 × 923 reference images in archive 8cbe3b3c differed from the app by 41031 RGBA pixels. Keep the required project links during reconciliation.

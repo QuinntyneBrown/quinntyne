@@ -113,3 +113,7 @@ The phone pair places the first marker at x=87 through 95 and y=382 through 390.
 ### Today tablet insets (007, 129)
 
 The pinned tablet pair (abd9d57b) places the first dot at x=97. The 768 px mock puts the card at x=22 and the rail at x=101. Use the 28 px top inset and 22 px side inset from the mock between 661 and 1020 px. Continue the 16 px phone card padding through 1020 px, excluding the full-bleed collection and service strip. Keep Calendar independent.
+
+### Today collection cover (007, 129)
+
+The Today mock at 390, 768 and 1280 px uses #131b1645 at the top, transparent at 30% and #0e110fd9 at the bottom in both themes. Use the mock colors locally on the existing overlay. The shared palette has no matching overlay. Preserve the photo crop and caption layout.

@@ -70,3 +70,9 @@ L2-003 AC1 failed with an 8 px marker at (-4, 5) without a ring. The 9 px marker
 Check the 768 px agenda alignment discrepancy identified in 129 across the full intermediate range.
 
 The L2-003 regression failed at 1020 px with 35 px above and 36.72 px on each side. The new 28 px and 22 px insets and 16 px card padding passed across the tablet range. All 12 targeted tests passed.
+
+### Collection cover (129, 5be6737a)
+
+Check L2-003 AC1 against the Today mock and the pinned phone and tablet images. The production overlay darkens the middle of the photograph.
+
+The L2-003 browser assertion failed at 390 px with a 48% stop. The mock gradient passed in light and dark at 390, 660, 661, 768 and 1280 px. See issue 129 for the pixel counts.

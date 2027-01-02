@@ -39,11 +39,16 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
   const event = p.locator(".agenda > *").filter({ hasText: "Weekly planning" });
   assert.ok(await event.getByText("Personal", { exact: true }).isVisible());
   assert.equal((await event.boundingBox()).height, 69.71875);
-  for (const width of [390, 660, 661, 1280]) {
+  for (const width of [390, 660, 661, 768, 1280]) {
     await p.setViewportSize({ width, height: 900 });
     for (const colorScheme of ["light", "dark"]) {
       await p.emulateMedia({ colorScheme });
       await p.evaluate(theme => { document.documentElement.dataset.theme = theme; }, colorScheme);
+      assert.equal(
+        await feature.evaluate(element => getComputedStyle(element, "::before").backgroundImage),
+        "linear-gradient(rgba(19, 27, 22, 0.27), rgba(0, 0, 0, 0) 30%, rgba(14, 17, 15, 0.85))",
+        `Today collection cover at ${width}px in ${colorScheme}`,
+      );
       const marker = await event.locator(".agenda__description").evaluate(element => {
         const style = getComputedStyle(element, "::before");
         return [style.width, style.height, style.left, style.top, style.boxShadow];
