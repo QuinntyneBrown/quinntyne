@@ -54,3 +54,5 @@ J61 issue 133. Verify the desktop inventory summary before and after including s
 J61 issue 133. Inventory summary check complete with zero effort remaining for this check. The reference conflict remains open in 134.
 J61 issue 133. One check pending for price legibility across desktop availability states.
 J61 issue 133. Price checks passed in both availability states. No effort remains for this check. Visual verification is partial under 133 and 134.
+J61 issue 133. One check pending for search typography through focus, no results and reset.
+J61 issue 133. Search preserved its bounds and 16px size through focus, no results and reset. Zero checks remain for this change. Full parity is still open.

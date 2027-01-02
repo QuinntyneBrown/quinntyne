@@ -174,3 +174,9 @@ At 6ce5c79 the light desktop card prices used a different family from the invent
 
 Compared six SHA-256 checked references at 1280 × 900 on 4285 with two fresh browser contexts per state. Each pair repeated byte for byte in RGB. Available improved from 104,515 unequal pixels to 104,338, Include sold from 121,684 to 121,449 and hover from 48,608 to 48,535. No results stayed at 42,597 and dark Available stayed exact. Search focus increased from 41,500 to 41,501. Keep a consistent price style through keyboard interaction. The six cases improved by 484 pixels in aggregate. Reusing the same page after injecting a style during hover gave a different result, so set the style before hovering and use independent loads. Issue 134 remains open.
 M5 npm test -- --test-concurrency=2 passed 190/190 with an isolated PostgreSQL instance and OpenSSL.
+
+### M5 search check for 9192eb88
+
+Issue 124 requires 16px. The first trial at 15px failed that acceptance test. Keep 16px and prefer Arial with the catalog sans fallback on light desktop search. The new L2-081 test failed before the fix and passed with the existing size check after it. The mock check passed at phone and desktop widths in both themes.
+
+On port 4285 two fresh Chromium contexts per state gave identical RGB hashes at 1280 × 900. All six PNG hashes matched the 9192eb88 matrix. Compared with 2c9d052, Available improved from 104,338 unequal pixels to 104,320, Include sold from 121,449 to 121,309, No results from 42,597 to 42,515, hover from 48,535 to 48,305 and search focus from 41,501 to 41,251. Dark Available remained exact. The six checks improved by 720 pixels. This does not certify the remaining screens, crops or recording sources in 134.

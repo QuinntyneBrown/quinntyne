@@ -1306,6 +1306,10 @@ body {
     font-family: system-ui, sans-serif;
   }
 
+  .mp-input--search {
+    font-family: Arial, var(--mp-sans);
+  }
+
   .mp-select--sort {
     min-width: 183px;
   }

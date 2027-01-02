@@ -1046,3 +1046,28 @@ test("L2-081: light desktop card prices match the inventory typeface without cro
     }
   }
 });
+
+test("L2-081: light desktop search keeps preview typography and bounds through reset", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const search = page.getByRole("searchbox", { name: "Search items" });
+  await page.evaluate(() => document.fonts.ready);
+  const bounds = await search.boundingBox();
+  const check = async () => {
+    const metrics = await search.evaluate(input => {
+      const style = getComputedStyle(input);
+      return [style.fontFamily.split(",")[0], style.fontSize, input.clientWidth >= input.scrollWidth];
+    });
+    assert.deepEqual(metrics, ["Arial", "16px", true]);
+    assert.deepEqual(await search.boundingBox(), bounds);
+  };
+  await check();
+  await search.focus();
+  await check();
+  await search.fill("zzznomatch");
+  await check();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await search.inputValue(), "");
+  await check();
+});
