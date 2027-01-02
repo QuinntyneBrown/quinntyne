@@ -10,6 +10,17 @@ export function link(name, href) {
   a.href = href;
   return a;
 }
+export function chevronRight(size) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", size);
+  svg.setAttribute("height", size);
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute("d", "m9 18 6-6-6-6");
+  svg.append(path);
+  return svg;
+}
 export function inspect(title, body) {
   const dialog = element("dialog");
   dialog.setAttribute("aria-label", title);

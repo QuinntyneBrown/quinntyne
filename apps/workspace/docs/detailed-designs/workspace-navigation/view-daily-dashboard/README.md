@@ -117,3 +117,7 @@ The pinned tablet pair (abd9d57b) places the first dot at x=97. The 768 px mock 
 ### Today collection cover (007, 129)
 
 The Today mock at 390, 768 and 1280 px uses #131b1645 at the top, transparent at 30% and #0e110fd9 at the bottom in both themes. Use the mock colors locally on the existing overlay. The shared palette has no matching overlay. Preserve the photo crop and caption layout.
+
+### Today link indicators (007, 129)
+
+The pinned phone view shows stroked chevrons. The Today default mock at 390, 768 and 1280 px in both themes uses the iconography foundation’s chevron-right at 15 px for events and 16 px for approvals. Append a fixed-size SVG with currentColor and aria-hidden to each link. Keep the leading approval badge separate. Preserve weekly Calendar and the existing link names.

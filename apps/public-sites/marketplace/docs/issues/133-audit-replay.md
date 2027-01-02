@@ -186,3 +186,7 @@ On port 4285 two fresh Chromium contexts per state gave identical RGB hashes at 
 Two fresh Chromium contexts per theme on M5 port 4285 reproduced the default 1280 × 900 catalog at 1280 × 1715 full page. With decoded images, loaded fonts and native caret, light gave 104,320 unequal RGB pixels twice and dark gave zero twice. The archived PNG hashes matched the matrix. The 191-test run passed with isolated PostgreSQL 16.16 and OpenSSL. Recording provenance remains open in 134.
 
 At aa0794f, M5 served the current build on 4285. Two independent 1280 × 900 Chromium loads per theme matched each other at 1280 × 1715 after fonts and images decoded. Against archive 8116a58b the dark default matched and light still differed at 104320 RGBA pixels. Keep the unresolved renderer and state conflicts in 134 open.
+
+### M5 verification at a5b9350 (9192eb88)
+
+Two fresh contexts per theme at 1280 × 900 on 4285 after image decode and font readiness produced identical full pages per theme. The SHA-256 checked default catalog references differ at 104320 RGB pixels in light and zero in dark. Issue 134 still applies to the conflicting light exports.

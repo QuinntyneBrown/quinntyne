@@ -725,15 +725,23 @@ dialog {
   display: flex;
   gap: 14px;
 }
-.today-approvals a svg {
+.today-approvals a > svg:first-child {
   width: 30px;
   height: 30px;
   padding: 7px;
   border-radius: 7px;
   background: var(--color-bg-sidebar);
 }
-.today-approvals a::after,
-.agenda a::after {
+.dashboard :is(.today-approvals, .agenda) a > svg:last-child {
+  margin-left: auto;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.calendar-agenda .agenda a::after {
   content: "›" / "";
   margin-left: auto;
   font-size: 20px;

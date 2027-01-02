@@ -223,6 +223,14 @@ test("L2-091 AC3 restores the populated Today handoff across both themes", async
       await page.locator(".today-approvals > a").nth(1).waitFor();
       await page.locator(".today-health a").waitFor();
       assert.equal(await page.locator(".today-approvals > a").count(), 2);
+      // L2-003 AC1 — trailing icons must not shrink or change the link names.
+      for (const [selector, size, count] of [[".agenda", 15, 3], [".today-approvals", 16, 2]]) {
+        const icons = page.locator(selector + ' > a > svg[aria-hidden="true"]:last-child');
+        assert.deepEqual(await icons.evaluateAll(nodes => nodes.map(node => {
+          const { width, height } = node.getBoundingClientRect();
+          return [width, height];
+        })), Array(count).fill([size, size]), selector);
+      }
       if (row.hold === "GET") {
         await held();
         assert.ok(await page.locator(".today-add").isDisabled());

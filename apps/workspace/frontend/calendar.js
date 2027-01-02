@@ -1,7 +1,7 @@
 import { request } from "./records.js";
 import { invalid } from "./focus.js";
 import { notify } from "./feedback.js";
-import { element } from "./forms.js";
+import { chevronRight, element } from "./forms.js";
 
 const today = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Toronto",
@@ -62,6 +62,7 @@ export function calendar(content, weekly, readOnly) {
       }[event.kind] || event.kind;
       description.append(category);
       row.append(time, " ", description);
+      if (!weekly) row.append(chevronRight(15));
       agenda.append(row);
     }
     if (!agenda.childElementCount) agenda.textContent = "No events scheduled.";

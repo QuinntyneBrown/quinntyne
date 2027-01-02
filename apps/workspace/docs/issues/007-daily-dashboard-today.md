@@ -76,3 +76,7 @@ The L2-003 regression failed at 1020 px with 35 px above and 36.72 px on each si
 Check L2-003 AC1 against the Today mock and the pinned phone and tablet images. The production overlay darkens the middle of the photograph.
 
 The L2-003 browser assertion failed at 390 px with a 48% stop. The mock gradient passed in light and dark at 390, 660, 661, 768 and 1280 px. See issue 129 for the pixel counts.
+
+### Today link indicators (129, 5be6737a)
+
+L2-003 AC1 failed on the missing agenda SVGs. The default mock measured 15 px for events and 16 px for approvals in both themes at 390, 768 and 1280 px. Replaced the trailing font glyphs with the existing design system shape. The 12 dashboard and parity tests passed.

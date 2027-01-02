@@ -52,3 +52,7 @@ All 64 archived PNG digests are present in the 83a5b216 matrix. Two independent 
 Issue 046 isolates a browser default affecting project descriptions. Retain all required actions and compare the three approved light Source widths after correcting the spacing.
 
 At aa0794f on M5, two independent Chromium captures of /personal/source.html in light mode at 1280 × 900 were identical. Both 1280 × 923 reference images in archive 8cbe3b3c differed from the app by 41031 RGBA pixels. Keep the required project links during reconciliation.
+
+### M5 verification at a5b9350 (83a5b216)
+
+Two fresh 1280 × 900 Chromium contexts on port 4282 produced identical light Source pages. The SHA-256 checked source-desktop-0 reference still differs at 41031 of 1280 × 923 pixels. Retain L2-042 repository links pending a matching reference.

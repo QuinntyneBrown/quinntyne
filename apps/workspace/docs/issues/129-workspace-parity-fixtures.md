@@ -136,3 +136,8 @@ Ran dashboard.test.js and visual-parity.test.js with TODAY_CAPTURE_DIR. All 12 t
 
 The cover correction removed 36419 unequal pixels. No fixture or reference changed. All six still differ and 33 other replay cases lack a bound reference.
 On M5, npm test -- --test-concurrency=2 passed 191/191 with an isolated PostgreSQL 16 cluster and OpenSSL.
+
+### M5 link indicators against a5b9350
+
+All 39 pairs repeated byte for byte. After issue 007, unequal RGB pixels fell from 149835 to 149703 on phone, 145136 to 145032 on tablet, 221280 to 221224 in the dialog, 171124 to 170984 on hover and 171441 to 171301 on focus. Calendar stayed at 170032. All six reference hashes matched. Remaining differences include the meeting label and collection caption. The app has event categories and photo counts, and the preview shows participants and review status. Preserve real data until the fixtures can represent both.
+On M5 npm test -- --test-concurrency=2 passed 191/191 with PostgreSQL 16.16 and OpenSSL.

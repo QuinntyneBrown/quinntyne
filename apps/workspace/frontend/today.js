@@ -1,4 +1,4 @@
-import { panel, element, link } from "./forms.js";
+import { chevronRight, panel, element, link } from "./forms.js";
 import { request, taskList } from "./records.js";
 import { calendar } from "./calendar.js";
 import { image } from "./photos.js";
@@ -178,7 +178,7 @@ export function dashboard(content, readOnly) {
       const row = shortcut("", "review");
       const title = element("span");
       title.append(element("b", item.title), element("small", "Approval requested"));
-      row.append(title);
+      row.append(title, chevronRight(16));
       list.append(row);
     }
     if (!items.length) list.textContent = "Everything is reviewed.";
