@@ -13,3 +13,4 @@
 
 Issue 002 checks the Today shortcut positions. Full visual coverage remains tracked separately in issue 129.
 Issue 005 verifies the responsive task dialog and preserves validation. Issue 129 tracks remaining visual differences.
+Issue 003 also checks search destinations with a matching agenda entry behind the dialog.

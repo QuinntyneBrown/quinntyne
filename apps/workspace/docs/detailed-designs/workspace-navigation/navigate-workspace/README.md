@@ -99,3 +99,4 @@ A shared ES module declares grouped destinations. The server accepts only these 
 ## Today rail (002)
 
 Frame sfRFouruLXRFqXPJZNrUL3 at 1280 × 900 places Personal at y=88. The default Today mock reserves 27 px above the 31 px mark and 30 px below. Its two-pixel gap belongs to shortcut rows only. Exclude the brand link from that spacing while keeping the existing colors, mobile drawer and 41 px shortcut pitch. Test both themes at the narrow and wide rail widths.
+Issue 003. Locate the exact event and task names inside the named Search workspace dialog. Retain agenda and task target assertions on the destination pages. This changes test scope only. No UI, Magic Patterns, mock or token changes.

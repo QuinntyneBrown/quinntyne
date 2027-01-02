@@ -32,3 +32,8 @@ Dependencies — 002. [Parent epic](101-workspace-navigation-and-daily-dashboard
 tests/search.test.js verifies keyboard access, dismissal, validation, no matches and saved task and event destinations. Extend the index as domains ship.
 
 The search dialog preserves focus on a page result when the asynchronous record results refresh the list. The delayed-response regression in `tests/identity.test.js` exercises this path.
+
+### M5 regression during parity verification
+
+The 2027-01-01 suite failed when the seeded Print review event appeared both in Today and in search. The page-wide locator matched two elements. The original test passed alone when Today had not refreshed. Reloading Today and waiting for the event before searching reproduced the strict locator failure. Pin the browser clock to local noon on the fixture day and select the exact labels inside Search workspace. Keep the agenda, task target and checkbox assertions. The focused test passed. This changes no application code or visual reference.
+M5 npm test -- --test-concurrency=2 passed 189/189 on PostgreSQL 16 with OpenSSL.

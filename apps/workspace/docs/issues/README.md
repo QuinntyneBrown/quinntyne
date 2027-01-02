@@ -7,7 +7,7 @@ Journey estimates include shared work. Slice estimates are separate planning all
 ## [101 — Workspace navigation and daily dashboard](101-workspace-navigation-and-daily-dashboard.md) · Completed
 
 - Completed · [002 — Navigate the workspace and align Today shortcuts](002-navigate-the-workspace.md)
-- Completed · [003 — Search the workspace](003-search-the-workspace.md)
+- Completed · [003 — Search the workspace](003-search-the-workspace.md) · Includes overlapping agenda and result titles
 - Completed · [004 — Review workspace notifications](004-review-workspace-notifications.md)
 - Completed · [005 — Capture a task (responsive panel)](005-capture-a-task.md)
 - Completed · [006 — Standard workspace errors, offline mode, permissions and recovery](006-standard-workspace-errors-offline-mode-permissions-and.md)

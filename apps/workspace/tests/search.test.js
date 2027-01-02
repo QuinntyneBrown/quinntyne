@@ -6,6 +6,7 @@ import { browser } from "./browser.js";
 
 test("keyboard search, recovery, task and event deep links", async (t) => {
   const p = await browser(t);
+  await p.clock.setFixedTime(new Date(2027, 0, 1, 12));
   await p.evaluate(async () => {
     const { request } = await import("/records.js");
     await request("events", "POST", {
@@ -16,10 +17,13 @@ test("keyboard search, recovery, task and event deep links", async (t) => {
     });
     await request("tasks", "POST", { title: "Print copies" });
   });
+  await p.reload();
+  await p.getByText("Print review", { exact: true }).waitFor();
   const trigger = p.getByRole("button", { name: "Search workspace" });
   await trigger.focus();
   await p.keyboard.press("Control+k");
-  const input = p.getByRole("searchbox");
+  const dialog = p.getByRole("dialog", { name: "Search workspace" });
+  const input = dialog.getByRole("searchbox");
   assert.ok(await input.evaluate((e) => e === document.activeElement));
   await input.fill("a".repeat(121));
   await p.getByText("Enter up to 120 characters.").waitFor();
@@ -31,11 +35,11 @@ test("keyboard search, recovery, task and event deep links", async (t) => {
   assert.ok(await trigger.evaluate((e) => e === document.activeElement));
   await p.keyboard.press("Meta+k");
   await input.fill("Print");
-  await p.getByText("Print review", { exact: true }).click();
+  await dialog.getByText("Print review", { exact: true }).click();
   await p.locator(".agenda :target").waitFor();
   await trigger.click();
   await input.fill("Print copies");
-  await p.getByText("Print copies", { exact: true }).click();
+  await dialog.getByText("Print copies", { exact: true }).click();
   await p.locator(".task:target").waitFor();
   await p.getByRole("checkbox", { name: "Print copies" }).check();
 });
