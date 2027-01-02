@@ -531,6 +531,7 @@ main:has(.dashboard) {
     padding: 16px;
   }
   .dashboard .task,
+  .dashboard .agenda__event,
   .calendar-agenda .agenda__event {
     gap: 10px;
   }

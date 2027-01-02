@@ -101,3 +101,7 @@ The archived Today design kXZogrSDS6AkdxRvcYGnM4 uses a 475 px modal inside a sh
 ### Single-column Today (007)
 
 The 390 × 844 design-mobile pair in 129 shows 18 px between tasks and agenda, collection and approvals, and approvals and health. The stack boundary is 16 px and the final margin 60 px. The default mock has 18 px inside stacks at 390 and 1280 in both themes. Reuse the desktop gap calculation at 660 px and below. Subtract space-1 from space-16 for the bottom inset. Keep intermediate and desktop geometry unchanged.
+
+### Today agenda rail (007, 129)
+
+The pinned phone pair (7d3508ee) places the event title at x=112. The 48 px time column starts at x=33 and the rail adds a 1 px border and 20 px inset. The default mock confirms a 10 px gap at 390 and 14 px at 1280 in both themes. Reuse the compact Calendar and task spacing rule for Today through 660 px. Keep time widths, shared tokens and wider layouts unchanged.

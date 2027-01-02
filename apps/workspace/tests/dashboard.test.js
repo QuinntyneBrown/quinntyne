@@ -39,6 +39,16 @@ test("Today summarizes real records and recovers from empty data", async (t) => 
   const event = p.locator(".agenda > *").filter({ hasText: "Weekly planning" });
   assert.ok(await event.getByText("Personal", { exact: true }).isVisible());
   assert.equal((await event.boundingBox()).height, 69.71875);
+  for (const width of [390, 660, 661, 1280]) {
+    await p.setViewportSize({ width, height: 900 });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      const time = await event.locator("time").boundingBox();
+      const rail = await event.locator(".agenda__description").boundingBox();
+      assert.equal(rail.x - time.x - time.width, width <= 660 ? 10 : 14,
+        `agenda gap at ${width}px in ${colorScheme}`);
+    }
+  }
   assert.equal(await feature.locator("img").evaluate((img) => getComputedStyle(img).position), "absolute");
   assert.equal(await p.getByRole("navigation", { name: "Personal" }).getByRole("link", { name: "Today" }).getAttribute("aria-current"), "page");
 });

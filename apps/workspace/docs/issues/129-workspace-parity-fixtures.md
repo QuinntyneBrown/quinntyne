@@ -104,3 +104,7 @@ The six digests occur in the audit. The checker returned six ready and 33 gaps a
 ### M5 replay at 6ce5c79
 
 All 39 generated cases repeated exactly, including the four unstable Today checks in 5be6737a. The replay checker accepted six pairs and reported 33 gaps. All six page dimensions now agree. In table order the unequal RGB counts are 156573, 234051, 170032, 209932, 177001 and 177318. The approved phone example has seven photographs and identifies Shutter on both approvals. The fixture has six photos and no review authors. Keep production counts and attribution truthful. Obtain matching data before certifying those regions.
+
+### M5 replay after the 007 agenda correction
+
+Both mobile references matched 7d3508ee. All 39 pairs repeated byte for byte. The 390 × 1481 Today page improved from 156,573 to 156,041 unequal RGB pixels. The other five counts at 6ce5c79 were unchanged. Six pairs are comparable and 33 remain unbound. No approved image or fixture was changed. The repository suite passed 191/191 with PostgreSQL 16 and OpenSSL using npm test -- --test-concurrency=2.

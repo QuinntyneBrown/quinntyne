@@ -14,3 +14,5 @@
 Issue 002 checks the Today shortcut positions. Full visual coverage remains tracked separately in issue 129.
 Issue 005 verifies the responsive task dialog and preserves validation. Issue 129 tracks remaining visual differences.
 Issue 003 also checks search destinations with a matching agenda entry behind the dialog.
+
+Issue 007 verified the Today agenda spacing through the 660 px breakpoint in both themes. J04 remains complete. Separate visual coverage continues under 129.
