@@ -383,6 +383,12 @@ test("repository actions fit the approved listing rows without overlapping detai
       const rows = p.locator(".qb-index > div");
       assert.equal(await rows.count(), 3);
       for (const row of await rows.all()) {
+        // L2-042 AC5. The browser gives buttons their own text spacing.
+        const spacing = await row.locator("p").evaluate((description) => [
+          getComputedStyle(description).letterSpacing,
+          getComputedStyle(description.closest(".qb-index")).letterSpacing,
+        ]);
+        assert.equal(spacing[0], spacing[1], colorScheme + " project copy at " + width);
         const detail = await row.getByRole("button").boundingBox();
         const link = await row.getByRole("link").boundingBox();
         assert.ok(link.height >= 24 && link.y >= detail.y + detail.height);

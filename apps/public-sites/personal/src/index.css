@@ -410,6 +410,7 @@ body {
   border-top: 1px solid var(--line);
 }
 .qb-index button.qb-project {
+  letter-spacing: inherit;
   padding-bottom: 9px;
 }
 .qb-index > div > .qb-link {

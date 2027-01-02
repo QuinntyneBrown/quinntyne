@@ -101,3 +101,7 @@ Build the supplied Magic Patterns screens as isolated, client-only static assets
 ### 046 · Repository actions
 
 The approved Source frame has one detail button per row. L2-042 also requires a GitHub link. Keep the two controls as siblings in tab order. Use 24 px of the existing lower inset for the link, retaining its underline, icon, theme and focus styling. Use minimum sizing and normal flow so zoom can expand the row. The standalone mock is a placeholder. Check the built snapshot in both themes.
+
+### 046 · Description tracking
+
+The Source frame uses page copy in each row. The standalone mock has no rows at phone or desktop sizes in either theme. Reuse the page spacing through inheritance on the project button. The font shorthand alone leaves the browser control spacing intact. Keep the heading and mono overrides and compare computed paragraph and list spacing for L2-042 AC5.

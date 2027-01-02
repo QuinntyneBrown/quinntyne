@@ -180,3 +180,7 @@ M5 npm test -- --test-concurrency=2 passed 190/190 with an isolated PostgreSQL i
 Issue 124 requires 16px. The first trial at 15px failed that acceptance test. Keep 16px and prefer Arial with the catalog sans fallback on light desktop search. The new L2-081 test failed before the fix and passed with the existing size check after it. The mock check passed at phone and desktop widths in both themes.
 
 On port 4285 two fresh Chromium contexts per state gave identical RGB hashes at 1280 × 900. All six PNG hashes matched the 9192eb88 matrix. Compared with 2c9d052, Available improved from 104,338 unequal pixels to 104,320, Include sold from 121,449 to 121,309, No results from 42,597 to 42,515, hover from 48,535 to 48,305 and search focus from 41,501 to 41,251. Dark Available remained exact. The six checks improved by 720 pixels. This does not certify the remaining screens, crops or recording sources in 134.
+
+### 9192eb88 follow-up on 1346be2
+
+Two fresh Chromium contexts per theme on M5 port 4285 reproduced the default 1280 × 900 catalog at 1280 × 1715 full page. With decoded images, loaded fonts and native caret, light gave 104,320 unequal RGB pixels twice and dark gave zero twice. The archived PNG hashes matched the matrix. The 191-test run passed with isolated PostgreSQL 16.16 and OpenSSL. Recording provenance remains open in 134.

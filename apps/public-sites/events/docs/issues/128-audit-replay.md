@@ -56,3 +56,7 @@ Rechecked the retained b83be240 archive with RGBA comparison. In both themes the
 ### M5 archive check at 6ce5c79
 
 Recomputed the SHA-256 of b83references.zip and confirmed 57fa0f17. Decoding both 390 × 9748 full pages and both 390 × 844 viewports independently yielded 31 unequal RGBA pixels in the shared area per theme before any app capture. Matching both exports requires corrected references. The placeholder design decision remains separate in 129.
+
+### b83be240 follow-up on 1346be2
+
+Both repeatability tests passed on M5. Independently decoded archive 57fa0f17 as RGBA and compared the first 844 rows of each full page with the corresponding drawer viewport. Both themes still disagree at 31 pixels before loading the app. Keep both exports intact pending a consistent pair.

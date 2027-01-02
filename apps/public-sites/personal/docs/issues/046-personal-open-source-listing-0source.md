@@ -39,3 +39,9 @@ The three required GitHub links extend the list past the approved footer positio
 
 The browser regression failed at 1232 versus 1145 px on phone. Using the row inset for a 24 px action and allowing 40ch for stacked descriptions restored heights of 1145, 1160 and 923 px across phone, tablet and desktop in both themes. The first project now fits on one line on tablet. The external links and detail buttons remain separate. Two light captures per width matched each other. See [verification](../verification.md) and [remaining reference gaps](114-parity-references.md).
 M5 verification passed 172/172 with npm test -- --test-concurrency=2, including app isolation and both themes. The updated backlog link test also passed separately.
+
+### M5 description spacing (83a5b216)
+
+The browser resets tracking inside the detail button. Restore the surrounding copy spacing without changing the technology labels, headings or action targets. Track remaining image differences in 114.
+
+L2-042 AC5 failed with normal spacing before the change. Inherited spacing passed all six viewport and theme combinations. The three light comparisons improved by 6,617 pixels in total. See [verification](../verification.md#source-description-spacing-on-m5-046-83a5b216). On M5 npm test -- --test-concurrency=2 passed 191/191 with disposable PostgreSQL 16.16 and OpenSSL.

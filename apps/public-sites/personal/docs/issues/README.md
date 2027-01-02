@@ -6,7 +6,7 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 
 - Completed · [044 — Personal Home (`0Home`)](044-personal-home-0home.md)
 - Completed · [045 — Personal About (`0About`)](045-personal-about-0about.md)
-- Completed · [046 — Personal Open Source Listing (`0Source`)](046-personal-open-source-listing-0source.md)
+- Completed · [046 — Personal Open Source Listing (`0Source`)](046-personal-open-source-listing-0source.md) · [Description spacing verified](../verification.md#source-description-spacing-on-m5-046-83a5b216)
 - Completed · [047 — Personal Project Detail and Cyclic Navigation (`0Project`)](047-personal-project-detail-and-cyclic-navigation-0project.md)
 - Completed · [048 — Personal Consulting Services (`0Consulting`)](048-personal-consulting-services-0consulting.md)
 - Completed · [049 — Personal Photography Showcase Modal (`0Photography`)](049-personal-photography-showcase-modal-0photography.md)

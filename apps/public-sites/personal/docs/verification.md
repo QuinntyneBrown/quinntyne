@@ -32,3 +32,17 @@ Build Personal and run node --test --test-name-pattern="repository actions" apps
 | 1280 × 900 | 171,552 | 43,333 |
 
 The three page heights match. Full images still differ. Repeat captures were byte-identical at each width. Dark mode checks cover geometry only.
+
+### Source description spacing on M5 (046, 83a5b216)
+
+At 1346be2 the project button reset the paragraph tracking to normal. The L2-042 AC5 regression failed at 390 px against the surrounding −0.288 px. It passed after inheritance in light and dark at all three widths. The existing row geometry and action checks also passed.
+
+Using the archive and RGB method above, two fresh Chromium contexts per width on port 4282 returned byte-identical pairs. All three PNG references matched the archive and all 64 archive PNG hashes appear in the audit matrix.
+
+| Light viewport | Before | After | Page height |
+| --- | ---: | ---: | ---: |
+| 390 × 844 | 36,446 | 34,054 | 1,145 |
+| 768 × 1024 | 38,006 | 36,083 | 1,160 |
+| 1280 × 900 | 43,333 | 41,031 | 923 |
+
+The three additional GitHub actions remain visible. See issue 114 for unapproved states.
