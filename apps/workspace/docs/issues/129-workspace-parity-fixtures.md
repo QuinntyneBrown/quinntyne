@@ -100,3 +100,7 @@ The checker reported six ready for comparison and 33 gaps. The two default light
 Run node apps/workspace/tools/native-cases.mjs OUTPUT PREVIEWS with the extracted dd5af3b6 previews directory. Save stdout as OUTPUT/matrix.json and run node apps/workspace/tools/check-replay.mjs OUTPUT/matrix.json. Both copies and the fixture must match the reviewed digests. The new regression failed before implementation and passed afterward. This tooling change has no UI, mock or token changes.
 
 The six digests occur in the audit. The checker returned six ready and 33 gaps as expected. All 39 capture pairs repeated exactly and npm test -- --test-concurrency=2 passed 185/185. RGB differences in table order were 168894, 234051, 170032, 209932, 177001 and 177318. The phone also lacked 780 pixels in two rows. Keep visual sign-off open.
+
+### M5 replay at 6ce5c79
+
+All 39 generated cases repeated exactly, including the four unstable Today checks in 5be6737a. The replay checker accepted six pairs and reported 33 gaps. All six page dimensions now agree. In table order the unequal RGB counts are 156573, 234051, 170032, 209932, 177001 and 177318. The approved phone example has seven photographs and identifies Shutter on both approvals. The fixture has six photos and no review authors. Keep production counts and attribution truthful. Obtain matching data before certifying those regions.

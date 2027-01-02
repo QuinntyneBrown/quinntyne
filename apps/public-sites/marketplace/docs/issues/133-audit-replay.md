@@ -167,3 +167,10 @@ At 8ca60ed the L2-081 test found DM Mono on the light desktop summary. After the
 
 Full M5 replay using the prior matrix setup, with the pointer moved to the origin and focus cleared except in hover and search focus, found 21 stable pairs, five exact screens and 1,045,522 unequal RGB pixels with no dimension gaps. All seven crops still differ. The preceding comparison used active controls. Focus and pointer placement matter, especially for the prepared draft, which measured 95,276 before clearing and 64,963 after.
 M5 npm test -- --test-concurrency=2 passed 189/189 on PostgreSQL 16 with OpenSSL.
+
+### M5 price check for 9192eb88
+
+At 6ce5c79 the light desktop card prices used a different family from the inventory summary. The L2-081 test failed on this mismatch. Both availability states now pass with tabular, single-line prices and the title clearance test remains green. The desktop and phone mocks passed in both themes. No token changes were needed.
+
+Compared six SHA-256 checked references at 1280 × 900 on 4285 with two fresh browser contexts per state. Each pair repeated byte for byte in RGB. Available improved from 104,515 unequal pixels to 104,338, Include sold from 121,684 to 121,449 and hover from 48,608 to 48,535. No results stayed at 42,597 and dark Available stayed exact. Search focus increased from 41,500 to 41,501. Keep a consistent price style through keyboard interaction. The six cases improved by 484 pixels in aggregate. Reusing the same page after injecting a style during hover gave a different result, so set the style before hovering and use independent loads. Issue 134 remains open.
+M5 npm test -- --test-concurrency=2 passed 190/190 with an isolated PostgreSQL instance and OpenSSL.

@@ -1016,3 +1016,33 @@ test("L2-081: light desktop catalog inventory stays on one line beside Catalog",
     assert.ok(metrics.gap > 0 && metrics.fits);
   }
 });
+
+test("L2-081: light desktop card prices match the inventory typeface without crowding titles", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const sold of [false, true]) {
+    await page.locator("#mp-include-sold").setChecked(sold);
+    await page.evaluate(() => document.fonts.ready);
+    const cards = await page.locator(".mp-card__head").evaluateAll(heads => {
+      const family = getComputedStyle(document.querySelector(".mp-nav__pill")).fontFamily;
+      return heads.map(head => {
+        const price = head.querySelector(".mp-price");
+        const style = getComputedStyle(price);
+        return {
+          matches: style.fontFamily === family,
+          numeric: style.fontVariantNumeric,
+          lines: price.offsetHeight / parseFloat(style.lineHeight),
+          fits: price.scrollWidth <= price.clientWidth && head.scrollWidth <= head.clientWidth,
+        };
+      });
+    });
+    assert.equal(cards.length, sold ? 8 : 6);
+    for (const card of cards) {
+      assert.ok(card.matches, "price and inventory fonts differ");
+      assert.equal(card.numeric, "tabular-nums");
+      assert.equal(card.lines, 1);
+      assert.ok(card.fits);
+    }
+  }
+});

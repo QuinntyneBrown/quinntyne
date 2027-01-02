@@ -1285,7 +1285,8 @@ body {
 }
 
 @media (min-width: 1021px) and (prefers-color-scheme: light) {
-  .mp-shell:has(.mp-hero) .mp-nav__pill {
+  .mp-shell:has(.mp-hero) .mp-nav__pill,
+  .mp-card .mp-price {
     font-family: "Lucida Console", var(--mp-mono);
   }
 

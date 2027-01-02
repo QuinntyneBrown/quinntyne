@@ -52,3 +52,5 @@ J61 issue 133. Check desktop card titles before and after including sold items. 
 J61 issue 133. Desktop title check complete with zero remaining effort for this check. Catalog parity remains partial.
 J61 issue 133. Verify the desktop inventory summary before and after including sold items. One check pending.
 J61 issue 133. Inventory summary check complete with zero effort remaining for this check. The reference conflict remains open in 134.
+J61 issue 133. One check pending for price legibility across desktop availability states.
+J61 issue 133. Price checks passed in both availability states. No effort remains for this check. Visual verification is partial under 133 and 134.

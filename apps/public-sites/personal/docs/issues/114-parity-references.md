@@ -44,3 +44,7 @@ On f61268c the light Source page served on 4282 at 1280 × 900 differed from the
 ### M5 verification at 1ee263b
 
 All 64 PNGs in the retained 83a5b216 reference archive have digests in the matrix. The HTML, CSS and JavaScript on 4282 matched the build. This verifies archive integrity and deployment only. It adds no approved states for the 214 unmatched records.
+
+### M5 source check at 6ce5c79
+
+All 64 archived PNG digests are present in the 83a5b216 matrix. Two independent light Source loads at 1280 × 900 on 4282 retained five GitHub links and returned identical 1280 × 923 captures. The approved Source image still differs at 43,333 RGB pixels. The missing production states remain open.

@@ -52,3 +52,7 @@ The rebuilt drawer passed both theme repeat checks. Independently decoded the ar
 ### M5 verification at 1ee263b
 
 Rechecked the retained b83be240 archive with RGBA comparison. In both themes the top viewport of the open drawer full page still disagrees with the viewport export at 31 pixels. The HTML, CSS and JavaScript served on 4287 matched the build. Keep both targets until a consistent pair is approved.
+
+### M5 archive check at 6ce5c79
+
+Recomputed the SHA-256 of b83references.zip and confirmed 57fa0f17. Decoding both 390 × 9748 full pages and both 390 × 844 viewports independently yielded 31 unequal RGBA pixels in the shared area per theme before any app capture. Matching both exports requires corrected references. The placeholder design decision remains separate in 129.
