@@ -997,3 +997,22 @@ test("L2-081: light desktop catalog titles stay bold and clear of prices with so
     assert.ok(title.gap >= 12 && title.fits);
   }
 });
+
+test("L2-081: light desktop catalog inventory stays on one line beside Catalog", async (t) => {
+  const page = await openMarketplace(t);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const sold of [false, true]) {
+    await page.locator("#mp-include-sold").setChecked(sold);
+    await page.evaluate(() => document.fonts.ready);
+    const summary = page.locator(".mp-nav__pill");
+    assert.match(await summary.innerText(), /6 available.*2 sold/);
+    const metrics = await summary.evaluate(el => ({
+      family: getComputedStyle(el).fontFamily,
+      gap: el.getBoundingClientRect().left - el.previousElementSibling.getBoundingClientRect().right,
+      fits: el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().height <= 29,
+    }));
+    assert.match(metrics.family, /^"Lucida Console",/);
+    assert.ok(metrics.gap > 0 && metrics.fits);
+  }
+});

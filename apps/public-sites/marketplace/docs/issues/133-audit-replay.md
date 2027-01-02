@@ -160,3 +160,10 @@ The L2-081 test failed at weight 600. Weight 700 with Verdana and the catalog fa
 
 The hover comparison worsened by 991 pixels. See [134](134-reference-provenance.md) for the conflicting title wraps. Keep the default line breaks through pointer interactions. Full parity remains open.
 M5 npm test -- --test-concurrency=2 passed 188/188 with a fresh PostgreSQL 16 cluster and OpenSSL.
+
+### M5 inventory summary for 9192eb88
+
+At 8ca60ed the L2-081 test found DM Mono on the light desktop summary. After the change the test passed for both availability settings. Two captures per state agreed against the six hash-checked previews on M5 at 1280 × 900. Available went from 104,696 unequal RGB pixels to 104,515, Include sold from 121,865 to 121,684 and No results from 42,789 to 42,597. Dark Available stayed exact. Hover rose from 48,527 to 48,613 and search focus from 41,414 to 41,500. Keep the header stable across interactions and track the conflict under 134.
+
+Full M5 replay using the prior matrix setup, with the pointer moved to the origin and focus cleared except in hover and search focus, found 21 stable pairs, five exact screens and 1,045,522 unequal RGB pixels with no dimension gaps. All seven crops still differ. The preceding comparison used active controls. Focus and pointer placement matter, especially for the prepared draft, which measured 95,276 before clearing and 64,963 after.
+M5 npm test -- --test-concurrency=2 passed 189/189 on PostgreSQL 16 with OpenSSL.

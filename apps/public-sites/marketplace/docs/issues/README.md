@@ -21,7 +21,7 @@ Create new issues from the [template](TEMPLATE.md). In Notes, link prerequisite 
 
 - Completed · [132 - Restore keyboard focus on return](132-return-focus.md)
 
-- Open · [133 - Reconcile visual audit evidence](133-audit-replay.md) · Five exact screens, desktop no-results guidance, footer, introduction, result count, filters including Sort and Include sold, card title weight, descriptions and metadata, Include sold spacing, draft inputs and buyer field typography verified. Sixteen screens and seven crops remain open.
+- Open · [133 - Reconcile visual audit evidence](133-audit-replay.md) · Five exact screens, desktop no-results guidance, footer, introduction, result count, filters including Sort and Include sold, inventory summary, card title weight, descriptions and metadata, Include sold spacing, draft inputs and buyer field typography verified. Sixteen screens and seven crops remain open.
 - Open · [134 - Verify archived render provenance](134-reference-provenance.md)
 - Completed · [135 - Stabilize repeated Marketplace captures](135-capture-stability.md)
 - Completed · [136 - Verify Marketplace setup commands](136-verify-marketplace-setup.md)

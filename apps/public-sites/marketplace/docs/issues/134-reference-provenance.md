@@ -29,3 +29,5 @@ At f61268c two full-page captures per setting on port 4285 agreed at 1280 × 900
 Of the 34 PNGs in the retained 9192eb88 archive, 21 have digests in the comparison matrix. The HTML, CSS and JavaScript on 4285 matched the build. The file matches do not identify the original recordings or renderer builds.
 
 The SHA-256 checked 9192eb88 desktop light previews disagree on the second card even though the pointer only enters the first card. Available breaks after "Keychron Q1 Pro" and the hover image breaks after "Mechanical". Obtain a matching pair from one renderer before changing the catalog layout for hover.
+
+The 9192eb88 reference crops from x=870 to 1269 and y=0 to 75 agree for Available and Include sold. The hover and search-focus crops each differ from Available at 2,831 RGB pixels. The Catalog link moves and the inventory type changes in those exports. Obtain a consistent set from one renderer before signing off the header.
